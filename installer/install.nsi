@@ -17,6 +17,9 @@ InstallDir ""
 !include FileFunc.nsh
 !include x64.nsh
 !include Sections.nsh
+!ifndef EM_SETZOOM
+!define /math EM_SETZOOM ${WM_USER} + 225
+!endif
 !define FILESPACER_DOCS "..\build\offline-docs"
 ; SPDX-License-Identifier: GPL-3.0-only; Copyright (C) 2026 Benco
 !macro CleanInstalledDocumentation Mode FailureLabel
@@ -447,6 +450,7 @@ Function ScopePageShow
     ${EndIf}
     FileClose $1
 notes_ready:
+    SendMessage $notesText ${EM_SETZOOM} 9 10
     SendMessage $notesText ${EM_SETREADONLY} 1 0
     SendMessage $notesText ${EM_SETSEL} 0 0
     SendMessage $notesText ${EM_SCROLLCARET} 0 0
