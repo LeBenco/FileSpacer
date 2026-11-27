@@ -450,7 +450,7 @@ Function ScopePageShow
     ${EndIf}
     FileClose $1
 notes_ready:
-    SendMessage $notesText ${EM_SETZOOM} 9 10
+    SendMessage $notesText ${EM_SETZOOM} 75 100
     SendMessage $notesText ${EM_SETREADONLY} 1 0
     SendMessage $notesText ${EM_SETSEL} 0 0
     SendMessage $notesText ${EM_SCROLLCARET} 0 0
