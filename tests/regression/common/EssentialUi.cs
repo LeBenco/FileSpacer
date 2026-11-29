@@ -290,6 +290,13 @@ namespace FileSpacerRegression {
             }
             throw new InvalidOperationException("Item absent from actual Shell view: "+name);
         }
+        public byte[] ItemIdentifier(string name) {
+            IntPtr child; Native.Check(view.Item(IndexOf(name),out child));
+            try {
+                var bytes=new byte[checked((int)Native.ILGetSize(child))];
+                Marshal.Copy(child,bytes,0,bytes.Length); return bytes;
+            } finally { Marshal.FreeCoTaskMem(child); }
+        }
         public string FolderParsingName {
             get {
                 IntPtr text=IntPtr.Zero;
@@ -477,6 +484,7 @@ namespace FileSpacerRegression {
         [DllImport("user32.dll",SetLastError=true)] static extern uint SendInput(uint count,Input[] inputs,int size);
         [DllImport("user32.dll")] static extern short GetAsyncKeyState(int key);
         [DllImport("shell32.dll")] internal static extern IntPtr ILCombine(IntPtr parent,IntPtr child);
+        [DllImport("shell32.dll")] internal static extern uint ILGetSize(IntPtr pidl);
         [DllImport("shell32.dll")] internal static extern int SHGetNameFromIDList(IntPtr pidl,uint nameType,out IntPtr text);
         [DllImport("kernel32.dll",SetLastError=true)] static extern IntPtr OpenProcess(uint access,bool inherit,uint pid);
         [DllImport("kernel32.dll",SetLastError=true)] static extern IntPtr VirtualAllocEx(IntPtr process,IntPtr address,UIntPtr size,uint type,uint protect);
