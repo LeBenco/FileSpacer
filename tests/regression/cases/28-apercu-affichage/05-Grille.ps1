@@ -96,6 +96,18 @@ try {
     Assert-Ui ([FileSpacerRegression.Native]::SetWindowPos($window,[IntPtr]::Zero,40,40,850,600,0x14)) 'Cannot size grid fixture.'
     Set-GridMode
     $initial=Set-GridSeed
+    # A plain icon click must keep the layout even when it needs no new
+    # position snapshot. Exercise the real Shell input before the drag cases.
+    Activate-Ui $window
+    $body=Use-UiView $window {param($view) $view.Window}
+    $point=[FileSpacerRegression.AltDragInput]::ItemPoint($body,'item-0002')
+    try {
+        [FileSpacerRegression.AltDragInput]::Begin($window,$point,$false,$false)
+        [FileSpacerRegression.AltDragInput]::ReleasePrimary()
+        Wait-Ui {$state=Read-GridState;$state.Selected-eq'item-0002'-and$state.Focus-eq'item-0002'} 'plain click selects and focuses its native icon' 150
+        Assert-Ui ((Read-GridState).Positions-eq$initial.Positions) 'A plain click moved icon coordinates.'
+    } finally {[FileSpacerRegression.AltDragInput]::End()}
+    $initial=Set-GridSeed
     Use-UiView $window {param($view) $view.SnapToGrid=$true}
     $native=Read-GridState
     @($initial,$native)|ConvertTo-Json -Depth 4|Set-Content (Join-Path $env:FS_REGRESSION_RUN 'grid-initial.json') -Encoding UTF8
