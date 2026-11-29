@@ -28,6 +28,11 @@ Consoles identified as belonging to other local VMs may stay open. A console wit
 in that session. The controller can reconnect a disconnected session to the
 guest console; it cannot unlock Windows.
 
+Minimize unrelated windows in the guest before UI runs. When Windows refuses
+programmatic foreground transfer, the activation helper needs an exposed
+FileSpacer caption for its verified click; a covering Explorer window can block
+that prerequisite even when FileSpacer is visible and enabled.
+
 At an agreed time, configure a new client from the repository root:
 
 ```cmd
