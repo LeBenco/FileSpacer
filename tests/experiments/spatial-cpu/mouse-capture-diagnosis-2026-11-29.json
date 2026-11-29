@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-29",
+  "resolves": "validation-followup-2026-11-29.json: diagnosis.initialGridFailure",
+  "fixCommit": "18af6834",
+  "scope": "Test input targeting in GridDrag.ps1; no product change or CPU remeasurement",
+  "cause": {
+    "summary": "The test used the center of the entire native icon rectangle while the icon was temporarily clipped above the client area during a viewport transition. Its ancestor-window check allowed that point to hit FileSpacer's toolbar instead of the Shell list.",
+    "initialRun": "vm-0873e275d93f44b2a7c5c32c2ef51678",
+    "reproducedRun": "vm-b1fbb9d320364f518ec2e801a12e9020",
+    "reproducedResult": "FAIL: native icon press captured before motion",
+    "reproducedAttempt": {"sequence": 3, "gridDragPress": 6},
+    "clientScreenBounds": [48, 103, 882, 609],
+    "sampledOrigin": [-4, 64],
+    "sampledIconClientBounds": [31, -29, 111, 23],
+    "calculatedScreenPoint": [119, 100],
+    "actualControlAtPress": "ReBarWindow32",
+    "nativeCapture": 0,
+    "leftButtonHeld": true,
+    "laterOrigin": [-4, 30],
+    "laterIconClientBounds": [31, 5, 111, 57],
+    "interpretation": "The missing capture was caused by input sent above the file view. The later viewport correction did not recompute the previously sampled point. The trace establishes this mechanism without attributing undocumented scheduling guarantees to Reveal."
+  },
+  "comparison": {
+    "originalApplicationSha256": "39A66E2604A514E1E55088760F4C3AEF6F0561C2EA3A96CBA2F7511C15D9A655",
+    "binarySource": "Exact archived application and provider from the initial Windows 11 failure package; current build artifacts restored in finally.",
+    "workload": "Prefix of 28-apercu-affichage/05-Grille.ps1 through the free drag and the S drag, bounded to eight independent folder sequences. Stop on the first error; do not retry a failed gesture.",
+    "originalTargetCalculation": {"run": "vm-b1fbb9d320364f518ec2e801a12e9020", "completedSequences": 2, "failedSequence": 3, "status": "FAIL"},
+    "visibleTargetCalculation": {"run": "vm-0f28a385c815497b977afc7eaa40ca69", "completedSequences": 8, "gridDragPresses": 16, "status": "PASS"},
+    "sameClippedStateObserved": [
+      {"gridDragPress": 6, "originY": 64, "iconTop": -29, "iconBottom": 23, "screenPoint": [119, 115], "actualControl": "SysListView32", "capture": "PASS"},
+      {"gridDragPress": 10, "originY": 64, "iconTop": -29, "iconBottom": 23, "screenPoint": [119, 115], "actualControl": "SysListView32", "capture": "PASS"},
+      {"gridDragPress": 12, "originY": 64, "iconTop": -29, "iconBottom": 23, "screenPoint": [119, 115], "actualControl": "SysListView32", "capture": "PASS"}
+    ],
+    "samplingNote": "The instrumented counter-experiment rounded the visible center to the nearest integer. The final helper floors it to keep even a one-pixel intersection inside its exclusive right and bottom bounds.",
+    "otherDiagnosticRuns": [
+      {"run": "vm-1ff2aafb79174307a0d1362193dd4e23", "result": "Full original case passed with heavier pre-press geometry logging; it did not reproduce the intermittent transition."},
+      {"run": "vm-ea821f7f9f2d474d85e89ec394156aae", "result": "Controlled probe failed its off-client-center precondition: the newly positioned far item had not established a scrollable viewport. No capture comparison was attempted."},
+      {"run": "vm-e19017a4c27546f38504d5fc97d924e2", "result": "After a viewport resize, the controlled probe scrolled to origin 64 but Reveal corrected it to 35 before sampling. Its off-client-center precondition failed; this stable scroll did not reproduce the timing of the grid transition."}
+    ]
+  },
+  "finalChange": {
+    "file": "tests/regression/cases/28-apercu-affichage/GridDrag.ps1",
+    "behavior": "Intersect the native icon rectangle with the list client area, reject an empty intersection, choose an interior point and require the input target to be the native Shell list or one of its children.",
+    "existingChecks": "Capture, selection, focus, coordinates, Snap prediction, cancellation and persistence checks remain. No input retry, longer timeout or forced post-action focus.",
+    "diagnostics": "Temporary MouseInput.cs logging, repeated transition prefix and geometry probes removed from working sources. Original failures and raw comparison artifacts retained under build/regression."
+  },
+  "finalValidation": {
+    "configuration": "Debug x64; Windows PowerShell 5.1; real Shell",
+    "applicationSha256": "AB51C55EF945D6BDB73634688FD815279163D592B5C8338DC75AFECA43B70E49",
+    "build": "tests.cmd Debug build check passed with no compiler warnings; product binary unchanged.",
+    "cases": [
+      {"vm": "AgentWin11", "run": "vm-0dd9ad8b006948acaa04b539fde8c622", "case": "28-apercu-affichage/05-Grille.ps1", "status": "PASS", "instrumentation": false},
+      {"vm": "AgentWin10", "run": "vm-d67e9cd68c9443998278f0a0e4d50eb6", "case": "28-apercu-affichage/05-Grille.ps1", "status": "PASS", "instrumentation": false}
+    ],
+    "cleanupErrors": [],
+    "fullRegressionSuite": "Not run; the complete affected grid case was run on both Windows versions.",
+    "staticAnalysis": "No C++ changes in this follow-up; the previous development's REVIEW verdict is unchanged."
+  },
+  "apiReference": "https://learn.microsoft.com/en-us/windows/win32/controls/lvm-getitemrect",
+  "worktree": "Retained; no merge, push or release."
+}
