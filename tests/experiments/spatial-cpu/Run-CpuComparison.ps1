@@ -1,4 +1,4 @@
-param([ValidateSet('Capture','Clicks')][string]$Scenario='Capture',
+param([ValidateSet('Capture','Clicks','Restore')][string]$Scenario='Capture',
     [ValidatePattern('^[a-fA-F0-9]{7,40}$')][string]$ReferenceRevision='3c898417',
     [ValidatePattern('^[A-Za-z0-9_-]+$')][string]$VM='AgentWin10')
 $ErrorActionPreference='Stop'
@@ -9,9 +9,9 @@ $written=@()
 Push-Location $project
 try {
     [void][IO.Directory]::CreateDirectory($stage)
-    $names=if($Scenario-eq'Capture'){@('CpuCaptureTests.cpp','01-CpuCapture.ps1')}else{@('02-CpuClicks.ps1','CpuCounters.cs')}
+    $names=if($Scenario-eq'Capture'){@('CpuCaptureTests.cpp','01-CpuCapture.ps1')}elseif($Scenario-eq'Restore'){@('CpuCaptureTests.cpp','03-CpuRestore.ps1')}else{@('02-CpuClicks.ps1','CpuCounters.cs')}
     foreach($name in $names){$target=Join-Path $stage $name;Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination $target;$written+=$target}
-    if($Scenario-eq'Capture'){
+    if($Scenario-ne'Clicks'){
         $target=Join-Path $stage 'PlacementTests.cpp'
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot '../reactivity/PlacementTests.cpp') -Destination $target
         $written+=$target
@@ -21,8 +21,8 @@ try {
         [IO.File]::WriteAllText($target,($reference-join"`r`n")+"`r`n",(New-Object Text.UTF8Encoding($false)))
         $written+=$target
     }
-    $pattern=if($Scenario-eq'Capture'){'*01-CpuCapture.ps1'}else{'*02-CpuClicks.ps1'}
-    if($Scenario-eq'Capture'){
+    $pattern=if($Scenario-eq'Capture'){'*01-CpuCapture.ps1'}elseif($Scenario-eq'Restore'){'*03-CpuRestore.ps1'}else{'*02-CpuClicks.ps1'}
+    if($Scenario-ne'Clicks'){
         & $env:ComSpec /d /c tests.cmd -VM $VM -Suite Stress -Configuration Release -Pattern $pattern -TimeoutSeconds 900
     } else {
         # Compare the already built application identified by its SHA256. In
