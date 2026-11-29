@@ -294,6 +294,7 @@ HRESULT captureIconPositions(IFolderView *view, const std::function<bool()> &cur
     if (FAILED(result)) return result;
     if (count < 0) return E_UNEXPECTED;
     std::unordered_set<std::string> visible;
+    const bool retainPrevious = !enumerationComplete && !previous.empty();
     if (count) {
         CComPtr<IEnumIDList> enumeration;
         result = view->Items(SVGIO_ALLVIEW, IID_PPV_ARGS(&enumeration));
@@ -315,10 +316,11 @@ HRESULT captureIconPositions(IFolderView *view, const std::function<bool()> &cur
             result = IStream_WritePidl(stream, id);
             if (SUCCEEDED(result)) result = IStream_Write(stream, &position, sizeof(position));
             if (FAILED(result)) return result;
-            visible.emplace(reinterpret_cast<const char *>(id.m_pData), ILGetSize(id));
+            if (retainPrevious)
+                visible.emplace(reinterpret_cast<const char *>(id.m_pData), ILGetSize(id));
         }
     }
-    if (!enumerationComplete && !previous.empty()) {
+    if (retainPrevious) {
         std::vector<IconPosition> positions;
         result = decodePositions(previous, positions);
         if (FAILED(result)) return result;
