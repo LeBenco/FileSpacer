@@ -26,7 +26,7 @@ function Move-GridIcons([bool]$Snap,[bool]$ReleaseEarly=$false,[bool]$InspectMar
     # Medium and Large use the nominal Shell size; the marker covers the physical image.
     if($mode.Mode-eq1-and$iconSize-le96){$iconSize=[int][Math]::Round($iconSize*[FileSpacerRegression.Native]::GetDpiForWindow($window)/96.0,[MidpointRounding]::AwayFromZero)}
     # UIA's clickable point changes when the selected label expands. Use the
-    # same native icon offset for the free and S-release comparison gestures.
+    # native icon rectangle for the free and S-release comparison gestures.
     $list=@([FileSpacerRegression.Native]::Children($body,'SysListView32')|Where-Object {[FileSpacerRegression.Native]::IsWindowEnabled($_)})
     Assert-Ui ($list.Count-eq1) 'Expected one interactive native icon list.'
     $client=[FileSpacerRegression.Native]::ClientBounds($list[0])
@@ -34,13 +34,18 @@ function Move-GridIcons([bool]$Snap,[bool]$ReleaseEarly=$false,[bool]$InspectMar
     $index=Use-UiView $window {param($view) $view.IndexOf('item-0000')}
     $icon=[FileSpacerViewMenuTests.GridKey]::IconBounds($list[0],$index)
     $start=New-Object FileSpacerRegression.MousePoint
-    $start.X=$client.Left+[int](($icon[0]+$icon[2])/2)
-    $start.Y=$client.Top+[int](($icon[1]+$icon[3])/2)
+    # Reveal can leave an icon partially clipped while the native view scrolls.
+    # Its full rectangle's center can be over the toolbar; use the visible part.
+    $left=[Math]::Max(0,$icon[0]);$top=[Math]::Max(0,$icon[1])
+    $right=[Math]::Min($client.Width,$icon[2]);$bottom=[Math]::Min($client.Height,$icon[3])
+    Assert-Ui ($left-lt$right-and$top-lt$bottom) 'The drag anchor has a visible native icon rectangle.'
+    $start.X=$client.Left+[int][Math]::Floor(($left+$right)/2)
+    $start.Y=$client.Top+[int][Math]::Floor(($top+$bottom)/2)
     $bounds=[FileSpacerRegression.Native]::ClientBounds($body)
     $target=New-Object FileSpacerRegression.MousePoint
     $target.X=$bounds.Left+420;$target.Y=$bounds.Top+345
     try {
-        [FileSpacerRegression.AltDragInput]::Begin($window,$start,$false,$false)
+        [FileSpacerRegression.AltDragInput]::Begin($list[0],$start,$false,$false)
         Wait-Ui {![FileSpacerRegression.AltDragInput]::Idle($window)} 'native icon press captured before motion' 0 5
         [FileSpacerRegression.AltDragInput]::VerifyHeld($false)
         for($step=1;$step-le6;++$step){
