@@ -287,7 +287,7 @@ bool FolderWindow::handleTopLevelMessage(MSG *msg) {
         HWND root = nullptr;
         if (SUCCEEDED(view->GetWindow(&root)) && isWindowOperational() && shellView == view
                 && root && (msg->hwnd == root || IsChild(root, msg->hwnd)))
-            scheduleStateSave(msg->message == WM_LBUTTONUP);
+            scheduleStateSave(msg->message == WM_LBUTTONUP && !takeUnmovedIconClick(msg));
     }
     if (!isWindowOperational() || shellView != view) return true;
     const bool escape = msg->message == WM_CHAR && msg->wParam == VK_ESCAPE;

@@ -246,6 +246,7 @@ private:
     bool initialIconSpacingDeferred = false;
     unsigned spacingReferenceRetries = 0;
     void watchIconDrag(const MSG *message);
+    bool takeUnmovedIconClick(const MSG *message);
     LRESULT handleIconSnap(WPARAM wParam, LPARAM lParam);
     void deactivateIconDrag();
     bool hasPendingIconPlacement() const;
