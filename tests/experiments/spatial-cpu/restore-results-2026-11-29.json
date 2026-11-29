@@ -57,7 +57,10 @@
       "case": "01-stockage-sqlite/15-EchecRestauration.ps1",
       "initialStatus": "BLOCKED before the drag: foreground activation refused and all caption points covered; last covering control DirectUIHWND.",
       "diagnosticPasses": ["vm-3eea7e5a1b4d48f9a2f081ed3eeb7afc", "vm-0aaaa9f645a84735aff70a387642c5ad"],
-      "scope": "The first diagnostic samples visibility before activation; the second adds evidence only after a failure and makes no extra calls on its passing path. Both complete the malformed-restore warning, native drag and post-close SQL/reference checks without forcing focus or retrying an action. Probes were removed. The initial activation prerequisite failure was not reproduced or independently isolated; it is not reclassified as a successful first run."
+      "scope": "The first diagnostic samples visibility before activation; the second adds evidence only after a failure and makes no extra calls on its passing path. Both complete the malformed-restore warning, native drag and post-close SQL/reference checks without forcing focus or retrying an action. Those observations alone did not isolate the initial failure. The original blocked run is preserved.",
+      "resolvedCause": "A foreign Explorer Network window covered the test caption while Windows refused direct foreground activation. The same foreground/covering HWNDs were identified in an ordered reproduction. After minimizing that window, the unchanged verified caption-click fallback works.",
+      "diagnosis": "activation-15-diagnosis-2026-11-29.json",
+      "finalUninstrumentedOrderedPass": "vm-7bd4729e72ad41a1aaf016e5b8f35f0c"
     },
     "cleanupErrors": [],
     "fullRegressionSuite": "Not run; targeted validation only."
