@@ -68,3 +68,19 @@ and the longer complete-workload interval as an additional CPU-time check.
 Reports use the existing `build/regression/vm-<id>/output/regression/90-spatial-cpu/`
 layout. Application comparison logs and binary snapshots are retained under
 `build/spatial-cpu-<id>/`.
+
+The restoration experiment compares canonical position merging and the combined
+capture, merge and preparation stages on the same native 5,000-item view:
+
+```cmd
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\experiments\spatial-cpu\Run-CpuComparison.ps1 -Scenario Restore -ReferenceRevision 1c85c8f9 -VM AgentWin11
+```
+
+It loads the reference merge implementation from the requested Git revision.
+Both arms use the current capture and preparation implementations, so the
+comparison isolates the merge change. Seven alternating pairs per stage execute
+16 calls per batch; `restore-cpu.csv` records CPU time and thread cycles. Warm-up,
+readiness, output and verification stay outside the intervals. Every batch must
+produce the exact original identity/coordinate bytes; the combined stage must
+also produce an empty move plan for this already positioned view. Native position
+application, SQLite and application startup are outside this measurement.
