@@ -1,0 +1,24 @@
+diff --git a/src/MixedFolderProvider.cpp b/src/MixedFolderProvider.cpp
+index 2ad116fe..8d4fe34c 100644
+--- a/src/MixedFolderProvider.cpp
++++ b/src/MixedFolderProvider.cpp
+@@ -714,16 +714,11 @@ public:
+         const HRESULT hr = source->GetDefaultColumnState(column, out);
+         if (SUCCEEDED(hr) && !server) {
+             // Folders and files are interleaved on every column. The folder's
+-            // own CompareIDs serves the columns carried by the item identifiers;
+-            // a slow column (handler-served values such as Dimensions) keeps
+-            // PREFER_VARCMP so that DefView compares the values it already
+-            // fetched: the VM probe (30-tri-melange/06) showed it then still
+-            // honours NOSORTBYFOLDERNESS, with ~30 CompareIDs instead of ~1000
+-            // and no transient empty view.
++            // native PREFER_VARCMP hint lets DefView compare values it already
++            // fetched, including fast columns. Keep that hint rather than
++            // reading both properties again for each CompareIDs call.
+             *out |= static_cast<SHCOLSTATEF>(SHCOLSTATE_NOSORTBYFOLDERNESS);
+             *out &= ~static_cast<SHCOLSTATEF>(SHCOLSTATE_PREFER_FMTCMP);
+-            if (!(*out & static_cast<SHCOLSTATEF>(SHCOLSTATE_SLOW)))
+-                *out &= ~static_cast<SHCOLSTATEF>(SHCOLSTATE_PREFER_VARCMP);
+         }
+         return hr;
+     }
