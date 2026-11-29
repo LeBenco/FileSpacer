@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-29",
+  "branch": "codex/spatial-click-performance",
+  "scope": "Controller repair and persistence failure diagnosis after the CPU experiment",
+  "changes": {
+    "47c41ad2": "Preserve each moved item's selected bit in native positioning batches; retain the original arrays and per-item recovery.",
+    "6a9bfb5f": "Preserve selection while preparing the native persistence fixture; keep its selection, focus and coordinate assertions.",
+    "8dd3feb7": "Allow snapshot replacement while the host runner reads its previous contents.",
+    "5a43ec57": "Check replacement while a real snapshot reader remains open, including preservation of a final FAIL status."
+  },
+  "diagnosis": {
+    "controllerUpdate": "The installed AgentWin11 controller differed from the checkout. Install-HyperVRunner.ps1 -VMName AgentWin11 -UpdateController completed with UPDATED; normalized contents of all three protected scripts matched afterward.",
+    "snapshotRace": "During vm-862bd065589f4cd38018757b8e8e1c32, the protected controller's final Move-Item failed with an existing-file error while the caller polled last-run.json using ReadAllText. Guest results and connection reports existed, but the caller timed out waiting for the final snapshot. The new reader allows ReadWrite and Delete sharing; its handles close on every path.",
+    "originalPersistenceFailure": "Both the candidate vm-63be45b4ce2f45cb869ea8b98b42f36f and the reference-source run vm-35c34ebd71e14f6ca97e1bcff172ec4d failed in IconsSetup before the first position capture.",
+    "fixtureProbe": "vm-409b98bd75a74c479f8625901cd98a0f: moving the selected SmallIcon item with SVSI_POSITIONITEM | SVSI_NOSTATECHANGE changed its state from 0x111 to 0x10 and selection count from 1 to 0.",
+    "productionProbe": "After preserving selection only in fixture setup, vm-d88abaad732d406ea536393d60d2fae1 (Windows 10) and vm-862bd065589f4cd38018757b8e8e1c32 (Windows 11) reached production restoration. Coordinates matched, but selection again fell from 1 to 0. This exposed a pre-existing production defect in addition to the fixture defect.",
+    "initialGridFailure": "vm-0873e275d93f44b2a7c5c32c2ef51678 failed waiting for native icon-press capture on Windows 11. It was retained. The failure did not recur after the selection-preservation change, including the final run without diagnostic geometry logging; the initial capture failure was not independently isolated."
+  },
+  "validation": {
+    "configuration": "Debug x64, MSVC 14.44.35207, Windows SDK 10.0.19041.0",
+    "applicationSha256": "AB51C55EF945D6BDB73634688FD815279163D592B5C8338DC75AFECA43B70E49",
+    "build": "PASS, no compiler warnings at /W4",
+    "hostSnapshotContract": "PASS under Windows PowerShell 5.1; no VM or protected paths accessed",
+    "runs": [
+      {"vm": "AgentWin10", "run": "vm-a9520171334d499e94e60076414df3e3", "cases": ["18-vue-shell-native/02-Persistance.ps1"], "status": "PASS"},
+      {"vm": "AgentWin10", "run": "vm-33088a2567a1408da8b869ecfa4134d1", "cases": ["28-apercu-affichage/05-Grille.ps1", "28-apercu-affichage/07-CiblesPlacementLibre.ps1"], "status": "PASS"},
+      {"vm": "AgentWin11", "run": "vm-3c732b478bb94987885625188d33424f", "cases": ["18-vue-shell-native/02-Persistance.ps1"], "status": "PASS"},
+      {"vm": "AgentWin11", "run": "vm-2bddd952e8014fee9ef4ea635baac9b2", "cases": ["28-apercu-affichage/05-Grille.ps1", "28-apercu-affichage/07-CiblesPlacementLibre.ps1"], "status": "PASS", "note": "Temporary geometry logging in Move-GridIcons; the target-placement case does not call that function."},
+      {"vm": "AgentWin11", "run": "vm-6a51a099c49f4797942dd7561929ad80", "cases": ["28-apercu-affichage/05-Grille.ps1"], "status": "PASS", "note": "Final case with the original GridDrag.ps1 restored; no geometry probes."}
+    ],
+    "cleanupErrors": [],
+    "fullRegressionSuite": "Not run; targeted validation of affected persistence and placement paths.",
+    "cpuMeasurements": "Not repeated. results-2026-11-29.json remains the historical measurement of its recorded Release binaries; it does not measure this subsequent selection fix."
+  },
+  "staticAnalysis": {
+    "verdict": "REVIEW",
+    "units": ["src/ShellViewIcons.cpp", "tests/regression/cases/18-vue-shell-native/NativeShellStateTests.cpp"],
+    "tools": "clang-tidy and Cppcheck both completed before and after the changes, using the actual Windows x64 configurations and real SDK/MSVC/ATL headers for clang-tidy; the native helper uses C++17 and FILESPACER_STORAGE_TEST, production uses C++14 and FILESPACER_DEBUG.",
+    "newDiagnostics": [
+      "Cppcheck clarifyCalculation: parentheses around state & SVSI_SELECT in the batch conditional.",
+      "clang-tidy bugprone-signed-bitwise: one additional warning in each unit for combinations of positive Windows selection flags."
+    ],
+    "confirmedNewDefects": [],
+    "insufficientlyAnalyzedModifiedFiles": [],
+    "priorBenchmarkReview": "The two previously recorded stylistic benchmark warnings remain unchanged."
+  },
+  "worktree": "Retained at the user's request; no integration, push or release."
+}
