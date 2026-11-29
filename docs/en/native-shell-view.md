@@ -180,6 +180,28 @@ provider compares column values without the usual folder-first priority;
 identity comparisons remain native. Free-position mode keeps this provider
 active and preserves icon positions without imposing automatic arrangement.
 
+For Name, Date modified and Size comparisons, the provider can reuse converted
+values within the current view. A child address is only a lookup hint: the
+complete opaque PIDL bytes must still match. Native change notifications
+(`SFVM_FSNOTIFY`), enumeration and explicit renaming invalidate the values.
+The callback owns the cache; closing the view disables it. Values used by an
+ongoing comparison remain owned across reentrant calls, and a read from an old
+generation is not published into a newer cache.
+The Shell can bind separate folder objects on sort workers. An apartment-local
+cache cannot serve these comparisons: a process-local list of weak references
+matches their complete provider-root PIDLs to the active view. Cached payloads
+contain only strings and scalar values. Mutexes protect lookup and invalidation;
+no native COM call executes while a cache mutex is held.
+Worker folders resolve this link only for their first eligible comparison;
+metadata-only bindings do not search the cache list.
+
+The cache retains at most 8,192 entries and 2 MiB of identifier/value payload
+(container overhead is additional). Once storage is full, misses use the
+original comparison without allocating unretainable entries. Other columns,
+identity comparisons and views without an active cache retain their original
+paths. The comparison itself still uses `PropVariantCompareEx`; the cache adds
+no saved state or private Shell interface.
+
 The private `IMixedFolder::NativeItem` contract crosses FileSpacer's DLL boundary.
 Use `nativeShellItem()` / `nativeViewSelection()` when an operation needs the
 real filesystem item outside the provider. SQLite keeps the native child
