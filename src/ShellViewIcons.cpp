@@ -380,23 +380,59 @@ HRESULT applyIconPositions(IFolderView *view, PreparedIconPositions &prepared,
     prepared.ready = false; // Consume before native calls can dispatch messages.
     if (!current()) return E_ABORT;
     if (prepared.items.empty()) return S_OK;
+    // SelectAndPositionItems can deselect moved items even with NOSTATECHANGE
+    // (observed in the native SmallIcon view). Preserve each selected bit in
+    // the positioning flags, rather than repairing selection after the move.
+    struct Batch {
+        std::vector<PCUITEMID_CHILD> items;
+        std::vector<POINT> points;
+    } selected, unselected;
+    int selectedCount = 0;
+    HRESULT result = view->ItemCount(SVGIO_SELECTION, &selectedCount);
+    if (!current()) return E_ABORT;
+    if (FAILED(result)) return result;
+    if (selectedCount > 0) {
+        CComQIPtr<IFolderView2> folder(view);
+        if (!current()) return E_ABORT;
+        if (!folder) return E_NOINTERFACE;
+        for (size_t i = 0; i < prepared.items.size(); ++i) {
+            DWORD state = 0;
+            result = folder->GetSelectionState(prepared.items[i], &state);
+            if (!current()) return E_ABORT;
+            if (FAILED(result)) return result;
+            auto &batch = state & SVSI_SELECT ? selected : unselected;
+            batch.items.push_back(prepared.items[i]);
+            batch.points.push_back(prepared.points[i]);
+        }
+    }
     IconRedrawGuard redraw(view, current);
     if (!current()) return E_ABORT;
-    HRESULT result = view->SelectAndPositionItems(static_cast<UINT>(prepared.items.size()),
-        prepared.items.data(), prepared.points.data(), SVSI_POSITIONITEM | SVSI_NOSTATECHANGE);
-    if (!current()) return E_ABORT;
-    if (FAILED(result)) {
-        // Retain per-item recovery for providers rejecting a batch. A partial
-        // failure stays a failure even when later items can be positioned.
-        HRESULT restored = S_OK;
-        for (size_t i = 0; i < prepared.items.size(); ++i) {
-            result = view->SelectAndPositionItems(1, &prepared.items[i], &prepared.points[i],
-                SVSI_POSITIONITEM | SVSI_NOSTATECHANGE);
-            if (!current()) return E_ABORT;
-            if (FAILED(result) && SUCCEEDED(restored)) restored = result;
+    auto position = [&](std::vector<PCUITEMID_CHILD> &items,
+            std::vector<POINT> &points, DWORD selection) -> HRESULT {
+        if (items.empty()) return S_OK;
+        const DWORD flags = SVSI_POSITIONITEM | SVSI_NOSTATECHANGE | SVSI_NOTAKEFOCUS | selection;
+        HRESULT placed = view->SelectAndPositionItems(static_cast<UINT>(items.size()),
+            items.data(), points.data(), flags);
+        if (!current()) return E_ABORT;
+        if (FAILED(placed)) {
+            // Retain per-item recovery for providers rejecting a batch.
+            HRESULT recovered = S_OK;
+            for (size_t i = 0; i < items.size(); ++i) {
+                placed = view->SelectAndPositionItems(1, &items[i], &points[i], flags);
+                if (!current()) return E_ABORT;
+                if (FAILED(placed) && SUCCEEDED(recovered)) recovered = placed;
+            }
+            placed = recovered;
         }
-        result = restored;
-    }
+        return placed;
+    };
+    if (selectedCount > 0) {
+        result = position(unselected.items, unselected.points, SVSI_DESELECT);
+        if (!current()) return E_ABORT;
+        const HRESULT selectedResult = position(selected.items, selected.points, SVSI_SELECT);
+        if (FAILED(selectedResult) && SUCCEEDED(result)) result = selectedResult;
+    } else result = position(prepared.items, prepared.points, SVSI_DESELECT);
+    if (!current()) return E_ABORT;
     const HRESULT resumed = redraw.finish();
     return FAILED(result) ? result : resumed;
 }
