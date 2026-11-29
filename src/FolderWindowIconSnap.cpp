@@ -32,6 +32,7 @@ struct FolderWindow::IconSnap {
     const ULONG_PTR generation, serial;
     const DWORD placementFlags;
     POINT start, drop = {};
+    DWORD releaseTime = 0;
     HWND body = nullptr;
     bool moved = false, finished = false, dropped = false, snap = false, heldS = false, placement = false;
     CComPtr<IIconDropPolicySite> dropSite;
@@ -352,6 +353,17 @@ struct FolderWindow::IconSnap {
                 || ListView_IsGroupViewEnabled(list)) return false;
         ListView_GetNumberOfWorkAreas(list, &areas);
         if (areas || !current()) return false;
+        // A plain click needs no prediction control. Prepare it only once a
+        // drag actually asks for a free-placement preview or destination.
+        if (!permanent() && mode == FVM_ICON) {
+            ++owner.navigationDepth;
+            owner.restoringState = true;
+            const HRESULT result = grid.prepare(view, list, [&]() { return current(); });
+            if (current()) owner.restoringState = false;
+            owner.resumeDeferredClose();
+            if (!current()) return false;
+            checkHR(result); // Keep the native drop fallback if prediction failed.
+        }
         {
             const HIMAGELIST icons = ListView_GetImageList(list, mode == FVM_SMALLICON ? LVSIL_SMALL : LVSIL_NORMAL);
             int width = 0, height = 0;
@@ -634,6 +646,7 @@ struct FolderWindow::IconSnap {
                         session->finished = true;
                         session->dropped = true;
                         session->drop = message->pt;
+                        session->releaseTime = message->time;
                         const HWND target = WindowFromPoint(session->drop);
                         const bool inside = target == session->body || IsChild(session->body, target);
                         // A view the preview cannot describe (grouped, right to left)
@@ -671,6 +684,19 @@ struct FolderWindow::IconSnap {
 
 thread_local FolderWindow::IconSnap *FolderWindow::IconSnap::active = nullptr;
 
+bool FolderWindow::takeUnmovedIconClick(const MSG *message) {
+    const auto session = iconSnap;
+    // Only this hook's exact, unconsumed release proves that no drag took
+    // place. Unrecognized controls, cancelled gestures and other releases
+    // retain the conservative position capture.
+    if (message->message != WM_LBUTTONUP || !session || !session->current()
+            || session->permanent() || session->list != message->hwnd
+            || !session->finished || !session->dropped || session->moved
+            || session->releaseTime != message->time) return false;
+    session->dropped = false;
+    return true;
+}
+
 void FolderWindow::watchIconDrag(const MSG *message) {
     if (message->message != WM_LBUTTONDOWN) return;
     iconSnap.reset();
@@ -693,17 +719,6 @@ void FolderWindow::watchIconDrag(const MSG *message) {
             || !isWindowOperational() || shellView != source || viewGeneration != generation) return;
     if (IconSnap::active) IconSnap::active->stop();
     auto session = std::make_shared<IconSnap>(*this, message->pt, body, itemIndex, flags & (FWF_AUTOARRANGE | FWF_SNAPTOGRID));
-    if (mode == FVM_ICON && !(flags & (FWF_AUTOARRANGE | FWF_SNAPTOGRID)) && session->list) {
-        ++navigationDepth;
-        restoringState = true;
-        const HRESULT result = session->grid.prepare(source, session->list, [&]() {
-            return isWindowOperational() && shellView == source && viewGeneration == generation;
-        });
-        if (isWindowOperational() && shellView == source && viewGeneration == generation) restoringState = false;
-        resumeDeferredClose();
-        if (!session->current()) return;
-        checkHR(result); // Keep the drop veto even if grid preparation fails.
-    }
     session->hook.reset(checkLE(SetWindowsHookExW(WH_GETMESSAGE, IconSnap::messages, nullptr, GetCurrentThreadId())));
     session->keyboardHook.reset(checkLE(SetWindowsHookExW(WH_KEYBOARD, IconSnap::keys, nullptr, GetCurrentThreadId())));
     if (!session->hook || !session->keyboardHook) return;
