@@ -1,0 +1,158 @@
+{
+  "RunId": "f6d33c36ab64431eb8121cb0d6806ca4",
+  "Status": "PASS",
+  "ObservedModes": false,
+  "ReferenceRevision": "22ffd8bd",
+  "Scope": "Production restore in real native Shell host; not the FileSpacer process.",
+  "CallsPerBatch": 32,
+  "PairsPerModeScenario": 7,
+  "CandidateSourceSHA256": "0641CDE992331F7460D1AD5DA60C2540CF0747B17C72BB3BCDB68E4F3603878B",
+  "RawSHA256": "6D7774E639A628E662FD63F512FCAAA05344F455D35190ADC682CC0FA465F5DC",
+  "Groups": [
+    {
+      "Mode": "1",
+      "Scenario": "add-one",
+      "Reference": {
+        "procedure_cycles": 2291423234,
+        "procedure_thread_ms": 562.5,
+        "block_thread_ms": 609.375,
+        "block_cycles": 2467020433,
+        "procedure_process_ms": 562.5,
+        "block_process_ms": 609.375
+      },
+      "Candidate": {
+        "procedure_cycles": 2172934940,
+        "procedure_thread_ms": 546.875,
+        "block_thread_ms": 578.125,
+        "block_cycles": 2352923761,
+        "procedure_process_ms": 546.875,
+        "block_process_ms": 578.125
+      },
+      "ProcedureCpuReductionPercent": 2.777777777777779,
+      "ProcedureCycleReductionPercent": 5.170947568387973,
+      "BlockCpuReductionPercent": 5.128205128205132,
+      "BlockCycleReductionPercent": 4.624877462455945
+    },
+    {
+      "Mode": "1",
+      "Scenario": "replace-one",
+      "Reference": {
+        "procedure_cycles": 2773867456,
+        "procedure_thread_ms": 687.5,
+        "block_thread_ms": 781.25,
+        "block_cycles": 3085699672,
+        "procedure_process_ms": 687.5,
+        "block_process_ms": 781.25
+      },
+      "Candidate": {
+        "procedure_cycles": 2623785056,
+        "procedure_thread_ms": 640.625,
+        "block_thread_ms": 734.375,
+        "block_cycles": 2921403512,
+        "procedure_process_ms": 640.625,
+        "block_process_ms": 734.375
+      },
+      "ProcedureCpuReductionPercent": 6.818181818181824,
+      "ProcedureCycleReductionPercent": 5.410582963341126,
+      "BlockCpuReductionPercent": 6.000000000000005,
+      "BlockCycleReductionPercent": 5.324437808735649
+    },
+    {
+      "Mode": "1",
+      "Scenario": "remove-one",
+      "Reference": {
+        "procedure_cycles": 689221899,
+        "procedure_thread_ms": 156.25,
+        "block_thread_ms": 203.125,
+        "block_cycles": 796520200,
+        "procedure_process_ms": 156.25,
+        "block_process_ms": 203.125
+      },
+      "Candidate": {
+        "procedure_cycles": 526465321,
+        "procedure_thread_ms": 125,
+        "block_thread_ms": 156.25,
+        "block_cycles": 628278800,
+        "procedure_process_ms": 125,
+        "block_process_ms": 156.25
+      },
+      "ProcedureCpuReductionPercent": 19.999999999999996,
+      "ProcedureCycleReductionPercent": 23.614539560647362,
+      "BlockCpuReductionPercent": 23.076923076923073,
+      "BlockCycleReductionPercent": 21.12205063977034
+    },
+    {
+      "Mode": "4",
+      "Scenario": "add-one",
+      "Reference": {
+        "procedure_cycles": 1857855621,
+        "procedure_thread_ms": 484.375,
+        "block_thread_ms": 500,
+        "block_cycles": 1975976701,
+        "procedure_process_ms": 484.375,
+        "block_process_ms": 500
+      },
+      "Candidate": {
+        "procedure_cycles": 1862748615,
+        "procedure_thread_ms": 453.125,
+        "block_thread_ms": 500,
+        "block_cycles": 1971979995,
+        "procedure_process_ms": 453.125,
+        "block_process_ms": 500
+      },
+      "ProcedureCpuReductionPercent": 6.451612903225811,
+      "ProcedureCycleReductionPercent": -0.2633678281935836,
+      "BlockCpuReductionPercent": 0,
+      "BlockCycleReductionPercent": 0.20226483429574005
+    },
+    {
+      "Mode": "4",
+      "Scenario": "replace-one",
+      "Reference": {
+        "procedure_cycles": 2307615887,
+        "procedure_thread_ms": 578.125,
+        "block_thread_ms": 625,
+        "block_cycles": 2512659669,
+        "procedure_process_ms": 578.125,
+        "block_process_ms": 625
+      },
+      "Candidate": {
+        "procedure_cycles": 2114338821,
+        "procedure_thread_ms": 531.25,
+        "block_thread_ms": 593.75,
+        "block_cycles": 2319428700,
+        "procedure_process_ms": 531.25,
+        "block_process_ms": 609.375
+      },
+      "ProcedureCpuReductionPercent": 8.108108108108103,
+      "ProcedureCycleReductionPercent": 8.375616890524551,
+      "BlockCpuReductionPercent": 2.500000000000002,
+      "BlockCycleReductionPercent": 7.690296118650364
+    },
+    {
+      "Mode": "4",
+      "Scenario": "remove-one",
+      "Reference": {
+        "procedure_cycles": 538490299,
+        "procedure_thread_ms": 140.625,
+        "block_thread_ms": 156.25,
+        "block_cycles": 615526519,
+        "procedure_process_ms": 140.625,
+        "block_process_ms": 156.25
+      },
+      "Candidate": {
+        "procedure_cycles": 341864519,
+        "procedure_thread_ms": 78.125,
+        "block_thread_ms": 93.75,
+        "block_cycles": 398604079,
+        "procedure_process_ms": 78.125,
+        "block_process_ms": 93.75
+      },
+      "ProcedureCpuReductionPercent": 44.44444444444444,
+      "ProcedureCycleReductionPercent": 36.51426597009132,
+      "BlockCpuReductionPercent": 40,
+      "BlockCycleReductionPercent": 35.24176998131904
+    }
+  ],
+  "NativeHostSHA256": "B14982138B968E82FFBAD2C861634B3F5A8A6B4A17415112BCB3E3DB406751C2"
+}

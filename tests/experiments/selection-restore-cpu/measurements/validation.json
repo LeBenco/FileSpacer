@@ -1,0 +1,40 @@
+{
+  "ReferenceRevision": "22ffd8bd",
+  "Branch": "codex/selection-restore-performance",
+  "CandidateSourceSHA256": "0641CDE992331F7460D1AD5DA60C2540CF0747B17C72BB3BCDB68E4F3603878B",
+  "ReferenceSourceSHA256": "9699660D7F3A008FB203D19E66FB7A32705B8E032D55A93532A55CC0034BF852",
+  "BenchmarkSHA256": "D9D3846B20D782D942B5EE9A2FE6D13E582F9EDEBCA70DD0B1BDA370C19E2506",
+  "DebugBuild": "PASS debug-final.log",
+  "ReleaseBuild": "PASS release-final.log (source compilation in native-win11-final.log)",
+  "DebugExecutableSHA256": "BD2E80BE4F2F957B802164D514C80CCCB065892A51AA464A773C703407321AC3",
+  "ReleaseExecutableSHA256": "AC0B4E747219598EAA13D601DC4D1B58D7D7722E25EB51E78E492468F356A880",
+  "FunctionalWindows11": "7afafc9fafe245e8bab4c47acd092c13 PASS 18-vue-shell-native/02-Persistance",
+  "InitialWindows11": "2c3a8e8108224931968339385056f3a1",
+  "InitialWindows10": "f6d33c36ab64431eb8121cb0d6806ca4",
+  "ConfirmedWindows11": "5977630d5b7948a798862b48fab84d2b",
+  "ConfirmedWindows10": "a5d66b884f024ded861cac3ceb49dc28",
+  "Scope": "Actual production restoration function in real native Shell host. No complete FileSpacer application workload measured.",
+  "StaticVerdict": "REVIEW",
+  "StaticProduction": "clang-tidy and Cppcheck both completed, Windows x64/C++14, baseline comparison retained.",
+  "StaticBenchmark": "clang-tidy and Cppcheck both completed on final retained benchmark and its included native host/reference.",
+  "NewProductionDiagnostics": [
+    "Cppcheck uninitMemberVarNoCtor: Identity::size and Identity::slot, explicitly initialized in all aggregate constructions."
+  ],
+  "NewBenchmarkDiagnostics": [
+    "clang-tidy suspicious include of existing PlacementTests.cpp host.",
+    "clang-tidy signed bitwise operations on documented Shell flags."
+  ],
+  "CoverageReduction": false,
+  "InsufficientlyAnalyzedCppFiles": [],
+  "Corrections": [
+    "Restored unordered_set include required by unchanged spatial capture.",
+    "Corrected benchmark selection calls to IShellView PIDL overload."
+  ],
+  "PreparationFailures": [
+    "native-win11.log: initial product include error; no guest run.",
+    "native-win11-final.log: initial driver type error; no guest run.",
+    "verified-AgentWin11.log: shared staging guard rejected concurrent preparation; no guest run."
+  ],
+  "Published": false,
+  "Merged": false
+}
