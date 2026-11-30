@@ -1,0 +1,23 @@
+{
+  "Decision": "Retain: real complete Details workload CPU reduction; no general mixed-mode workload gain established.",
+  "ReferenceRevision": "9c8f64f4",
+  "CandidateCppSHA256": "B65B5C21A33DE3E888F9FD75DB6B8B68F545578C45F50F54AEBB79020C4556A3",
+  "CandidateHeaderSHA256": "2E4B8FAF8612BBDA671707581841A1AE27103AA22C382B42228B16BE1A336C1B",
+  "DebugBuild": "PASS clean-debug.log",
+  "ReleaseBuild": "PASS clean-release.log",
+  "FunctionalWindows11": "0207f1b924d14ab3a5a4f9621f1c51e8",
+  "FunctionalWindows10": "049718251bd24059a4bc07ddfe0753c5",
+  "NativeExactHelperWindows10": "1d8bbf0e42d048f19d262e4fdcac18b6",
+  "DiagnosticDebugRun": "e77bed96c7664330b18dcf7d82c975d3",
+  "DiagnosticFastPathResults": "23 calls with S_OK, 5000 selected, total 318120; tracing removed.",
+  "InitialApplicationFailure": "33baf7c59c3c4fba9e0af8d954439b3a: reference view temporarily unregistered during renderer transition; fixed test observation, no repeated mode command.",
+  "InitialTransportPreparationFailure": "d6f3ebf074374441ab0fa8342c55e916: missing Release artifacts; no guest test executed; reused matching archived reference artifacts.",
+  "StaticAnalysis": "REVIEW",
+  "StaticCoverage": "FolderWindow.cpp and modified FolderWindow.h: clang-tidy and Cppcheck both completed with x64 C++14 and real MSVC/ATL/SDK headers for clang-tidy.",
+  "NewClangDiagnostic": "bugprone-easily-swappable-parameters on ULONGLONG& and bool& output arguments; non-const references cannot be swapped through implicit conversion.",
+  "NewCppcheckDiagnostic": "cstyleCast at ILIsChild SDK macro expansion; native predicate retained.",
+  "AnalysisCorrections": "Pass child.m_pData to SDK PIDL predicates instead of the owning CComHeapPtr wrapper.",
+  "CppFilesInsufficientlyAnalyzed": [],
+  "NoNewMsvcWarnings": true,
+  "Published": false
+}
