@@ -1,0 +1,14 @@
+﻿{
+    "ExeSHA256":  "CFE03DCA72CFB4EB40399030138810FA99782C83187438AB1CF7ECB4F2609676",
+    "ProviderSHA256":  "61BC8DDFC0108469FC12D1C925BA7D93F674A616E68F9298DCB681DF99DAD242",
+    "Items":  5000,
+    "Rounds":  8,
+    "HoverModes":  [
+                       256,
+                       48
+                   ],
+    "IncludesStartupSetupWarmup":  false,
+    "IncludesObservationAndClose":  true,
+    "ProcessCpuMs":  63312.5,
+    "ProcessCycles":  251938436333
+}
