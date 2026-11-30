@@ -1,0 +1,49 @@
+diff --git a/src/ShellViewIcons.cpp b/src/ShellViewIcons.cpp
+index 62ba3f09..24fb6094 100644
+--- a/src/ShellViewIcons.cpp
++++ b/src/ShellViewIcons.cpp
+@@ -310,8 +310,11 @@ HRESULT captureIconPositions(IFolderView *view, const std::function<bool()> &cur
+-            CComHeapPtr<ITEMID_CHILD> id;
+-            result = enumeration->Next(1, &id, nullptr);
+-            if (!current()) return E_ABORT;
+-            if (result == S_FALSE) break;
+-            if (result != S_OK) return FAILED(result) ? result : E_UNEXPECTED;
+-            if (!id) return E_UNEXPECTED;
+-            POINT position = {};
+-            result = view->GetItemPosition(id, &position);
++            PITEMID_CHILD items[32] = {};
++            ULONG fetched = 0;
++            const HRESULT next = enumeration->Next(_countof(items), items, &fetched);
++            CComHeapPtr<ITEMID_CHILD> owned[_countof(items)];
++            // Only successful Next calls return valid entries, including the
++            // final partial batch. Own them before checking cancellation.
++            if (SUCCEEDED(next)) {
++                if (fetched > _countof(items)) return E_UNEXPECTED;
++                for (ULONG i = 0; i < fetched; ++i)
++                    owned[i].Attach(reinterpret_cast<ITEMID_CHILD *>(items[i]));
++            }
+@@ -319,7 +322,17 @@ HRESULT captureIconPositions(IFolderView *view, const std::function<bool()> &cur
+-            if (FAILED(result)) return result;
+-            position = unplaced(position) ? POINT{LONG_MAX, LONG_MAX} : invScaleDPI(position);
+-            result = IStream_WritePidl(stream, id);
+-            if (SUCCEEDED(result)) result = IStream_Write(stream, &position, sizeof(position));
+-            if (FAILED(result)) return result;
+-            if (retainPrevious)
+-                visible.emplace(reinterpret_cast<const char *>(id.m_pData), ILGetSize(id));
++            if (next != S_OK && next != S_FALSE) return FAILED(next) ? next : E_UNEXPECTED;
++            if (next == S_OK && fetched != _countof(items)) return E_UNEXPECTED;
++            for (ULONG i = 0; i < fetched; ++i) {
++                const auto id = owned[i].m_pData;
++                if (!id) return E_UNEXPECTED;
++                POINT position = {};
++                result = view->GetItemPosition(id, &position);
++                if (!current()) return E_ABORT;
++                if (FAILED(result)) return result;
++                position = unplaced(position) ? POINT{LONG_MAX, LONG_MAX} : invScaleDPI(position);
++                result = IStream_WritePidl(stream, id);
++                if (SUCCEEDED(result)) result = IStream_Write(stream, &position, sizeof(position));
++                if (FAILED(result)) return result;
++                if (retainPrevious)
++                    visible.emplace(reinterpret_cast<const char *>(id), ILGetSize(id));
++            }
++            if (next == S_FALSE) break;
