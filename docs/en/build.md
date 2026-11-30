@@ -26,7 +26,13 @@ CMake. Run build and test commands from CMD at the repository root. See the
 
 ## Build and clean
 
-Close FileSpacer before building, then run:
+Close only processes using the executable or provider DLL in the selected
+checkout's Debug or Release output directory before building. An installed copy
+or a different checkout/configuration can remain open if it uses neither target.
+The test launcher checks these target files through Windows Restart Manager
+before its application build and reports the processes that use them.
+
+Then run:
 
 ```cmd
 build.cmd debug
