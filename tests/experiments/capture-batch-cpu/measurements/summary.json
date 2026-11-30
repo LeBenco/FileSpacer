@@ -1,0 +1,62 @@
+[
+    {
+        "OS":  "Windows11Initial",
+        "Run":  "2ebd467152d74d58a1db68d4f6c2a543",
+        "Arm":  "baseline",
+        "Batches":  7,
+        "CallsPerBatch":  64,
+        "ThreadCpuMs":  843.75,
+        "ProcessCpuMs":  843.75,
+        "ThreadCycles":  3346857265
+    },
+    {
+        "OS":  "Windows11Initial",
+        "Run":  "2ebd467152d74d58a1db68d4f6c2a543",
+        "Arm":  "candidate",
+        "Batches":  7,
+        "CallsPerBatch":  64,
+        "ThreadCpuMs":  828.125,
+        "ProcessCpuMs":  828.125,
+        "ThreadCycles":  3287372077
+    },
+    {
+        "OS":  "Windows11Final",
+        "Run":  "d459853b6c054b5384e6214e6d33f913",
+        "Arm":  "baseline",
+        "Batches":  7,
+        "CallsPerBatch":  64,
+        "ThreadCpuMs":  796.875,
+        "ProcessCpuMs":  796.875,
+        "ThreadCycles":  3134478877
+    },
+    {
+        "OS":  "Windows11Final",
+        "Run":  "d459853b6c054b5384e6214e6d33f913",
+        "Arm":  "candidate",
+        "Batches":  7,
+        "CallsPerBatch":  64,
+        "ThreadCpuMs":  781.25,
+        "ProcessCpuMs":  781.25,
+        "ThreadCycles":  3094574048
+    },
+    {
+        "OS":  "Windows10",
+        "Run":  "a260222fd7a54ae893767fb697baefbc",
+        "Arm":  "baseline",
+        "Batches":  7,
+        "CallsPerBatch":  64,
+        "ThreadCpuMs":  812.5,
+        "ProcessCpuMs":  812.5,
+        "ThreadCycles":  3246484360
+    },
+    {
+        "OS":  "Windows10",
+        "Run":  "a260222fd7a54ae893767fb697baefbc",
+        "Arm":  "candidate",
+        "Batches":  7,
+        "CallsPerBatch":  64,
+        "ThreadCpuMs":  812.5,
+        "ProcessCpuMs":  812.5,
+        "ThreadCycles":  3295807221
+    }
+]
