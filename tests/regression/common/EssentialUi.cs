@@ -197,6 +197,12 @@ namespace FileSpacerRegression {
         }
         // Raw interface pointer on the view's folder (IFolderView::GetFolder); the caller releases it.
         public IntPtr FolderInterface(Guid iid) { IntPtr pointer; Native.Check(view.GetFolder(ref iid,out pointer)); return pointer; }
+        // Raw interface pointer on the view; the caller releases it.
+        public IntPtr ViewInterface(Guid iid) {
+            IntPtr unknown=Marshal.GetIUnknownForObject(shellView), pointer;
+            try { Native.Check(Marshal.QueryInterface(unknown,ref iid,out pointer)); return pointer; }
+            finally { Marshal.Release(unknown); }
+        }
         // Append a column to the visible Details columns (no change when already visible).
         public void ShowColumn(Guid format,uint id) {
             var manager=(ColumnManager)shellView; uint count;
