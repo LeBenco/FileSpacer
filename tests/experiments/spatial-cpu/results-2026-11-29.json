@@ -1,0 +1,339 @@
+{
+    "date":  "2026-11-29",
+    "environment":  "AgentWin10 dedicated Hyper-V guest",
+    "configuration":  "Release x64 MSVC /O2 /MT C++14",
+    "referenceProductRevision":  "3c898417",
+    "candidateProductRevision":  "195fca8e",
+    "capture":  {
+                    "scope":  "Production captureIconPositions in a real Shell test host; current and unmodified reference in the same process",
+                    "runId":  "vm-5f329eabf4574d1b9cf5139e85ea5971",
+                    "items":  5000,
+                    "pairs":  7,
+                    "callsPerBatch":  64,
+                    "exactOutputBytesVerified":  true,
+                    "partialCaptureAndCancellationVerified":  true,
+                    "rawBatches":  [
+                                       {
+                                           "arm":  "baseline",
+                                           "repetition":  0,
+                                           "calls":  64,
+                                           "threadCpuMs":  1171.875,
+                                           "processCpuMs":  1171.875,
+                                           "threadCycles":  4676354881,
+                                           "bytes":  610000
+                                       },
+                                       {
+                                           "arm":  "candidate",
+                                           "repetition":  0,
+                                           "calls":  64,
+                                           "threadCpuMs":  859.375,
+                                           "processCpuMs":  859.375,
+                                           "threadCycles":  3435982407,
+                                           "bytes":  610000
+                                       },
+                                       {
+                                           "arm":  "candidate",
+                                           "repetition":  1,
+                                           "calls":  64,
+                                           "threadCpuMs":  875,
+                                           "processCpuMs":  875,
+                                           "threadCycles":  3493576163,
+                                           "bytes":  610000
+                                       },
+                                       {
+                                           "arm":  "baseline",
+                                           "repetition":  1,
+                                           "calls":  64,
+                                           "threadCpuMs":  1046.875,
+                                           "processCpuMs":  1046.875,
+                                           "threadCycles":  4165320894,
+                                           "bytes":  610000
+                                       },
+                                       {
+                                           "arm":  "baseline",
+                                           "repetition":  2,
+                                           "calls":  64,
+                                           "threadCpuMs":  1093.75,
+                                           "processCpuMs":  1093.75,
+                                           "threadCycles":  4330206240,
+                                           "bytes":  610000
+                                       },
+                                       {
+                                           "arm":  "candidate",
+                                           "repetition":  2,
+                                           "calls":  64,
+                                           "threadCpuMs":  875,
+                                           "processCpuMs":  875,
+                                           "threadCycles":  3503240126,
+                                           "bytes":  610000
+                                       },
+                                       {
+                                           "arm":  "candidate",
+                                           "repetition":  3,
+                                           "calls":  64,
+                                           "threadCpuMs":  703.125,
+                                           "processCpuMs":  703.125,
+                                           "threadCycles":  2775528616,
+                                           "bytes":  610000
+                                       },
+                                       {
+                                           "arm":  "baseline",
+                                           "repetition":  3,
+                                           "calls":  64,
+                                           "threadCpuMs":  1093.75,
+                                           "processCpuMs":  1093.75,
+                                           "threadCycles":  4387928999,
+                                           "bytes":  610000
+                                       },
+                                       {
+                                           "arm":  "baseline",
+                                           "repetition":  4,
+                                           "calls":  64,
+                                           "threadCpuMs":  1125,
+                                           "processCpuMs":  1125,
+                                           "threadCycles":  4476715072,
+                                           "bytes":  610000
+                                       },
+                                       {
+                                           "arm":  "candidate",
+                                           "repetition":  4,
+                                           "calls":  64,
+                                           "threadCpuMs":  765.625,
+                                           "processCpuMs":  765.625,
+                                           "threadCycles":  3069547703,
+                                           "bytes":  610000
+                                       },
+                                       {
+                                           "arm":  "candidate",
+                                           "repetition":  5,
+                                           "calls":  64,
+                                           "threadCpuMs":  750,
+                                           "processCpuMs":  750,
+                                           "threadCycles":  2958257061,
+                                           "bytes":  610000
+                                       },
+                                       {
+                                           "arm":  "baseline",
+                                           "repetition":  5,
+                                           "calls":  64,
+                                           "threadCpuMs":  1265.625,
+                                           "processCpuMs":  1265.625,
+                                           "threadCycles":  5023070300,
+                                           "bytes":  610000
+                                       },
+                                       {
+                                           "arm":  "baseline",
+                                           "repetition":  6,
+                                           "calls":  64,
+                                           "threadCpuMs":  1156.25,
+                                           "processCpuMs":  1156.25,
+                                           "threadCycles":  4607847618,
+                                           "bytes":  610000
+                                       },
+                                       {
+                                           "arm":  "candidate",
+                                           "repetition":  6,
+                                           "calls":  64,
+                                           "threadCpuMs":  812.5,
+                                           "processCpuMs":  812.5,
+                                           "threadCycles":  3247453481,
+                                           "bytes":  610000
+                                       }
+                                   ]
+                },
+    "application":  {
+                        "scope":  "Actual FileSpacer process, free icon placement, 3000 folders, A-B-B-A",
+                        "items":  3000,
+                        "placementVerified":  "auto-arrange off; snap-to-grid off",
+                        "shortBlockCpuTimeResolutionLimited":  true,
+                        "cyclesNeverConvertedToTime":  true,
+                        "rawRuns":  [
+                                        {
+                                            "arm":  "reference",
+                                            "runId":  "vm-7ee7783261974c8eba256f26d847d5f5",
+                                            "executableSha256":  "B9C1C6C4221478A583642C889FC95B5B58F2F822D23A2007CAFE8E2B0895C8ED",
+                                            "blocks":  [
+                                                           {
+                                                               "repetition":  0,
+                                                               "clicks":  12,
+                                                               "processCpuMs":  15.625,
+                                                               "uiThreadCpuMs":  15.625,
+                                                               "processCycles":  488684955
+                                                           },
+                                                           {
+                                                               "repetition":  1,
+                                                               "clicks":  12,
+                                                               "processCpuMs":  0,
+                                                               "uiThreadCpuMs":  0,
+                                                               "processCycles":  508928715
+                                                           },
+                                                           {
+                                                               "repetition":  2,
+                                                               "clicks":  12,
+                                                               "processCpuMs":  15.625,
+                                                               "uiThreadCpuMs":  15.625,
+                                                               "processCycles":  507994316
+                                                           }
+                                                       ],
+                                            "wholeWorkload":  {
+                                                                  "clicks":  48,
+                                                                  "includesWarmup":  true,
+                                                                  "includesVerificationAndClose":  true,
+                                                                  "processCpuMs":  2250,
+                                                                  "processCycles":  11920516748
+                                                              }
+                                        },
+                                        {
+                                            "arm":  "candidate",
+                                            "runId":  "vm-d193e61422a54e56bcf360ead710d026",
+                                            "executableSha256":  "D3A581DA251BDB583DC635D71D53879C92AA6A7716A7327ECF0107070BAC98B5",
+                                            "blocks":  [
+                                                           {
+                                                               "repetition":  0,
+                                                               "clicks":  12,
+                                                               "processCpuMs":  0,
+                                                               "uiThreadCpuMs":  0,
+                                                               "processCycles":  344945427
+                                                           },
+                                                           {
+                                                               "repetition":  1,
+                                                               "clicks":  12,
+                                                               "processCpuMs":  0,
+                                                               "uiThreadCpuMs":  0,
+                                                               "processCycles":  348840778
+                                                           },
+                                                           {
+                                                               "repetition":  2,
+                                                               "clicks":  12,
+                                                               "processCpuMs":  0,
+                                                               "uiThreadCpuMs":  0,
+                                                               "processCycles":  344779429
+                                                           }
+                                                       ],
+                                            "wholeWorkload":  {
+                                                                  "clicks":  48,
+                                                                  "includesWarmup":  true,
+                                                                  "includesVerificationAndClose":  true,
+                                                                  "processCpuMs":  1953.125,
+                                                                  "processCycles":  10587946733
+                                                              }
+                                        },
+                                        {
+                                            "arm":  "candidate",
+                                            "runId":  "vm-b046539a75d7437cab6c312e111968fe",
+                                            "executableSha256":  "D3A581DA251BDB583DC635D71D53879C92AA6A7716A7327ECF0107070BAC98B5",
+                                            "blocks":  [
+                                                           {
+                                                               "repetition":  0,
+                                                               "clicks":  12,
+                                                               "processCpuMs":  0,
+                                                               "uiThreadCpuMs":  0,
+                                                               "processCycles":  358781611
+                                                           },
+                                                           {
+                                                               "repetition":  1,
+                                                               "clicks":  12,
+                                                               "processCpuMs":  0,
+                                                               "uiThreadCpuMs":  0,
+                                                               "processCycles":  361203375
+                                                           },
+                                                           {
+                                                               "repetition":  2,
+                                                               "clicks":  12,
+                                                               "processCpuMs":  0,
+                                                               "uiThreadCpuMs":  0,
+                                                               "processCycles":  357957113
+                                                           }
+                                                       ],
+                                            "wholeWorkload":  {
+                                                                  "clicks":  48,
+                                                                  "includesWarmup":  true,
+                                                                  "includesVerificationAndClose":  true,
+                                                                  "processCpuMs":  2218.75,
+                                                                  "processCycles":  10944000357
+                                                              }
+                                        },
+                                        {
+                                            "arm":  "reference",
+                                            "runId":  "vm-5dd2a6ad9d794d52b2316b191202fab8",
+                                            "executableSha256":  "B9C1C6C4221478A583642C889FC95B5B58F2F822D23A2007CAFE8E2B0895C8ED",
+                                            "blocks":  [
+                                                           {
+                                                               "repetition":  0,
+                                                               "clicks":  12,
+                                                               "processCpuMs":  0,
+                                                               "uiThreadCpuMs":  0,
+                                                               "processCycles":  503041863
+                                                           },
+                                                           {
+                                                               "repetition":  1,
+                                                               "clicks":  12,
+                                                               "processCpuMs":  15.625,
+                                                               "uiThreadCpuMs":  15.625,
+                                                               "processCycles":  509572421
+                                                           },
+                                                           {
+                                                               "repetition":  2,
+                                                               "clicks":  12,
+                                                               "processCpuMs":  0,
+                                                               "uiThreadCpuMs":  0,
+                                                               "processCycles":  485392960
+                                                           }
+                                                       ],
+                                            "wholeWorkload":  {
+                                                                  "clicks":  48,
+                                                                  "includesWarmup":  true,
+                                                                  "includesVerificationAndClose":  true,
+                                                                  "processCpuMs":  2125,
+                                                                  "processCycles":  11417561503
+                                                              }
+                                        }
+                                    ]
+                    },
+    "medians":  {
+                    "reference":  {
+                                      "captureMedianThreadCpuMsPerCall":  17.578125,
+                                      "captureMedianThreadCyclesPerCall":  69948673,
+                                      "clickMedianProcessCyclesPer12Clicks":  505518089.5,
+                                      "wholeWorkloadMedianProcessCpuMs":  2187.5,
+                                      "wholeWorkloadMedianProcessCycles":  11669039125.5
+                                  },
+                    "candidate":  {
+                                      "captureMedianThreadCpuMsPerCall":  12.6953125,
+                                      "captureMedianThreadCyclesPerCall":  50741460.640625,
+                                      "clickMedianProcessCyclesPer12Clicks":  353398945.5,
+                                      "wholeWorkloadMedianProcessCpuMs":  2085.9375,
+                                      "wholeWorkloadMedianProcessCycles":  10765973545
+                                  }
+                },
+    "reductionPercent":  {
+                             "captureMedianThreadCpuMsPerCall":  27.777777777777779,
+                             "captureMedianThreadCyclesPerCall":  27.459008921262885,
+                             "clickMedianProcessCyclesPer12Clicks":  30.091731069497165,
+                             "wholeWorkloadMedianProcessCpuMs":  4.642857142857137,
+                             "wholeWorkloadMedianProcessCycles":  7.7389883673160238
+                         },
+    "validation":  {
+                       "debugBuildNewWarnings":  0,
+                       "releaseBuildNewWarnings":  0,
+                       "gridAndStationaryClick":  "PASS AgentWin10 28/05",
+                       "dropTargets":  "PASS AgentWin10 28/07",
+                       "nativePersistence":  "FAIL on selection count before first icon capture; identical failure with the unmodified reference",
+                       "windows11":  "NOT RUN: protected Connect-HyperV.ps1 differs from checkout; controller not changed",
+                       "staticVerdict":  "REVIEW",
+                       "staticProductUnits":  "clang-tidy and Cppcheck completed on modified sources and header through FolderWindow, FolderWindowInput and FolderWindowIconSnap",
+                       "staticBenchmarkNotes":  [
+                                                    "bugprone-suspicious-include: intentional reuse of PlacementTests.cpp with its entry point renamed",
+                                                    "bugprone-signed-bitwise: positive literal 32 used to combine FILETIME halves"
+                                                ],
+                       "insufficientlyAnalyzedModifiedFiles":  [
+
+                                                               ]
+                   },
+    "limitations":  [
+                        "CPU counters exclude other processes and descheduled time; cache pressure, CPU frequency and VM conditions can still affect CPU cost.",
+                        "Short separated bursts may not advance CPU-time counters; use cycles for the short click blocks.",
+                        "The complete 48-click interval includes warm-up, verification and close; only two full runs per arm, so treat its small CPU-time difference cautiously.",
+                        "Application results measure the combined changes; only the capture benchmark isolates a modified procedure."
+                    ]
+}

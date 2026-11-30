@@ -239,7 +239,12 @@ public:
     HRESULT STDMETHODCALLTYPE SetCurrentViewMode(UINT) override { return E_NOTIMPL; }
     HRESULT STDMETHODCALLTYPE GetFolder(REFIID iid, void **out) override { return fixture.folder->QueryInterface(iid,out); }
     HRESULT STDMETHODCALLTYPE Item(int, PITEMID_CHILD *) override { return E_NOTIMPL; }
-    HRESULT STDMETHODCALLTYPE ItemCount(UINT, int *) override { return E_NOTIMPL; }
+    HRESULT STDMETHODCALLTYPE ItemCount(UINT flags, int *count) override {
+        if (!count) return E_POINTER;
+        if (flags != SVGIO_SELECTION) return E_NOTIMPL;
+        *count = 0; // This failure-injection view has no selected items.
+        return S_OK;
+    }
     HRESULT STDMETHODCALLTYPE Items(UINT, REFIID, void **) override { return E_NOTIMPL; }
     HRESULT STDMETHODCALLTYPE GetSelectionMarkedItem(int *) override { return E_NOTIMPL; }
     HRESULT STDMETHODCALLTYPE GetFocusedItem(int *) override { return E_NOTIMPL; }

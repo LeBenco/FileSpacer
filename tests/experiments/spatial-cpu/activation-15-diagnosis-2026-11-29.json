@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-29",
+  "resolves": "restore-results-2026-11-29.json: functionalValidation.activationPrerequisite",
+  "scope": "Guest desktop prerequisite for 01-stockage-sqlite/15-EchecRestauration.ps1; no product or regression-test change",
+  "applicationSha256": "22CC59C60F2922FE01D4EEE8131030F539BDA4048610BF46DD9C37316F9DDC32",
+  "cause": {
+    "summary": "An unrelated Network window in File Explorer occupied the foreground and covered FileSpacer's caption. Windows refused direct foreground activation; the helper then correctly refused to click a caption point belonging to the covering Explorer window. The case stopped before its drag.",
+    "initialRun": "vm-c6d120100aac4bfe9c10cd26aa5c3d45",
+    "initialForeground": 1180284,
+    "initialCoveringControl": 5309356,
+    "reproducedRun": "vm-3491e5ef349f4e06b8fe4266327d10d7",
+    "reproductionOrder": ["10-RepriseFiltree.ps1", "15-EchecRestauration.ps1"],
+    "target": {"handle": 18808878, "class": "FileSpacer Item Window", "process": 3344, "visible": true, "enabled": true, "dwmCloaked": 0, "style": "0x14CF0000", "extendedStyle": "0x00000100"},
+    "foreground": {"handle": 1180284, "class": "CabinetWClass", "process": 8900, "title": "Réseau : Explorateur de fichiers", "visible": true, "enabled": true, "dwmCloaked": 0},
+    "coveringControl": {"handle": 5309356, "class": "DirectUIHWND", "process": 8900, "root": 1180284},
+    "captionSamplesCovered": 77,
+    "sourceEvidence": "output/regression/01-stockage-sqlite/15-EchecRestauration/iteration-0/activation-failure.json",
+    "screenshotEvidence": "output/regression/01-stockage-sqlite/15-EchecRestauration/iteration-0/activation-failure.png",
+    "interpretation": "The foreground and covering HWNDs match the initial failure. The reproduced snapshot and screenshot identify them as the foreign Explorer Network window. DWM masking and a disabled FileSpacer frame are excluded by the snapshot. No product drag was attempted while activation was blocked."
+  },
+  "experiments": [
+    {"run": "vm-7e7b0eaf551b47cea81bab5ae4d68931", "scenario": "Eight independent case-15 executions, with evidence recorded only after failure", "result": "PASS; the isolated campaign did not reproduce the prerequisite failure."},
+    {"run": "vm-3491e5ef349f4e06b8fe4266327d10d7", "scenario": "Original order: case 10 followed by case 15", "result": "Case 10 PASS; case 15 activation blocked on the first ordered trial. The probe stores blocked.json in its iteration directory, so the outer summary reports FAIL; the preserved reason remains the foreground prerequisite failure. No failed action was retried."},
+    {"run": "vm-f2021e12405449b59a4aef9b702bf305", "scenario": "Same order with the identified Explorer window minimized before case 15 starts", "result": "Both PASS. Direct activation remains refused, but the original verified caption-click fallback succeeds at (322,171), followed by the drag and SQL/history checks."},
+    {"run": "vm-7bd4729e72ad41a1aaf016e5b8f35f0c", "scenario": "Case 10 followed by case 15 after restoring all test sources and removing diagnostic/preparation code", "result": "Both PASS. The guest Network window remains minimized. Direct activation is refused again, the unchanged caption-click fallback succeeds at (322,171), and every functional assertion passes."}
+  ],
+  "environmentCorrection": {
+    "vm": "AgentWin11",
+    "action": "Minimize only the identified Explorer Network frame before starting the product and tested gesture.",
+    "verifiedIdentity": "HWND 1180284, CabinetWClass, explorer.exe PID 8900",
+    "styleBefore": "0x14CF0000",
+    "styleAfter": "0x34CF0000",
+    "isIconicAfter": true,
+    "currentState": "The unrelated Network window is left minimized in the dedicated guest desktop. No foreign process was terminated."
+  },
+  "finalValidation": {
+    "configuration": "Debug x64, AgentWin11, real Shell",
+    "run": "vm-7bd4729e72ad41a1aaf016e5b8f35f0c",
+    "status": "PASS",
+    "cases": ["01-stockage-sqlite/10-RepriseFiltree.ps1", "01-stockage-sqlite/15-EchecRestauration.ps1"],
+    "checks": "Real malformed icon data, warning text, native drag after warning dismissal, usable view, normal exit, preservation of the invalid saved reference and history after close.",
+    "instrumentation": false,
+    "testAndProductSources": "Unchanged from 69f1faf1; temporary diagnostics and guest preparation removed before this run.",
+    "cleanupErrors": [],
+    "newBuildOrCppAnalysis": "Not required: this follow-up changes only documentation and guest window state. The validated product binary and prior static REVIEW verdict remain unchanged."
+  },
+  "documentation": "docs/en/tests/client/README.md now states the unobstructed guest desktop prerequisite for verified caption activation.",
+  "worktree": "Retained; no merge, push or release."
+}

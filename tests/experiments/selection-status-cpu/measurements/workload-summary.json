@@ -1,0 +1,118 @@
+[
+  {
+    "Run": "a45334f0cf4346baac65a35fc39e71fb",
+    "Whole": {
+      "ExeSHA256": "0254A310B0C526A1264AF9DA4929370311F74C50513447ADE033A8B217FBFCCC",
+      "ProviderSHA256": "854DC6814849B2EB963AA17DB83920C45391CC73BEF4B4E67289809D0CA17C83",
+      "Items": 5000,
+      "MeasuredSelections": 18,
+      "IncludesWarmupResetsObservationsAndClose": true,
+      "ProcessCpuMs": 24218.75,
+      "ProcessCycles": 96732684981
+    },
+    "Modes": [
+      {
+        "Mode": "details",
+        "CpuSum": 281.25,
+        "Cycles": 1065308705.0
+      },
+      {
+        "Mode": "icons-auto",
+        "CpuSum": 3109.375,
+        "Cycles": 12540385371.0
+      },
+      {
+        "Mode": "icons-free",
+        "CpuSum": 3078.125,
+        "Cycles": 12258919443.0
+      }
+    ]
+  },
+  {
+    "Run": "a93353a5f5214867bfd2736d47ef0378",
+    "Whole": {
+      "ExeSHA256": "51060204C59119C41F64CC5852BC18D7EDA94F1D32649ABC5887918823C2BC64",
+      "ProviderSHA256": "0F0D9CD5DE0137309DDDCFF727295AFBC637730C963C4EDA6EC400B960FE79BF",
+      "Items": 5000,
+      "MeasuredSelections": 18,
+      "IncludesWarmupResetsObservationsAndClose": true,
+      "ProcessCpuMs": 24593.75,
+      "ProcessCycles": 98259391443
+    },
+    "Modes": [
+      {
+        "Mode": "details",
+        "CpuSum": 93.75,
+        "Cycles": 305850669.0
+      },
+      {
+        "Mode": "icons-auto",
+        "CpuSum": 3328.125,
+        "Cycles": 13226246090.0
+      },
+      {
+        "Mode": "icons-free",
+        "CpuSum": 3171.875,
+        "Cycles": 12638786971.0
+      }
+    ]
+  },
+  {
+    "Run": "8189fba2915c4866b639cae48af2ad6c",
+    "Whole": {
+      "ExeSHA256": "51060204C59119C41F64CC5852BC18D7EDA94F1D32649ABC5887918823C2BC64",
+      "ProviderSHA256": "0F0D9CD5DE0137309DDDCFF727295AFBC637730C963C4EDA6EC400B960FE79BF",
+      "Items": 5000,
+      "MeasuredSelections": 18,
+      "IncludesWarmupResetsObservationsAndClose": true,
+      "ProcessCpuMs": 27828.125,
+      "ProcessCycles": 111025607350
+    },
+    "Modes": [
+      {
+        "Mode": "details",
+        "CpuSum": 109.375,
+        "Cycles": 312485377.0
+      },
+      {
+        "Mode": "icons-auto",
+        "CpuSum": 3656.25,
+        "Cycles": 14593533662.0
+      },
+      {
+        "Mode": "icons-free",
+        "CpuSum": 3531.25,
+        "Cycles": 14184984753.0
+      }
+    ]
+  },
+  {
+    "Run": "a4274062ef29411dbc27c130ab990fa4",
+    "Whole": {
+      "ExeSHA256": "0254A310B0C526A1264AF9DA4929370311F74C50513447ADE033A8B217FBFCCC",
+      "ProviderSHA256": "854DC6814849B2EB963AA17DB83920C45391CC73BEF4B4E67289809D0CA17C83",
+      "Items": 5000,
+      "MeasuredSelections": 18,
+      "IncludesWarmupResetsObservationsAndClose": true,
+      "ProcessCpuMs": 27578.125,
+      "ProcessCycles": 109741300359
+    },
+    "Modes": [
+      {
+        "Mode": "details",
+        "CpuSum": 281.25,
+        "Cycles": 1125580721.0
+      },
+      {
+        "Mode": "icons-auto",
+        "CpuSum": 3250.0,
+        "Cycles": 12957943754.0
+      },
+      {
+        "Mode": "icons-free",
+        "CpuSum": 4093.75,
+        "Cycles": 16024489989.0
+      }
+    ]
+  }
+]

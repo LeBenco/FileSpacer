@@ -1,0 +1,42 @@
+[
+  {
+    "Arm": "0-reference.log",
+    "WholeCpu": 6750,
+    "WholeCycles": 25829865315,
+    "EnumerationCpu": 3609.375,
+    "EnumerationCycles": 13525359459,
+    "Queries": 33,
+    "Run": "4f93ed707574434eb3b42da9641d0dc8",
+    "Exe": "DFAE91392A1BB575051EF0BF3A578CD110EEE847813E14F26FF2BA9577249101"
+  },
+  {
+    "Arm": "1-candidate.log",
+    "WholeCpu": 6343.75,
+    "WholeCycles": 26197110021,
+    "EnumerationCpu": 3453.125,
+    "EnumerationCycles": 13779049766,
+    "Queries": 33,
+    "Run": "73b072ec02254db384632901170ee610",
+    "Exe": "AF5FB794C495E4DC6749C5591C7527B06F5543B84C9E206E98D6006BA611903A"
+  },
+  {
+    "Arm": "2-candidate.log",
+    "WholeCpu": 6375,
+    "WholeCycles": 26383880862,
+    "EnumerationCpu": 3515.625,
+    "EnumerationCycles": 14048491862,
+    "Queries": 33,
+    "Run": "be5233be8760425295b79cb0cefd0b13",
+    "Exe": "AF5FB794C495E4DC6749C5591C7527B06F5543B84C9E206E98D6006BA611903A"
+  },
+  {
+    "Arm": "3-reference.log",
+    "WholeCpu": 6640.625,
+    "WholeCycles": 25881216978,
+    "EnumerationCpu": 3421.875,
+    "EnumerationCycles": 13405377006,
+    "Queries": 33,
+    "Run": "21ccfa8f7e0e423c9beccfa0920827e9",
+    "Exe": "DFAE91392A1BB575051EF0BF3A578CD110EEE847813E14F26FF2BA9577249101"
+  }
+]

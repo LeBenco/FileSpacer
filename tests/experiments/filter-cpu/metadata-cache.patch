@@ -1,0 +1,84 @@
+diff --git a/src/ShellViewFilter.cpp b/src/ShellViewFilter.cpp
+index 40eb68e1..b3989ad1 100644
+--- a/src/ShellViewFilter.cpp
++++ b/src/ShellViewFilter.cpp
+@@ -3,0 +4 @@
++#include <cstring>
+@@ -11,0 +13,4 @@ void FolderNameFilter::setQuery(const wchar_t *text) {
++    if (!*text) {
++        std::lock_guard<std::mutex> lock(metadataMutex);
++        metadata.clear(); metadataBytes = 0; metadataFull = false; ++metadataGeneration;
++    }
+@@ -13,0 +19,46 @@ void FolderNameFilter::setQuery(const wchar_t *text) {
++// Cache only snapshot data extracted by the Shell from complete opaque PIDLs.
++// Queries can reuse it; changed identifiers cannot. Native COM calls stay outside the mutex.
++std::shared_ptr<const FolderNameFilter::Metadata> FolderNameFilter::findMetadata(
++        IShellFolder *folder, PCIDLIST_ABSOLUTE root, PCUITEMID_CHILD child) {
++    if (!root) return {};
++    const size_t rootSize = ILGetSize(root), size = ILGetSize(child);
++    const char *bytes = reinterpret_cast<const char *>(child);
++    // Hash opaque bytes in words; collisions still require a full byte match.
++    unsigned long long hash = 14695981039346656037ULL;
++    size_t offset = 0;
++    while (offset + sizeof(hash) <= size) {
++        unsigned long long word;
++        memcpy(&word, bytes + offset, sizeof(word));
++        hash = (hash ^ word) * 1099511628211ULL;
++        offset += sizeof(word);
++    }
++    while (offset < size) hash = (hash ^ static_cast<unsigned char>(bytes[offset++])) * 1099511628211ULL;
++    unsigned generation;
++    {
++        std::lock_guard<std::mutex> lock(metadataMutex);
++        if (metadataRoot.size() != rootSize || (rootSize && memcmp(metadataRoot.data(), root, rootSize))) {
++            metadataRoot.assign(rootSize ? reinterpret_cast<const char *>(root) : "", rootSize);
++            metadata.clear(); metadataBytes = 0; metadataFull = false; ++metadataGeneration;
++        }
++        const auto range = metadata.equal_range(hash);
++        for (auto item = range.first; item != range.second; ++item)
++            if (item->second->id.size() == size && memcmp(item->second->id.data(), bytes, size) == 0)
++                return item->second;
++        if (metadataFull) return {};
++        generation = metadataGeneration;
++    }
++    auto value = std::make_shared<Metadata>();
++    value->id.assign(bytes, size);
++    WIN32_FIND_DATAW data = {};
++    value->supported = SHGetDataFromIDListW(folder, child, SHGDFIL_FINDDATA, &data, sizeof(data)) == S_OK && *data.cFileName;
++    if (value->supported) value->name = data.cFileName;
++    const size_t retained = size + sizeof(Metadata) + (value->name.size() + 1) * sizeof(wchar_t);
++    {
++        std::lock_guard<std::mutex> lock(metadataMutex);
++        if (generation == metadataGeneration) {
++            if (metadata.size() >= 8192 || retained > 2 * 1024 * 1024 - metadataBytes) metadataFull = true;
++            else { metadata.emplace(hash, value); metadataBytes += retained; }
++        }
++    }
++    return value;
++}
+@@ -63,0 +115,8 @@ STDMETHODIMP FolderNameFilter::ShouldShow(IShellFolder *folder, PCIDLIST_ABSOLUT
++    try {
++        const auto value = findMetadata(folder, folderID, childID);
++        if (value && value->supported) {
++            if (current->wildcard)
++                return PathMatchSpecEx(value->name.c_str(), current->text.c_str(), PMSF_NORMAL | PMSF_DONT_STRIP_SPACES);
++            return StrStrIW(value->name.c_str(), current->text.c_str()) ? S_OK : S_FALSE;
++        }
++    } catch (const std::bad_alloc &) {}
+diff --git a/src/ShellViewFilter.h b/src/ShellViewFilter.h
+index 4b7fde55..1ffc5d32 100644
+--- a/src/ShellViewFilter.h
++++ b/src/ShellViewFilter.h
+@@ -5,0 +6,2 @@
++#include <mutex>
++#include <unordered_map>
+@@ -31,0 +34,9 @@ private:
++    struct Metadata { std::string id; std::wstring name; bool supported = false; };
++    std::mutex metadataMutex;
++    std::string metadataRoot;
++    std::unordered_multimap<unsigned long long, std::shared_ptr<const Metadata>> metadata;
++    size_t metadataBytes = 0;
++    unsigned metadataGeneration = 0;
++    bool metadataFull = false;
++    std::shared_ptr<const Metadata> findMetadata(IShellFolder *folder,
++        PCIDLIST_ABSOLUTE root, PCUITEMID_CHILD child);

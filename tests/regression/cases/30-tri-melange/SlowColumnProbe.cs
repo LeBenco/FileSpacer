@@ -38,10 +38,31 @@ namespace FileSpacerRegression {
         }
     }
     public static class SlowColumnProbe {
+        [DllImport("oleaut32.dll")] static extern int VariantClear(IntPtr value);
         [DllImport("shell32.dll",CharSet=CharSet.Unicode)] static extern int SHParseDisplayName(string name,IntPtr context,out IntPtr pidl,uint attributesIn,out uint attributesOut);
         [DllImport("shell32.dll")] static extern int SHBindToObject(IntPtr folder,IntPtr pidl,IntPtr context,ref Guid iid,out IntPtr result);
         [DllImport("shlwapi.dll",CharSet=CharSet.Unicode)] static extern int StrRetToStrW(IntPtr strret,IntPtr pidl,out IntPtr text);
         static void Check(int hr) { if(hr<0) Marshal.ThrowExceptionForHR(hr); }
+        // Read through the view's actual child identifier. This consumes the
+        // reference returned by ViewProbe.FolderInterface, like FolderColumnStates.
+        public static object Value(IntPtr folderPointer,byte[] child,Guid format,uint id) {
+            object instance=null;
+            IntPtr pidl=IntPtr.Zero,key=IntPtr.Zero,value=IntPtr.Zero;
+            try {
+                instance=Marshal.GetObjectForIUnknown(folderPointer); var folder=(ShellFolder2)instance;
+                pidl=Marshal.AllocCoTaskMem(child.Length); Marshal.Copy(child,0,pidl,child.Length);
+                key=Marshal.AllocCoTaskMem(20); Marshal.StructureToPtr(format,key,false); Marshal.WriteInt32(key,16,unchecked((int)id));
+                // VARIANT occupies 24 bytes on x64; reserve and initialize 32.
+                value=Marshal.AllocCoTaskMem(32); for(int i=0;i<32;++i) Marshal.WriteByte(value,i,0);
+                Check(folder.GetDetailsEx(pidl,key,value)); return Marshal.GetObjectForNativeVariant(value);
+            } finally {
+                if(value!=IntPtr.Zero){VariantClear(value);Marshal.FreeCoTaskMem(value);}
+                if(key!=IntPtr.Zero) Marshal.FreeCoTaskMem(key);
+                if(pidl!=IntPtr.Zero) Marshal.FreeCoTaskMem(pidl);
+                if(instance!=null) Marshal.ReleaseComObject(instance);
+                if(folderPointer!=IntPtr.Zero) Marshal.Release(folderPointer);
+            }
+        }
         // Every column the native filesystem folder exposes, with its default state.
         public static NativeColumnState[] ColumnStates(string folder,uint limit) {
             IntPtr pidl=IntPtr.Zero,pointer=IntPtr.Zero; object instance=null;

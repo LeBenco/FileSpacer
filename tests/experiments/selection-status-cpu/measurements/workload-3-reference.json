@@ -1,0 +1,9 @@
+{
+    "ExeSHA256":  "0254A310B0C526A1264AF9DA4929370311F74C50513447ADE033A8B217FBFCCC",
+    "ProviderSHA256":  "854DC6814849B2EB963AA17DB83920C45391CC73BEF4B4E67289809D0CA17C83",
+    "Items":  5000,
+    "MeasuredSelections":  18,
+    "IncludesWarmupResetsObservationsAndClose":  true,
+    "ProcessCpuMs":  27578.125,
+    "ProcessCycles":  109741300359
+}

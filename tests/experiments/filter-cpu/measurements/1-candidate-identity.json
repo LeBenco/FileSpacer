@@ -1,0 +1,12 @@
+{
+    "ExeSHA256":  "AF5FB794C495E4DC6749C5591C7527B06F5543B84C9E206E98D6006BA611903A",
+    "ProviderSHA256":  "181943C83C77BCA2BA7B723CE361031256A3279B512B32179AE7952EC68AB4CB",
+    "Items":  1024,
+    "Queries":  33,
+    "IncludesExactObservations":  true,
+    "IncludesClose":  true,
+    "ProcessCpuMs":  6343.75,
+    "ProcessCycles":  26197110021,
+    "EnumerationCpuMs":  3453.125,
+    "EnumerationCycles":  13779049766
+}

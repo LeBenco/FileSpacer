@@ -6,6 +6,7 @@
 # how the provider compares: the oracle and the real view order are compared.
 param([string]$ProjectRoot=(Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path)
 . (Join-Path $PSScriptRoot '..\..\common\EssentialUi.ps1')
+Add-Type -Path (Join-Path $PSScriptRoot 'SlowColumnProbe.cs')
 Add-Type -TypeDefinition @'
 using System;
 using System.Collections.Generic;
@@ -50,6 +51,13 @@ function Assert-Order([string[]]$Actual,[string[]]$Expected,[string]$What) {
     Write-Host ('DIAG: '+$What+' expected=['+($Expected -join '|')+'] actual=['+($Actual -join '|')+']')
     Assert-Ui (($Actual -join '|') -ceq ($Expected -join '|')) ($What+' differs from the StrCmpLogicalW oracle.')
 }
+function Read-TargetProperty([uint32]$Property) {
+    Use-UiView $window {param($view)
+        $child=$view.ItemIdentifier('s-c.txt')
+        $parent=$view.FolderInterface([guid]'93F2F68C-1D1B-11d3-A30E-00C04F79ABD1')
+        return [FileSpacerRegression.SlowColumnProbe]::Value($parent,$child,$sizeKey,$Property)
+    }
+}
 try {
     Initialize-Ui 'mixed-order'
     Set-UiPreference 'MixedFolderSorting' 1
@@ -91,6 +99,33 @@ try {
         Assert-Ui ([math]::Abs($a-$b) -eq 1) 'Size: the two equal sizes are not contiguous.'
     }
     Write-Host 'PASS: the mixed Size order keeps folders grouped at one end, files by value and ties contiguous.'
+    # A value already used by the view must not stay cached after a real update.
+    [IO.File]::WriteAllText((Join-Path $folder 's-c.txt'),('x'*25))
+    Wait-Ui { (Read-TargetProperty 12)-eq[uint64]25 } 'updated Size in the actual view identifier'
+    [void](Use-UiView $window {param($view) $view.SortByColumn($sizeKey,12,$true)})
+    Wait-Ui {
+        $actual=@(Use-UiView $window {param($view) $view.OrderedNames()})
+        if($actual.Count-ne$all.Count){return $false}
+        $c=[array]::IndexOf($actual,'s-c.txt');$a=[array]::IndexOf($actual,'s-a.txt');$b=[array]::IndexOf($actual,'s-b.txt')
+        return $a-ge0-and$b-ge0-and$c-gt$a-and$c-gt$b
+    } 'Size order reflects the updated file value without a refresh command' 300
+    Write-Host 'PASS: a real file-size update invalidates the mixed sort value.'
+    [IO.File]::SetLastWriteTimeUtc((Join-Path $folder 's-c.txt'),[datetime]'2000-06-15Z')
+    Wait-Ui { $date=Read-TargetProperty 14; $date-is[datetime]-and$date.Year-eq2000 } 'old Date in the actual view identifier'
+    Use-UiView $window {param($view) $view.SortBy($true,$true)}
+    Wait-Ui {
+        $actual=@(Use-UiView $window {param($view) $view.OrderedNames()})
+        return $actual.Count-eq$all.Count-and$actual[0]-ceq's-c.txt'
+    } 'Date order with the old timestamp before updating it' 300
+    Use-UiView $window {param($view) $view.SortBy($true,$false)}
+    [IO.File]::SetLastWriteTimeUtc((Join-Path $folder 's-c.txt'),[datetime]::UtcNow.AddDays(7))
+    Wait-Ui { $date=Read-TargetProperty 14; $date-is[datetime]-and$date-gt[datetime]::Now.AddDays(1) } 'updated Date in the actual view identifier'
+    Use-UiView $window {param($view) $view.SortBy($true,$true)}
+    Wait-Ui {
+        $actual=@(Use-UiView $window {param($view) $view.OrderedNames()})
+        return $actual.Count-eq$all.Count-and$actual[-1]-ceq's-c.txt'
+    } 'Date order reflects the new timestamp without a refresh command' 300
+    Write-Host 'PASS: a real timestamp update invalidates the mixed sort value.'
     Close-UiFolder $window
 }catch{$failure=$_;Write-Host $_.Exception.ToString();throw}finally{
     try { Stop-Ui -Failure $failure } finally {

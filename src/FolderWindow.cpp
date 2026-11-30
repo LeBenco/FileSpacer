@@ -759,6 +759,7 @@ void FolderWindow::onSettingsChanged() {
 }
 
 void FolderWindow::selectionChanged() {
+    ++selectionGeneration;
     updateSelectionOnActivate = false;
     if (GetActiveWindow() != hwnd) { // in background
         // this could happen when dragging a file. don't try to create any windows yet
@@ -1242,13 +1243,52 @@ void FolderWindow::updateSelection() {
         updateStatus();
 }
 
+// Status totals do not need the spatial order of a Shell item array. The caller
+// restricts this path to filesystem folders; unsupported properties keep the
+// original array path. Never publish a partial or stale total.
+static HRESULT sumSelectedSizes(IFolderView2 *view, int expected,
+        const std::function<bool()> &current, ULONGLONG &bytes, bool &hasSize) {
+    if (!current()) return E_ABORT;
+    CComPtr<IShellFolder2> folder;
+    HRESULT result = view->GetFolder(IID_PPV_ARGS(&folder));
+    if (!current()) return E_ABORT;
+    if (FAILED(result) || !folder) return S_FALSE;
+    CComPtr<IEnumIDList> selection;
+    result = view->Items(SVGIO_SELECTION, IID_PPV_ARGS(&selection));
+    if (!current()) return E_ABORT;
+    if (FAILED(result) || !selection) return S_FALSE;
+    ULONGLONG total = 0;
+    bool known = false;
+    int count = 0;
+    for (;;) {
+        CComHeapPtr<ITEMID_CHILD> child;
+        result = selection->Next(1, &child, nullptr);
+        if (!current()) return E_ABORT;
+        if (result == S_FALSE) break;
+        if (result != S_OK || !child || ILIsEmpty(child.m_pData) || !ILIsChild(child.m_pData) || count >= expected)
+            return S_FALSE;
+        ++count;
+        CComVariant value;
+        result = folder->GetDetailsEx(child, &PKEY_Size, &value);
+        if (!current()) return E_ABORT;
+        if (FAILED(result)) return S_FALSE;
+        if (value.vt == VT_UI8) { total += value.ullVal; known = true; }
+        else if (value.vt != VT_EMPTY && value.vt != VT_NULL) return S_FALSE;
+    }
+    if (count != expected) return S_FALSE;
+    bytes = total; hasSize = known;
+    return S_OK;
+}
+
 void FolderWindow::updateStatus() {
     CComPtr<ItemWindow> keepAlive(this);
     if (!isWindowOperational() || !viewHost)
         return;
     CComPtr<IShellView> source = shellView;
     const ULONG_PTR generation = viewGeneration;
-    const auto current = [&] { return isWindowOperational() && shellView == source && viewGeneration == generation; };
+    const ULONG_PTR selectedGeneration = selectionGeneration;
+    const auto current = [&] { return isWindowOperational() && shellView == source
+        && viewGeneration == generation && selectionGeneration == selectedGeneration; };
     CComPtr<IFolderView2> folderView;
     if (!isWindowOperational()
             || FAILED(viewHost.currentView(IID_PPV_ARGS(&folderView)))
@@ -1273,9 +1313,19 @@ void FolderWindow::updateStatus() {
         ULONGLONG totalSize = 0;
         bool hasSize = false;
 
+        HRESULT summed = S_FALSE;
+        if (numSelected >= SELECTION_BULK_THRESHOLD) {
+            CComPtr<IShellItem> folder = item;
+            SFGAOF attributes = 0;
+            const HRESULT observed = folder ? folder->GetAttributes(SFGAO_FILESYSTEM, &attributes) : E_UNEXPECTED;
+            if (!current()) return;
+            if (SUCCEEDED(observed) && (attributes & SFGAO_FILESYSTEM))
+                summed = sumSelectedSizes(folderView, numSelected, current, totalSize, hasSize);
+        }
+        if (summed == E_ABORT || !current()) return;
         CComPtr<IShellItemArray> selection;
 
-        if (nativeViewSelection(folderView, FALSE, &selection, current) == S_OK && current()) {
+        if (summed != S_OK && nativeViewSelection(folderView, FALSE, &selection, current) == S_OK && current()) {
             DWORD count = 0;
             checkHR(selection->GetCount(&count));
 
@@ -1319,7 +1369,7 @@ void FolderWindow::updateStatus() {
         }
     }
 
-    if (isWindowOperational())
+    if (current())
         setStatusText(status.get());
 }
 

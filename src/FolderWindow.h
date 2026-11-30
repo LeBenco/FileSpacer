@@ -246,6 +246,7 @@ private:
     bool initialIconSpacingDeferred = false;
     unsigned spacingReferenceRetries = 0;
     void watchIconDrag(const MSG *message);
+    bool takeUnmovedIconClick(const MSG *message);
     LRESULT handleIconSnap(WPARAM wParam, LPARAM lParam);
     void deactivateIconDrag();
     bool hasPendingIconPlacement() const;
@@ -284,6 +285,7 @@ private:
     bool arrangedKnown = false;
     bool arrangementChanged(IFolderView *folderView);
     ULONG_PTR viewGeneration = 0;
+    ULONG_PTR selectionGeneration = 0;
     ULONG_PTR viewOptionsEnumerationBaseline = 0;
     void finishViewInitialization();
     void restoreReopenViewState();

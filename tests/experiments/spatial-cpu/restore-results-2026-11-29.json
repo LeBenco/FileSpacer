@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-29",
+  "branch": "codex/spatial-restore-observation",
+  "referenceRevision": "1c85c8f9",
+  "previousWorktree": {
+    "removed": "worktrees/spatial-click-performance",
+    "retainedBranch": "codex/spatial-click-performance",
+    "archive": "build/archive/spatial-click-performance-1c85c8f9-20261129",
+    "archivedFiles": 2433,
+    "archivedBytes": 937066422
+  },
+  "decision": "Profile the proposed observation reuse first. Preparation accounts for 2.7 percent of the measured capture/merge/preparation chain; a raw observation cache would also need DPI and reentrancy safeguards. This change instead reuses the existing canonical visible-item index inside the dominant merge stage to track which entries were retained, eliminating a redundant canonical identity set.",
+  "unchangedContracts": [
+    "Native Shell view and public canonical CompareIDs matching",
+    "Serialized PIDL/96-DPI POINT format and exact coordinates",
+    "First visible/saved canonical duplicate precedence, partial snapshots and cancellation",
+    "Output publication only after successful completion"
+  ],
+  "phaseProfile": {
+    "vm": "AgentWin11",
+    "run": "vm-ec193db9632e40c0a0b9f6c92f2710b1",
+    "items": 5000,
+    "repetitions": 7,
+    "callsPerBatch": 16,
+    "medianThreadCpuMsPerCall": {"capture": 12.6953125, "merge": 90.8203125, "prepare": 2.9296875, "complete": 108.3984375}
+  },
+  "pairedComparison": {
+    "vm": "AgentWin11",
+    "run": "vm-edf20dbc89304d5ba476606748e51158",
+    "configuration": "Release x64, native helper compiled with MSVC 14.44.35207 and C++14",
+    "method": "Reference merge source and candidate run in the same real Shell process/view. Seven alternating pairs per stage, 16 calls per batch. Both arms use the current capture and preparation code. GetThreadTimes and GetProcessTimes sum user/kernel CPU; QueryThreadCycleTime remains a cycle count, not milliseconds.",
+    "medianThreadCpuMsPerCall": {
+      "merge": {"baseline": 96.6796875, "candidate": 62.5, "reductionPercent": 35.35353535353535},
+      "captureMergePrepare": {"baseline": 119.140625, "candidate": 83.984375, "reductionPercent": 29.508196721311474}
+    },
+    "medianThreadCyclesPerCall": {
+      "merge": {"baseline": 386514197.0625, "candidate": 250206533.75, "reductionPercent": 35.265887863482234},
+      "captureMergePrepare": {"baseline": 475664613.5625, "candidate": 331141863.6875, "reductionPercent": 30.383330135196285}
+    },
+    "verification": "Every batch returns exactly the original 610000 identity/coordinate bytes. The complete preparation stage produces an empty move plan for this already positioned view. Partial capture and cancellation checks also pass.",
+    "rawSamples": "restore-cpu-samples-2026-11-29.csv"
+  },
+  "functionalValidation": {
+    "configuration": "Debug x64; application SHA256 22CC59C60F2922FE01D4EEE8131030F539BDA4048610BF46DD9C37316F9DDC32",
+    "builds": "Debug and Release product builds passed with no compiler warnings. Subsequent VM tests reuse the unchanged Debug product binary; native helpers are prepared on the host.",
+    "baselineFailure": {"run": "vm-3c3125884f494371ba2fe133e718922b", "case": "01-stockage-sqlite/07-RecoveryMerge.ps1", "reason": "Before this merge optimization, the failure-injection COM double returned E_NOTIMPL for ItemCount(SVGIO_SELECTION), which the previous selection-preservation fix now queries. The double now reports its empty selection; error and persistence assertions were retained."},
+    "passes": [
+      {"vm": "AgentWin10", "run": "vm-5a100a1c36a340c6a64a01df748376ac", "case": "01-stockage-sqlite/07-RecoveryMerge.ps1"},
+      {"vm": "AgentWin10", "run": "vm-6edd6ce5d03d4ab8bd542f864b284b2c", "case": "18-vue-shell-native/02-Persistance.ps1"},
+      {"vm": "AgentWin10", "run": "vm-be29a331253a4eafb8e1d24278338f6d", "case": "28-apercu-affichage/05-Grille.ps1"},
+      {"vm": "AgentWin11", "run": "vm-307a2cc6f56741d6adf43a42036c0eb0", "case": "18-vue-shell-native/02-Persistance.ps1"},
+      {"vm": "AgentWin11", "run": "vm-362e91a56f7542eb9e9f0b1ede08280c", "case": "28-apercu-affichage/05-Grille.ps1"},
+      {"vm": "AgentWin11", "run": "vm-c6d120100aac4bfe9c10cd26aa5c3d45", "case": "01-stockage-sqlite/10-RepriseFiltree.ps1"}
+    ],
+    "activationPrerequisite": {
+      "initialRun": "vm-c6d120100aac4bfe9c10cd26aa5c3d45",
+      "case": "01-stockage-sqlite/15-EchecRestauration.ps1",
+      "initialStatus": "BLOCKED before the drag: foreground activation refused and all caption points covered; last covering control DirectUIHWND.",
+      "diagnosticPasses": ["vm-3eea7e5a1b4d48f9a2f081ed3eeb7afc", "vm-0aaaa9f645a84735aff70a387642c5ad"],
+      "scope": "The first diagnostic samples visibility before activation; the second adds evidence only after a failure and makes no extra calls on its passing path. Both complete the malformed-restore warning, native drag and post-close SQL/reference checks without forcing focus or retrying an action. Those observations alone did not isolate the initial failure. The original blocked run is preserved.",
+      "resolvedCause": "A foreign Explorer Network window covered the test caption while Windows refused direct foreground activation. The same foreground/covering HWNDs were identified in an ordered reproduction. After minimizing that window, the unchanged verified caption-click fallback works.",
+      "diagnosis": "activation-15-diagnosis-2026-11-29.json",
+      "finalUninstrumentedOrderedPass": "vm-7bd4729e72ad41a1aaf016e5b8f35f0c"
+    },
+    "cleanupErrors": [],
+    "fullRegressionSuite": "Not run; targeted validation only."
+  },
+  "staticAnalysis": {
+    "verdict": "REVIEW",
+    "units": ["src/ShellViewIcons.cpp", "tests/regression/cases/01-stockage-sqlite/StorageRecoveryMergeTests.cpp", "tests/experiments/spatial-cpu/CpuCaptureTests.cpp"],
+    "coverage": "clang-tidy and Cppcheck completed before and after for all three units. Windows x64/C++14 and actual macros; real MSVC/ATL/SDK headers for clang-tidy; official windows/microsoft_atl/sqlite3 models without full system headers for Cppcheck. No timeout or ATL coverage reduction.",
+    "newDiagnostics": [],
+    "confirmedNewDefects": [],
+    "insufficientlyAnalyzedModifiedFiles": [],
+    "remainingReview": "Previously recorded stylistic warnings remain unchanged: deliberate .cpp benchmark inclusion, signed-bitwise Windows flag/FILETIME expressions and the existing flag-expression parentheses diagnostic. No stylistic-only source changes were made to silence them."
+  },
+  "limits": [
+    "The complete measured stage excludes native position application, SQLite, startup and readiness. These percentages are not whole-window opening gains.",
+    "CPU accounting excludes other processes and descheduled/waiting time. CPU frequency, shared caches and VM conditions can still affect CPU cost; paired alternating samples reduce drift."
+  ],
+  "publication": "Local commits only; no merge, push, tag, installer or release. New worktree retained."
+}

@@ -469,14 +469,17 @@ class StateProbe : public IServiceProvider, public IExplorerBrowserEvents, publi
         return selectionIs();
     }
     bool moveFixtureIcons(bool displaced) {
-        CComQIPtr<IFolderView> folderView(view);
+        CComQIPtr<IFolderView2> folderView(view);
         for (size_t i = 0; i < manualIconIds.size(); ++i) {
             PCUITEMID_CHILD id = manualIconIds[i];
             POINT point = manualPoints[i];
             if (displaced) { point.x += 73; point.y += 121; }
             point = scaleDPI(point);
-            if (!checked(folderView->SelectAndPositionItems(1, &id, &point,
-                    SVSI_POSITIONITEM | SVSI_NOSTATECHANGE), L"position a real icon at explicit coordinates")) return false;
+            // Native positioning can ignore NOSTATECHANGE for selection.
+            DWORD state = 0;
+            if (!checked(folderView->GetSelectionState(id, &state), L"read fixture selection before positioning")
+                    || !checked(folderView->SelectAndPositionItems(1, &id, &point,
+                    SVSI_POSITIONITEM | SVSI_NOTAKEFOCUS | (state & SVSI_SELECT)), L"position a real icon at explicit coordinates")) return false;
             POINT actual = {};
             if (!checked(folderView->GetItemPosition(id, &actual), L"read explicitly positioned icon")
                     || !expect(actual.x == point.x && actual.y == point.y,

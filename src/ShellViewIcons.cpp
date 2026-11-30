@@ -240,10 +240,10 @@ HRESULT mergeIconChanges(const std::vector<uint8_t> &reference,
     PositionOrder order{identityFolder, valid};
     try {
         std::map<PCUIDLIST_RELATIVE, POINT, PositionOrder> initial(order);
-        std::map<PCUIDLIST_RELATIVE, const IconPosition *, PositionOrder> visible(order);
+        struct VisiblePosition { const IconPosition *position; bool retained; };
+        std::map<PCUIDLIST_RELATIVE, VisiblePosition, PositionOrder> visible(order);
         for (const auto &position : before) initial.emplace(position.id, position.point);
-        for (const auto &position : now) visible.emplace(position.id, &position);
-        std::set<PCUIDLIST_RELATIVE, PositionOrder> retained(order);
+        for (const auto &position : now) visible.emplace(position.id, VisiblePosition{&position, false});
         // Legacy partial captures may contain binary-distinct PIDLs for the
         // same Shell item. The visible observation was encoded first.
         std::vector<bool> keep(saved.size(), false);
@@ -259,7 +259,7 @@ HRESULT mergeIconChanges(const std::vector<uint8_t> &reference,
             const auto first = initial.find(position.id);
             if (complete && present == visible.end()) continue;
             if (present != visible.end()) {
-                const auto &observed = *present->second;
+                const auto &observed = *present->second.position;
                 if (first != initial.end() && (observed.point.x != first->second.x || observed.point.y != first->second.y))
                     position.point = observed.point;
                 // Persist the current opaque PIDL, retaining the chosen saved
@@ -267,13 +267,18 @@ HRESULT mergeIconChanges(const std::vector<uint8_t> &reference,
                 auto refreshed = reinterpret_cast<ITEMID_CHILD *>(ILClone(observed.id));
                 if (!refreshed) return E_OUTOFMEMORY;
                 position.id.Free(); position.id.Attach(refreshed);
+                // This canonical lookup already identifies the visible item.
+                // Saved duplicates were removed above; no second identity set
+                // is needed to keep it out of the additions below.
+                present->second.retained = true;
             }
-            retained.insert(position.id);
             merged.push_back(std::move(position));
         }
-        for (auto &position : now)
-            if (visible.find(position.id)->second == &position && retained.insert(position.id).second)
+        for (auto &position : now) {
+            const auto &observed = visible.find(position.id)->second;
+            if (observed.position == &position && !observed.retained)
                 merged.push_back(std::move(position));
+        }
     } catch (const IdentityFailure &failure) { return failure.result; }
     return encodePositions(merged, bytes);
 }
@@ -294,6 +299,7 @@ HRESULT captureIconPositions(IFolderView *view, const std::function<bool()> &cur
     if (FAILED(result)) return result;
     if (count < 0) return E_UNEXPECTED;
     std::unordered_set<std::string> visible;
+    const bool retainPrevious = !enumerationComplete && !previous.empty();
     if (count) {
         CComPtr<IEnumIDList> enumeration;
         result = view->Items(SVGIO_ALLVIEW, IID_PPV_ARGS(&enumeration));
@@ -315,10 +321,11 @@ HRESULT captureIconPositions(IFolderView *view, const std::function<bool()> &cur
             result = IStream_WritePidl(stream, id);
             if (SUCCEEDED(result)) result = IStream_Write(stream, &position, sizeof(position));
             if (FAILED(result)) return result;
-            visible.emplace(reinterpret_cast<const char *>(id.m_pData), ILGetSize(id));
+            if (retainPrevious)
+                visible.emplace(reinterpret_cast<const char *>(id.m_pData), ILGetSize(id));
         }
     }
-    if (!enumerationComplete && !previous.empty()) {
+    if (retainPrevious) {
         std::vector<IconPosition> positions;
         result = decodePositions(previous, positions);
         if (FAILED(result)) return result;
@@ -378,23 +385,59 @@ HRESULT applyIconPositions(IFolderView *view, PreparedIconPositions &prepared,
     prepared.ready = false; // Consume before native calls can dispatch messages.
     if (!current()) return E_ABORT;
     if (prepared.items.empty()) return S_OK;
+    // SelectAndPositionItems can deselect moved items even with NOSTATECHANGE
+    // (observed in the native SmallIcon view). Preserve each selected bit in
+    // the positioning flags, rather than repairing selection after the move.
+    struct Batch {
+        std::vector<PCUITEMID_CHILD> items;
+        std::vector<POINT> points;
+    } selected, unselected;
+    int selectedCount = 0;
+    HRESULT result = view->ItemCount(SVGIO_SELECTION, &selectedCount);
+    if (!current()) return E_ABORT;
+    if (FAILED(result)) return result;
+    if (selectedCount > 0) {
+        CComQIPtr<IFolderView2> folder(view);
+        if (!current()) return E_ABORT;
+        if (!folder) return E_NOINTERFACE;
+        for (size_t i = 0; i < prepared.items.size(); ++i) {
+            DWORD state = 0;
+            result = folder->GetSelectionState(prepared.items[i], &state);
+            if (!current()) return E_ABORT;
+            if (FAILED(result)) return result;
+            auto &batch = state & SVSI_SELECT ? selected : unselected;
+            batch.items.push_back(prepared.items[i]);
+            batch.points.push_back(prepared.points[i]);
+        }
+    }
     IconRedrawGuard redraw(view, current);
     if (!current()) return E_ABORT;
-    HRESULT result = view->SelectAndPositionItems(static_cast<UINT>(prepared.items.size()),
-        prepared.items.data(), prepared.points.data(), SVSI_POSITIONITEM | SVSI_NOSTATECHANGE);
-    if (!current()) return E_ABORT;
-    if (FAILED(result)) {
-        // Retain per-item recovery for providers rejecting a batch. A partial
-        // failure stays a failure even when later items can be positioned.
-        HRESULT restored = S_OK;
-        for (size_t i = 0; i < prepared.items.size(); ++i) {
-            result = view->SelectAndPositionItems(1, &prepared.items[i], &prepared.points[i],
-                SVSI_POSITIONITEM | SVSI_NOSTATECHANGE);
-            if (!current()) return E_ABORT;
-            if (FAILED(result) && SUCCEEDED(restored)) restored = result;
+    auto position = [&](std::vector<PCUITEMID_CHILD> &items,
+            std::vector<POINT> &points, DWORD selection) -> HRESULT {
+        if (items.empty()) return S_OK;
+        const DWORD flags = SVSI_POSITIONITEM | SVSI_NOSTATECHANGE | SVSI_NOTAKEFOCUS | selection;
+        HRESULT placed = view->SelectAndPositionItems(static_cast<UINT>(items.size()),
+            items.data(), points.data(), flags);
+        if (!current()) return E_ABORT;
+        if (FAILED(placed)) {
+            // Retain per-item recovery for providers rejecting a batch.
+            HRESULT recovered = S_OK;
+            for (size_t i = 0; i < items.size(); ++i) {
+                placed = view->SelectAndPositionItems(1, &items[i], &points[i], flags);
+                if (!current()) return E_ABORT;
+                if (FAILED(placed) && SUCCEEDED(recovered)) recovered = placed;
+            }
+            placed = recovered;
         }
-        result = restored;
-    }
+        return placed;
+    };
+    if (selectedCount > 0) {
+        result = position(unselected.items, unselected.points, SVSI_DESELECT);
+        if (!current()) return E_ABORT;
+        const HRESULT selectedResult = position(selected.items, selected.points, SVSI_SELECT);
+        if (FAILED(selectedResult) && SUCCEEDED(result)) result = selectedResult;
+    } else result = position(prepared.items, prepared.points, SVSI_DESELECT);
+    if (!current()) return E_ABORT;
     const HRESULT resumed = redraw.finish();
     return FAILED(result) ? result : resumed;
 }

@@ -1,0 +1,11 @@
+{
+    "ExeSHA256":  "0254A310B0C526A1264AF9DA4929370311F74C50513447ADE033A8B217FBFCCC",
+    "ProviderSHA256":  "854DC6814849B2EB963AA17DB83920C45391CC73BEF4B4E67289809D0CA17C83",
+    "Items":  5000,
+    "Selections":  32,
+    "Mode":  "Details",
+    "IncludesStartupModeChangeWarmup":  false,
+    "IncludesResetsObservationsAndClose":  true,
+    "ProcessCpuMs":  1796.875,
+    "ProcessCycles":  7118431422
+}

@@ -35,9 +35,17 @@ try {
             # The controller replaces this snapshot while we poll it. A sharing
             # conflict, empty file or partial JSON is not a completed result.
             $record=$null
-            try{$record=[IO.File]::ReadAllText($recordFile)|ConvertFrom-Json -ErrorAction Stop}
+            $recordStream=$null;$recordReader=$null
+            try{
+                # The protected writer replaces the path, including while this
+                # handle reads the previous snapshot. Never block that rename.
+                $recordStream=[IO.File]::Open($recordFile,[IO.FileMode]::Open,[IO.FileAccess]::Read,([IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete))
+                $recordReader=[IO.StreamReader]::new($recordStream)
+                $record=$recordReader.ReadToEnd()|ConvertFrom-Json -ErrorAction Stop
+            }
             catch [IO.IOException]{}
             catch [ArgumentException]{}
+            finally{if($recordReader){$recordReader.Dispose()}elseif($recordStream){$recordStream.Dispose()}}
             if($null-ne$record -and $record.PSObject.Properties['RunId'] -and $record.PSObject.Properties['State'] -and
                     $record.RunId-eq$runId -and $record.State-eq'Complete'){break}
         }

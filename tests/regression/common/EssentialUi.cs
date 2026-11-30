@@ -197,6 +197,12 @@ namespace FileSpacerRegression {
         }
         // Raw interface pointer on the view's folder (IFolderView::GetFolder); the caller releases it.
         public IntPtr FolderInterface(Guid iid) { IntPtr pointer; Native.Check(view.GetFolder(ref iid,out pointer)); return pointer; }
+        // Raw interface pointer on the view; the caller releases it.
+        public IntPtr ViewInterface(Guid iid) {
+            IntPtr unknown=Marshal.GetIUnknownForObject(shellView), pointer;
+            try { Native.Check(Marshal.QueryInterface(unknown,ref iid,out pointer)); return pointer; }
+            finally { Marshal.Release(unknown); }
+        }
         // Append a column to the visible Details columns (no change when already visible).
         public void ShowColumn(Guid format,uint id) {
             var manager=(ColumnManager)shellView; uint count;
@@ -289,6 +295,13 @@ namespace FileSpacerRegression {
                 finally { Marshal.FreeCoTaskMem(child); }
             }
             throw new InvalidOperationException("Item absent from actual Shell view: "+name);
+        }
+        public byte[] ItemIdentifier(string name) {
+            IntPtr child; Native.Check(view.Item(IndexOf(name),out child));
+            try {
+                var bytes=new byte[checked((int)Native.ILGetSize(child))];
+                Marshal.Copy(child,bytes,0,bytes.Length); return bytes;
+            } finally { Marshal.FreeCoTaskMem(child); }
         }
         public string FolderParsingName {
             get {
@@ -477,6 +490,7 @@ namespace FileSpacerRegression {
         [DllImport("user32.dll",SetLastError=true)] static extern uint SendInput(uint count,Input[] inputs,int size);
         [DllImport("user32.dll")] static extern short GetAsyncKeyState(int key);
         [DllImport("shell32.dll")] internal static extern IntPtr ILCombine(IntPtr parent,IntPtr child);
+        [DllImport("shell32.dll")] internal static extern uint ILGetSize(IntPtr pidl);
         [DllImport("shell32.dll")] internal static extern int SHGetNameFromIDList(IntPtr pidl,uint nameType,out IntPtr text);
         [DllImport("kernel32.dll",SetLastError=true)] static extern IntPtr OpenProcess(uint access,bool inherit,uint pid);
         [DllImport("kernel32.dll",SetLastError=true)] static extern IntPtr VirtualAllocEx(IntPtr process,IntPtr address,UIntPtr size,uint type,uint protect);

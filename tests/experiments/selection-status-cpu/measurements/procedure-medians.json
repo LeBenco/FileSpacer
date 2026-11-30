@@ -1,0 +1,26 @@
+[
+  {
+    "Mode": "details",
+    "CallsPerBatch": 64,
+    "ReferenceCpu": 2218.75,
+    "CandidateCpu": 210.9375,
+    "CpuReduction": 90.49295774647888,
+    "CycleReduction": 90.51876204496678
+  },
+  {
+    "Mode": "icons-auto",
+    "CallsPerBatch": 64,
+    "ReferenceCpu": 2242.1875,
+    "CandidateCpu": 257.8125,
+    "CpuReduction": 88.50174216027875,
+    "CycleReduction": 88.58933692717908
+  },
+  {
+    "Mode": "icons-free",
+    "CallsPerBatch": 64,
+    "ReferenceCpu": 2296.875,
+    "CandidateCpu": 250.0,
+    "CpuReduction": 89.1156462585034,
+    "CycleReduction": 88.67350640198325
+  }
+]

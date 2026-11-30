@@ -154,16 +154,129 @@ HRESULT unwrapItem(PCUIDLIST_RELATIVE item, USHORT kind, PCUIDLIST_RELATIVE *nat
     return E_INVALIDARG;
 }
 
+struct PropertyValue {
+    PROPVARIANT value = {};
+    ~PropertyValue() { PropVariantClear(&value); }
+};
+
+struct SortValueEntry {
+    std::string id;
+    std::shared_ptr<PropertyValue> value;
+    size_t bytes = 0;
+};
+
+// Owned by one view callback. The Shell also binds folders on sort workers.
+// Never hold the mutex across a native call, which can reenter the callback.
+struct SortValues {
+    std::string root;
+    std::mutex mutex;
+    std::unordered_map<ULONG_PTR, SortValueEntry> columns[3];
+    size_t entries = 0, bytes = 0;
+    unsigned generation = 0;
+    bool active = true;
+    bool full = false;
+    void invalidate(bool closing = false) {
+        std::lock_guard<std::mutex> lock(mutex);
+        if (closing) active = false;
+        ++generation;
+        for (auto &column : columns) column.clear();
+        entries = bytes = 0;
+        full = false;
+    }
+};
+
+// The Shell can bind another Folder to perform a view's comparisons. Keep
+// only weak references between apartments; the view still owns and
+// invalidates its values, including when it closes.
+std::mutex viewSortMutex;
+std::vector<std::weak_ptr<SortValues>> viewSortValues;
+std::shared_ptr<SortValues> findSortValues(PCIDLIST_ABSOLUTE root) {
+    if (!root) return {};
+    std::lock_guard<std::mutex> lock(viewSortMutex);
+    const UINT length = ILGetSize(root);
+    for (auto entry = viewSortValues.begin(); entry != viewSortValues.end();) {
+        const auto values = entry->lock();
+        if (!values) { entry = viewSortValues.erase(entry); continue; }
+        if (values->root.size() == length && memcmp(values->root.data(), root, length) == 0)
+            return values;
+        ++entry;
+    }
+    return {};
+}
+
+int cachedSortColumn(const SHCOLUMNID &key) {
+    if (key.fmtid == PKEY_ItemNameDisplay.fmtid && key.pid == PKEY_ItemNameDisplay.pid) return 0;
+    if (key.fmtid == PKEY_DateModified.fmtid && key.pid == PKEY_DateModified.pid) return 1;
+    if (key.fmtid == PKEY_Size.fmtid && key.pid == PKEY_Size.pid) return 2;
+    return -1;
+}
+
+HRESULT cachedSortValue(IShellFolder2 *source, const std::shared_ptr<SortValues> &cache,
+        int column, PCUITEMID_CHILD child, const SHCOLUMNID &key,
+        std::shared_ptr<PropertyValue> &out) {
+    const UINT length = ILGetSize(child);
+    const ULONG_PTR address = reinterpret_cast<ULONG_PTR>(child);
+    auto &values = cache->columns[column];
+    unsigned generation;
+    {
+        std::lock_guard<std::mutex> lock(cache->mutex);
+        if (!cache->active) return S_FALSE;
+        const auto found = values.find(address);
+        // Addresses are lookup hints, never identities. A reused address must
+        // match every identifier byte before its old value can be reused.
+        if (found != values.end()) {
+            if (found->second.id.size() == length && memcmp(found->second.id.data(), child, length) == 0) {
+                out = found->second.value; return S_OK;
+            }
+            cache->bytes -= found->second.bytes; --cache->entries;
+            values.erase(found);
+        }
+        // Once bounded storage is full, misses use the original stack-based
+        // comparison rather than allocating values that cannot be retained.
+        if (cache->full || !cache->active) return S_FALSE;
+        generation = cache->generation;
+    }
+    std::string id(reinterpret_cast<const char *>(child), length);
+    auto value = std::make_shared<PropertyValue>();
+    CComVariant native;
+    HRESULT hr = source->GetDetailsEx(child, &key, &native);
+    if (FAILED(hr)) return hr;
+    hr = VariantToPropVariant(&native, &value->value);
+    if (FAILED(hr)) return hr;
+    // Bound both item count and retained payload. Unexpected dynamic property
+    // types are compared normally but not retained.
+    size_t bytes = id.size() + sizeof(PropertyValue);
+    const VARTYPE type = value->value.vt;
+    bool retain = type == VT_EMPTY || type == VT_NULL || type == VT_FILETIME || type == VT_DATE
+        || type == VT_UI8 || type == VT_I8 || type == VT_UI4 || type == VT_I4;
+    if (type == VT_LPWSTR) { bytes += ((value->value.pwszVal ? wcslen(value->value.pwszVal) : 0) + 1) * sizeof(wchar_t); retain = true; }
+    if (type == VT_BSTR) { bytes += SysStringByteLen(value->value.bstrVal); retain = true; }
+    std::lock_guard<std::mutex> lock(cache->mutex);
+    if (retain && cache->active && cache->generation == generation) {
+        if (cache->entries >= 8192 || bytes > 2 * 1024 * 1024 - cache->bytes) cache->full = true;
+        else if (values.emplace(address, SortValueEntry{std::move(id), value, bytes}).second) {
+            ++cache->entries; cache->bytes += bytes;
+        }
+    }
+    out = std::move(value);
+    return S_OK;
+}
+
 // The view registers for changes of the native folder itself (SFVM_GETNOTIFY
 // documents a location other than the one viewed). Its items being the native
 // identifiers, the Shell's own notifications apply to them without a relay.
 class ViewCallback : public IShellFolderViewCB {
     LONG references = 1;
     CComHeapPtr<ITEMIDLIST_ABSOLUTE> nativeRoot;
+    std::shared_ptr<SortValues> sortValues;
 public:
     ViewCallback() { ++objects; }
-    ~ViewCallback() { --objects; }
-    HRESULT initialize(PCIDLIST_ABSOLUTE native) {
+    ~ViewCallback() {
+        if (sortValues) sortValues->invalidate(true);
+        --objects;
+    }
+    HRESULT initialize(PCIDLIST_ABSOLUTE native, const std::shared_ptr<SortValues> &values) {
+        sortValues = values;
         nativeRoot.Attach(ILCloneFull(native));
         return nativeRoot ? S_OK : E_OUTOFMEMORY;
     }
@@ -175,6 +288,9 @@ public:
     STDMETHODIMP_(ULONG) AddRef() override { return static_cast<ULONG>(InterlockedIncrement(&references)); }
     STDMETHODIMP_(ULONG) Release() override { const ULONG n = static_cast<ULONG>(InterlockedDecrement(&references)); if (!n) delete this; return n; }
     STDMETHODIMP MessageSFVCB(UINT message, WPARAM wParam, LPARAM lParam) noexcept override {
+        // Clear before DefView handles the native change. Keep its default
+        // handling, including the original notification identifiers.
+        if (message == SFVM_FSNOTIFY && sortValues) sortValues->invalidate();
         if (message == SFVM_GETNOTIFY) {
             if (!wParam || !lParam) return E_POINTER;
             *reinterpret_cast<PCIDLIST_ABSOLUTE *>(wParam) = nativeRoot;
@@ -183,11 +299,6 @@ public:
         }
         return E_NOTIMPL;
     }
-};
-
-struct PropertyValue {
-    PROPVARIANT value = {};
-    ~PropertyValue() { PropVariantClear(&value); }
 };
 
 // Decorate native folder targets without replacing the Shell view's OLE
@@ -481,6 +592,8 @@ class Folder : public IShellFolder2, public IPersistFolder2, public IMixedFolder
     CComHeapPtr<ITEMIDLIST_ABSOLUTE> nativeRoot, viewRoot;
     bool server = false;
     std::unordered_map<std::wstring, std::shared_ptr<ShareIconLocation>> shareIcons;
+    std::weak_ptr<SortValues> sortValues;
+    bool sortCacheBound = false;
     // Root (no source): our own first identifier, then native identifiers.
     // Wrapped folder: native identifiers relative to the native root.
     HRESULT nativeAbsolute(PCUIDLIST_RELATIVE id, PIDLIST_ABSOLUTE *out) {
@@ -584,6 +697,7 @@ public:
     STDMETHODIMP EnumObjects(HWND hwnd, SHCONTF flags, IEnumIDList **out) override {
         if (!out) return E_POINTER; *out = nullptr;
         shareIcons.clear();
+        if (source) if (auto values = findSortValues(viewRoot)) values->invalidate();
         return source ? source->EnumObjects(hwnd, flags, out) : S_FALSE;
     }
     STDMETHODIMP BindToObject(PCUIDLIST_RELATIVE id, IBindCtx *context, REFIID iid, void **out) override {
@@ -615,13 +729,38 @@ public:
         SHCOLUMNID key = {};
         HRESULT hr = source->MapColumnToSCID(static_cast<UINT>(rule & static_cast<ULONG_PTR>(SHCIDS_COLUMNMASK)), &key);
         if (FAILED(hr)) return hr;
-        CComVariant first, second;
-        hr = source->GetDetailsEx(reinterpret_cast<PCUITEMID_CHILD>(left), &key, &first); if (FAILED(hr)) return hr;
-        hr = source->GetDetailsEx(reinterpret_cast<PCUITEMID_CHILD>(right), &key, &second); if (FAILED(hr)) return hr;
+        const int column = cachedSortColumn(key);
+        // Most bound folders only serve metadata or identity requests. Resolve
+        // a view cache only when this object actually compares column values.
+        if (column >= 0 && !sortCacheBound) {
+            sortValues = findSortValues(viewRoot); sortCacheBound = true;
+        }
+        const auto values = sortValues.lock();
+        std::shared_ptr<PropertyValue> cachedFirst, cachedSecond;
+        bool cached = false;
+        if (column >= 0 && values) {
+            try {
+                hr = cachedSortValue(source, values, column, reinterpret_cast<PCUITEMID_CHILD>(left), key, cachedFirst);
+                if (FAILED(hr)) return hr;
+                if (hr == S_OK) {
+                    hr = cachedSortValue(source, values, column, reinterpret_cast<PCUITEMID_CHILD>(right), key, cachedSecond);
+                    if (FAILED(hr)) return hr;
+                    cached = hr == S_OK;
+                }
+            } catch (const std::bad_alloc &) {
+                // The optimization is optional; keep the original comparison.
+            }
+        }
         PropertyValue av, bv;
-        hr = VariantToPropVariant(&first, &av.value); if (FAILED(hr)) return hr;
-        hr = VariantToPropVariant(&second, &bv.value); if (FAILED(hr)) return hr;
-        const int order = PropVariantCompareEx(av.value, bv.value, PVCU_DEFAULT, PVCF_DEFAULT);
+        if (!cached) {
+            CComVariant first, second;
+            hr = source->GetDetailsEx(reinterpret_cast<PCUITEMID_CHILD>(left), &key, &first); if (FAILED(hr)) return hr;
+            hr = source->GetDetailsEx(reinterpret_cast<PCUITEMID_CHILD>(right), &key, &second); if (FAILED(hr)) return hr;
+            hr = VariantToPropVariant(&first, &av.value); if (FAILED(hr)) return hr;
+            hr = VariantToPropVariant(&second, &bv.value); if (FAILED(hr)) return hr;
+        }
+        const int order = PropVariantCompareEx(cached ? cachedFirst->value : av.value,
+            cached ? cachedSecond->value : bv.value, PVCU_DEFAULT, PVCF_DEFAULT);
         return MAKE_HRESULT(SEVERITY_SUCCESS, 0, static_cast<USHORT>(static_cast<short>(order)));
     }
     STDMETHODIMP CreateViewObject(HWND hwnd, REFIID iid, void **out) override {
@@ -630,11 +769,21 @@ public:
         if (iid == IID_IShellView) {
             CComPtr<ViewCallback> callback; callback.Attach(new(std::nothrow) ViewCallback());
             if (!callback) return E_OUTOFMEMORY;
-            HRESULT hr = callback->initialize(nativeRoot); if (FAILED(hr)) return hr;
+            std::shared_ptr<SortValues> values;
+            try {
+                values = std::make_shared<SortValues>();
+                values->root.assign(reinterpret_cast<const char *>(viewRoot.m_pData), ILGetSize(viewRoot));
+                (void)findSortValues(viewRoot); // Prune expired view references.
+                std::lock_guard<std::mutex> lock(viewSortMutex);
+                viewSortValues.emplace_back(values);
+            } catch (const std::bad_alloc &) { values.reset(); }
+            HRESULT hr = callback->initialize(nativeRoot, values); if (FAILED(hr)) return hr;
             SFV_CREATE create = {sizeof(create)}; create.pshf = this; create.psfvcb = callback;
             CComPtr<IShellView> view;
             hr = SHCreateShellFolderView(&create, &view);
             if (FAILED(hr)) return hr;
+            sortValues = values;
+            sortCacheBound = true;
             // This marker is queried in-process; it has no cross-process proxy.
             CComPtr<IUnknown> nativeView;
             hr = view->QueryInterface(IID_CDefView, reinterpret_cast<void **>(&nativeView));
@@ -704,7 +853,11 @@ public:
     }
     STDMETHODIMP SetNameOf(HWND hwnd, PCUITEMID_CHILD id, LPCWSTR name, SHGDNF flags, PITEMID_CHILD *out) override {
         if (out) *out = nullptr;
-        return source ? source->SetNameOf(hwnd, id, name, flags, out) : E_NOTIMPL;
+        const auto values = findSortValues(viewRoot);
+        if (values) values->invalidate();
+        const HRESULT hr = source ? source->SetNameOf(hwnd, id, name, flags, out) : E_NOTIMPL;
+        if (values) values->invalidate();
+        return hr;
     }
     STDMETHODIMP GetDefaultSearchGUID(GUID *out) override { return source ? source->GetDefaultSearchGUID(out) : E_NOTIMPL; }
     STDMETHODIMP EnumSearches(IEnumExtraSearch **out) override { if (!source && out) *out = nullptr; return source ? source->EnumSearches(out) : E_NOTIMPL; }
