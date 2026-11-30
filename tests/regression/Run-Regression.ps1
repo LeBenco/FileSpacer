@@ -71,6 +71,8 @@ if ($Prepared -and $selected.Count -ne @($preparedSelection.Cases).Count) { thro
 if ($Prepared) { $TimeoutSeconds=[int]$preparedSelection.TimeoutSeconds }
 $env:FS_REGRESSION_CONFIGURATION=$Configuration
 if ($BuildApplication) {
+    . (Join-Path $PSScriptRoot 'common\Build.ps1')
+    Assert-ApplicationBuildAvailable -ProjectRoot $ProjectRoot -Configuration $Configuration
     & (Join-Path $ProjectRoot 'build.cmd') ($Configuration.ToLowerInvariant())
     if ($LASTEXITCODE -ne 0) { throw ('Application build failed: '+$Configuration) }
 }
