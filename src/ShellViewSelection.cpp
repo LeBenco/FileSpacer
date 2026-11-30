@@ -11,8 +11,6 @@
 #include <type_traits>
 #include <utility>
 #include <memory>
-#include <string>
-#include <unordered_map>
 #include <unordered_set>
 #include <algorithm>
 #include <commctrl.h>
@@ -705,13 +703,17 @@ HRESULT restoreReopenSelection(IShellView *view, std::vector<uint8_t> &pending,
                 // Equal opaque PIDLs in this view can be retained directly.
                 // A different encoding is harmless: deselect/reselect it through
                 // the Shell, which remains responsible for resolving its identity.
-                auto key = [](PCUIDLIST_RELATIVE item) {
-                    return std::string(reinterpret_cast<const char *>(item), ILGetSize(item));
-                };
-                std::unordered_map<std::string, PCUIDLIST_RELATIVE> wanted;
+                struct Identity { PCUIDLIST_RELATIVE item; UINT size; size_t slot; };
+                std::vector<Identity> wanted;
                 wanted.reserve(selectedItems.size());
-                for (const auto &item : selectedItems)
-                    if (!wanted.emplace(key(item), item).second) return E_INVALIDARG;
+                for (size_t i = 0; i < selectedItems.size(); ++i)
+                    wanted.push_back({selectedItems[i], ILGetSize(selectedItems[i]), i});
+                const auto less = [](const Identity &a, const Identity &b) {
+                    return a.size != b.size ? a.size < b.size : std::memcmp(a.item, b.item, a.size) < 0;
+                };
+                std::sort(wanted.begin(), wanted.end(), less);
+                for (size_t i = 1; i < wanted.size(); ++i)
+                    if (!less(wanted[i - 1], wanted[i])) return E_INVALIDARG;
                 if (selectedItems.size() >= static_cast<size_t>(selectedCount)) {
                     int retainedCount = 0;
                     bool complete = true;
@@ -732,19 +734,23 @@ HRESULT restoreReopenSelection(IShellView *view, std::vector<uint8_t> &pending,
                 HRESULT queried = folderView->Items(SVGIO_SELECTION, IID_PPV_ARGS(&selected));
                 if (!current()) return E_ABORT;
                 if (FAILED(queried) || !selected) return FAILED(queried) ? queried : E_UNEXPECTED;
-                std::unordered_set<PCUIDLIST_RELATIVE> retained;
-                retained.reserve(selectedItems.size());
+                std::vector<bool> retained(selectedItems.size(), false);
+                size_t retainedCount = 0;
                 for (int i = 0; i < selectedCount; ++i) {
                     CComHeapPtr<ITEMID_CHILD> item;
                     queried = selected->Next(1, &item, nullptr);
                     if (!current()) return E_ABORT;
                     if (queried != S_OK || !item)
                         return FAILED(queried) ? queried : E_UNEXPECTED;
-                    const auto found = wanted.find(key(item));
-                    if (found == wanted.end()) {
+                    const Identity identity = {item, ILGetSize(item), 0};
+                    const auto found = std::lower_bound(wanted.begin(), wanted.end(), identity, less);
+                    if (found == wanted.end() || less(identity, *found)) {
                         OwnedIdentity owned(item.Detach(), &CoTaskMemFree);
                         deselect.push_back(std::move(owned));
-                    } else retained.insert(found->second);
+                    } else if (!retained[found->slot]) {
+                        retained[found->slot] = true;
+                        ++retainedCount;
+                    }
                 }
                 CComHeapPtr<ITEMID_CHILD> extra;
                 queried = selected->Next(1, &extra, nullptr);
@@ -752,9 +758,9 @@ HRESULT restoreReopenSelection(IShellView *view, std::vector<uint8_t> &pending,
                 if (queried != S_FALSE) return FAILED(queried) ? queried : E_UNEXPECTED;
                 // Keep the snapshot order; reversing it can make later native
                 // selection operations substantially slower.
-                for (const auto &item : selectedItems)
-                    if (!retained.count(item)) select.push_back(item);
-                return retained.empty() ? S_FALSE : S_OK;
+                for (size_t i = 0; i < selectedItems.size(); ++i)
+                    if (!retained[i]) select.push_back(selectedItems[i]);
+                return retainedCount ? S_OK : S_FALSE;
             };
             result = plan();
             if (!current()) return E_ABORT;
