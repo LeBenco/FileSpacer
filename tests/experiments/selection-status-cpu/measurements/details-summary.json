@@ -1,0 +1,70 @@
+[
+  {
+    "Run": "77d1992def7c4752b5c55feb87995824",
+    "Cpu": 1796.875,
+    "Cycles": 7118431422,
+    "Exe": "0254A310B0C526A1264AF9DA4929370311F74C50513447ADE033A8B217FBFCCC",
+    "Totals": {
+      "ExeSHA256": "0254A310B0C526A1264AF9DA4929370311F74C50513447ADE033A8B217FBFCCC",
+      "ProviderSHA256": "854DC6814849B2EB963AA17DB83920C45391CC73BEF4B4E67289809D0CA17C83",
+      "Items": 5000,
+      "Selections": 32,
+      "Mode": "Details",
+      "IncludesStartupModeChangeWarmup": false,
+      "IncludesResetsObservationsAndClose": true,
+      "ProcessCpuMs": 1796.875,
+      "ProcessCycles": 7118431422
+    }
+  },
+  {
+    "Run": "4c1badf701e340aabc5bdb58d5b65e5a",
+    "Cpu": 843.75,
+    "Cycles": 3245913562,
+    "Exe": "C724DE1B9E72706878B436BC4BA655AAD19DF39FAFB51D320DED71A27A66DD2B",
+    "Totals": {
+      "ExeSHA256": "C724DE1B9E72706878B436BC4BA655AAD19DF39FAFB51D320DED71A27A66DD2B",
+      "ProviderSHA256": "0F0D9CD5DE0137309DDDCFF727295AFBC637730C963C4EDA6EC400B960FE79BF",
+      "Items": 5000,
+      "Selections": 32,
+      "Mode": "Details",
+      "IncludesStartupModeChangeWarmup": false,
+      "IncludesResetsObservationsAndClose": true,
+      "ProcessCpuMs": 843.75,
+      "ProcessCycles": 3245913562
+    }
+  },
+  {
+    "Run": "43e147aef6a14c8eaf797c194f3f2ceb",
+    "Cpu": 796.875,
+    "Cycles": 3471864738,
+    "Exe": "C724DE1B9E72706878B436BC4BA655AAD19DF39FAFB51D320DED71A27A66DD2B",
+    "Totals": {
+      "ExeSHA256": "C724DE1B9E72706878B436BC4BA655AAD19DF39FAFB51D320DED71A27A66DD2B",
+      "ProviderSHA256": "0F0D9CD5DE0137309DDDCFF727295AFBC637730C963C4EDA6EC400B960FE79BF",
+      "Items": 5000,
+      "Selections": 32,
+      "Mode": "Details",
+      "IncludesStartupModeChangeWarmup": false,
+      "IncludesResetsObservationsAndClose": true,
+      "ProcessCpuMs": 796.875,
+      "ProcessCycles": 3471864738
+    }
+  },
+  {
+    "Run": "140ff621794440de9e163e135c52e8af",
+    "Cpu": 1812.5,
+    "Cycles": 7144660827,
+    "Exe": "0254A310B0C526A1264AF9DA4929370311F74C50513447ADE033A8B217FBFCCC",
+    "Totals": {
+      "ExeSHA256": "0254A310B0C526A1264AF9DA4929370311F74C50513447ADE033A8B217FBFCCC",
+      "ProviderSHA256": "854DC6814849B2EB963AA17DB83920C45391CC73BEF4B4E67289809D0CA17C83",
+      "Items": 5000,
+      "Selections": 32,
+      "Mode": "Details",
+      "IncludesStartupModeChangeWarmup": false,
+      "IncludesResetsObservationsAndClose": true,
+      "ProcessCpuMs": 1812.5,
+      "ProcessCycles": 7144660827
+    }
+  }
+]
