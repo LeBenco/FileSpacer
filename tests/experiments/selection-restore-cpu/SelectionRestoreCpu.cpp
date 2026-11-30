@@ -42,6 +42,7 @@ void accumulate(CpuSample &total, const CpuSample &before, const CpuSample &afte
     total.cycles += after.cycles - before.cycles;
 }
 using OwnedId = std::unique_ptr<ITEMID_CHILD, decltype(&CoTaskMemFree)>;
+enum class Scenario : unsigned char { Changes, UnchangedAll, UnchangedPartial };
 HRESULT restore(bool reference, IShellView *view, std::vector<uint8_t> &pending,
         const std::function<bool()> &current) {
     return reference ? filespacer::referenceRestoreReopenSelection(view, pending, current, nullptr)
@@ -71,7 +72,7 @@ std::vector<uint8_t> duplicateSnapshot(PCUITEMID_CHILD first, PCUITEMID_CHILD se
     need(IStream_Read(stream, bytes.data(), static_cast<ULONG>(bytes.size())) == S_OK, "Duplicate snapshot read failed");
     return bytes;
 }
-void compare(PlacementHost &owner, FILE *csv, UINT mode) {
+void compare(PlacementHost &owner, FILE *csv, UINT mode, Scenario kind) {
     auto view = owner.view();
     need(SUCCEEDED(view->SetCurrentViewMode(mode)), "View mode unavailable");
     view = owner.view();
@@ -85,7 +86,8 @@ void compare(PlacementHost &owner, FILE *csv, UINT mode) {
         need(view->Item(i, &id) == S_OK && id, "View identifier unavailable");
         ids.emplace_back(id.Detach(), &CoTaskMemFree);
     }
-    constexpr size_t selected = 2048;
+    const bool unchanged = kind != Scenario::Changes;
+    const size_t selected = kind == Scenario::UnchangedAll ? ids.size() : 2048;
     need(owner.events->shell->SelectItem(nullptr, SVSI_DESELECTOTHERS) == S_OK, "Initial clear failed");
     for (size_t i = 0; i < selected; ++i)
         need(owner.events->shell->SelectItem(ids[i].get(), SVSI_SELECT | SVSI_NOTAKEFOCUS) == S_OK, "Initial select failed");
@@ -94,20 +96,21 @@ void compare(PlacementHost &owner, FILE *csv, UINT mode) {
     need(filespacer::captureReopenSelection(owner.events->shell, current, snapshot) == S_OK && !snapshot.empty(), "Snapshot capture failed");
     exactSelection(view, ids, selected);
     auto reset = [&](int scenario) {
+        if (unchanged) return;
         if (scenario != 2)
             need(owner.events->shell->SelectItem(ids[0].get(), SVSI_NOTAKEFOCUS) == S_OK, "Subset reset failed");
         if (scenario != 0)
             need(owner.events->shell->SelectItem(ids[3000].get(), SVSI_SELECT | SVSI_NOTAKEFOCUS) == S_OK, "Overlap reset failed");
     };
     // Warm both bodies on all scenarios before collecting counters.
-    for (int scenario = 0; scenario < 3; ++scenario) for (int arm = 0; arm < 2; ++arm) {
+    for (int scenario = 0; scenario < (unchanged ? 1 : 3); ++scenario) for (int arm = 0; arm < 2; ++arm) {
         reset(scenario);
         auto pending = snapshot;
         need(restore(arm == 0, owner.events->shell, pending, current) == S_OK && pending.empty(), "Warm-up restore failed");
         exactSelection(view, ids, selected);
     }
     const char *names[] = {"add-one", "replace-one", "remove-one"};
-    for (int scenario = 0; scenario < 3; ++scenario) for (int repetition = 0; repetition < 7; ++repetition) {
+    for (int scenario = 0; scenario < (unchanged ? 1 : 3); ++scenario) for (int repetition = 0; repetition < 7; ++repetition) {
         for (int arm = 0; arm < 2; ++arm) {
             const bool reference = ((arm + repetition) % 2) == 0;
             CpuSample procedure;
@@ -128,12 +131,21 @@ void compare(PlacementHost &owner, FILE *csv, UINT mode) {
             exactSelection(view, ids, selected);
             DWORD state = 0;
             need(view->GetSelectionState(ids[selected - 1].get(), &state) == S_OK && (state & SVSI_FOCUSED), "Focus identity changed");
-            std::fprintf(csv, "%u,%s,%s,%d,%d,%.4f,%.4f,%llu,%.4f,%.4f,%llu\n", mode, names[scenario],
+            const char *name = kind == Scenario::UnchangedAll ? "unchanged-all"
+                : kind == Scenario::UnchangedPartial ? "unchanged-partial" : names[scenario];
+            std::fprintf(csv, "%u,%s,%s,%d,%d,%.4f,%.4f,%llu,%.4f,%.4f,%llu\n", mode, name,
                 reference ? "reference" : "candidate", repetition, calls,
                 static_cast<double>(procedure.thread) / 10000.0, static_cast<double>(procedure.process) / 10000.0, procedure.cycles,
                 static_cast<double>(block.thread) / 10000.0, static_cast<double>(block.process) / 10000.0, block.cycles);
             need(std::fflush(csv) == 0, "CPU output failed");
         }
+    }
+    if (unchanged) {
+        auto cancelled = snapshot;
+        unsigned checks = 0;
+        need(filespacer::restoreReopenSelection(owner.events->shell, cancelled, [&]() { return ++checks < 20; }) == E_ABORT
+            && cancelled.empty(), "Mid-operation cancellation did not consume snapshot");
+        exactSelection(view, ids, selected);
     }
     // A duplicate must not bypass the fallback and retain an unrelated identity.
     for (int arm = 0; arm < 2; ++arm) {
@@ -151,7 +163,14 @@ void compare(PlacementHost &owner, FILE *csv, UINT mode) {
 }
 }
 int wmain(int argc, wchar_t **argv) {
-    if (argc != 3 || FAILED(OleInitialize(nullptr))) return 2;
+    if (argc != 3 && argc != 4) return 2;
+    Scenario kind = Scenario::Changes;
+    if (argc == 4) {
+        if (wcscmp(argv[3], L"unchanged-all") == 0) kind = Scenario::UnchangedAll;
+        else if (wcscmp(argv[3], L"unchanged-partial") == 0) kind = Scenario::UnchangedPartial;
+        else return 2;
+    }
+    if (FAILED(OleInitialize(nullptr))) return 2;
     filespacer::initDPI();
     WNDCLASSW type = {};
     type.hInstance = GetModuleHandleW(nullptr);
@@ -166,8 +185,8 @@ int wmain(int argc, wchar_t **argv) {
         std::fputs("mode,scenario,arm,repetition,calls,procedure_thread_ms,procedure_process_ms,procedure_cycles,block_thread_ms,block_process_ms,block_cycles\n", csv.get());
         PlacementHost owner;
         owner.create(argv[1]);
-        compare(owner, csv.get(), FVM_ICON);
-        compare(owner, csv.get(), FVM_DETAILS);
+        compare(owner, csv.get(), FVM_ICON, kind);
+        compare(owner, csv.get(), FVM_DETAILS, kind);
         std::puts("PASS: exact partial selection, focus, duplicate fallback and cancellation; CPU counters collected on the native procedure and reset/restore block.");
     } catch (const std::exception &failure) {
         std::fprintf(stderr, "FAIL: %s\n", failure.what());
