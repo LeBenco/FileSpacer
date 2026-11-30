@@ -1,0 +1,130 @@
+[
+  {
+    "Run": "441ea98118164b4f96931bf7f4f09311",
+    "Whole": {
+      "ExeSHA256": "0254A310B0C526A1264AF9DA4929370311F74C50513447ADE033A8B217FBFCCC",
+      "ProviderSHA256": "854DC6814849B2EB963AA17DB83920C45391CC73BEF4B4E67289809D0CA17C83",
+      "Items": 5000,
+      "ProcedureRequests": 576,
+      "IncludesPreparationObservationsAndClose": true,
+      "ProcessCpuMs": 24906.25,
+      "ProcessCycles": 99397389297
+    },
+    "Modes": [
+      {
+        "Mode": "details",
+        "Calls": 64,
+        "CpuMedian": 2234.375,
+        "CycleMedian": 8850930637.0
+      },
+      {
+        "Mode": "icons-auto",
+        "Calls": 64,
+        "CpuMedian": 2234.375,
+        "CycleMedian": 8926910003.0
+      },
+      {
+        "Mode": "icons-free",
+        "Calls": 64,
+        "CpuMedian": 2296.875,
+        "CycleMedian": 9208381555.0
+      }
+    ]
+  },
+  {
+    "Run": "666e1f473c1445ce93543dfa89b1d863",
+    "Whole": {
+      "ExeSHA256": "51060204C59119C41F64CC5852BC18D7EDA94F1D32649ABC5887918823C2BC64",
+      "ProviderSHA256": "0F0D9CD5DE0137309DDDCFF727295AFBC637730C963C4EDA6EC400B960FE79BF",
+      "Items": 5000,
+      "ProcedureRequests": 576,
+      "IncludesPreparationObservationsAndClose": true,
+      "ProcessCpuMs": 7578.125,
+      "ProcessCycles": 30210088721
+    },
+    "Modes": [
+      {
+        "Mode": "details",
+        "Calls": 64,
+        "CpuMedian": 218.75,
+        "CycleMedian": 841589042.0
+      },
+      {
+        "Mode": "icons-auto",
+        "Calls": 64,
+        "CpuMedian": 250.0,
+        "CycleMedian": 1029072529.0
+      },
+      {
+        "Mode": "icons-free",
+        "Calls": 64,
+        "CpuMedian": 250.0,
+        "CycleMedian": 1029511644.0
+      }
+    ]
+  },
+  {
+    "Run": "a1f1fcabecfc49cc9dea7c3ca2bc3a84",
+    "Whole": {
+      "ExeSHA256": "51060204C59119C41F64CC5852BC18D7EDA94F1D32649ABC5887918823C2BC64",
+      "ProviderSHA256": "0F0D9CD5DE0137309DDDCFF727295AFBC637730C963C4EDA6EC400B960FE79BF",
+      "Items": 5000,
+      "ProcedureRequests": 576,
+      "IncludesPreparationObservationsAndClose": true,
+      "ProcessCpuMs": 7296.875,
+      "ProcessCycles": 28901167488
+    },
+    "Modes": [
+      {
+        "Mode": "details",
+        "Calls": 64,
+        "CpuMedian": 203.125,
+        "CycleMedian": 787816815.0
+      },
+      {
+        "Mode": "icons-auto",
+        "Calls": 64,
+        "CpuMedian": 281.25,
+        "CycleMedian": 1021870163.0
+      },
+      {
+        "Mode": "icons-free",
+        "Calls": 64,
+        "CpuMedian": 250.0,
+        "CycleMedian": 1056999774.0
+      }
+    ]
+  },
+  {
+    "Run": "b04f0308d57b481cac348c953bd40450",
+    "Whole": {
+      "ExeSHA256": "0254A310B0C526A1264AF9DA4929370311F74C50513447ADE033A8B217FBFCCC",
+      "ProviderSHA256": "854DC6814849B2EB963AA17DB83920C45391CC73BEF4B4E67289809D0CA17C83",
+      "Items": 5000,
+      "ProcedureRequests": 576,
+      "IncludesPreparationObservationsAndClose": true,
+      "ProcessCpuMs": 26078.125,
+      "ProcessCycles": 103491791239
+    },
+    "Modes": [
+      {
+        "Mode": "details",
+        "Calls": 64,
+        "CpuMedian": 2203.125,
+        "CycleMedian": 8728922763.0
+      },
+      {
+        "Mode": "icons-auto",
+        "Calls": 64,
+        "CpuMedian": 2265.625,
+        "CycleMedian": 9085033145.0
+      },
+      {
+        "Mode": "icons-free",
+        "Calls": 64,
+        "CpuMedian": 2296.875,
+        "CycleMedian": 9213130804.0
+      }
+    ]
+  }
+]
