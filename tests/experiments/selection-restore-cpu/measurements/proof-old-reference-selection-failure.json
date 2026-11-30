@@ -1,0 +1,62 @@
+﻿[
+    {
+        "Milliseconds":  30,
+        "State":  {
+                      "Count":  5000,
+                      "Selected":  4942,
+                      "Mode":  1,
+                      "Size":  48,
+                      "Focus":  "item-0000.txt"
+                  }
+    },
+    {
+        "Milliseconds":  1044,
+        "State":  {
+                      "Count":  5000,
+                      "Selected":  4942,
+                      "Mode":  1,
+                      "Size":  48,
+                      "Focus":  "item-0000.txt"
+                  }
+    },
+    {
+        "Milliseconds":  2055,
+        "State":  {
+                      "Count":  5000,
+                      "Selected":  4942,
+                      "Mode":  1,
+                      "Size":  48,
+                      "Focus":  "item-0000.txt"
+                  }
+    },
+    {
+        "Milliseconds":  3061,
+        "State":  {
+                      "Count":  5000,
+                      "Selected":  4942,
+                      "Mode":  1,
+                      "Size":  48,
+                      "Focus":  "item-0000.txt"
+                  }
+    },
+    {
+        "Milliseconds":  4075,
+        "State":  {
+                      "Count":  5000,
+                      "Selected":  4942,
+                      "Mode":  1,
+                      "Size":  48,
+                      "Focus":  "item-0000.txt"
+                  }
+    },
+    {
+        "Milliseconds":  5080,
+        "State":  {
+                      "Count":  5000,
+                      "Selected":  4942,
+                      "Mode":  1,
+                      "Size":  48,
+                      "Focus":  "item-0000.txt"
+                  }
+    }
+]
