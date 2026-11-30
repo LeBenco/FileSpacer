@@ -285,6 +285,7 @@ private:
     bool arrangedKnown = false;
     bool arrangementChanged(IFolderView *folderView);
     ULONG_PTR viewGeneration = 0;
+    ULONG_PTR selectionGeneration = 0;
     ULONG_PTR viewOptionsEnumerationBaseline = 0;
     void finishViewInitialization();
     void restoreReopenViewState();
