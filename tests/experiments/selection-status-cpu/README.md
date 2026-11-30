@@ -17,6 +17,11 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\experiments\select
 ```
 
 `-Scenario Workload` selects the earlier mixed-mode selection workload.
+`-Scenario Clicks` and `-Scenario Sort` reuse the existing spatial-click and
+mixed-sort cases unchanged. `-Scenario Preview` performs eight complete-selection
+Icon preview/cancellation rounds after warm-up, checking all 5,000 identities and
+the focused identity. It includes normal exit in the process CPU interval.
+The preview workload uses the regular filesystem Shell folder, not mixed sorting.
 `-Scenario Procedure` repeatedly invokes FileSpacer's owned selection-update
 timer synchronously on an unchanged selection. This last scenario measures
 actual compiled application code but uses artificial requests, not user actions.
@@ -25,6 +30,9 @@ The launcher verifies the timer identifier against the source header.
 All scenarios snapshot matching EXE/DLL pairs, alternate reference/candidate/
 candidate/reference, record binary hashes and restore the original candidate
 pair in `finally`. Target-file users are checked before replacing artifacts.
+`-CandidateDirectory` optionally selects an existing candidate EXE/DLL pair.
+The original checkout pair is backed up independently and restored even when
+the selected candidate comes from another directory.
 Owned Stress staging files are removed afterwards. An optional alternative
 directory supports the existing balanced three-arm sequence. Host mouse and
 keyboard are never used; input occurs in the dedicated VM.
