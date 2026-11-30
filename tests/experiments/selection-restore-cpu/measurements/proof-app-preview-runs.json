@@ -1,0 +1,34 @@
+[
+  {
+    "Arm": "reference",
+    "Index": 0,
+    "RunId": "3f9968fb308d4318a61357174c5b41a5",
+    "CpuMs": 64250,
+    "Cycles": 256838905172,
+    "Exe": "AC0B4E747219598EAA13D601DC4D1B58D7D7722E25EB51E78E492468F356A880"
+  },
+  {
+    "Arm": "candidate",
+    "Index": 1,
+    "RunId": "1b7a64a427d349ed967a2ed30b157044",
+    "CpuMs": 63312.5,
+    "Cycles": 251938436333,
+    "Exe": "CFE03DCA72CFB4EB40399030138810FA99782C83187438AB1CF7ECB4F2609676"
+  },
+  {
+    "Arm": "candidate",
+    "Index": 2,
+    "RunId": "16e5c3c0383f47f0a5db0977349dc259",
+    "CpuMs": 64921.875,
+    "Cycles": 258991027305,
+    "Exe": "CFE03DCA72CFB4EB40399030138810FA99782C83187438AB1CF7ECB4F2609676"
+  },
+  {
+    "Arm": "reference",
+    "Index": 3,
+    "RunId": "a3a5a92910104fecbb4a300d449123f9",
+    "CpuMs": 67796.875,
+    "Cycles": 270742652968,
+    "Exe": "AC0B4E747219598EAA13D601DC4D1B58D7D7722E25EB51E78E492468F356A880"
+  }
+]

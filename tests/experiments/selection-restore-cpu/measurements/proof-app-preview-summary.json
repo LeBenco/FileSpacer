@@ -1,0 +1,7 @@
+{
+  "Scope": "Actual application, applied main vs new prototype; eight preview/cancellation cycles through normal exit.",
+  "ReferenceMedianCpuMs": 66023.4375,
+  "CandidateMedianCpuMs": 64117.1875,
+  "CpuReductionPercent": 2.887232280203522,
+  "CycleReductionPercent": 3.1563071614381877
+}
