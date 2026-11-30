@@ -1,1 +1,1 @@
-measurements/*.csv -text
+measurements/*.csv -text whitespace=cr-at-eol

@@ -1,0 +1,52 @@
+﻿{
+    "RunId":  "3e723e4dbc4a46f0b2673dba59c7f6ec",
+    "ReferenceRevision":  "33c1f745",
+    "CandidateSourceSHA256":  "61DA175C3010D890C03C7A76F2EC713D714F7916CF08578369A00866C6489A0B",
+    "RawSHA256":  "6FBD60D4C984D135CC5083531E60A9A6FE28DBBF85F7E725FF0D9CB8D10D721D",
+    "Scope":  "Actual restore function in real native host, not complete FileSpacer workload.",
+    "Status":  "PASS",
+    "Groups":  [
+                   {
+                       "Mode":  "1",
+                       "Scenario":  "unchanged-partial",
+                       "Reference":  {
+                                         "block_process_ms":  375,
+                                         "procedure_thread_ms":  359.375,
+                                         "procedure_process_ms":  359.375,
+                                         "procedure_cycles":  1500124937,
+                                         "block_cycles":  1515042239
+                                     },
+                       "Candidate":  {
+                                         "block_process_ms":  390.625,
+                                         "procedure_thread_ms":  359.375,
+                                         "procedure_process_ms":  359.375,
+                                         "procedure_cycles":  1521300496,
+                                         "block_cycles":  1536888457
+                                     },
+                       "CpuReductionPercent":  0,
+                       "CycleReductionPercent":  -1.411586360423267,
+                       "BlockCpuReductionPercent":  -4.1666666666666741
+                   },
+                   {
+                       "Mode":  "4",
+                       "Scenario":  "unchanged-partial",
+                       "Reference":  {
+                                         "block_process_ms":  375,
+                                         "procedure_thread_ms":  343.75,
+                                         "procedure_process_ms":  343.75,
+                                         "procedure_cycles":  1534078885,
+                                         "block_cycles":  1545933937
+                                     },
+                       "Candidate":  {
+                                         "block_process_ms":  359.375,
+                                         "procedure_thread_ms":  312.5,
+                                         "procedure_process_ms":  312.5,
+                                         "procedure_cycles":  1470168174,
+                                         "block_cycles":  1482307846
+                                     },
+                       "CpuReductionPercent":  9.0909090909090935,
+                       "CycleReductionPercent":  4.1660641851543385,
+                       "BlockCpuReductionPercent":  4.1666666666666625
+                   }
+               ]
+}

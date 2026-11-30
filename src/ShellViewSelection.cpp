@@ -666,7 +666,18 @@ HRESULT restoreReopenSelection(IShellView *view, std::vector<uint8_t> &pending,
     bool selectionCountKnown = SUCCEEDED(result) && selectedCount >= 0;
     bool sameSelection = selectionCountKnown
         && static_cast<uint32_t>(selectedCount) == header.selected;
-    if (sameSelection) {
+    bool completeSelectionProven = false;
+    if (sameSelection && selectedCount >= SELECTION_BULK_THRESHOLD) {
+        int allCount = 0;
+        result = folderView->ItemCount(SVGIO_ALLVIEW, &allCount);
+        if (!current()) return E_ABORT;
+        if (SUCCEEDED(result) && allCount == selectedCount) {
+            result = matchesViewItems(folderView, SVGIO_SELECTION, selectedItems, current);
+            if (!current()) return E_ABORT;
+            completeSelectionProven = result == S_OK;
+        }
+    }
+    if (sameSelection && !completeSelectionProven) {
         for (const auto &selectedItem : selectedItems) {
             DWORD selection = 0;
             result = folderView->GetSelectionState(selectedItem, &selection);

@@ -1,0 +1,173 @@
+{
+    "ReferenceRevision":  "33c1f745",
+    "CandidateSourceSHA256":  "61DA175C3010D890C03C7A76F2EC713D714F7916CF08578369A00866C6489A0B",
+    "HelperSourceSHA256":  "7635D199AA5A0A53C01ED329B5C0B52129DD9DCA47A1396BB4A33FC49102ADF4",
+    "Builds":  [
+                   {
+                       "Configuration":  "Debug",
+                       "Status":  "PASS",
+                       "NewWarnings":  0,
+                       "ExeSHA256":  "BF12ABDC31C1787BA1785AA0E3FB9E973D8A7FEAC8828FBF35816A574FFDEEB8",
+                       "ProviderSHA256":  "D56C11C48D8BEDB39DC12DB60AD662DDEF2225038A45A0E8E7A0AAFA543D5637"
+                   },
+                   {
+                       "Configuration":  "Release",
+                       "Status":  "PASS",
+                       "NewWarnings":  0,
+                       "ExeSHA256":  "CFE03DCA72CFB4EB40399030138810FA99782C83187438AB1CF7ECB4F2609676",
+                       "ProviderSHA256":  "61BC8DDFC0108469FC12D1C925BA7D93F674A616E68F9298DCB681DF99DAD242"
+                   }
+               ],
+    "NativeChecks":  [
+                         {
+                             "Scenario":  "all-win11",
+                             "RunId":  "c4110384cefd45549623cf510a9feab8",
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Scenario":  "partial-win11",
+                             "RunId":  "3e723e4dbc4a46f0b2673dba59c7f6ec",
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Scenario":  "all-win10",
+                             "RunId":  "3684795c2bdc44a99605cca5272a18b0",
+                             "Status":  "PASS"
+                         },
+                         {
+                             "Scenario":  "changed-win11",
+                             "RunId":  "d58389251b3448f4ab1d02570f24f7ba",
+                             "Status":  "PASS"
+                         }
+                     ],
+    "Persistence":  {
+                        "Configuration":  "Debug",
+                        "Status":  "PASS",
+                        "Pattern":  "18-vue-shell-native/02-Persistance",
+                        "RunId":  "85708fd4b5104877895e645265b4f172",
+                        "VM":  "AgentWin11"
+                    },
+    "ApplicationPreview":  {
+                               "Scope":  "Eight complete-selection Icon preview/cancellation rounds through normal exit, after warm-up.",
+                               "Configuration":  "Release",
+                               "Runs":  4,
+                               "Comparison":  "7f0c836d74af4b46a0c13dbacbdc06aa",
+                               "VM":  "AgentWin11",
+                               "Status":  "PASS"
+                           },
+    "OldReferenceFailure":  {
+                                "Selected":  4942,
+                                "OriginalRunId":  "b7e72a1b551e400e82d6916c92d7823d",
+                                "Expected":  5000,
+                                "Interpretation":  "Stable old-reference selection loss; current main and candidate pass the same assertions. Consistent with native positioning issue already fixed in 47c41ad2.",
+                                "DiagnosticRunId":  "0b11a0c8830b4ef099d646379c697651",
+                                "AdditionalObservations":  6,
+                                "DiagnosticSHA256":  "5DC8FCCF4C0C3BAFAF831785629579DAA7F33F73556A0978730842C615988ED4",
+                                "ExcludedFromPerformanceClaims":  true,
+                                "Status":  "FAIL"
+                            },
+    "StaticAnalysis":  {
+                           "Configuration":  "Windows x64; production C++14 Debug, existing helper C++17 Release",
+                           "Correction":  "Replaced the added integer scenario parameter with a distinct enum to resolve a new easily-swappable-parameters diagnostic; repeated both analyses and native checks.",
+                           "Analyses":  [
+                                            {
+                                                "Label":  "baseline",
+                                                "Results":  [
+                                                                {
+                                                                    "value":  [
+                                                                                  {
+                                                                                      "ExitCode":  0,
+                                                                                      "Seconds":  3.1349042,
+                                                                                      "Unit":  "ShellViewSelection.cpp-clang",
+                                                                                      "TimedOut":  false
+                                                                                  },
+                                                                                  {
+                                                                                      "ExitCode":  0,
+                                                                                      "Seconds":  19.6393789,
+                                                                                      "Unit":  "ShellViewSelection.cpp-cppcheck",
+                                                                                      "TimedOut":  false
+                                                                                  }
+                                                                              ],
+                                                                    "Count":  2
+                                                                }
+                                                            ]
+                                            },
+                                            {
+                                                "Label":  "final",
+                                                "Results":  [
+                                                                {
+                                                                    "value":  [
+                                                                                  {
+                                                                                      "ExitCode":  0,
+                                                                                      "Seconds":  3.1294337999999997,
+                                                                                      "Unit":  "ShellViewSelection.cpp-clang",
+                                                                                      "TimedOut":  false
+                                                                                  },
+                                                                                  {
+                                                                                      "ExitCode":  0,
+                                                                                      "Seconds":  16.6728998,
+                                                                                      "Unit":  "ShellViewSelection.cpp-cppcheck",
+                                                                                      "TimedOut":  false
+                                                                                  }
+                                                                              ],
+                                                                    "Count":  2
+                                                                }
+                                                            ]
+                                            },
+                                            {
+                                                "Label":  "old-probe",
+                                                "Results":  [
+                                                                {
+                                                                    "value":  [
+                                                                                  {
+                                                                                      "ExitCode":  0,
+                                                                                      "Seconds":  1.6757430999999998,
+                                                                                      "Unit":  "SelectionRestoreCpu.cpp-clang",
+                                                                                      "TimedOut":  false
+                                                                                  },
+                                                                                  {
+                                                                                      "ExitCode":  0,
+                                                                                      "Seconds":  9.738657,
+                                                                                      "Unit":  "SelectionRestoreCpu.cpp-cppcheck",
+                                                                                      "TimedOut":  false
+                                                                                  }
+                                                                              ],
+                                                                    "Count":  2
+                                                                }
+                                                            ]
+                                            },
+                                            {
+                                                "Label":  "probe-final",
+                                                "Results":  [
+                                                                {
+                                                                    "value":  [
+                                                                                  {
+                                                                                      "ExitCode":  0,
+                                                                                      "Seconds":  1.6856293,
+                                                                                      "Unit":  "SelectionRestoreCpu.cpp-clang",
+                                                                                      "TimedOut":  false
+                                                                                  },
+                                                                                  {
+                                                                                      "ExitCode":  0,
+                                                                                      "Seconds":  10.169485199999999,
+                                                                                      "Unit":  "SelectionRestoreCpu.cpp-cppcheck",
+                                                                                      "TimedOut":  false
+                                                                                  }
+                                                                              ],
+                                                                    "Count":  2
+                                                                }
+                                                            ]
+                                            }
+                                        ],
+                           "Clang":  "Real MSVC/ATL 14.44.35207, Windows SDK 10.0.19041.0; clang-analyzer, bugprone, performance",
+                           "Verdict":  "PASS",
+                           "BaselineComparison":  "Identical diagnostic message multisets for production and helper. No timeout or reduced ATL coverage.",
+                           "Cppcheck":  "win64; official windows, microsoft_atl, sqlite3 models; no full system includes",
+                           "Units":  [
+                                         "src/ShellViewSelection.cpp",
+                                         "tests/experiments/selection-restore-cpu/SelectionRestoreCpu.cpp"
+                                     ]
+                       },
+    "CoverageLimit":  "Targeted actual-Shell tests, not the full regression suite; native procedure savings are not application workload savings.",
+    "Changelog":  "Final cumulative user-facing figures deferred until the optimization series is complete, as requested."
+}

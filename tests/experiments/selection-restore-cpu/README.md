@@ -1,4 +1,4 @@
-# Partial-selection restoration CPU experiment
+# Selection restoration CPU experiments
 
 Optional performance experiment, excluded from regression discovery, preparation
 and execution. It uses the existing real Shell host, native helper compiler,
@@ -10,6 +10,8 @@ From CMD in this checkout:
 ```cmd
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\experiments\selection-restore-cpu\Run-Comparison.ps1 -VM AgentWin11
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\experiments\selection-restore-cpu\Run-Comparison.ps1 -VM AgentWin10
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\experiments\selection-restore-cpu\Run-Comparison.ps1 -VM AgentWin11 -ReferenceRevision 33c1f745 -Scenario UnchangedAll
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\experiments\selection-restore-cpu\Run-Comparison.ps1 -VM AgentWin11 -ReferenceRevision 33c1f745 -Scenario UnchangedPartial
 ```
 
 Run these commands sequentially: the owned staging directory is shared. The
@@ -18,6 +20,12 @@ The requested baseline defaults to `22ffd8bd`. Git Bash supplies its unchanged
 `ShellViewSelection.cpp`; only public symbol names are changed by preprocessor
 macros to link the original and current bodies into the same Release host.
 MSVC/NMAKE and the existing helper build perform all compilation on the host.
+
+`Restore` remains the default scenario. `UnchangedAll` retains all 5,000 selected
+items, and `UnchangedPartial` retains 2,048 selected items out of 5,000. These
+additional cases use the same host, counters and alternating pairs. They also
+cancel during restoration and verify that the pending snapshot is consumed
+without changing membership. See [complete-selection results](proof-results-2026-12-01.md).
 
 The actual view mode is queried after applying each requested Icon/Details mode.
 An actual production snapshot contains 2,048 selected identities out of 5,000.
@@ -42,9 +50,9 @@ block and cycle results when interpreting procedure medians.
 
 This is the actual production function in a real Shell host, **not the full
 FileSpacer process or a complete user workload**. It does not measure application
-startup, ordinary unchanged-selection restores, slow-provider waiting or a
-general performance gain. Those cases do not necessarily reach the modified
-partial-selection planning branch. The current snapshot/view contract and all
+startup, slow-provider waiting or a general application performance gain.
+The scenarios reach different restoration branches; their percentages must not
+be added together. The current snapshot/view contract and all
 public selection/focus operations stay unchanged.
 
 Results are under `build/regression/vm-<id>/output/regression/98-selection-restore-cpu/`.
