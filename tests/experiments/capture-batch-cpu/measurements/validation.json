@@ -1,0 +1,12 @@
+{
+  "ReferenceRevision": "2b75a64ceb34d7c2c39901d039043e08baabdcc9",
+  "ReferenceSourceSHA256": "236AC9F94DDBBF552546B1DC870A8FBAD3931DC472C8641B58D56DE3BB0D13CA",
+  "PrototypeSourceSHA256": "9C8D1770F8478F1C6C182E59587F6270D6E34B277CFD8946C647B23E4B2BA71E",
+  "Decision": "Reject: small procedure-only Windows 11 gain, no CPU gain on Windows 10; no whole-application gain established.",
+  "StaticAnalysis": "PASS",
+  "ClangTidy": "Completed with real x64 MSVC/ATL 14.44.35207 and SDK 10.0.19041 headers, no diagnostics.",
+  "Cppcheck": "Completed with official Windows/ATL/SQLite models; four unchanged baseline style diagnostics, no new diagnostic.",
+  "InitialWarning": "C4090 from adopting an unaligned Shell typedef; corrected by explicit adoption of the allocated ITEMID_CHILD pointer before final builds and measurements.",
+  "RestoredDebugBuildExitCode": 0,
+  "RestoredReleaseBuildExitCode": 0
+}
