@@ -1,0 +1,13 @@
+{
+  "Windows11Functional": "8ccfdbb9e29546a2828021a837892136",
+  "Windows10Functional": "62b45e99f55a4b279d5f99d318fc17de",
+  "Windows10Capacity": "e587f7cd25b046789cc242101e57f70d",
+  "Windows10RestoredProductObserver": "f4e627fe7f2748bf930fb65d7ca8f2e9",
+  "NativeExtractor": "80644eaba9e242fcb19adb8338b164b6",
+  "NativeHotCache": "b67b8883f74a45c3bcf75c1ddcc65493",
+  "CleanComparisonDirectory": "filter-app-cpu-2c3792cde0f540b1a5808c46cfab0fb5",
+  "ExperimentalStaticAnalysis": "REVIEW: Cppcheck generation guard diagnostic; clang-tidy completed without diagnostics.",
+  "DeliveredProductCppChanges": false,
+  "RestoredDebugBuildExitCode": 0,
+  "RestoredReleaseBuildExitCode": 0
+}
