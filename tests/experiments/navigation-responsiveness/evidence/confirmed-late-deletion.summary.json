@@ -1,0 +1,12 @@
+﻿{
+    "Status":  "FAIL",
+    "Expected":  1,
+    "Executed":  1,
+    "Passed":  0,
+    "Failed":  1,
+    "Blocked":  0,
+    "NotRun":  0,
+    "Error":  null,
+    "Suite":  "Regression",
+    "Configuration":  "Debug"
+}
