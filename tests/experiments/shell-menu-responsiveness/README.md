@@ -1,7 +1,9 @@
 # Shell menu apartment qualification
 
-This is the first R04 prototype following the responsiveness audit and the
-navigation-preparation integration at `e03b880c`. No production C++ is changed.
+The completed product qualification and its receipts are described in [DELIVERY.md](DELIVERY.md).
+
+The following is the historical first R04 prototype, following the responsiveness audit and the
+navigation-preparation integration at `e03b880c`. That prototype changed no production C++.
 It qualifies native menu execution ownership before attempting product adoption.
 The native ExplorerBrowser view remains outside this prototype.
 
