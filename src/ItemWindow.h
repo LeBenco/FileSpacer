@@ -10,6 +10,7 @@
 #include <cstdint>
 #include <atomic>
 #include <memory>
+#include <type_traits>
 #include <string>
 #include <vector>
 #include <windows.h>
@@ -200,6 +201,12 @@ protected:
 
     std::shared_ptr<NavigationMenuRequest> navigationMenu;
     bool showingNavigationMenu = false; // UI-only: distinguishes a popup from a pending result.
+    struct UnhookMenuForeground {
+        void operator()(std::remove_pointer_t<HWINEVENTHOOK> *hook) const { if (hook) UnhookWinEvent(hook); }
+    };
+    std::unique_ptr<std::remove_pointer_t<HWINEVENTHOOK>, UnhookMenuForeground> shellMenuForegroundHook;
+    bool shellMenuSourceInactive = false; // UI-only: activation messages may follow completion.
+    static void CALLBACK shellMenuForegroundChanged(HWINEVENTHOOK hook, DWORD, HWND, LONG, LONG, DWORD, DWORD);
     std::shared_ptr<ShellItemMenu> shellItemMenu;
     void startShellItemMenu();
     void cancelShellItemMenu(bool restoreFocus = true);
