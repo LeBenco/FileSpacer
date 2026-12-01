@@ -1,0 +1,1 @@
+PASS: a held snapshot reader permits controller replacement and preserves the final failure status.
