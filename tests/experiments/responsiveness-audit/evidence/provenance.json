@@ -1,0 +1,492 @@
+{
+  "AuditDate": "2026-12-01",
+  "FileSpacerRevision": "88c0f85e",
+  "RustyFilesRevision": "3b44af51f8b44d3370e1829b3bc66b5f4e79f8a4",
+  "RunId": "152493c758bf44adb3ca0364ac70fa7f",
+  "VM": "AgentWin11",
+  "Configuration": "Debug",
+  "BuildTargets": [
+    "build/debug/FileSpacer.exe",
+    "build/debug/FileSpacerFolder.dll"
+  ],
+  "BuildSha256": {
+    "Executable": "08501DD54BCDDF1161F3334B09C0D518AAF2D58D8F9521E647BF1E03E3A5C952",
+    "Provider": "3446B0494A686056222C62F010FB0AD00FB65ADDE727DEB22E7623A6A5079620"
+  },
+  "Evidence": [
+    {
+      "Sha256": "5C4E29A642A2795A14A01C338AF907C4E30E3992CD2A191D03BA1DC116592B6B",
+      "Source": "build/regression/vm-152493c758bf44adb3ca0364ac70fa7f/output/regression/results.json",
+      "File": "results.json"
+    },
+    {
+      "Sha256": "1202781B5C258B17247CA2EF4E15FF5CE616691198C7DBA18C27AC705EA1931C",
+      "Source": "build/regression/vm-152493c758bf44adb3ca0364ac70fa7f/output/regression/summary.json",
+      "File": "summary.json"
+    },
+    {
+      "Sha256": "18F3F797A9F60491258A6E701A560A095002CF2BC174AABB30DC4672AF16A4D4",
+      "Source": "build/regression/vm-152493c758bf44adb3ca0364ac70fa7f/output/result.json",
+      "File": "guest-result.json"
+    },
+    {
+      "Sha256": "A04006F5824C53B2E88B551D21B1BB297184D4BF4A8B7A6EEC66AE2DB5BBB765",
+      "Source": "build/regression/vm-152493c758bf44adb3ca0364ac70fa7f/controller-result.json",
+      "File": "controller-result.json"
+    },
+    {
+      "Sha256": "7FF3E8BBF92980048C7826CE86D081C8E93126B5B6265D50B4BC118AFFB59B8D",
+      "Source": "build/regression/vm-152493c758bf44adb3ca0364ac70fa7f/output/regression/01-stockage-sqlite/05-Mutex/output.log",
+      "File": "mutex-output.log"
+    },
+    {
+      "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "Source": "build/regression/vm-152493c758bf44adb3ca0364ac70fa7f/output/regression/01-stockage-sqlite/05-Mutex/errors.log",
+      "File": "mutex-errors.log"
+    },
+    {
+      "Sha256": "406F97CAAF54D835E960506DD9FCC1FD4D55073E4B56B9BFEC036624CE113BCD",
+      "Source": "build/regression/vm-152493c758bf44adb3ca0364ac70fa7f/output/regression/01-stockage-sqlite/08-RepriseTardive/output.log",
+      "File": "late-recovery-output.log"
+    },
+    {
+      "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "Source": "build/regression/vm-152493c758bf44adb3ca0364ac70fa7f/output/regression/01-stockage-sqlite/08-RepriseTardive/errors.log",
+      "File": "late-recovery-errors.log"
+    },
+    {
+      "Sha256": "14D4F6626B853412DABFD70099CC1BD7E17037765ED505AC7960DBA6C1B620A0",
+      "Source": "build/regression/vm-152493c758bf44adb3ca0364ac70fa7f/output/regression/01-stockage-sqlite/08-RepriseTardive/late-recovery.json",
+      "File": "late-recovery.json"
+    }
+  ],
+  "SourceSnapshot": [
+    {
+      "Sha256": "EACA9B7E01FC576BB67D0025CFAD38D784E63605C7A7CC9D5847DEFED81F283C",
+      "File": "src/ClosedWindows.cpp"
+    },
+    {
+      "Sha256": "1F2DC9A9D7644AC229060A915691A15CB031D7B54DF837C3B4596649A9E05801",
+      "File": "src/ClosedWindows.h"
+    },
+    {
+      "Sha256": "F1C6FA9E1EF145DB3A5548BA9EB3E375909DE3C79685D2E00AAB94E133BA68D0",
+      "File": "src/common.h"
+    },
+    {
+      "Sha256": "FFCCCA9430B0374B559B26B650880D3AA3E53FAD73F0E8CD801F1CB8902BC05A",
+      "File": "src/COMUtils.cpp"
+    },
+    {
+      "Sha256": "2F69E00CC70FAC8BDF82446F85E10698F109F24D56545E807FC70CE3BFA6BAB7",
+      "File": "src/COMUtils.h"
+    },
+    {
+      "Sha256": "0ACAA42C3253EA785012DA96C54DCAA4B11F482C90F298B9D7EDE01E6EAD2841",
+      "File": "src/CrashRecovery.cpp"
+    },
+    {
+      "Sha256": "4852CEB95F6DACC89A9054AF6936BCC140BDC1C45D5FFD975B325F5624ACF6E4",
+      "File": "src/CrashRecovery.h"
+    },
+    {
+      "Sha256": "CBC12FF7F70727AE65BEF3FFB1FB1728796CE7FC0F5B6A2E8CAECBE8936F3C72",
+      "File": "src/CreateItemWindow.cpp"
+    },
+    {
+      "Sha256": "5862B6B26DFDE07D83C8AC7BF037CC0A66DE8F0E666E66E82E7C66A493E81885",
+      "File": "src/CreateItemWindow.h"
+    },
+    {
+      "Sha256": "36BA05EB52C52F0C7F38BA4B3D872E9E0C18FC69A7C8D7AF8C7115BC69BE583F",
+      "File": "src/dialog.h"
+    },
+    {
+      "Sha256": "F4E3132C8399C2D3A560EEEFC7FCE23A4B3F17DBF9FAD67E9239F792727E34F9",
+      "File": "src/DPI.cpp"
+    },
+    {
+      "Sha256": "7EA40F054CD66807AB24441E9940E464DA9F5AECBDEEC12AEE6CBCA991B17B08",
+      "File": "src/DPI.h"
+    },
+    {
+      "Sha256": "CE5CD7F1BB2C792319EFAEDFB223D7391D96D99373FECF0AFE0AF26F1794271A",
+      "File": "src/Everything.cpp"
+    },
+    {
+      "Sha256": "203D2F26535CE1318AECBB2199F70EDCCFEAEA35CB1DE028C4CF56F003653844",
+      "File": "src/Everything.h"
+    },
+    {
+      "Sha256": "6AFDA2E23E33097811E4B7D7B3EF3DF50EFABC26603C08F89C3C18324BA711B5",
+      "File": "src/ExecuteCommand.cpp"
+    },
+    {
+      "Sha256": "C1C001BFE0A7332BCCC862153E8295E2CC3B10364BA10201C870B202913CF29D",
+      "File": "src/ExecuteCommand.h"
+    },
+    {
+      "Sha256": "8F17B787B745226FC0A795DA1B167F23A6B7A51B5AC32D50209A8DADE6CB9B89",
+      "File": "src/FolderGroups.cpp"
+    },
+    {
+      "Sha256": "F89717946D326C8B2DF7BDBCD62DAD8C9B7AE3A767D27F3779E9A707871A6F95",
+      "File": "src/FolderIdentity.cpp"
+    },
+    {
+      "Sha256": "1A0A3CC64C5B2FFEA0035FD93631F4770EE20D6DA92C5FA33C246D8068E3057E",
+      "File": "src/FolderIdentity.h"
+    },
+    {
+      "Sha256": "4B16F59D319C693FC598E0F7C8410EDF5E6DFA0C6B839F4A1194E6AD6E814983",
+      "File": "src/FolderOpeningAnimation.cpp"
+    },
+    {
+      "Sha256": "6D650FDF504AB3488AA3F1A7F0A107358ECC12D3A32A082B688AEDE235CB9E57",
+      "File": "src/FolderOpeningAnimation.h"
+    },
+    {
+      "Sha256": "B3911DC376F23D4EEB304C697B5D92484FD6F9268F8EAD763FEDCCECE7ED224B",
+      "File": "src/FolderOptionsDialog.cpp"
+    },
+    {
+      "Sha256": "4FB002925DC74BF9DFAFD69827E909D5163105B88538B691724B023E0791FBD9",
+      "File": "src/FolderOptionsDialog.h"
+    },
+    {
+      "Sha256": "53F8A2EF918E8001EC2D5217B131072E1E586637E4CA47EDE87FB8D1DAE95051",
+      "File": "src/FolderStateStore.cpp"
+    },
+    {
+      "Sha256": "DFAFD9954947ABC5D8EADE03EFC5B9B7C00A09A4731B3F749DE4BFC03DD2EF37",
+      "File": "src/FolderStateStore.h"
+    },
+    {
+      "Sha256": "B65B5C21A33DE3E888F9FD75DB6B8B68F545578C45F50F54AEBB79020C4556A3",
+      "File": "src/FolderWindow.cpp"
+    },
+    {
+      "Sha256": "2E4B8FAF8612BBDA671707581841A1AE27103AA22C382B42228B16BE1A336C1B",
+      "File": "src/FolderWindow.h"
+    },
+    {
+      "Sha256": "7E60F6DFFE2B65933A509E7F8A2FDF94DF49E7B2223F682BC1DECC1747BB1346",
+      "File": "src/FolderWindowIconSnap.cpp"
+    },
+    {
+      "Sha256": "9E693CBDC11FA2F5CCC0B671DE68C3A2F6BA5E5740798585FBC8C48E95C20516",
+      "File": "src/FolderWindowInput.cpp"
+    },
+    {
+      "Sha256": "3DF7FFCEFBCEDBF9E7DEA72B6BD5D28D39004516DFC1DCCA4283972DEA30C529",
+      "File": "src/FolderWindowInternal.h"
+    },
+    {
+      "Sha256": "9BBFA290B7AB2C76747055E2CC956BCB8694094F17050AFF8F4C701106EEA0FC",
+      "File": "src/FolderWindowMenus.cpp"
+    },
+    {
+      "Sha256": "F5D3BD7DFB0917EEEF176832DB6D7974A00B40711EF3DEC0BD170E201DDDEE39",
+      "File": "src/FolderWindowProvisional.cpp"
+    },
+    {
+      "Sha256": "BC21E100D3A5256777675421D3EAA61FA89FCFF583AE941C62C0D9F8872DB4D0",
+      "File": "src/FolderWindowSpacing.cpp"
+    },
+    {
+      "Sha256": "FABA22BE5582DA7FBED2BBEB3CEE5048E07A0244EF6960220CD1ECB5A5ACF0CA",
+      "File": "src/FolderWindowViewMenu.cpp"
+    },
+    {
+      "Sha256": "E4A0E6D813F180DDCAA125F909EB66F35A6A6409F3A8D51B696C087FD8825CDD",
+      "File": "src/FolderWindowViewMenuPreview.h"
+    },
+    {
+      "Sha256": "A2DBC6AEEB52CB7F4E0C7D52D560425B9C0EE8152667F7165BD50853454FE020",
+      "File": "src/FolderWindowViewState.cpp"
+    },
+    {
+      "Sha256": "08F79509E864AE0821DCB12C3814DA6B413FF073A56239A3AEC35768C51C09DC",
+      "File": "src/GDIUtils.cpp"
+    },
+    {
+      "Sha256": "F1C71F214F559CA20C5B7BC16DAB5EA0C55F88E60AD10F54AD9D4AD85186A724",
+      "File": "src/GDIUtils.h"
+    },
+    {
+      "Sha256": "8EEBD3F8331228DFF5F755A5CE7BFDFEC5A8FC4740763C2275D9FDA4D91015A6",
+      "File": "src/GeomUtils.h"
+    },
+    {
+      "Sha256": "1499ADA61D2B6394FCA97AF6D6BDFF1F03FEB7743BC1225741B612A38AA44844",
+      "File": "src/ItemWindow.cpp"
+    },
+    {
+      "Sha256": "3C5723E1C4E5678C8A7B7E4784C563E516EAB4014D03D8A04A4DADD3E5E3CE8A",
+      "File": "src/ItemWindow.h"
+    },
+    {
+      "Sha256": "83F3890C7FB6C0C3778D120820B3EE2FDF140CBAAE75F4B2FF3122E8ED87D6F9",
+      "File": "src/main.cpp"
+    },
+    {
+      "Sha256": "117CD4C62B2C22F7E336CC34A1E6D1A4868A67AF195310E139544852DE5A46A6",
+      "File": "src/main.h"
+    },
+    {
+      "Sha256": "E0FB8802AF4D8B4F61FBE640FF3AEA67FF2AF271E7D58B3C0ECC06DA5E1AE692",
+      "File": "src/MixedFolder.cpp"
+    },
+    {
+      "Sha256": "C5A57355B593BD3377674DD4BB4A1C9EB636477255A9C361B004C1CA01406E5E",
+      "File": "src/MixedFolder.h"
+    },
+    {
+      "Sha256": "5032ED10BA175847AEB53CECDD6965296E7360A5E5803EBB747712E6575374BC",
+      "File": "src/MixedFolderProvider.cpp"
+    },
+    {
+      "Sha256": "7793776FD1730001B66EAB5E1CB543D57AE9BAE1F986EEB4566A24F9078AD252",
+      "File": "src/PathBar.cpp"
+    },
+    {
+      "Sha256": "60EFB4995D137BF26FB208D5226D25EC27EEAD7F55768900766E749A9A6910B8",
+      "File": "src/PathBar.h"
+    },
+    {
+      "Sha256": "F6261889D912A4A004BABF0F335D5FB383A0DE51AD7004C015F656C4E5B3060B",
+      "File": "src/Peek.cpp"
+    },
+    {
+      "Sha256": "7BEF88D8DBF3187289FB28E27FF9FB92A040D64D503F9507A5AFACEE925A7A1C",
+      "File": "src/Peek.h"
+    },
+    {
+      "Sha256": "6AB48E0AB5D1E7E2DBD1EB498EC4C219843B60359E7D46869B109F6E3CD522AE",
+      "File": "src/ProcessLifetime.cpp"
+    },
+    {
+      "Sha256": "11440408E6DC2DD2722C8122128C7800B66A0EC8E10E281F10B531003AF0B098",
+      "File": "src/ProcessLifetime.h"
+    },
+    {
+      "Sha256": "70625C053C10DC08D86936DC3F3D82EE399FD1F2F92F8BCE020261DAF5F7BEF1",
+      "File": "src/ProxyIcon.cpp"
+    },
+    {
+      "Sha256": "2B41EFAF6C3EDA716AD857F633C1B52BA0BC91CD053C5E60D33E04D78D08DC46",
+      "File": "src/ProxyIcon.h"
+    },
+    {
+      "Sha256": "03B2920485231C123A67CFCA39792CA06241744B6668397436F306E2EEEFA957",
+      "File": "src/resource.h"
+    },
+    {
+      "Sha256": "22A67A0050EA76954B67A7289282FB41C9F7716C31EFD534EA5F1188FA310B16",
+      "File": "src/SearchBox.cpp"
+    },
+    {
+      "Sha256": "1C7A2631A4B14B5491326C74A2F999B1E3A8DBA4D4FF37E1D1E90BFE2CF5BB52",
+      "File": "src/SearchBox.h"
+    },
+    {
+      "Sha256": "80647FF4798D7E9BED2134B5B8788F66F9A45733E43ED887E264FD1E2AB601E1",
+      "File": "src/Settings.cpp"
+    },
+    {
+      "Sha256": "B20F2C8F9573BE43CDC2831A7242768C7EE647B8E60E107CC7E2BB47E5D7B4B2",
+      "File": "src/Settings.h"
+    },
+    {
+      "Sha256": "4B973E320B38A6628FDFE19704EF65793212B76775620415C979AC44E4D1A391",
+      "File": "src/SettingsDialog.cpp"
+    },
+    {
+      "Sha256": "5DA16C423FB0FDB0FCD867A1FDFCF9599E5B603CC807C525B39CBDDB3B8AB765",
+      "File": "src/SettingsDialog.h"
+    },
+    {
+      "Sha256": "D7859F0122F87D6AEADC3EEF8F8BA0E758F01309443DE362A5E0CD04072AAE6A",
+      "File": "src/ShellMenuIcons.h"
+    },
+    {
+      "Sha256": "C80D18BA3D86D1805AB7D329B4AC2BC2E7844D88262C0A67AAD370CA79BA6F35",
+      "File": "src/ShellSelectionDiscovery.cpp"
+    },
+    {
+      "Sha256": "DB4B99799E184903B0967EB4488789E7CF9AF8FBEFF52F3F33ED32039E6E32C8",
+      "File": "src/ShellSelectionRuntime.h"
+    },
+    {
+      "Sha256": "9140C692355A544BBCAEB4DD330BCFEFE608F956B08CD7B3545F5A47274521B0",
+      "File": "src/ShellUtils.cpp"
+    },
+    {
+      "Sha256": "4A2A1A32C9515A3BA8C735516A4EAE39DF7225BC870368564800FCF73B33E862",
+      "File": "src/ShellUtils.h"
+    },
+    {
+      "Sha256": "9A9BF69A908C58444584799959E6D23D421473970C0FE41929E8C1E683A4DC09",
+      "File": "src/ShellViewColumns.h"
+    },
+    {
+      "Sha256": "9CE7E97488E392F38814DB7210975D943567614BB47FDFCE94A961AB95BA62B9",
+      "File": "src/ShellViewFilter.cpp"
+    },
+    {
+      "Sha256": "01410840EBD40ADDB985C697F01EDA6B5C819DDFE2C31231D0AECD5C2DD437B2",
+      "File": "src/ShellViewFilter.h"
+    },
+    {
+      "Sha256": "33BB95DC3B6418C240A55F2C3C0E77FF2E580A314C8CCA2F65989C4B07EA57CC",
+      "File": "src/ShellViewHost.cpp"
+    },
+    {
+      "Sha256": "490B4FCA656056667ABCBC52282CBD0FCC04CB53BE7FE0CABD0B36BD90E13370",
+      "File": "src/ShellViewHost.h"
+    },
+    {
+      "Sha256": "236AC9F94DDBBF552546B1DC870A8FBAD3931DC472C8641B58D56DE3BB0D13CA",
+      "File": "src/ShellViewIcons.cpp"
+    },
+    {
+      "Sha256": "59D41A6D57ECC83D31A6A1CFB254D4846A2AA812F72CC689F28892C234C6C1EC",
+      "File": "src/ShellViewIcons.h"
+    },
+    {
+      "Sha256": "C38B2564F28CB42DEBA57445B6C08FAD549C20D9C55274CD529672F6B03D6FE0",
+      "File": "src/ShellViewLabels.h"
+    },
+    {
+      "Sha256": "41593506F8E494648FB62D6EC5876ED993805969E17DDD4DE2B9F8A1D0CCC26B",
+      "File": "src/ShellViewOperations.cpp"
+    },
+    {
+      "Sha256": "232240E35F140D54E9AE6D35CCC3536AA26BC1D37F3965ADBC57A3D72B4F344A",
+      "File": "src/ShellViewOperations.h"
+    },
+    {
+      "Sha256": "61DA175C3010D890C03C7A76F2EC713D714F7916CF08578369A00866C6489A0B",
+      "File": "src/ShellViewSelection.cpp"
+    },
+    {
+      "Sha256": "CDCFAF2DA4C7DAC3B2376B636CDB176E6E8BACDF070E6E905FDC08043E38D73E",
+      "File": "src/ShellViewSelection.h"
+    },
+    {
+      "Sha256": "DD62294096719C2C116AF2CFC29E936C5FB7CA05B59BF2A2EE180B2AB3F37B1B",
+      "File": "src/ShellViewSettings.cpp"
+    },
+    {
+      "Sha256": "87DDB05F9C38FAF5AC604B77CD21A3531489C2CDC636819FAA10AF9948696CC7",
+      "File": "src/ShellViewSettings.h"
+    },
+    {
+      "Sha256": "1C19071F9362309B62E466E86D5FDF792168E061CAB305DEA07129EF4A14B8B1",
+      "File": "src/ShortcutSettingsPage.cpp"
+    },
+    {
+      "Sha256": "83B664ECD4597D76924B4844BF975A894A587A20D98403E4C3E6C291F4222629",
+      "File": "src/TitleMenu.h"
+    },
+    {
+      "Sha256": "99A837726C42F9C7FB1F2072980EE5CBDC354AFB77F7837CF893B91C2DA8FF3F",
+      "File": "src/TitleMenuDialog.cpp"
+    },
+    {
+      "Sha256": "F979D0C3B8CD0FD36D1DE1FA0C567F65D9DB07D48EED3AA486FBCC6CA570E259",
+      "File": "src/TitleMenuRenderer.cpp"
+    },
+    {
+      "Sha256": "4BAE85EE684E8C7FDFF14890E3279C6E2738CC9AB3750C367DC4C09DB6385AB0",
+      "File": "src/UIStrings.cpp"
+    },
+    {
+      "Sha256": "57D15E832CFE9E238B7D9BBC9C50C3CDA34106333F8BC7BACBD57BAF57659F43",
+      "File": "src/UIStrings.h"
+    },
+    {
+      "Sha256": "DE328462C05766AC09C1C8C8FD743FE3663146D2E9F1714198277D42FA6FF3D0",
+      "File": "src/Update.cpp"
+    },
+    {
+      "Sha256": "9FBC687829542AFFE77C198C6576A2BB1111DA4A7EB75EEAB9C42289237A268A",
+      "File": "src/Update.h"
+    },
+    {
+      "Sha256": "75388BBAE00C9603134C0B1A938DF906064B2AD4EE3EFAED23658315C4FB7F03",
+      "File": "src/UpdateInstaller.cpp"
+    },
+    {
+      "Sha256": "4655FBDCF69F6B0B2E1096E2A1FD891E2F7B4F00168843AAA21073AC98629C99",
+      "File": "src/UpdateInstaller.h"
+    },
+    {
+      "Sha256": "EAEC9F3A1DDE983526B4CA52CE3D14782A459E90BDA9A582D241B684A8E42751",
+      "File": "src/UpdateInstallTarget.cpp"
+    },
+    {
+      "Sha256": "FD1C84A72A92B52065330EC4F4FC8E2C43DD5C8DA1020C7160CB5099CC9DD793",
+      "File": "src/UpdateInstallTarget.h"
+    },
+    {
+      "Sha256": "CECB57B4A464B84185D0FD83E41105227546A62D680240259616B4B4F2BA905B",
+      "File": "src/UpdateManifest.cpp"
+    },
+    {
+      "Sha256": "051F58C3702F7AF304D801F2CAEC0C3F516E913CDBDAFDC81F448ED99514D732",
+      "File": "src/UpdateManifest.h"
+    },
+    {
+      "Sha256": "8C585F5F7D9B46D933EE4214C8A6A2145214112295B610C9470E4C9B7EAFDCB6",
+      "File": "src/UpdateSession.cpp"
+    },
+    {
+      "Sha256": "800D649A4D3D0F0ABE17052FD6798655B0E8101D39B4761E513738FC49DF1C3B",
+      "File": "src/UpdateSession.h"
+    },
+    {
+      "Sha256": "8271482F95E92090B33E41A139BFE0C6FC6FD9EAC9EBE1572E1B509ADC4D1D5F",
+      "File": "src/UpdateSessionStore.cpp"
+    },
+    {
+      "Sha256": "783D77F807A82087BD6180F3560F0059516845BE53BD144953D4CBAECD8B7B2D",
+      "File": "src/UpdateSessionStore.h"
+    },
+    {
+      "Sha256": "47AACCCF2A7513DB1E78E84F3EAF9283252E8A45E1E9E5BE3B6FBA5CADCCCB41",
+      "File": "src/WindowPlacement.cpp"
+    },
+    {
+      "Sha256": "66DAB1B8970C61CD6303A397519157EA98ABAE7E437FD6D0A11DB680BA765616",
+      "File": "src/WindowPlacement.h"
+    },
+    {
+      "Sha256": "1620DE605FC9556294E4109234B98E3CE305B7243BF2C0D070607ADA7A77AB4C",
+      "File": "src/WindowResizeGesture.cpp"
+    },
+    {
+      "Sha256": "876F1321182FB14B472E155FD1C14A3677D0D2DCF7F408E2CE43A7069EE1949C",
+      "File": "src/WindowResizeGesture.h"
+    },
+    {
+      "Sha256": "4CAA719A298F09D069C3758FAC7AFF0834D428B49541A20115C3CFCF09983B3F",
+      "File": "src/WindowShortcuts.h"
+    },
+    {
+      "Sha256": "BEB9A8A962047BF8D2E59C3865206820CB43E1BCE7BB246EAC662769310CC03A",
+      "File": "src/WinUtils.cpp"
+    },
+    {
+      "Sha256": "BE02D46EA45026A41215B77FF289E6E4762BD074DC4AE5CD87C194717F5F4CA3",
+      "File": "src/WinUtils.h"
+    }
+  ],
+  "Limits": [
+    "RustyFiles inspected but not executed",
+    "Only two existing SQLite cases run",
+    "No physical input latency measurement",
+    "Other controlled faults remain pending",
+    "No C++ modification or new static analysis"
+  ]
+}
