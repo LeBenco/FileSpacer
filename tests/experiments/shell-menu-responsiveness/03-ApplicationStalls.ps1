@@ -1,6 +1,9 @@
 # Test-Category: UI
 param([string]$ProjectRoot=(Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path)
 . (Join-Path $ProjectRoot 'tests\regression\common\EssentialUi.ps1')
+Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes,WindowsBase
+$mouseReferences=@([FileSpacerRegression.Native].Assembly.Location,[System.Windows.Automation.AutomationElement].Assembly.Location,[System.Windows.Automation.ControlType].Assembly.Location,[System.Windows.Rect].Assembly.Location)
+Add-Type -Path (Join-Path $PSScriptRoot '..\15-deplacement-alt\MouseInput.cs') -ReferencedAssemblies $mouseReferences
 Add-Type -Path (Join-Path $PSScriptRoot '..\28-apercu-affichage\ViewMenuUi.cs') -ReferencedAssemblies ([FileSpacerRegression.Native].Assembly.Location)
 $handler=Build-NativeTest -Name MenuStallHandler -CaseDirectory $PSScriptRoot -DynamicLibrary -Standard c++14 -Libraries @('Shell32.lib','Shlwapi.lib','Ole32.lib','Uuid.lib')
 $quickAccess = $false # Run-Probe selects the explicitly recorded Quick variant before packaging.
@@ -15,6 +18,7 @@ try {
     try{$key.SetValue('',$handler);$key.SetValue('ThreadingModel','Apartment')}finally{$key.Dispose()}
     $key=[Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($menuKey)
     try{$key.SetValue('','{D10631CB-A856-49DA-B4B3-0C6BD51E577E}')}finally{$key.Dispose()}
+    [FileSpacerViewMenuTests.MenuUi]::AssociationsChanged()
     Initialize-Ui 'application-menu-stall' -FixtureParent $RunDirectory
     Set-UiPreference 'KeepSourceWindowOpen' 1
     if($quickAccess){
@@ -46,6 +50,12 @@ try {
         Assert-Ui ($sourcePid-eq$parentPid-and$uiThread-eq$parentThread) 'The sibling must share the source UI thread and process.'
         $process=@($script:UiProcesses|Where-Object{$_.Id-eq$sourcePid})[0]
         Activate-Ui $source
+        $focusBefore=[FileSpacerRegression.Native]::FocusedWindowInOwningThread($source)
+        $focusRootBefore=$focusBefore
+        for($depth=0;$depth-lt32-and$focusRootBefore-ne[IntPtr]::Zero;$depth++){
+            $focusParent=[FileSpacerRegression.Native]::GetParent($focusRootBefore)
+            if($focusParent-eq[IntPtr]::Zero){break};$focusRootBefore=$focusParent
+        }
         if($quickAccess){
             $id=Get-UiId 'IDM_QUICK_ACCESS'
             $bars=@([FileSpacerRegression.Native]::Children($source,'ToolbarWindow32')|Where-Object{[FileSpacerRegression.Native]::Message($_,0x419,$id,0)-ge0})
@@ -54,7 +64,22 @@ try {
             $index=@(0..($root.Entries.Length-1)|Where-Object{$root.Entries[$_].Label-eq$pinLabel})
             Assert-Ui ($index.Count-eq1) 'The exact enumerated pin is absent from the root menu.'
             $bounds=$root.Entries[$index[0]].Bounds
-            [FileSpacerViewMenuTests.MenuUi]::RightClick(($bounds.Left+$bounds.Right)/2,($bounds.Top+$bounds.Bottom)/2,$source)
+            $x=($bounds.Left+$bounds.Right)/2;$y=($bounds.Top+$bounds.Bottom)/2
+            $hit=[FileSpacerViewMenuTests.MenuUi]::Hit($x,$y)
+            [ordered]@{Phase=$phase;Destination=$destination;PinLabel=$pinLabel;Root=$root;Hit=$hit.ToInt64();HitClass=[FileSpacerRegression.Native]::Class($hit);Foreground=[FileSpacerRegression.Native]::GetForegroundWindow().ToInt64()}|ConvertTo-Json -Depth 7|Set-Content (Join-Path $RunDirectory ('quick-before-phase'+$phase+'.json'))
+            # A pointer warp does not establish that the native popup processed
+            # its hover. Use physical motion and observe the exact highlighted
+            # item before the single right click; no retry or timed settling.
+            $point=New-Object FileSpacerRegression.MousePoint
+            $point.X=$x;$point.Y=$y
+            [FileSpacerRegression.AltDragInput]::Move($point)
+            Wait-Ui {
+                $current=[FileSpacerViewMenuTests.MenuUi]::Active($source,$true,1)
+                if($null-eq$current-or$current.Window-ne$root.Window){return $false}
+                $selected=@($current.Entries|Where-Object{$_.Label-eq$pinLabel-and($_.State-band0x80)-ne0})
+                return $selected.Count-eq1-and[FileSpacerViewMenuTests.MenuUi]::Hit($x,$y)-eq$root.Window
+            } 'exact native pin highlight and exposure before right click' 0 5
+            [FileSpacerViewMenuTests.MenuUi]::RightClick($x,$y,$source)
         }else{[FileSpacerRegression.Native]::Keys($source,0x79,$false,$false)}
         if($phase-gt1){
             Wait-Ui {$script:popup=[FileSpacerViewMenuTests.MenuUi]::Active($source,$true,0,'FileSpacer controlled submenu');return $null-ne$script:popup} 'real folder native root menu'
@@ -67,7 +92,13 @@ try {
                 [FileSpacerViewMenuTests.MenuUi]::Choose($script:command,$index,$source)
             }
         }
-        Assert-Ui ($entered.WaitOne(5000)) ('The handler gate was not entered: phase '+$phase)
+        $gateEntered=$entered.WaitOne(5000)
+        if(!$gateEntered){
+            $native=$null;$first=Get-UiId 'IDM_SHELL_FIRST'
+            for($offset=0;$offset-lt64-and$null-eq$native;$offset++){$native=[FileSpacerViewMenuTests.MenuUi]::Active($source,$true,($first+$offset))}
+            [ordered]@{Phase=$phase;Destination=$path;Source=$source.ToInt64();Parent=$parent.ToInt64();FocusBefore=$focusBefore.ToInt64();FocusRootBefore=$focusRootBefore.ToInt64();SourceHost=[FileSpacerViewMenuTests.MenuUi]::ItemHost($source).ToInt64();ParentHost=[FileSpacerViewMenuTests.MenuUi]::ItemHost($parent).ToInt64();InitializedThread=$view.ReadInt32(4);HandlerThread=$view.ReadInt32(8);QueryCalls=$view.ReadInt32(12);Live=$view.ReadInt32(32);Foreground=[FileSpacerRegression.Native]::GetForegroundWindow().ToInt64();NativePopup=$native;RootPopup=[FileSpacerViewMenuTests.MenuUi]::Active($source,$true,1)}|ConvertTo-Json -Depth 7|Set-Content (Join-Path $RunDirectory ('gate-missing-phase'+$phase+'.json'))
+        }
+        Assert-Ui $gateEntered ('The handler gate was not entered: phase '+$phase)
         Assert-Ui ($view.ReadInt32(4)-ne[long]$uiThread) 'The extension initialized on the UI thread.'
         if($phase-lt4){Assert-Ui ($view.ReadInt32(8)-ne[long]$uiThread) 'The held handler executes on the UI thread.'}
         $hostWindow=[FileSpacerViewMenuTests.MenuUi]::ItemHost($source)
@@ -143,6 +174,7 @@ finally {
     try {Stop-Ui $failure}
     finally {
         foreach($name in $keys){[Microsoft.Win32.Registry]::CurrentUser.DeleteSubKeyTree($name,$false)}
+        [FileSpacerViewMenuTests.MenuUi]::AssociationsChanged()
         foreach($name in $keys){$key=[Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($name);if($null-ne$key){$key.Dispose();throw ('Probe registration survived: '+$name)}}
     }
 }
