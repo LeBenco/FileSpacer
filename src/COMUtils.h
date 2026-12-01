@@ -3,8 +3,20 @@
 
 #include "main.h"
 #include <Unknwn.h>
+#include <objbase.h>
 
 namespace filespacer {
+
+// Keep admission held through COM teardown, which can itself call providers.
+class StaApartment {
+    HRESULT result = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+public:
+    StaApartment() = default;
+    ~StaApartment() { if (SUCCEEDED(result)) CoUninitialize(); }
+    HRESULT status() const { return result; }
+    StaApartment(const StaApartment &) = delete;
+    StaApartment &operator=(const StaApartment &) = delete;
+};
 
 class UnknownImpl : public IUnknown {
 public:
