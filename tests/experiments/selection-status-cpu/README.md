@@ -22,6 +22,11 @@ mixed-sort cases unchanged. `-Scenario Preview` performs eight complete-selectio
 Icon preview/cancellation rounds after warm-up, checking all 5,000 identities and
 the focused identity. It includes normal exit in the process CPU interval.
 The preview workload uses the regular filesystem Shell folder, not mixed sorting.
+`-Scenario AutoPreview` invokes that same workload with automatic Icon placement.
+It also verifies the requested placement after every preview and cancellation.
+This is a distinct workload: the old published binary loses selection in free
+placement and cannot pass that comparison's correctness controls. The launcher
+does not patch that binary or weaken the failed free-placement assertions.
 `-Scenario Procedure` repeatedly invokes FileSpacer's owned selection-update
 timer synchronously on an unchanged selection. This last scenario measures
 actual compiled application code but uses artificial requests, not user actions.
