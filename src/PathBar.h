@@ -4,6 +4,8 @@
 #include <commctrl.h>
 #include <shobjidl.h>
 #include <string>
+#include <memory>
+#include <atomic>
 #include <vector>
 
 namespace filespacer {
@@ -59,6 +61,8 @@ private:
     size_t firstVisible = 0;
     bool editing = false;
     int progress = -1;
+    std::shared_ptr<std::atomic_bool> addressRequest;
+    std::shared_ptr<bool> addressLifetime = std::make_shared<bool>(true); // UI callback lifetime only.
 };
 
 } // namespace
