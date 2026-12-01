@@ -1,0 +1,1539 @@
+﻿{
+    "ProductionRevision":  "37a7e175",
+    "ProductCppChangesRetainedFromPreviewInvestigation":  false,
+    "Builds":  [
+                   {
+                       "Configuration":  "debug",
+                       "Status":  "PASS",
+                       "NewWarnings":  0,
+                       "ExeSHA256":  "539E01865C69C9F8FECC52A593D3FD665CAE89054614FF4333F7692939420A4B",
+                       "ProviderSHA256":  "D171CF36C140C38195B01B44B230A427E3B752AA562C5CA3B06860E9F28A5B97"
+                   },
+                   {
+                       "Configuration":  "release",
+                       "Status":  "PASS",
+                       "NewWarnings":  0,
+                       "ExeSHA256":  "E6FB735F57D96F9696B28933B9A68B02FA5B64DBFD1CEA7A6FAAB7D46F4023E9",
+                       "ProviderSHA256":  "61E9063022DDE17D11F44EA7EE64564C5B16FD58E78959AD6EEB7E68AE685E9E"
+                   }
+               ],
+    "Functional":  {
+                       "ExpectedUnique":  150,
+                       "ValidatedUnique":  150,
+                       "Status":  "PASS",
+                       "InitialPassed":  149,
+                       "InitialBlocked":  1,
+                       "InitialFailed":  0,
+                       "InitialMatrix":  "measurements/final-functional-initial.json",
+                       "Followups":  [
+                                         {
+                                             "RunId":  "2ad6c9580f5446b5a8a71015b18210a5",
+                                             "VM":  "AgentWin10",
+                                             "Status":  "PASS",
+                                             "Cases":  [
+                                                           "01-stockage-sqlite\\10-RepriseFiltree.ps1",
+                                                           "01-stockage-sqlite\\15-EchecRestauration.ps1"
+                                                       ],
+                                             "OriginalCaseSHA256":  "98FBEDF035205E23092DA89833FF3066043FFF73C143478C8E2A987808E12685",
+                                             "UnchangedCase":  true,
+                                             "CleanupErrors":  [
+
+                                                               ]
+                                         },
+                                         {
+                                             "RunId":  "e592ae5b035a462e8b9ac7b3a6c4d133",
+                                             "VM":  "AgentWin10",
+                                             "Status":  "PASS",
+                                             "Cases":  "01-stockage-sqlite\\15-EchecRestauration.ps1",
+                                             "OriginalCaseSHA256":  "98FBEDF035205E23092DA89833FF3066043FFF73C143478C8E2A987808E12685",
+                                             "UnchangedCase":  true,
+                                             "CleanupErrors":  [
+
+                                                               ]
+                                         }
+                                     ],
+                       "FinalCases":  [
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "00-banc\\01-Resultats.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.66
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "00-banc\\02-Processus.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.27
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "00-banc\\03-ArtefactsClient.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.53
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "00-banc\\05-PaquetLanceur.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  2.8
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "00-banc\\06-SyntheseGitHub.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.88
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "00-banc\\09-SeparationStress.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.97
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "01-stockage-sqlite\\01-Stockage.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  8.42
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "a392533169434af1b74a53f5079162a1",
+                                              "Test":  "01-stockage-sqlite\\02-Spatial.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  34.35
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "01-stockage-sqlite\\03-ViewAdapters.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.63
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "01-stockage-sqlite\\04-Geometry.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.61
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "01-stockage-sqlite\\05-Mutex.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  23.51
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "a392533169434af1b74a53f5079162a1",
+                                              "Test":  "01-stockage-sqlite\\06-MutexRecuperation.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  5.1
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "01-stockage-sqlite\\07-RecoveryMerge.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.77
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "a392533169434af1b74a53f5079162a1",
+                                              "Test":  "01-stockage-sqlite\\08-RepriseTardive.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  11.14
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "a392533169434af1b74a53f5079162a1",
+                                              "Test":  "01-stockage-sqlite\\09-RepriseProvisoire.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  13.3
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "2ad6c9580f5446b5a8a71015b18210a5",
+                                              "Test":  "01-stockage-sqlite\\10-RepriseFiltree.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  14.53
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "a392533169434af1b74a53f5079162a1",
+                                              "Test":  "01-stockage-sqlite\\11-RepriseVerrouillee.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  16.69
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "a392533169434af1b74a53f5079162a1",
+                                              "Test":  "01-stockage-sqlite\\12-RepriseFermeture.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  14.12
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "01-stockage-sqlite\\14-ArchiveSqlite.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.45
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "e592ae5b035a462e8b9ac7b3a6c4d133",
+                                              "Test":  "01-stockage-sqlite\\15-EchecRestauration.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  7.22
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "a392533169434af1b74a53f5079162a1",
+                                              "Test":  "01-stockage-sqlite\\16-RepriseFermetureVerrouillee.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  16.29
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "01-stockage-sqlite\\17-RelanceLecture.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.55
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "a392533169434af1b74a53f5079162a1",
+                                              "Test":  "01-stockage-sqlite\\18-DiagnosticReinitialisation.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  3.2
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "02-retention-quota\\01-Retention.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  12.57
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "03-menus\\01-Reentrance.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.66
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "04-shell-sta\\01-DureeDeVie.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.59
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "06-etat-vue\\01-Restauration.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.86
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "07-fenetres\\07-ValidationAsynchrone.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.61
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "08-suppression\\01-Stockage.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.69
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "09-historique\\01-Historique.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.99
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "10-manifeste-maj\\01-Manifeste.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.66
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "11-session-maj\\01-Session.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.72
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "11-session-maj\\02-Cible-installation.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.67
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "23e2dd74f66e4dd28d00db91df1bbdca",
+                                              "Test":  "15-deplacement-alt\\01-Deplacement.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  11.41
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "23e2dd74f66e4dd28d00db91df1bbdca",
+                                              "Test":  "15-deplacement-alt\\03-Icones.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  13.19
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "23e2dd74f66e4dd28d00db91df1bbdca",
+                                              "Test":  "15-deplacement-alt\\06-Contenu.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  12.11
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "23e2dd74f66e4dd28d00db91df1bbdca",
+                                              "Test":  "15-deplacement-alt\\08-Element-selectionne.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  8.23
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "23e2dd74f66e4dd28d00db91df1bbdca",
+                                              "Test":  "15-deplacement-alt\\10-Element-non-selectionne.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  7.25
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "23e2dd74f66e4dd28d00db91df1bbdca",
+                                              "Test":  "15-deplacement-alt\\13-Annulation-Echap.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  7.39
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "23e2dd74f66e4dd28d00db91df1bbdca",
+                                              "Test":  "15-deplacement-alt\\16-Rectangle-sans-Alt.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  7.03
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "23e2dd74f66e4dd28d00db91df1bbdca",
+                                              "Test":  "15-deplacement-alt\\20-Renommage-exclu.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  7.14
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "23e2dd74f66e4dd28d00db91df1bbdca",
+                                              "Test":  "15-deplacement-alt\\29-Double-clic-sans-Alt.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  7
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "23e2dd74f66e4dd28d00db91df1bbdca",
+                                              "Test":  "15-deplacement-alt\\30-Defilement-exclu.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  7.44
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "23e2dd74f66e4dd28d00db91df1bbdca",
+                                              "Test":  "15-deplacement-alt\\31-Glisser-dossier-sans-Alt.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  6.26
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "944318ceb8aa4ab5bee6ee8b8c914d06",
+                                              "Test":  "16-redimensionnement-alt\\01-Fond-multiselection.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  7.45
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "944318ceb8aa4ab5bee6ee8b8c914d06",
+                                              "Test":  "16-redimensionnement-alt\\03-Taille-minimale.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  7.91
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "944318ceb8aa4ab5bee6ee8b8c914d06",
+                                              "Test":  "16-redimensionnement-alt\\04-Annulation-Echap.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  8.3
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "944318ceb8aa4ab5bee6ee8b8c914d06",
+                                              "Test":  "16-redimensionnement-alt\\09-Contexte-sans-Alt.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  6.86
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "944318ceb8aa4ab5bee6ee8b8c914d06",
+                                              "Test":  "16-redimensionnement-alt\\16-Taille-memorisee.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  8.99
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "944318ceb8aa4ab5bee6ee8b8c914d06",
+                                              "Test":  "16-redimensionnement-alt\\17-Icones.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  9.85
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "edba33aeef5d46c4b1d5c0a00e601d34",
+                                              "Test":  "17-fermeture-interactions\\01-Menu-Alt-F4.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  4.61
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "18-vue-shell-native\\02-Persistance.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  4.39
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "a55cdd2399014288aaae5bd8daf19a46",
+                                              "Test":  "21-clic-activation\\01-FondInactif.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  11.91
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "b3d7474bb16c43a39e96b294a6029676",
+                                              "Test":  "23-noms-selection-simple\\01-Rendu.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.58
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "47ffe42702ee45188d5b76e8d047094c",
+                                              "Test":  "24-raccourcis\\07-MoletteZoom.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  14.73
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "25-recherche-integration\\01-Stockage.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.74
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "25-recherche-integration\\02-MenuEtLancement.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.58
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "26-placement-fenetres\\01-Grille.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.67
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f0dec7f8e062403fa017aaed50119b0c",
+                                              "Test":  "28-apercu-affichage\\01-Apercu.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  20.15
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f0dec7f8e062403fa017aaed50119b0c",
+                                              "Test":  "28-apercu-affichage\\04-FichierExterne.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  14.69
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f0dec7f8e062403fa017aaed50119b0c",
+                                              "Test":  "28-apercu-affichage\\05-Grille.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  34.46
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f0dec7f8e062403fa017aaed50119b0c",
+                                              "Test":  "28-apercu-affichage\\06-Contenu.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  15.93
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f0dec7f8e062403fa017aaed50119b0c",
+                                              "Test":  "28-apercu-affichage\\07-CiblesPlacementLibre.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  15.14
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f0dec7f8e062403fa017aaed50119b0c",
+                                              "Test":  "28-apercu-affichage\\08-Espacement.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  36.86
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "29-menu-gestionnaire\\01-Bascule.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.24
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "30-documentation\\01-LangueEtMenus.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.55
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "a9c0f8cb3e464fe0a5d9cc33133035da",
+                                              "Test":  "30-tri-melange\\01-TriEtIdentites.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  30.06
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "a9c0f8cb3e464fe0a5d9cc33133035da",
+                                              "Test":  "30-tri-melange\\02-CommandesShell.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  51.47
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "30-tri-melange\\04-ContratFournisseur.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.84
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "a9c0f8cb3e464fe0a5d9cc33133035da",
+                                              "Test":  "30-tri-melange\\05-RepliFournisseurIncompatible.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  3.95
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "a9c0f8cb3e464fe0a5d9cc33133035da",
+                                              "Test":  "30-tri-melange\\07-OrdreLogiqueEtCasse.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  13.02
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "31-langues\\01-VariantesRegionales.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.56
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "31-langues\\02-Mnemoniques.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.55
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "35-apercu-peek\\01-Lancement.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.84
+                                          },
+                                          {
+                                              "VM":  "AgentWin10",
+                                              "RunId":  "f6150d3eca0c41f1af8f50ad9b3337c0",
+                                              "Test":  "38-network-share-icons\\01-ContratIcones.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.7
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "00-banc\\01-Resultats.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.71
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "00-banc\\02-Processus.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.5
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "00-banc\\03-ArtefactsClient.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.71
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "00-banc\\05-PaquetLanceur.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  3.27
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "00-banc\\06-SyntheseGitHub.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.94
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "00-banc\\09-SeparationStress.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  2.48
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "01-stockage-sqlite\\01-Stockage.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  7.74
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "1bcefbb147d74955b7aa7f9e16d75623",
+                                              "Test":  "01-stockage-sqlite\\02-Spatial.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  48.66
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "01-stockage-sqlite\\03-ViewAdapters.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.49
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "01-stockage-sqlite\\04-Geometry.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.11
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "01-stockage-sqlite\\05-Mutex.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  24.03
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "1bcefbb147d74955b7aa7f9e16d75623",
+                                              "Test":  "01-stockage-sqlite\\06-MutexRecuperation.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  6.89
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "01-stockage-sqlite\\07-RecoveryMerge.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  2.28
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "1bcefbb147d74955b7aa7f9e16d75623",
+                                              "Test":  "01-stockage-sqlite\\08-RepriseTardive.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  10.44
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "1bcefbb147d74955b7aa7f9e16d75623",
+                                              "Test":  "01-stockage-sqlite\\09-RepriseProvisoire.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  13.13
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "1bcefbb147d74955b7aa7f9e16d75623",
+                                              "Test":  "01-stockage-sqlite\\10-RepriseFiltree.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  13.41
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "1bcefbb147d74955b7aa7f9e16d75623",
+                                              "Test":  "01-stockage-sqlite\\11-RepriseVerrouillee.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  14.21
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "1bcefbb147d74955b7aa7f9e16d75623",
+                                              "Test":  "01-stockage-sqlite\\12-RepriseFermeture.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  12.84
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "01-stockage-sqlite\\14-ArchiveSqlite.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.57
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "1bcefbb147d74955b7aa7f9e16d75623",
+                                              "Test":  "01-stockage-sqlite\\15-EchecRestauration.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  7.14
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "1bcefbb147d74955b7aa7f9e16d75623",
+                                              "Test":  "01-stockage-sqlite\\16-RepriseFermetureVerrouillee.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  14.31
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "01-stockage-sqlite\\17-RelanceLecture.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.19
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "1bcefbb147d74955b7aa7f9e16d75623",
+                                              "Test":  "01-stockage-sqlite\\18-DiagnosticReinitialisation.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  4.54
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "02-retention-quota\\01-Retention.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  8.63
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "03-menus\\01-Reentrance.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.47
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "04-shell-sta\\01-DureeDeVie.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.24
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "06-etat-vue\\01-Restauration.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.61
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "07-fenetres\\07-ValidationAsynchrone.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.47
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "08-suppression\\01-Stockage.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  9.4
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "09-historique\\01-Historique.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  2.05
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "10-manifeste-maj\\01-Manifeste.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.38
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "11-session-maj\\01-Session.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.15
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "11-session-maj\\02-Cible-installation.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.38
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "fb50bab90af04f5a941dae47539ad4c3",
+                                              "Test":  "15-deplacement-alt\\01-Deplacement.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  12.06
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "fb50bab90af04f5a941dae47539ad4c3",
+                                              "Test":  "15-deplacement-alt\\03-Icones.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  11.77
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "fb50bab90af04f5a941dae47539ad4c3",
+                                              "Test":  "15-deplacement-alt\\06-Contenu.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  11.35
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "fb50bab90af04f5a941dae47539ad4c3",
+                                              "Test":  "15-deplacement-alt\\08-Element-selectionne.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  7.96
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "fb50bab90af04f5a941dae47539ad4c3",
+                                              "Test":  "15-deplacement-alt\\10-Element-non-selectionne.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  6.63
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "fb50bab90af04f5a941dae47539ad4c3",
+                                              "Test":  "15-deplacement-alt\\13-Annulation-Echap.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  6.78
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "fb50bab90af04f5a941dae47539ad4c3",
+                                              "Test":  "15-deplacement-alt\\16-Rectangle-sans-Alt.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  6.49
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "fb50bab90af04f5a941dae47539ad4c3",
+                                              "Test":  "15-deplacement-alt\\20-Renommage-exclu.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  6.77
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "fb50bab90af04f5a941dae47539ad4c3",
+                                              "Test":  "15-deplacement-alt\\29-Double-clic-sans-Alt.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  6.66
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "fb50bab90af04f5a941dae47539ad4c3",
+                                              "Test":  "15-deplacement-alt\\30-Defilement-exclu.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  6.84
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "fb50bab90af04f5a941dae47539ad4c3",
+                                              "Test":  "15-deplacement-alt\\31-Glisser-dossier-sans-Alt.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  5.67
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "4eab0561ffaf44b2ac829210ac45e9f0",
+                                              "Test":  "16-redimensionnement-alt\\01-Fond-multiselection.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  7.89
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "4eab0561ffaf44b2ac829210ac45e9f0",
+                                              "Test":  "16-redimensionnement-alt\\03-Taille-minimale.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  7.47
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "4eab0561ffaf44b2ac829210ac45e9f0",
+                                              "Test":  "16-redimensionnement-alt\\04-Annulation-Echap.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  7.75
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "4eab0561ffaf44b2ac829210ac45e9f0",
+                                              "Test":  "16-redimensionnement-alt\\09-Contexte-sans-Alt.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  6.39
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "4eab0561ffaf44b2ac829210ac45e9f0",
+                                              "Test":  "16-redimensionnement-alt\\16-Taille-memorisee.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  8.63
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "4eab0561ffaf44b2ac829210ac45e9f0",
+                                              "Test":  "16-redimensionnement-alt\\17-Icones.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  8.45
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "f6bd38267eea4fc2b9c468cdebce171d",
+                                              "Test":  "17-fermeture-interactions\\01-Menu-Alt-F4.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  4.42
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "18-vue-shell-native\\02-Persistance.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  4.76
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "95128e5cfbf6436dbc2279657e38cd24",
+                                              "Test":  "21-clic-activation\\01-FondInactif.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  11.81
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "846465ea383341778d98c7511afc13ba",
+                                              "Test":  "23-noms-selection-simple\\01-Rendu.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  3.04
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "fa9c48512f444ef6b6afee0b3698a459",
+                                              "Test":  "24-raccourcis\\07-MoletteZoom.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  14.63
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "25-recherche-integration\\01-Stockage.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.53
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "25-recherche-integration\\02-MenuEtLancement.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.63
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "26-placement-fenetres\\01-Grille.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.37
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "8e78cf9b941a422b8d4b3c843a598ad8",
+                                              "Test":  "28-apercu-affichage\\01-Apercu.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  19.74
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "8e78cf9b941a422b8d4b3c843a598ad8",
+                                              "Test":  "28-apercu-affichage\\04-FichierExterne.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  14.12
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "8e78cf9b941a422b8d4b3c843a598ad8",
+                                              "Test":  "28-apercu-affichage\\05-Grille.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  31.25
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "8e78cf9b941a422b8d4b3c843a598ad8",
+                                              "Test":  "28-apercu-affichage\\06-Contenu.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  14.13
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "8e78cf9b941a422b8d4b3c843a598ad8",
+                                              "Test":  "28-apercu-affichage\\07-CiblesPlacementLibre.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  14.32
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "8e78cf9b941a422b8d4b3c843a598ad8",
+                                              "Test":  "28-apercu-affichage\\08-Espacement.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  33.77
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "29-menu-gestionnaire\\01-Bascule.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  10.67
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "30-documentation\\01-LangueEtMenus.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.14
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "d64016044dcd4086bedce3e3a3a9dba7",
+                                              "Test":  "30-tri-melange\\01-TriEtIdentites.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  29.54
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "d64016044dcd4086bedce3e3a3a9dba7",
+                                              "Test":  "30-tri-melange\\02-CommandesShell.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  51.37
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "30-tri-melange\\04-ContratFournisseur.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.88
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "d64016044dcd4086bedce3e3a3a9dba7",
+                                              "Test":  "30-tri-melange\\05-RepliFournisseurIncompatible.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  7.13
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "d64016044dcd4086bedce3e3a3a9dba7",
+                                              "Test":  "30-tri-melange\\07-OrdreLogiqueEtCasse.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  14.64
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "31-langues\\01-VariantesRegionales.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "31-langues\\02-Mnemoniques.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  0.67
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "35-apercu-peek\\01-Lancement.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  2.34
+                                          },
+                                          {
+                                              "VM":  "AgentWin11",
+                                              "RunId":  "e9e21e84806e4dafb42fd37a723b5b78",
+                                              "Test":  "38-network-share-icons\\01-ContratIcones.ps1",
+                                              "Status":  "PASS",
+                                              "ExitCode":  0,
+                                              "Detail":  "",
+                                              "Seconds":  1.43
+                                          }
+                                      ],
+                       "Scope":  "34 Internal and 41 targeted UI application cases per Windows version; not the full catalog."
+                   },
+    "ActivationDiagnosis":  {
+                                "SecondCover":  {
+                                                    "ProcessId":  4144,
+                                                    "Root":  38208326,
+                                                    "Title":  "Kit-Windows10-v1",
+                                                    "Process":  "explorer.exe",
+                                                    "Child":  23921730
+                                                },
+                                "OriginalFailuresPreserved":  true,
+                                "SecondBlockedRun":  "cabd373eb9084ce1ad09cb205f06fac9",
+                                "PermanentCodeChange":  false,
+                                "VM":  "AgentWin10",
+                                "VerifiedFallback":  "Ordered unchanged case 15 still has direct activation refused, then its verified caption click succeeds at (322,171), followed by real drag and SQL/history checks.",
+                                "Correction":  "Minimize only the identified old foreign console and overlapping Explorer, PowerShell and Settings frames before starting the tests. No process killed or foreground forced.",
+                                "FirstBlockedRun":  "a392533169434af1b74a53f5079162a1",
+                                "FirstCover":  {
+                                                   "ProcessId":  5648,
+                                                   "Handle":  5309524,
+                                                   "CreatedUtc":  "2026-11-25T23:17:32.932471Z",
+                                                   "Process":  "cmd.exe"
+                                               }
+                            },
+    "ExtraFreePreview":  {
+                             "Scope":  "Correctness control only, excluded from cumulative CPU score.",
+                             "Status":  "PASS",
+                             "RunId":  "2182e610686c4f6f895a584060ab46d4"
+                         },
+    "Cpu":  {
+                "CleanPassedRuns":  32,
+                "ElapsedTimeUsedAsScore":  false,
+                "Configuration":  "Release",
+                "NativeProcedureResultsPooled":  false,
+                "Counter":  "FileSpacer process user+kernel CPU through normal exit, all threads",
+                "VM":  "AgentWin11",
+                "Views":  {
+                              "value":  [
+                                            {
+                                                "View":  "Icons",
+                                                "Workloads":  [
+                                                                  "clicks",
+                                                                  "auto-preview"
+                                                              ],
+                                                "ReferenceCpuMs":  5585.9375,
+                                                "CandidateCpuMs":  4953.125,
+                                                "CpuReductionPercent":  11.328671328671325,
+                                                "CycleReductionPercent":  8.7955149693052626,
+                                                "Scope":  "Fixed complete-workload mix; not a universal view speedup."
+                                            },
+                                            {
+                                                "View":  "Details",
+                                                "Workloads":  [
+                                                                  "sort",
+                                                                  "details"
+                                                              ],
+                                                "ReferenceCpuMs":  16382.8125,
+                                                "CandidateCpuMs":  15093.75,
+                                                "CpuReductionPercent":  7.8683834048640877,
+                                                "CycleReductionPercent":  6.6102101438794687,
+                                                "Scope":  "Fixed complete-workload mix; not a universal view speedup."
+                                            }
+                                        ],
+                              "Count":  2
+                          },
+                "ComparedApplicationRuns":  32
+            },
+    "StaticAnalysis":  {
+                           "CurrentInvestigation":  "No C++ source change retained; temporary probes removed byte-exact. No additional C++ analysis required for experiment/documentation changes.",
+                           "Reference":  "../selection-restore-cpu/proof-validation.json",
+                           "HistoricalReview":  "Earlier style/macro/aggregate-initialization advisories remain recorded as REVIEW in their original reports. They are not reclassified. No additional confirmed defect found in the integrated changes.",
+                           "LatestCppVerdict":  "PASS",
+                           "LatestProductionSourceSHA256":  "61DA175C3010D890C03C7A76F2EC713D714F7916CF08578369A00866C6489A0B",
+                           "InsufficientlyAnalyzedModifiedFiles":  [
+
+                                                                   ]
+                       },
+    "Changelog":  "One cumulative end-user entry: approximately 10% less CPU in Icon view and 8% in Details view in measured workloads.",
+    "ProofFiles":  [
+                       {
+                           "File":  "final-functional-initial.json",
+                           "SHA256":  "CEEE999455C141E56C66E11F2C1BFDAE2BDFEC38C33BB7F2000EBF6F989CF077"
+                       },
+                       {
+                           "File":  "final-functional-plan.json",
+                           "SHA256":  "EC55C1DF560CC8F17A47BEE720068D29327E7C15FCB027D20FD954D289953923"
+                       },
+                       {
+                           "File":  "activation-initial-blocked.json",
+                           "SHA256":  "D8FD25E2D91750D120A941CC9B7AA24FADDAAF9F2E9CB625782B3A646F21527E"
+                       },
+                       {
+                           "File":  "activation-after-console-blocked.json",
+                           "SHA256":  "9A5C8E6B59E5ACC13C62829C72B1E22A8D1EB39E0CCB0AEEF317071BB5254A38"
+                       },
+                       {
+                           "File":  "activation-console-inventory.json",
+                           "SHA256":  "1B7832BB898BE58E68BEC58884B7A35215BBD90078EF78413ACFBE6BCFEC76E8"
+                       },
+                       {
+                           "File":  "activation-window-inventory.json",
+                           "SHA256":  "5B5A97287FDE4A01FB9F4CA73C1DD2C93A5A22FC663D543BAB793D68903F7993"
+                       },
+                       {
+                           "File":  "activation-console-preparation.json",
+                           "SHA256":  "457A882DDB2B854474723B5E9D2F2F7DB488CDD3EAA7979D8CEAD78457CE5CB9"
+                       },
+                       {
+                           "File":  "activation-desktop-preparation.json",
+                           "SHA256":  "4753DA19E6F3A44B105388E17360183B58427133F0EC6FF23375640EB3AF58A9"
+                       },
+                       {
+                           "File":  "activation-final-ordered.json",
+                           "SHA256":  "ADA2FC9202687160486721F877AE355B258EC9473C58A4FB5C58D231AC00B3DE"
+                       },
+                       {
+                           "File":  "activation-final-original.json",
+                           "SHA256":  "C7E56145A7F9804B60FD42FE30341FC16FFB2BEF1FF1C9F01987C6F44A04D88E"
+                       },
+                       {
+                           "File":  "free-preview-run.json",
+                           "SHA256":  "C1902E546AB14B7BDB8C6B0D5F93F09F3E7FBB9DD5C03B4B4085335C43F898C2"
+                       },
+                       {
+                           "File":  "free-preview-control.json",
+                           "SHA256":  "15FA6E54428E421D3149FB814C4D0ABA520096B2EB59605C75254ACFBD746C20"
+                       },
+                       {
+                           "File":  "free-preview-control.csv",
+                           "SHA256":  "DCB78BF8B30764A709602ADED1A1033288536CA7809C92712BE1E6ABDAC9E8B8"
+                       }
+                   ]
+}
