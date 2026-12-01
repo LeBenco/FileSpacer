@@ -387,8 +387,9 @@ bool FolderWindow::onCommand(WORD command) {
         case IDM_NEW_WINDOW: {
             CComPtr<ItemWindow> keepAlive(this);
             auto path = settings::getStartingFolder();
-            CComPtr<IShellItem> target = itemFromPath(path.get());
-            if (target && isWindowOperational()) openChild(target, false);
+            auto options = childOpenOptions(false);
+            options.retryPath = true;
+            requestFolderOpen(nullptr, path.get(), options);
             return true;
         }
         case IDM_RESTORE_LAYOUT:
