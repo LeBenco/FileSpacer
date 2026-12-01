@@ -342,6 +342,12 @@ LRESULT CALLBACK folderOpenProc(HWND window, UINT message, WPARAM wParam, LPARAM
     } else {
         CComPtr<IShellItem> item;
         result = SHCreateItemFromIDList(work->prepared.item.get(), IID_PPV_ARGS(&item));
+        // A filesystem PIDL can bind a replacement at the same path while this
+        // result waits. Never publish that folder under the prepared NTFS key.
+        // Keep this final identity check on the publication STA, like lookup.
+        if (SUCCEEDED(result) && work->prepared.identity.compare(0, 5, L"ntfs:") == 0
+                && getFolderIdentity(item) != work->prepared.identity)
+            result = HRESULT_FROM_WIN32(ERROR_CANCELLED);
         if (SUCCEEDED(result) && (!current() || isProcessQuitRequested())) result = HRESULT_FROM_WIN32(ERROR_CANCELLED);
         if (SUCCEEDED(result)) {
             if (work->prepared.attributes & SFGAO_FOLDER) {
