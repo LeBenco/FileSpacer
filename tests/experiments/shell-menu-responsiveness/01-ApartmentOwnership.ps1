@@ -2,7 +2,7 @@
 param([string]$ProjectRoot=(Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path)
 $ErrorActionPreference='Stop'
 . (Join-Path $ProjectRoot 'tests\regression\common\Native.ps1')
-$handler=Build-NativeTest -Name MenuStallHandler -CaseDirectory $PSScriptRoot -DynamicLibrary -Standard c++14 -Libraries @('Shell32.lib','Ole32.lib','Uuid.lib')
+$handler=Build-NativeTest -Name MenuStallHandler -CaseDirectory $PSScriptRoot -DynamicLibrary -Standard c++14 -Libraries @('Shell32.lib','Shlwapi.lib','Ole32.lib','Uuid.lib')
 $probe=Build-NativeTest -Name ShellMenuApartmentProbe -CaseDirectory $PSScriptRoot -Standard c++14 -Libraries @('Shell32.lib','Shlwapi.lib','Ole32.lib','Uuid.lib','Advapi32.lib')
 $classKey='Software\Classes\CLSID\{D10631CB-A856-49DA-B4B3-0C6BD51E577E}'
 $existing=[Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($classKey)
