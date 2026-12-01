@@ -142,7 +142,9 @@ bool getProcessMessage(MSG &msg, int &exitCode) {
                 return true;
         }
         // Dispatch STA calls while Shell work outlives the application windows.
-        DWORD wait = MsgWaitForMultipleObjectsEx(1, &processIdleEvent, INFINITE,
+        HANDLE events[] = {processIdleEvent, folderOpenCompletionEvent()};
+        const DWORD count = events[1] ? 2 : 1;
+        DWORD wait = MsgWaitForMultipleObjectsEx(count, events, INFINITE,
             QS_ALLINPUT, MWMO_INPUTAVAILABLE);
         if (wait == WAIT_FAILED) {
             (void)checkLE(FALSE);
@@ -155,8 +157,11 @@ bool getProcessMessage(MSG &msg, int &exitCode) {
                 return false;
             continue;
         }
-        if (!PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE))
+        if (!PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE)) {
+            if (count == 2 && wait == WAIT_OBJECT_0 + 1 && takeFolderOpenCompletion(msg))
+                return true;
             continue;
+        }
         if (msg.message == WM_QUIT) {
             exitCode = static_cast<int>(msg.wParam);
             if (isProcessIdle())
@@ -368,6 +373,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int showCommand) {
     InitCommonControlsEx(&controls);
 
     if (!initProcessLifetime([]() {
+            cancelAllFolderOpens();
             stopUpdateChecks();
             closeUpdateDialogs();
             requestSettingsDialogClose();
@@ -434,7 +440,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int showCommand) {
     if (requestedLaunch == LAUNCH_REOPEN || requestedLaunch == LAUNCH_RESTORE_UPDATE) {
         const FolderOpenResult opened = requestedLaunch == LAUNCH_REOPEN ? reopenLastWindow(nullptr)
             : restoreUpdateWindows(updateSession.c_str());
-        type = opened == FolderOpenResult::Created ? LAUNCH_AUTO
+        type = opened == FolderOpenResult::Created || opened == FolderOpenResult::Pending ? LAUNCH_AUTO
             : (opened == FolderOpenResult::Activated || opened == FolderOpenResult::OpenedExternally
                 ? LAUNCH_FOUND : LAUNCH_FAIL);
     } else {
@@ -549,6 +555,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int showCommand) {
         checkLE(CloseHandle(versionThread));
     }
     stopUpdateChecks();
+    uninitFolderOpens();
     waitForUpdateThread();
     // Joined like the threads above: no resolution code may still run when
     // static objects are destroyed after this function returns.
