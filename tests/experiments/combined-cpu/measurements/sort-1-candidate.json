@@ -1,0 +1,11 @@
+﻿{
+    "IncludesVerificationAndClose":  true,
+    "ProcessCycles":  64386738430,
+    "ExeSHA256":  "AC0B4E747219598EAA13D601DC4D1B58D7D7722E25EB51E78E492468F356A880",
+    "IncludesWarmup":  true,
+    "ProcessCpuMs":  15015.625,
+    "ResetSorts":  24,
+    "Workload":  "column-switch",
+    "TargetSorts":  24,
+    "ProviderSHA256":  "9F2654417303815BC1B637CE975B454629C55ED03790A26E43B8E32D314D82E7"
+}
