@@ -24,14 +24,18 @@ try {
     $temporary=$config.RequestFile+'.tmp'
     @{RunId=$runId;ProjectRoot=$project;Mode=$(if($RegressionRunId){'Regression'}else{'Smoke'})} | ConvertTo-Json | Set-Content -LiteralPath $temporary -Encoding UTF8
     Move-Item -LiteralPath $temporary -Destination $config.RequestFile -Force
+    $recordFile=Join-Path $installation 'last-run.json'
+    $previousRecordWriteTime=[IO.File]::GetLastWriteTimeUtc($recordFile)
     Start-ScheduledTask -TaskName $config.TaskName
     Write-Host ('Guest test requested: '+$runId)
     $waitSeconds=240
     if($RegressionRunId){$selection=Get-Content -LiteralPath (Join-Path $run 'package\selection.json') -Raw | ConvertFrom-Json;$waitSeconds=180+@($selection.Cases).Count*([int]$selection.TimeoutSeconds+15)}
     $deadline=[DateTime]::UtcNow.AddSeconds($waitSeconds)
     do {
-        $recordFile=Join-Path $installation 'last-run.json'
-        if(Test-Path -LiteralPath $recordFile){
+        # Startup rewrites the old record using Set-Content, whose sharing mode
+        # excludes even a delete-sharing reader. Do not open that old generation
+        # before the controller has published a write; completion uses replacement.
+        if((Test-Path -LiteralPath $recordFile)-and[IO.File]::GetLastWriteTimeUtc($recordFile)-ne$previousRecordWriteTime){
             # The controller replaces this snapshot while we poll it. A sharing
             # conflict, empty file or partial JSON is not a completed result.
             $record=$null
