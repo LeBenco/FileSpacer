@@ -1,0 +1,28 @@
+{
+    "Revision":  "37a7e175",
+    "RunId":  "8681c1568b5a4a98bdd7588b2b6f0a9f",
+    "VM":  "AgentWin11",
+    "Configuration":  "Debug",
+    "Status":  "PASS",
+    "TemporarySourceSHA256":  "B6C027BF61626286B89E2B0100DBB9E31EB29AB41C61F5F35A16BAD008222CCA",
+    "OriginalSourceSHA256":  "FABA22BE5582DA7FBED2BBEB3CEE5048E07A0244EF6960220CD1ECB5A5ACF0CA",
+    "RestoredSourceSHA256":  "FABA22BE5582DA7FBED2BBEB3CEE5048E07A0244EF6960220CD1ECB5A5ACF0CA",
+    "NormalDebugBuild":  "PASS, no new warnings",
+    "ProductChangesRetained":  false,
+    "StaticAnalysis":  "Not required for the final product tree: no C++ source change is retained. Temporary diagnostic scopes are not shipped.",
+    "Scope":  "Nested CPU attribution including warm-up, not a comparative benchmark or cumulative application gain.",
+    "Files":  [
+                  {
+                      "File":  "application-interval.json",
+                      "SHA256":  "4F0AE2FE432AAD3C6299935601EF625321537ED6BFB63E72F2E8D38205B845A4"
+                  },
+                  {
+                      "File":  "phase-raw.csv",
+                      "SHA256":  "87C79A202798AD28BA72C74665EF3A468139B95C21C28B6141F5586DC23898AB"
+                  },
+                  {
+                      "File":  "phase-summary.json",
+                      "SHA256":  "1D5E5B26A09E4F7643DDE22503806F02C787B0FC22EE9B662FE27320008028BD"
+                  }
+              ]
+}
