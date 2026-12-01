@@ -67,23 +67,20 @@ FolderOpenResult reopenLastWindow(HWND owner) {
     }
     refreshReopenJumpLists();
     const std::wstring path = closedWindowPath(window);
-    CComPtr<IShellItem> item;
-    HRESULT result = path.empty() ? E_INVALIDARG
-        : SHCreateItemFromParsingName(path.c_str(), nullptr, IID_PPV_ARGS(&item));
-    SFGAOF attributes = 0;
-    if (SUCCEEDED(result)) result = item->GetAttributes(SFGAO_FOLDER, &attributes);
-    FolderOpenResult opened = FolderOpenResult::Failed;
-    if (SUCCEEDED(result) && (attributes & SFGAO_FOLDER))
-        opened = openFolderWindow(item, owner ? MonitorFromWindow(owner, MONITOR_DEFAULTTONEAREST)
-            : nullptr, SW_SHOWNORMAL, &window);
-    if (opened == FolderOpenResult::Failed || opened == FolderOpenResult::Pending) {
-        if (!store->returnClosedWindow(window)) reportFolderStateError(owner);
-        refreshReopenJumpLists();
-        if (opened == FolderOpenResult::Failed)
-            MessageBoxW(owner, formatString(IDS_REOPEN_FAILED, path.c_str()).get(),
-                getString(IDS_APP_NAME), MB_OK | MB_ICONERROR);
-    }
-    return opened;
+    FolderOpenOptions options;
+    options.owner = owner;
+    options.monitor = owner ? MonitorFromWindow(owner, MONITOR_DEFAULTTONEAREST) : nullptr;
+    options.restore = options.foldersOnly = true;
+    options.reopening = window;
+    return requestFolderOpen(nullptr, path.c_str(), options,
+        [store, window, owner, path](FolderOpenResult opened, HRESULT error) {
+            if (opened != FolderOpenResult::Failed && opened != FolderOpenResult::Pending) return;
+            if (!store->returnClosedWindow(window)) reportFolderStateError(IsWindow(owner) ? owner : nullptr);
+            refreshReopenJumpLists();
+            if (opened == FolderOpenResult::Failed && error != HRESULT_FROM_WIN32(ERROR_CANCELLED))
+                MessageBoxW(IsWindow(owner) ? owner : nullptr, formatString(IDS_REOPEN_FAILED, path.c_str()).get(),
+                    getString(IDS_APP_NAME), MB_OK | MB_ICONERROR);
+        });
 }
 
 namespace {
