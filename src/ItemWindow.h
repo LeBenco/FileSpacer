@@ -261,6 +261,7 @@ private:
     uint32_t dirtyViewState = 0; // FolderState::Part flags
 
     std::wstring identityProperty;
+    bool ntfsIdentity = false;
     RECT lastNormalRect = {};
     bool geometryKnown = false;
     bool lastMaximized = false;
