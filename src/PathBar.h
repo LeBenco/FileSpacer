@@ -32,6 +32,7 @@ public:
     void setProgress(int thousandths);
     bool isWindow(HWND window) const;
     bool hasFocus() const;
+    void finishMenu(); // Resume normal edit dismissal after an independent menu.
     bool handleTopLevelMessage(MSG *msg);
 
 private:
