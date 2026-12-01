@@ -1,0 +1,22 @@
+[
+  {
+    "File": "FolderWindow.h",
+    "MatchesReferenceRevision": true,
+    "ArchiveSHA256": "0A6460A96B61DFEBF96DEB825CE28407ED61233A374F3ADCA79BFEDEBA0C0425"
+  },
+  {
+    "File": "FolderWindowInput.cpp",
+    "MatchesReferenceRevision": true,
+    "ArchiveSHA256": "ADB8295FD94E3D374179E40B0628BF5A66DC6141E7A8950FD33D9B3B5A4723F1"
+  },
+  {
+    "File": "FolderWindowIconSnap.cpp",
+    "MatchesReferenceRevision": true,
+    "ArchiveSHA256": "F5A5C2DE0A3957080F51F8151654774EB41A1A8C5DBB5E4DFA477B75387FA570"
+  },
+  {
+    "File": "ShellViewIcons.cpp",
+    "MatchesReferenceRevision": true,
+    "ArchiveSHA256": "A7E7E1D8E762C10E9DD878A2A2FFAB42F692CCD8BF649240E1A23664813C2E61"
+  }
+]
