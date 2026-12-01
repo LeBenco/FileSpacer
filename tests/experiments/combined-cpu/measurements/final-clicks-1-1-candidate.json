@@ -1,0 +1,10 @@
+﻿{
+    "ProcessCpuMs":  3437.5,
+    "IncludesWarmup":  true,
+    "ProcessCycles":  14248458447,
+    "IncludesVerificationAndClose":  true,
+    "Clicks":  48,
+    "BinarySHA256":  "E6FB735F57D96F9696B28933B9A68B02FA5B64DBFD1CEA7A6FAAB7D46F4023E9",
+    "Items":  3000,
+    "Placement":  "free-icons"
+}
