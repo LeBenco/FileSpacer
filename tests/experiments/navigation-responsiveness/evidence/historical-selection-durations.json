@@ -1,0 +1,26 @@
+[
+  {
+    "RunId": "4f656762f18b47bdb82178388dd62710",
+    "ReferencePath": "C:\\Users\\Benco\\Documents\\FileSpacer\\build\\regression\\vm-4f656762f18b47bdb82178388dd62710\\output\\regression\\results.json",
+    "Test": "18-vue-shell-native\\04-SelectionCache.ps1",
+    "Status": "PASS",
+    "Seconds": 178.91,
+    "NewExecution": false
+  },
+  {
+    "RunId": "b8d4baa7e46643f7815a2f631f380225",
+    "ReferencePath": "C:\\Users\\Benco\\Documents\\FileSpacer\\build\\regression\\vm-b8d4baa7e46643f7815a2f631f380225\\output\\regression\\results.json",
+    "Test": "18-vue-shell-native\\04-SelectionCache.ps1",
+    "Status": "PASS",
+    "Seconds": 183.96,
+    "NewExecution": false
+  },
+  {
+    "RunId": "8997b24d7ce34ab582d8281d55a2f2eb",
+    "ReferencePath": "C:\\Users\\Benco\\Documents\\FileSpacer\\build\\regression\\vm-8997b24d7ce34ab582d8281d55a2f2eb\\output\\regression\\results.json",
+    "Test": "18-vue-shell-native\\04-SelectionCache.ps1",
+    "Status": "PASS",
+    "Seconds": 202.69,
+    "NewExecution": false
+  }
+]
