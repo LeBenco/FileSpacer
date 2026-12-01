@@ -85,6 +85,7 @@ try {
     Activate-Ui $two
     [FileSpacerRegression.Native]::Keys($two,0x4C,$true,$false)
     $bar=Get-UiControl $two 'FileSpacer Path Bar';$edit=Get-UiControl $bar 'Edit'
+    Wait-Ui {[FileSpacerRegression.Native]::IsWindowVisible($edit)-and[FileSpacerRegression.Native]::FocusedWindowInOwningThread($two)-eq$edit} 'focused address editor before controlled submission'
     [FileSpacerRegression.Native]::SetText($edit,'target')
     [FileSpacerRegression.Native]::Keys($two,0x0D,$false,$false)
     Assert-Ui ($entered.WaitOne(15000)) 'Address preparation was not held.'
