@@ -4,6 +4,7 @@
 #include "DPI.h"
 #include "GeomUtils.h"
 #include "UIStrings.h"
+#include "Settings.h"
 #include <windowsx.h>
 #include <shlobj.h>
 #include <knownfolders.h>
@@ -29,6 +30,7 @@ void PathBar::init() {
 }
 
 void PathBar::create(HWND parent, HWND ownerWindow, IShellItem *item, HFONT font, HFONT symbolFont) {
+    addressLifetime = std::make_shared<bool>(true);
     owner = ownerWindow;
     if (!checkLE(CreateWindowEx(0, PATH_BAR_CLASS, getString(IDS_PATH_BAR),
             WS_CHILD | WS_CLIPCHILDREN | WS_CLIPSIBLINGS,
@@ -67,6 +69,8 @@ void PathBar::create(HWND parent, HWND ownerWindow, IShellItem *item, HFONT font
 }
 
 void PathBar::destroy() {
+    *addressLifetime = false;
+    if (addressRequest) addressRequest->store(true);
     editing = false;
     if (hwnd)
         checkLE(DestroyWindow(hwnd));
@@ -272,6 +276,7 @@ void PathBar::beginEdit() {
 }
 
 void PathBar::endEdit(bool restoreFocus) {
+    if (addressRequest) { addressRequest->store(true); addressRequest.reset(); }
     if (!editing)
         return;
     editing = false;
@@ -311,38 +316,45 @@ void PathBar::submit(bool control) {
     DWORD capacity = ExpandEnvironmentStrings(text.data(), nullptr, 0);
     std::vector<wchar_t> expanded(capacity ? capacity : 1);
     DWORD length = capacity ? ExpandEnvironmentStrings(text.data(), expanded.data(), capacity) : 0;
-    CComPtr<IShellItem> target;
-    HRESULT hr = HRESULT_FROM_WIN32(ERROR_PATH_NOT_FOUND);
-    if (length && length <= capacity) {
-        const wchar_t *name = expanded.data();
-        if (!PathIsURLW(name) && PathIsRelative(name) && _wcsnicmp(name, L"shell:", 6) != 0
-                && wcsncmp(name, L"::", 2) != 0)
-            hr = SHCreateItemFromRelativeName(currentItem, name, nullptr, IID_PPV_ARGS(&target));
-        else
-            hr = SHCreateItemFromParsingName(name, nullptr, IID_PPV_ARGS(&target));
+    if (addressRequest) addressRequest->store(true);
+    const auto request = std::make_shared<std::atomic_bool>(false);
+    const auto lifetime = addressLifetime;
+    addressRequest = request;
+    FolderOpenOptions options;
+    options.owner = owner;
+    options.monitor = MonitorFromWindow(owner, MONITOR_DEFAULTTONEAREST);
+    options.closeSource = settings::getKeepSourceWindowOpen() == control;
+    options.foldersOnly = true;
+    options.cancelled = request;
+    options.navigation = true;
+    if (FolderOpeningAnimation::isEnabled() && IsWindowVisible(hwnd)) options.origin = windowRect(hwnd);
+    const wchar_t *name = length && length <= capacity ? expanded.data() : L"";
+    if (length && length <= capacity && !PathIsURLW(name) && PathIsRelativeW(name) && _wcsnicmp(name, L"shell:", 6) != 0
+            && wcsncmp(name, L"::", 2) != 0) {
+        options.relativePath = true;
+        CComHeapPtr<ITEMIDLIST> id;
+        if (SUCCEEDED(SHGetIDListFromObject(currentItem, &id)))
+            options.relativeTo = std::shared_ptr<ITEMIDLIST>(id.Detach(), &CoTaskMemFree);
     }
-    UINT errorString = IDS_CANT_FIND_ITEM;
-    if (SUCCEEDED(hr)) {
-        target = resolveLink(target);
-        SFGAOF attributes = 0;
-        hr = target->GetAttributes(SFGAO_FOLDER, &attributes);
-        if (SUCCEEDED(hr) && !(attributes & SFGAO_FOLDER)) {
-            errorString = IDS_ADDRESS_NOT_FOLDER;
-            hr = E_INVALIDARG;
+    const std::wstring input(text.data());
+    auto finish = [this, request, lifetime, input](FolderOpenResult opened, HRESULT error) {
+        if (!*lifetime || request->load() || error == HRESULT_FROM_WIN32(ERROR_CANCELLED)) return;
+        if (opened != FolderOpenResult::Failed && opened != FolderOpenResult::Pending) {
+            endEdit(true);
+            return;
         }
-    }
-    if (FAILED(hr)) {
-        if (length && length <= capacity) recordFolderPathFailure(expanded.data(), hr);
-        MessageBox(owner, formatString(errorString, text.data()).get(),
-            getString(IDS_ERROR_CAPTION), MB_OK | MB_ICONERROR);
-        // The modal dialog may have ended edit mode. Retain the failed input.
+        const UINT errorString = error == HRESULT_FROM_WIN32(ERROR_DIRECTORY) ? IDS_ADDRESS_NOT_FOLDER : IDS_CANT_FIND_ITEM;
+        if (error == HRESULT_FROM_WIN32(ERROR_BUSY))
+            MessageBoxW(owner, getErrorMessage(ERROR_BUSY).get(), getString(IDS_ERROR_CAPTION), MB_OK | MB_ICONERROR);
+        else
+            MessageBoxW(owner, formatString(errorString, input.c_str()).get(), getString(IDS_ERROR_CAPTION), MB_OK | MB_ICONERROR);
+        if (!*lifetime) return; // Closing the owner during the dialog invalidates this object.
         beginEdit();
-        SetWindowText(edit, text.data());
-        SendMessage(edit, EM_SETSEL, 0, -1);
-        return;
-    }
-    endEdit(true);
-    openItem(target, control);
+        SetWindowTextW(edit, input.c_str());
+        SendMessageW(edit, EM_SETSEL, 0, -1);
+    };
+    if (!length || length > capacity) finish(FolderOpenResult::Failed, HRESULT_FROM_WIN32(ERROR_PATH_NOT_FOUND));
+    else requestFolderOpen(nullptr, name, options, std::move(finish));
 }
 
 void PathBar::showHiddenSegments() {
@@ -426,6 +438,8 @@ LRESULT PathBar::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
             InvalidateRect(hwnd, nullptr, TRUE);
             return 0;
         case WM_COMMAND:
+            if ((HWND)lParam == edit && HIWORD(wParam) == EN_CHANGE && addressRequest)
+                addressRequest->store(true);
             if ((HWND)lParam == edit && HIWORD(wParam) == EN_KILLFOCUS) {
                 endEdit(false);
                 return 0;
@@ -472,6 +486,8 @@ LRESULT PathBar::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
             // The edit control handles its own native context menu.
             return 0;
         case WM_NCDESTROY: {
+            *addressLifetime = false;
+            if (addressRequest) addressRequest->store(true);
             LRESULT result = DefWindowProc(hwnd, message, wParam, lParam);
             hwnd = toolbar = edit = previousFocus = nullptr;
             return result;
