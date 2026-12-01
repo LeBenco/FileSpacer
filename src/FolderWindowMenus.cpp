@@ -5,7 +5,7 @@
 #include "main.h"
 #include "CreateItemWindow.h"
 #include "ClosedWindows.h"
-#include "ShellMenuIcons.h"
+#include "ShellItemMenu.h"
 #include "GDIUtils.h"
 #include "WinUtils.h"
 #include "Settings.h"
@@ -220,205 +220,49 @@ void FolderWindow::trackContextMenu(POINT pos) {
 
 void FolderWindow::openQuickAccessMenu(POINT point) {
     CComPtr<ItemWindow> keepAlive(this);
-    if (!isWindowOperational())
-        return;
-    if (prepareNavigationMenu(true, point)) return;
+    if (!isWindowOperational() || prepareNavigationMenu(true, point)) return;
     const auto prepared = navigationMenu;
-    // The Explorer namespace and property are resolved at runtime by
-    // enumerateQuickAccessFolders; fail visibly if either is unavailable.
-    auto unavailable = [this](UINT stage, HRESULT error) {
-        if (!isWindowOperational())
-            return;
+    if (!prepared || !prepared->ready.load(std::memory_order_acquire)) return;
+    if (FAILED(prepared->result)) {
         MessageBox(hwnd, formatString(IDS_QUICK_ACCESS_UNAVAILABLE,
-            getString(stage), (DWORD)error).get(), getString(IDS_QUICK_ACCESS),
-            MB_OK | MB_ICONWARNING);
-    };
-    HRESULT result = prepared->result;
-    if (!isWindowOperational())
-        return;
-    if (FAILED(result)) {
-        unavailable(prepared->stage, result);
+            getString(prepared->stage), static_cast<DWORD>(prepared->result)).get(),
+            getString(IDS_QUICK_ACCESS), MB_OK | MB_ICONWARNING);
         return;
     }
-    struct Entry {
-        std::wstring name;
-        std::wstring path;
-    };
-    std::vector<Entry> entries;
-    for (const auto &entry : prepared->entries) {
-        std::wstring label;
-        for (const wchar_t character : entry.name) {
-            label += character;
-            if (character == L'&')
-                label += L'&'; // A folder name must not become a menu mnemonic.
-        }
-        entries.push_back({label, entry.path});
-    }
-
-    if (!isWindowOperational())
-        return;
-    const int iconSize = GetSystemMetrics(SM_CXSMICON);
-    auto deleteBitmap = [](HBITMAP bitmap) { DeleteObject(bitmap); };
-    std::unique_ptr<std::remove_pointer_t<HBITMAP>, decltype(deleteBitmap)>
-        ownedEmptyIcon(nullptr, deleteBitmap);
-    auto destroyMenu = [](HMENU handle) { DestroyMenu(handle); };
-    std::unique_ptr<std::remove_pointer_t<HMENU>, decltype(destroyMenu)>
-        ownedMenu(CreatePopupMenu(), destroyMenu);
-    HMENU menu = ownedMenu.get();
-    if (!menu) {
-        unavailable(IDS_QUICK_ACCESS_MENU, HRESULT_FROM_WIN32(GetLastError()));
-        return;
-    }
-    // Use the same native column for checkmarks and item bitmaps.
-    MENUINFO menuInfo = {sizeof(menuInfo)};
-    menuInfo.fMask = MIM_STYLE;
-    menuInfo.dwStyle = MNS_CHECKORBMP;
-    if (!SetMenuInfo(menu, &menuInfo)) {
-        result = HRESULT_FROM_WIN32(GetLastError());
-        ownedMenu.reset();
-        unavailable(IDS_QUICK_ACCESS_MENU, result);
-        return;
-    }
-    // Give every entry its final bitmap layout before displaying the popup.
-    // One transparent bitmap is shared until specific Shell icons arrive.
-    HBITMAP emptyIcon = nullptr;
-    if (!entries.empty()) {
-        BITMAPINFO bitmapInfo = {{sizeof(BITMAPINFOHEADER), iconSize, -iconSize, 1, 32, BI_RGB}};
-        void *pixels = nullptr;
-        emptyIcon = CreateDIBSection(nullptr, &bitmapInfo, DIB_RGB_COLORS,
-            &pixels, nullptr, 0);
-        ownedEmptyIcon.reset(emptyIcon);
-        if (!emptyIcon) {
-            result = HRESULT_FROM_WIN32(GetLastError());
-            ownedMenu.reset();
-            unavailable(IDS_QUICK_ACCESS_MENU, result);
-            return;
-        }
-        ZeroMemory(pixels, static_cast<size_t>(iconSize) * static_cast<size_t>(iconSize)
-            * sizeof(DWORD));
-    }
-    for (size_t index = 0; index < entries.size(); ++index) {
-        const UINT command = static_cast<UINT>(index + 1);
-        MENUITEMINFO imageInfo = {sizeof(imageInfo)};
-        imageInfo.fMask = MIIM_BITMAP;
-        imageInfo.hbmpItem = emptyIcon;
-        if (!AppendMenu(menu, MF_STRING, command, entries[index].name.c_str())
-                || !SetMenuItemInfo(menu, command, FALSE, &imageInfo)) {
-            result = HRESULT_FROM_WIN32(GetLastError());
-            break;
-        }
-    }
-    if (entries.empty() && !AppendMenu(menu, MF_STRING | MF_GRAYED, 0,
-            getString(IDS_QUICK_ACCESS_EMPTY)))
-        result = HRESULT_FROM_WIN32(GetLastError());
-    int command = 0;
-    bool closeSource = false;
-    // Track the item's native menu recursively so this destination popup stays
-    // visible and resumes unchanged when the context menu is cancelled.
-    struct ContextTarget {
-        FolderWindow &owner;
-        HMENU menu;
-        const std::vector<NavigationMenuRequest::Entry> &folders;
-        CComPtr<IContextMenu> handler;
-        int command = 0;
-        POINT point = {};
-        bool tracking = false;
-    } contextTarget{*this, menu, prepared->entries};
-    const auto menuProc = [](HWND window, UINT message, WPARAM wParam, LPARAM lParam,
-            UINT_PTR, DWORD_PTR data) -> LRESULT {
-        auto &target = *reinterpret_cast<ContextTarget *>(data);
-        if (message == WM_MENURBUTTONUP && reinterpret_cast<HMENU>(lParam) == target.menu
-                && wParam < target.folders.size()) {
-            POINT position = {};
-            if (!target.tracking && GetCursorPos(&position)) {
-                target.tracking = true;
-                CComPtr<IContextMenu> handler;
-                CComPtr<IShellItem> item;
-                const int selected = SUCCEEDED(SHCreateItemFromIDList(target.folders[wParam].item.get(),
-                    IID_PPV_ARGS(&item))) && target.owner.isWindowOperational()
-                    ? target.owner.trackQuickAccessContextMenu(item, position, handler) : 0;
-                target.tracking = false;
-                if (selected >= IDM_SHELL_FIRST && selected <= IDM_SHELL_LAST) {
-                    target.handler = handler;
-                    target.command = selected;
-                    target.point = position;
-                    EndMenu(); // A validated command closes the complete menu chain.
-                }
-            }
-            return 0;
-        }
-        return DefSubclassProc(window, message, wParam, lParam);
-    };
-    ShellMenuIcons icons;
-    if (SUCCEEDED(result) && isWindowOperational()) {
-        std::vector<std::wstring> paths;
-        for (const Entry &entry : entries)
-            paths.push_back(entry.path);
-        icons.start(hwnd, menu, iconSize, std::move(paths));
-        const UINT_PTR subclassId = reinterpret_cast<UINT_PTR>(&contextTarget);
-        const bool subclassed = isWindowOperational() && checkLE(SetWindowSubclass(
-            hwnd, menuProc, subclassId, reinterpret_cast<DWORD_PTR>(&contextTarget)));
-        if (isWindowOperational())
-            command = TrackPopupMenuEx(menu, TPM_RETURNCMD,
-                point.x, point.y, hwnd, nullptr);
-        if (subclassed) RemoveWindowSubclass(hwnd, menuProc, subclassId);
-        // Sample Ctrl at validation (mouse or Enter), before any Shell work.
-        closeSource = settings::getKeepSourceWindowOpen() == (GetKeyState(VK_CONTROL) < 0);
-    }
-    icons.stop();
-    ownedMenu.reset();
-    ownedEmptyIcon.reset();
-    if (!isWindowOperational() || navigationMenu != prepared)
-        return;
-    if (FAILED(result)) {
-        unavailable(IDS_QUICK_ACCESS_MENU, result);
-        return;
-    }
-    if (contextTarget.handler) {
-        auto info = makeInvokeInfo(contextTarget.command - IDM_SHELL_FIRST, contextTarget.point);
-        checkHR(invokeShellCommand(contextTarget.handler,
-            reinterpret_cast<CMINVOKECOMMANDINFO *>(&info)));
-        if (isWindowOperational()) refreshReopenJumpLists();
-        return;
-    }
-    if (command > 0 && static_cast<size_t>(command) <= entries.size()) {
-        RECT origin = {};
-        if (FolderOpeningAnimation::isEnabled()) {
-            const HWND toolbar = getQuickAccessToolbar();
-            if (toolbar && IsWindowVisible(toolbar)) origin = windowRect(toolbar);
-        }
-        auto options = childOpenOptions(closeSource, IsRectEmpty(&origin) ? nullptr : &origin);
-        requestFolderOpen(nullptr, entries[command - 1].path.c_str(), options,
-            [keepAlive, unavailable](FolderOpenResult, HRESULT error) {
-                if (FAILED(error) && error != HRESULT_FROM_WIN32(ERROR_CANCELLED))
-                    unavailable(IDS_QUICK_ACCESS_TARGET, error);
-            });
-    }
+    cancelShellItemMenu();
+    const auto request = std::make_shared<ShellItemMenu>(hwnd, true, point);
+    shellItemMenu = request;
+    request->iconSize = GetSystemMetrics(SM_CXSMICON);
+    request->emptyLabel = getString(IDS_QUICK_ACCESS_EMPTY);
+    request->applicationID = appUserModelID();
+    for (const auto &entry : prepared->entries)
+        request->entries.push_back({entry.name, entry.path, entry.item});
+    startShellItemMenu();
 }
 
-int FolderWindow::trackQuickAccessContextMenu(IShellItem *target, POINT point,
-        CComPtr<IContextMenu> &handler) {
-    // Keep the namespace item: reparsing its destination can lose Shell verbs.
-    if (!checkHR(target->BindToHandler(nullptr, BHID_SFUIObject, IID_PPV_ARGS(&handler)))
-            || !isWindowOperational()) return 0;
-    auto destroyMenu = [](HMENU menu) { DestroyMenu(menu); };
-    std::unique_ptr<std::remove_pointer_t<HMENU>, decltype(destroyMenu)>
-        menu(CreatePopupMenu(), destroyMenu);
-    UINT flags = CMF_NORMAL | CMF_ITEMMENU;
-    if (GetKeyState(VK_SHIFT) < 0) flags |= CMF_EXTENDEDVERBS;
-    if (!menu || !checkHR(handler->QueryContextMenu(menu.get(), 0,
-            IDM_SHELL_FIRST, IDM_SHELL_LAST, flags)) || !isWindowOperational()) return 0;
-    CComPtr<IContextMenu2> previousMenu2 = contextMenu2;
-    CComPtr<IContextMenu3> previousMenu3 = contextMenu3;
-    contextMenu2 = handler;
-    if (isWindowOperational()) contextMenu3 = handler;
-    int command = 0;
-    if (isWindowOperational())
-        command = TrackPopupMenuEx(menu.get(), TPM_RETURNCMD | TPM_RIGHTBUTTON | TPM_RECURSE,
-            point.x, point.y, hwnd, nullptr);
-    contextMenu2 = previousMenu2;
-    contextMenu3 = previousMenu3;
-    return isWindowOperational() ? command : 0;
+void FolderWindow::onShellItemMenuClosed(const ShellItemMenu &request) {
+    if (!request.quickAccess) { ItemWindow::onShellItemMenuClosed(request); return; }
+    auto unavailable = [this](UINT stage, HRESULT error) {
+        if (isWindowOperational()) MessageBox(hwnd, formatString(IDS_QUICK_ACCESS_UNAVAILABLE,
+            getString(stage), static_cast<DWORD>(error)).get(), getString(IDS_QUICK_ACCESS), MB_OK | MB_ICONWARNING);
+    };
+    if (FAILED(request.error)) {
+        if (request.outcome == ShellItemMenu::NativeCommand) checkHR(request.error);
+        else if (request.error != HRESULT_FROM_WIN32(ERROR_CANCELLED)) unavailable(IDS_QUICK_ACCESS_MENU, request.error);
+        return;
+    }
+    if (request.outcome != ShellItemMenu::OpenDestination || request.destination >= request.entries.size()) return;
+    CComPtr<ItemWindow> keepAlive(this);
+    RECT origin = {};
+    if (FolderOpeningAnimation::isEnabled()) {
+        const HWND toolbar = getQuickAccessToolbar();
+        if (toolbar && IsWindowVisible(toolbar)) origin = windowRect(toolbar);
+    }
+    const bool closeSource = settings::getKeepSourceWindowOpen() == request.controlDown;
+    auto options = childOpenOptions(closeSource, IsRectEmpty(&origin) ? nullptr : &origin);
+    requestFolderOpen(nullptr, request.entries[request.destination].path.c_str(), options,
+        [keepAlive, unavailable](FolderOpenResult, HRESULT error) {
+            if (FAILED(error) && error != HRESULT_FROM_WIN32(ERROR_CANCELLED)) unavailable(IDS_QUICK_ACCESS_TARGET, error);
+        });
 }
-
 } // namespace filespacer
