@@ -105,6 +105,7 @@ try {
         })
         if($found.Count-ne1){return $false};$script:properties=$found[0];return $true
     } 'native property sheet for the exact renamed folder'
+    Wait-Ui {[FileSpacerRegression.Native]::GetForegroundWindow()-eq$script:properties} 'native property sheet receives foreground without forced activation'
     Activate-Ui $parent
     [FileSpacerRegression.Native]::Keys($parent,0x4C,$true,$false)
     $parentBar=Get-UiControl $parent 'FileSpacer Path Bar'
