@@ -4,6 +4,7 @@
 #include <shlobj.h>
 #include <shellapi.h>
 #include <strsafe.h>
+#include <shlwapi.h>
 #include <atomic>
 #include <new>
 #pragma comment(linker, "/EXPORT:DllGetClassObject,PRIVATE")
@@ -18,6 +19,23 @@ class Handler final : public IShellExtInit, public IContextMenu3 {
     Handle mapping, entered, release;
     Stats *stats = nullptr;
     HMENU submenu = nullptr; // Borrowed from the host's root menu after insertion.
+    struct AsyncCall { Handler *handler; IUnknown *reference; HMODULE module; };
+    static DWORD WINAPI retainReference(void *parameter) {
+        const auto call = static_cast<AsyncCall *>(parameter);
+        const auto self = call->handler;
+        const auto module = call->module;
+        SetEvent(self->entered.get());
+        if (WaitForSingleObject(self->release.get(), 20000) != WAIT_OBJECT_0)
+            InterlockedExchange(&self->stats->timedOut, 1);
+        const auto reference = call->reference;
+        InterlockedExchange(&self->stats->referenceReleased, 1);
+        delete call;
+        self->Release();
+        // Releasing the last published lifetime may let the process exit.
+        // Finish every fixture access first, just as a real native client must.
+        reference->Release();
+        FreeLibraryAndExitThread(module, 0);
+    }
     ~Handler() {
         if (stats) {
             InterlockedDecrement(&stats->liveHandlers);
@@ -113,6 +131,28 @@ public:
     HRESULT STDMETHODCALLTYPE InvokeCommand(LPCMINVOKECOMMANDINFO info) override {
         if (!stats || !info || !IS_INTRESOURCE(info->lpVerb) || LOWORD(info->lpVerb)) return E_INVALIDARG;
         InterlockedIncrement(&stats->invokeCalls);
+        if (stats->phase == 4) {
+            IUnknown *reference = nullptr;
+            const HRESULT result = SHGetThreadRef(&reference);
+            stats->referenceResult = result;
+            if (FAILED(result)) { SetEvent(entered.get()); return result; }
+            HMODULE module = nullptr;
+            if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,
+                    reinterpret_cast<LPCWSTR>(&retainReference), &module)) {
+                const DWORD error = GetLastError(); reference->Release();
+                return HRESULT_FROM_WIN32(error);
+            }
+            const auto call = new (std::nothrow) AsyncCall{this, reference, module};
+            if (!call) { reference->Release(); FreeLibrary(module); return E_OUTOFMEMORY; }
+            AddRef();
+            Handle thread(CreateThread(nullptr, 0, retainReference, call, 0, nullptr));
+            if (!thread) {
+                const DWORD error = GetLastError();
+                Release(); reference->Release(); FreeLibrary(module); delete call;
+                return HRESULT_FROM_WIN32(error);
+            }
+            return S_OK;
+        }
         return gate(3);
     }
     HRESULT STDMETHODCALLTYPE HandleMenuMsg(UINT message, WPARAM wParam, LPARAM lParam) override {
