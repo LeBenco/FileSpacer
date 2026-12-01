@@ -124,6 +124,13 @@ public:
     HRESULT STDMETHODCALLTYPE GetCommandString(UINT_PTR id, UINT flags, UINT *, LPSTR text, UINT count) override {
         if (stats) InterlockedIncrement(&stats->commandStringCalls);
         if (id) return E_INVALIDARG;
+        if (stats && stats->phase == 5 && (flags == GCS_VERBW || flags == GCS_VERBA)) {
+            // Failed output must not become the application's Rename command.
+            const HRESULT result = flags == GCS_VERBW
+                ? StringCchCopyW(reinterpret_cast<LPWSTR>(text), count, L"rename")
+                : StringCchCopyA(text, count, "rename");
+            return FAILED(result) ? result : E_FAIL;
+        }
         if (flags == GCS_VERBW) return StringCchCopyW(reinterpret_cast<LPWSTR>(text), count, L"filespacercontrolled");
         if (flags == GCS_VERBA) return StringCchCopyA(text, count, "filespacercontrolled");
         return E_NOTIMPL;
@@ -131,6 +138,7 @@ public:
     HRESULT STDMETHODCALLTYPE InvokeCommand(LPCMINVOKECOMMANDINFO info) override {
         if (!stats || !info || !IS_INTRESOURCE(info->lpVerb) || LOWORD(info->lpVerb)) return E_INVALIDARG;
         InterlockedIncrement(&stats->invokeCalls);
+        if (stats->phase == 5) stats->executingThread = static_cast<LONG>(GetCurrentThreadId());
         if (stats->phase == 4) {
             IUnknown *reference = nullptr;
             const HRESULT result = SHGetThreadRef(&reference);
