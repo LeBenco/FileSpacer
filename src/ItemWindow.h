@@ -22,6 +22,7 @@ enum class FolderOpenResult;
 struct ItemValidation;
 struct FolderOpenPreparation;
 struct FolderOpenOptions;
+struct ShellItemMenu;
 
 // Only copied identifiers/text cross the worker boundary, never a window's COM interfaces.
 struct NavigationMenuRequest {
@@ -151,6 +152,7 @@ protected:
     virtual bool onControlCommand(HWND controlHwnd, WORD notif);
     virtual LRESULT onNotify(NMHDR *nmHdr);
     virtual void onActivate(WORD state, HWND prevWindow);
+    virtual void onShellItemMenuClosed(const ShellItemMenu &request);
     virtual void onSize(SIZE size);
     virtual void onSettingsChanged();
     virtual void onPaint(PAINTSTRUCT paint);
@@ -198,6 +200,9 @@ protected:
 
     std::shared_ptr<NavigationMenuRequest> navigationMenu;
     bool showingNavigationMenu = false; // UI-only: distinguishes a popup from a pending result.
+    std::shared_ptr<ShellItemMenu> shellItemMenu;
+    void startShellItemMenu();
+    void cancelShellItemMenu(bool restoreFocus = true);
     bool prepareNavigationMenu(bool quickAccess, POINT point = {});
     void cancelNavigationMenu();
 
