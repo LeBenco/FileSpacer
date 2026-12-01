@@ -21,6 +21,8 @@ struct Stats {
     LONG commandStringCalls;
     LONG timedOut;
     LONG liveHandlers;
+    LONG referenceResult;
+    LONG referenceReleased;
 };
 struct HandleCloser {
     void operator()(void *handle) const noexcept { if (handle) ::CloseHandle(handle); }
