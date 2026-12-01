@@ -1,0 +1,5 @@
+STEP: opening C:\FileSpacerTests\34ca9148\output\regression\01-stockage-sqlite\08-RepriseTardive\FileSpacer-SQLiteLate-163bb1a7b6d04dbdbb742f4a0b1b5ce8\known-folder, PID=1376, expected items=2
+STEP: Shell view ready for C:\FileSpacerTests\34ca9148\output\regression\01-stockage-sqlite\08-RepriseTardive\FileSpacer-SQLiteLate-163bb1a7b6d04dbdbb742f4a0b1b5ce8\known-folder, HWND=18940756
+STEP: opening C:\FileSpacerTests\34ca9148\output\regression\01-stockage-sqlite\08-RepriseTardive\FileSpacer-SQLiteLate-163bb1a7b6d04dbdbb742f4a0b1b5ce8\known-folder, PID=4400, expected items=2
+STEP: Shell view ready for C:\FileSpacerTests\34ca9148\output\regression\01-stockage-sqlite\08-RepriseTardive\FileSpacer-SQLiteLate-163bb1a7b6d04dbdbb742f4a0b1b5ce8\known-folder, HWND=22938810
+PASS real late recovery, metadata identity, preserved SQL icon positions and current selection/focus.
