@@ -1,3 +1,4 @@
+#include <common.h>
 #include "COMUtils.h"
 #include <atlbase.h>
 #include <shellapi.h>
@@ -7,6 +8,23 @@
 #include <thread>
 #include <atomic>
 #include <functional>
+#include <memory>
+#include <vector>
+
+namespace filespacer {
+// Only the completion envelope is supplied by this isolated lifetime harness.
+// The real opening queue and its event delivery are exercised in the application probes.
+std::unique_ptr<void, decltype(&CloseHandle)> testCompletionSignal(nullptr, &CloseHandle);
+MSG testCompletion = {};
+HANDLE folderOpenCompletionEvent() { return testCompletionSignal.get(); }
+bool takeFolderOpenCompletion(MSG &message) {
+    ResetEvent(testCompletionSignal.get());
+    if (!testCompletion.hwnd) return false;
+    message = testCompletion;
+    testCompletion = {};
+    return true;
+}
+}
 
 using namespace filespacer;
 #include "ShellLifetimeProduction.inc"
@@ -145,8 +163,15 @@ int pumpUntilIdle() {
 }
 
 constexpr UINT releaseMessage = WM_APP + 37;
+constexpr UINT completionMessage = WM_APP + 38;
+std::vector<UINT> deliveryOrder;
 int dispatched = 0;
 LRESULT CALLBACK windowProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
+    if (msg == WM_CLOSE || msg == completionMessage) {
+        deliveryOrder.push_back(msg);
+        unlockProcess();
+        return 0;
+    }
     if (msg == releaseMessage) {
         ++dispatched;
         unlockProcess();
@@ -301,6 +326,23 @@ int main() {
         const int before = dispatched;
         pumpUntilIdle();
         require(dispatched == before + 1, "stale notification does not close a new window");
+    }
+    {
+        Fixture test;
+        testCompletionSignal.reset(CreateEventW(nullptr, TRUE, FALSE, nullptr));
+        require(!!testCompletionSignal, "create event-only completion source");
+        deliveryOrder.clear();
+        lockProcess(); lockProcess();
+        testCompletion = {};
+        testCompletion.hwnd = window;
+        testCompletion.message = completionMessage;
+        require(!!PostMessageW(window, WM_CLOSE, 0, 0), "queue closure before completion fallback");
+        require(!!SetEvent(testCompletionSignal.get()), "signal completion without posting its message");
+        pumpUntilIdle();
+        require(deliveryOrder == std::vector<UINT>{WM_CLOSE, completionMessage},
+            "queued closure precedes event fallback; both use ordinary dispatch");
+        require(!testCompletion.hwnd, "event completion consumed once");
+        testCompletionSignal.reset();
     }
     {
         Fixture test;
