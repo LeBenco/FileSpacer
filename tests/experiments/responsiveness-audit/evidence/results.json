@@ -1,0 +1,24 @@
+﻿[
+    {
+        "Test":  "01-stockage-sqlite\\05-Mutex.ps1",
+        "Suite":  "Regression",
+        "Category":  "Internal",
+        "Status":  "PASS",
+        "ExitCode":  0,
+        "Seconds":  25.02,
+        "Detail":  "",
+        "Log":  "C:\\FileSpacerTests\\34ca9148\\output\\regression\\01-stockage-sqlite\\05-Mutex\\output.log",
+        "ErrorLog":  "C:\\FileSpacerTests\\34ca9148\\output\\regression\\01-stockage-sqlite\\05-Mutex\\errors.log"
+    },
+    {
+        "Test":  "01-stockage-sqlite\\08-RepriseTardive.ps1",
+        "Suite":  "Regression",
+        "Category":  "UI",
+        "Status":  "PASS",
+        "ExitCode":  0,
+        "Seconds":  15.86,
+        "Detail":  "",
+        "Log":  "C:\\FileSpacerTests\\34ca9148\\output\\regression\\01-stockage-sqlite\\08-RepriseTardive\\output.log",
+        "ErrorLog":  "C:\\FileSpacerTests\\34ca9148\\output\\regression\\01-stockage-sqlite\\08-RepriseTardive\\errors.log"
+    }
+]
