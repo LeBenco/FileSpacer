@@ -59,12 +59,16 @@ struct Session {
     HWND origin = nullptr, sibling = nullptr;
     DWORD uiThread = GetCurrentThreadId();
     int arm = 0, phase = 0;
+    int popupMode = 0; // 1: independent owner; 2: owner linked to the UI origin.
+    std::atomic<HWND> popupOwner{nullptr};
+    std::atomic<HMENU> popupRoot{nullptr}, popupSubmenu{nullptr};
     ITEMIDLIST *pidl = nullptr; // Owned by wmain through worker completion.
     IStream *stream = nullptr; // Marshalled packet; consumed only by the worker.
     Stats *stats = nullptr;
     Handle entered, release, closed, nativeDone, controllerDone;
     std::atomic<bool> ownerClosed{false}, failure{false};
     std::atomic<int> commands{0}, rejected{0};
+    std::atomic<int> physicalCommands{0};
     bool responsive = false, closedDuringGate = false;
     int commandDuringGate = 0;
     ~Session() {
@@ -77,6 +81,88 @@ struct Session {
         std::fprintf(stderr, "FAIL: %s\n", message);
     }
 };
+void clickPoint(POINT point) {
+    require(SetCursorPos(point.x, point.y) != FALSE, "Probe cursor placement failed");
+    INPUT input[2] = {};
+    input[0].type = input[1].type = INPUT_MOUSE;
+    input[0].mi.dwFlags = MOUSEEVENTF_LEFTDOWN; input[1].mi.dwFlags = MOUSEEVENTF_LEFTUP;
+    require(SendInput(_countof(input), input, sizeof(INPUT)) == _countof(input), "Probe physical click failed");
+}
+void clickButton(HWND parent, int id) {
+    const HWND button = GetDlgItem(parent, id);
+    RECT rect = {};
+    require(button && GetWindowRect(button, &rect), "Probe button geometry unavailable");
+    const POINT point{(rect.left + rect.right) / 2, (rect.top + rect.bottom) / 2};
+    require(WindowFromPoint(point) == button, "Probe button is covered");
+    clickPoint(point);
+}
+struct PopupState { Session &session; IContextMenu3 *handler; };
+LRESULT CALLBACK popupProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam) {
+    if (message == WM_NCCREATE) {
+        const auto create = reinterpret_cast<CREATESTRUCTW *>(lParam);
+        SetWindowLongPtrW(window, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(create->lpCreateParams));
+    }
+    auto state = reinterpret_cast<PopupState *>(GetWindowLongPtrW(window, GWLP_USERDATA));
+    if (message == WM_NCDESTROY) SetWindowLongPtrW(window, GWLP_USERDATA, 0);
+    if (message == WM_CANCELMODE) { EndMenu(); return 0; }
+    if (state && (message == WM_INITMENUPOPUP || message == WM_DRAWITEM
+            || message == WM_MEASUREITEM || message == WM_MENUCHAR)) {
+        LRESULT result = 0;
+        if (SUCCEEDED(state->handler->HandleMenuMsg2(message, wParam, lParam, &result))) return result;
+    }
+    return DefWindowProcW(window, message, wParam, lParam);
+}
+HWND popupWindow(HMENU menu, DWORD thread) {
+    struct Search { HMENU menu; DWORD thread; HWND found = nullptr; } search{menu, thread};
+    EnumWindows([](HWND window, LPARAM parameter) -> BOOL {
+        auto &target = *reinterpret_cast<Search *>(parameter);
+        if (GetWindowThreadProcessId(window, nullptr) != target.thread || !IsWindowVisible(window)) return TRUE;
+        wchar_t name[32] = {};
+        GetClassNameW(window, name, _countof(name));
+        if (lstrcmpW(name, L"#32768") != 0) return TRUE;
+        MENUBARINFO info = {sizeof(info)};
+        if (GetMenuBarInfo(window, OBJID_CLIENT, 0, &info) && info.hMenu == target.menu) {
+            target.found = window;
+            return FALSE;
+        }
+        return TRUE;
+    }, reinterpret_cast<LPARAM>(&search));
+    return search.found;
+}
+void clickPopup(Session &session, bool child) {
+    const ULONGLONG deadline = GetTickCount64() + 10000;
+    HWND popup = nullptr, owner = nullptr;
+    HMENU menu = nullptr;
+    while (GetTickCount64() < deadline) {
+        owner = session.popupOwner.load();
+        menu = child ? session.popupSubmenu.load() : session.popupRoot.load();
+        if (owner && menu) popup = popupWindow(menu, GetWindowThreadProcessId(owner, nullptr));
+        if (popup) break;
+        Sleep(10); // Observe the actual native popup; never retry the input action.
+    }
+    require(popup != nullptr, "Actual native popup did not become visible");
+    int index = 0;
+    if (!child) {
+        index = -1;
+        for (int position = 0; position < GetMenuItemCount(menu); ++position)
+            if (GetSubMenu(menu, position) == session.popupSubmenu.load()) { index = position; break; }
+        require(index >= 0, "Controlled submenu not visible in native popup");
+    }
+    RECT bounds = {};
+    require(GetMenuItemRect(owner, menu, static_cast<UINT>(index), &bounds) != FALSE,
+        "Native menu item geometry unavailable");
+    POINT point{(bounds.left + bounds.right) / 2, (bounds.top + bounds.bottom) / 2};
+    DWORD process = 0;
+    const HWND hit = WindowFromPoint(point);
+    require(GetWindowThreadProcessId(hit, &process) == GetWindowThreadProcessId(owner, nullptr)
+        && process == GetCurrentProcessId(), "Native popup input is covered or outside its worker thread");
+    require(GetForegroundWindow() == owner, "Native popup owner is not foreground");
+    require(SetCursorPos(point.x, point.y) != FALSE, "Native popup cursor placement failed");
+    INPUT input[2] = {};
+    input[0].type = input[1].type = INPUT_MOUSE;
+    input[0].mi.dwFlags = MOUSEEVENTF_LEFTDOWN; input[1].mi.dwFlags = MOUSEEVENTF_LEFTUP;
+    require(SendInput(_countof(input), input, sizeof(INPUT)) == _countof(input), "Native popup click failed");
+}
 CComPtr<IContextMenu> nativeMenu(PCIDLIST_ABSOLUTE pidl) {
     CComPtr<IShellItem> item;
     hr(SHCreateItemFromIDList(pidl, IID_PPV_ARGS(&item)), "Native item reconstruction failed");
@@ -110,7 +196,35 @@ void runMenu(Session &session) {
         hr(query, "Native menu construction failed");
         HMENU submenu = controlledSubmenu(popup.get());
         require(submenu != nullptr, "Registered extension was not merged by the native Shell");
-        if (session.phase == 2) {
+        UINT selected = 0;
+        CComQIPtr<IContextMenu3> popupHandler;
+        HWND owner = nullptr;
+        PopupState popupState{session, nullptr};
+        const auto destroyWindow = [&popupState](HWND value) {
+            if (GetWindowThreadProcessId(value, nullptr) == GetCurrentThreadId()
+                    && GetWindowLongPtrW(value, GWLP_USERDATA) == reinterpret_cast<LONG_PTR>(&popupState))
+                DestroyWindow(value);
+        };
+        std::unique_ptr<std::remove_pointer<HWND>::type, decltype(destroyWindow)> ownedWindow(nullptr, destroyWindow);
+        if (session.popupMode) {
+            popupHandler = menu;
+            require(!!popupHandler, "Native popup message interface unavailable");
+            popupState.handler = popupHandler;
+            WNDCLASSW type = {};
+            type.hInstance = GetModuleHandleW(nullptr); type.lpfnWndProc = popupProc;
+            type.lpszClassName = L"FileSpacer Independent Menu Probe";
+            require(RegisterClassW(&type) != 0, "Native popup owner class unavailable");
+            owner = CreateWindowExW(WS_EX_TOOLWINDOW, type.lpszClassName, L"FileSpacer menu probe", WS_POPUP,
+                200, 300, 0, 0, session.popupMode == 2 ? session.origin : nullptr,
+                nullptr, type.hInstance, &popupState);
+            require(owner != nullptr, "Native popup owner allocation failed");
+            ownedWindow.reset(owner);
+            session.popupRoot = popup.get(); session.popupSubmenu = submenu; session.popupOwner = owner;
+            require(SetForegroundWindow(owner) != FALSE, "Native popup foreground request failed");
+            selected = TrackPopupMenuEx(popup.get(), TPM_RETURNCMD | TPM_RIGHTBUTTON, 200, 300, owner, nullptr);
+            PostMessageW(owner, WM_NULL, 0, 0);
+        }
+        if (session.phase == 2 && !session.popupMode) {
             CComQIPtr<IContextMenu3> messages(menu);
             require(!!messages, "Native menu does not expose IContextMenu3");
             LRESULT result = 0;
@@ -120,6 +234,7 @@ void runMenu(Session &session) {
         } else if (session.phase == 3) {
             const UINT id = GetMenuItemID(submenu, 0);
             require(id != static_cast<UINT>(-1) && id > 0, "Controlled command identifier missing");
+            if (session.popupMode) require(selected == id, "Actual native popup selected another command");
             wchar_t verb[128] = {};
             const LONG before = session.stats->commandStringCalls;
             const HRESULT verbResult = menu->GetCommandString(id - 1, GCS_VERBW, nullptr,
@@ -149,6 +264,19 @@ void runMenu(Session &session) {
 }
 LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam) {
     if (!current) return DefWindowProcW(window, message, wParam, lParam);
+    if (message == WM_ACTIVATE && window == current->origin && current->popupMode)
+        std::printf("ORIGIN_ACTIVATE state=%u next=%p worker=%p foreground=%p\n", LOWORD(wParam),
+            reinterpret_cast<HWND>(lParam), current->popupOwner.load(), GetForegroundWindow());
+    if (message == WM_CREATE) {
+        CreateWindowW(L"BUTTON", L"Respond", WS_VISIBLE | WS_CHILD, 20, 35, 120, 30,
+            window, reinterpret_cast<HMENU>(100), GetModuleHandleW(nullptr), nullptr);
+        return 0;
+    }
+    if (message == WM_COMMAND && LOWORD(wParam) == 100) {
+        ++current->physicalCommands;
+        SetWindowTextW(window, L"Physical button processed");
+        return 0;
+    }
     if (message == runMessage) { runMenu(*current); return 0; }
     if (message == pingMessage) return 17;
     if (message == commandMessage) {
@@ -164,18 +292,32 @@ LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
     if (message == WM_CLOSE) { DestroyWindow(window); return 0; }
     if (message == WM_NCDESTROY && window == current->origin) {
         current->ownerClosed = true;
+        if (current->popupOwner) PostMessageW(current->popupOwner, WM_CANCELMODE, 0, 0);
         SetEvent(current->closed.get());
     }
     return DefWindowProcW(window, message, wParam, lParam);
 }
 void control(Session &session) {
     try {
+        if (session.popupMode) {
+            clickPopup(session, false);
+            if (session.phase == 3) clickPopup(session, true);
+        }
         require(WaitForSingleObject(session.entered.get(), 20000) == WAIT_OBJECT_0,
             "The real registered handler did not enter the requested gate");
         require(session.stats->executingThread != 0, "Handler thread was not recorded");
         const bool independent = session.arm == 2;
         require((static_cast<DWORD>(session.stats->executingThread) != session.uiThread) == independent,
             "Handler executed on an unexpected apartment");
+        if (session.popupMode) {
+            clickButton(session.sibling, 100);
+            const ULONGLONG deadline = GetTickCount64() + 700;
+            while (!session.physicalCommands && GetTickCount64() < deadline) Sleep(10);
+            std::printf("PHYSICAL mode=%d phase=%d command=%d foreground=%p capture=%p\n", session.popupMode,
+                session.phase, session.physicalCommands.load(), GetForegroundWindow(), GetCapture());
+            if (session.popupMode == 1) require(session.physicalCommands == 1,
+                "Independent popup did not preserve real sibling button input");
+        }
         DWORD_PTR reply = 0;
         session.responsive = SendMessageTimeoutW(session.sibling, pingMessage, 0, 0,
             SMTO_ABORTIFHUNG | SMTO_BLOCK, 500, &reply) != 0 && reply == 17;
@@ -183,12 +325,18 @@ void control(Session &session) {
         require(PostMessageW(session.origin, WM_CLOSE, 0, 0) != FALSE, "Origin close post failed");
         session.closedDuringGate = WaitForSingleObject(session.closed.get(), 700) == WAIT_OBJECT_0;
         session.commandDuringGate = session.commands.load();
-        require(session.responsive == independent && session.closedDuringGate == independent
+        const bool observedBefore = session.responsive;
+        session.responsive = SendMessageTimeoutW(session.sibling, pingMessage, 0, 0,
+            SMTO_ABORTIFHUNG | SMTO_BLOCK, 500, &reply) != 0 && reply == 17 && observedBefore;
+        std::printf("POPUP mode=%d reply=%d closed=%d command=%d\n", session.popupMode,
+            session.responsive, session.closedDuringGate, session.commandDuringGate);
+        if (session.popupMode != 2) require(session.responsive == independent && session.closedDuringGate == independent
             && (session.commandDuringGate == 23) == independent,
             "Blocked-handler UI behavior differs from the observed ownership model");
     } catch (const std::exception &error) { session.fail(error.what()); }
     // Always release the controlled dependency, including assertion failures.
     SetEvent(session.release.get());
+    if (session.popupMode && session.popupOwner) PostMessageW(session.popupOwner, WM_CANCELMODE, 0, 0);
     if (WaitForSingleObject(session.nativeDone.get(), 20000) != WAIT_OBJECT_0)
         session.fail("Native menu did not finish after release");
     SetEvent(session.controllerDone.get());
@@ -210,7 +358,7 @@ void pumpUntil(Session &session) {
 }
 }
 int wmain(int argc, wchar_t **argv) {
-    if (argc != 6) return 2;
+    if (argc != 6 && argc != 7) return 2;
     int code = 0;
     try {
         Apartment apartment;
@@ -247,6 +395,7 @@ int wmain(int argc, wchar_t **argv) {
         *stats = {};
         Session session;
         session.arm = _wtoi(argv[3]); session.phase = _wtoi(argv[4]); session.stats = stats;
+        if (argc == 7) session.popupMode = _wtoi(argv[6]);
         require(session.arm >= 0 && session.arm <= 2 && session.phase >= 1 && session.phase <= 3, "Invalid probe arm or phase");
         stats->phase = session.phase;
         session.entered.reset(CreateEventW(nullptr, TRUE, FALSE, (prefix + L".entered").c_str()));
@@ -268,6 +417,21 @@ int wmain(int argc, wchar_t **argv) {
         session.sibling = CreateWindowW(type.lpszClassName, L"Sibling", WS_OVERLAPPEDWINDOW | WS_VISIBLE,
             440, 80, 330, 160, nullptr, nullptr, type.hInstance, nullptr);
         require(session.origin && session.sibling, "Probe UI windows unavailable");
+        if (session.popupMode) {
+            require(SetWindowPos(session.origin, HWND_TOP, 0, 0, 0, 0,
+                SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE) != FALSE, "Origin exposure failed");
+            clickButton(session.origin, 100);
+            const ULONGLONG deadline = GetTickCount64() + 5000;
+            while ((GetForegroundWindow() != session.origin || session.physicalCommands != 1)
+                    && GetTickCount64() < deadline) {
+                MSG message = {};
+                while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE)) DispatchMessageW(&message);
+                Sleep(10);
+            }
+            require(GetForegroundWindow() == session.origin, "Physical origin activation failed");
+            require(session.physicalCommands == 1, "Physical origin setup command did not finish");
+            session.physicalCommands = 0;
+        }
         DWORD originPid = 0, siblingPid = 0;
         require(GetWindowThreadProcessId(session.origin, &originPid) == session.uiThread
             && GetWindowThreadProcessId(session.sibling, &siblingPid) == session.uiThread
