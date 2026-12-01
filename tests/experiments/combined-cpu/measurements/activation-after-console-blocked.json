@@ -1,0 +1,4 @@
+﻿{
+    "Kind":  "ForegroundPrerequisite",
+    "Reason":  "Cannot prepare activation of HWND=6358012 : Exception lors de l\u0027appel de « ActivateByCaptionClick » avec « 1 » argument(s) : « No uncovered caption point is available for an activation click. Target=6358012, bounds=(137,163,743,511), foreground=38208326, covered samples=77, non-caption samples=0, last covering HWND=23921730 (DirectUIHWND), last hit-test=0. »"
+}
