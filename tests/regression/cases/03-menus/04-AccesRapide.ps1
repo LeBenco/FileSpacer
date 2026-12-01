@@ -72,8 +72,31 @@ try {
     Register-UiWindowProcess $target
     Assert-Ui ([FileSpacerRegression.Native]::IsWindow($window)) 'Quick Access changed source-window policy.'
     Assert-UiSelected $window 'keep.txt'
-    Close-UiFolder $target;Close-UiFolder $window
-    Write-Host 'PASS actual Quick Access discovery, namespace context/cancellation, exact destination and source selection/policy.'
+    Close-UiFolder $target
+    # Hold Ctrl before crossing into the native menu's input queue. Validation
+    # must keep the original spatial inversion of the source-window preference.
+    Activate-Ui $window
+    $controlHeld=$false
+    try {
+        [FileSpacerViewMenuTests.MenuUi]::Control($window,$true);$controlHeld=$true
+        $popup=Open-Quick
+        $index=-1;for($i=0;$i-lt$popup.Entries.Length;$i++){if($popup.Entries[$i].Label-eq$label){$index=$i;break}}
+        Assert-Ui ($index-ge0) 'The exact pin disappeared before Ctrl validation.'
+        [FileSpacerViewMenuTests.MenuUi]::Choose($popup,$index,$window)
+    } finally {if($controlHeld){[FileSpacerViewMenuTests.MenuUi]::Control($window,$false)}}
+    Wait-Ui {
+        $found=@([FileSpacerRegression.Native]::Top('FileSpacer Item Window',[string]$pin.Name,0))
+        if($found.Count-ne1){return $false}
+        $script:quickTarget=$found[0]
+        if(!$script:UiWindows.Contains($script:quickTarget)){[void]$script:UiWindows.Add($script:quickTarget)}
+        $view=Get-UiView $script:quickTarget
+        if($null-eq$view){return $false}
+        try{return $view.ContentVisible-and$view.FolderParsingName-eq$destination}finally{$view.Dispose()}
+    } 'Ctrl opens the exact pinned destination' 300
+    $target=$script:quickTarget;Register-UiWindowProcess $target
+    Wait-Ui {![FileSpacerRegression.Native]::IsWindow($window)} 'Ctrl validation closes the source while KeepSourceWindowOpen is enabled'
+    Close-UiFolder $target
+    Write-Host 'PASS actual Quick Access discovery, namespace context/cancellation, exact destination, selection and source policy with Ctrl held before menu activation.'
 } catch {$failure=$_;throw}
 finally {
     [FileSpacerRegression.AltDragInput]::End()
