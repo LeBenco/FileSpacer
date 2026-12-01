@@ -1,0 +1,58 @@
+﻿{
+    "ProvisionalReadyMilliseconds":  3793.6361,
+    "Before":  {
+                   "Mode":  4,
+                   "IconSize":  16,
+                   "AutoArrange":  true,
+                   "Count":  2,
+                   "Positions":  "",
+                   "Selected":  [
+                                    "alpha"
+                                ],
+                   "Focused":  "alpha",
+                   "ViewWindow":  7144358,
+                   "Enabled":  true
+               },
+    "After":  {
+                  "Mode":  1,
+                  "IconSize":  64,
+                  "AutoArrange":  false,
+                  "Count":  2,
+                  "Positions":  "alpha=350,160;beta=560,280",
+                  "Selected":  [
+                                   "alpha"
+                               ],
+                  "Focused":  "alpha",
+                  "ViewWindow":  7144358,
+                  "Enabled":  true
+              },
+    "Persisted":  {
+                      "Mode":  1,
+                      "IconSize":  64,
+                      "AutoArrange":  false,
+                      "Count":  2,
+                      "Positions":  "alpha=350,160;beta=560,280",
+                      "Selected":  [
+
+                                   ],
+                      "Focused":  "",
+                      "ViewWindow":  25101424,
+                      "Enabled":  true
+                  },
+    "Reference":  {
+                      "Mode":  1,
+                      "IconSize":  64,
+                      "AutoArrange":  false,
+                      "Count":  2,
+                      "Positions":  "alpha=350,160;beta=560,280",
+                      "Selected":  [
+
+                                   ],
+                      "Focused":  "alpha",
+                      "ViewWindow":  24314740,
+                      "Enabled":  true
+                  },
+    "KnownHistoryPreserved":  true,
+    "RealProductSingleton":  true,
+    "PhysicalInput":  false
+}
