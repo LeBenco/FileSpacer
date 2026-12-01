@@ -1,7 +1,7 @@
 param([Parameter(Mandatory=$true)][string]$ReferenceDirectory,
     [string]$AlternativeDirectory='',
     [ValidatePattern('^[A-Za-z0-9_-]+$')][string]$VM='AgentWin11',
-    [ValidateSet('Workload','Procedure','Details','Clicks','Sort','Preview')][string]$Scenario='Workload',
+    [ValidateSet('Workload','Procedure','Details','Clicks','Sort','Preview','AutoPreview')][string]$Scenario='Workload',
     [string]$CandidateDirectory='')
 $ErrorActionPreference='Stop'
 Import-Module (Join-Path $PSHOME 'Modules/Microsoft.PowerShell.Utility/Microsoft.PowerShell.Utility.psd1') -ErrorAction Stop
@@ -10,10 +10,10 @@ $ReferenceDirectory=(Resolve-Path -LiteralPath $ReferenceDirectory).Path
 $destination=Join-Path $project 'build/release'
 $candidateSource=if($CandidateDirectory){(Resolve-Path -LiteralPath $CandidateDirectory).Path}else{$destination}
 $stage=Join-Path $project 'tests/stress/cases/97-selection-status-app-cpu'
-$prefix=if($Scenario-eq'Preview'){'build/selection-proof-preview-cpu-'}elseif($Scenario-in@('Clicks','Sort')){'build/combined-'+$Scenario.ToLowerInvariant()+'-cpu-'}elseif($Scenario-eq'Workload'){'build/selection-status-app-cpu-'}elseif($Scenario-eq'Procedure'){'build/selection-status-procedure-cpu-'}else{'build/selection-status-details-cpu-'}
+$prefix=if($Scenario-eq'AutoPreview'){'build/combined-auto-preview-cpu-'}elseif($Scenario-eq'Preview'){'build/selection-proof-preview-cpu-'}elseif($Scenario-in@('Clicks','Sort')){'build/combined-'+$Scenario.ToLowerInvariant()+'-cpu-'}elseif($Scenario-eq'Workload'){'build/selection-status-app-cpu-'}elseif($Scenario-eq'Procedure'){'build/selection-status-procedure-cpu-'}else{'build/selection-status-details-cpu-'}
 $run=Join-Path $project ($prefix+[guid]::NewGuid().ToString('N'))
 if($Scenario-eq'Procedure'-and[IO.File]::ReadAllText((Join-Path $project 'src/FolderWindow.h'))-notmatch'TIMER_UPDATE_SELECTION\s*=\s*1\s*,'){throw 'The owned selection timer identifier changed.'}
-$case=if($Scenario-eq'Preview'){'07-CompletePreview.ps1'}elseif($Scenario-eq'Clicks'){'02-CpuClicks.ps1'}elseif($Scenario-eq'Sort'){'01-CpuSort.ps1'}elseif($Scenario-eq'Workload'){'03-ApplicationCpu.ps1'}elseif($Scenario-eq'Procedure'){'05-StatusProcedure.ps1'}else{'06-DetailsWorkload.ps1'}
+$case=if($Scenario-eq'AutoPreview'){'08-AutoPreview.ps1'}elseif($Scenario-eq'Preview'){'07-CompletePreview.ps1'}elseif($Scenario-eq'Clicks'){'02-CpuClicks.ps1'}elseif($Scenario-eq'Sort'){'01-CpuSort.ps1'}elseif($Scenario-eq'Workload'){'03-ApplicationCpu.ps1'}elseif($Scenario-eq'Procedure'){'05-StatusProcedure.ps1'}else{'06-DetailsWorkload.ps1'}
 $caseSource=if($Scenario-eq'Clicks'){Join-Path $PSScriptRoot '../spatial-cpu'}elseif($Scenario-eq'Sort'){Join-Path $PSScriptRoot '../mixed-sort-cpu'}else{$PSScriptRoot}
 $pattern='*97-selection-status-app-cpu\'+$case
 . (Join-Path $project 'tests/regression/common/Build.ps1')
@@ -38,7 +38,9 @@ foreach($name in $artifacts){Copy-Item -LiteralPath (Join-Path $destination $nam
 $written=@()
 try {
     [void][IO.Directory]::CreateDirectory($stage)
-    foreach($name in @($case,'CpuCounters.cs')){
+    $files=@($case,'CpuCounters.cs')
+    if($Scenario-eq'AutoPreview'){$files+='07-CompletePreview.ps1'}
+    foreach($name in $files){
         $source=if($name-eq'CpuCounters.cs'){Join-Path $PSScriptRoot '../spatial-cpu/CpuCounters.cs'}else{Join-Path $caseSource $name}
         $target=Join-Path $stage $name;Copy-Item -LiteralPath $source -Destination $target;$written+=$target
     }
