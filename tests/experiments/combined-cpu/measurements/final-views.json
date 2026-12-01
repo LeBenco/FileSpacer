@@ -1,0 +1,26 @@
+﻿[
+    {
+        "View":  "Icons",
+        "Workloads":  [
+                          "clicks",
+                          "auto-preview"
+                      ],
+        "ReferenceCpuMs":  5585.9375,
+        "CandidateCpuMs":  4953.125,
+        "CpuReductionPercent":  11.328671328671325,
+        "CycleReductionPercent":  8.7955149693052626,
+        "Scope":  "Fixed complete-workload mix; not a universal view speedup."
+    },
+    {
+        "View":  "Details",
+        "Workloads":  [
+                          "sort",
+                          "details"
+                      ],
+        "ReferenceCpuMs":  16382.8125,
+        "CandidateCpuMs":  15093.75,
+        "CpuReductionPercent":  7.8683834048640877,
+        "CycleReductionPercent":  6.6102101438794687,
+        "Scope":  "Fixed complete-workload mix; not a universal view speedup."
+    }
+]
