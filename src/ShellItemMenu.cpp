@@ -245,10 +245,10 @@ struct MenuThread {
                 request->destination = command - 1; request->outcome = ShellItemMenu::OpenDestination;
             } else if (!request->quickAccess && command >= IDM_SHELL_FIRST && command <= IDM_SHELL_LAST) {
                 wchar_t verb[64] = {};
-                handler->GetCommandString(command - IDM_SHELL_FIRST, GCS_VERBW, nullptr,
-                    reinterpret_cast<char *>(verb), _countof(verb));
+                const bool hasVerb = checkHR(handler->GetCommandString(command - IDM_SHELL_FIRST, GCS_VERBW, nullptr,
+                    reinterpret_cast<char *>(verb), _countof(verb)));
                 if (usable() && foreground()) {
-                    if (lstrcmpiW(verb, L"rename") == 0) request->outcome = ShellItemMenu::Rename;
+                    if (hasVerb && lstrcmpiW(verb, L"rename") == 0) request->outcome = ShellItemMenu::Rename;
                     else invoke(handler, command, request->point);
                 }
             }
