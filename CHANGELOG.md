@@ -7,6 +7,7 @@
 ## 1.6.2
 
 - Use less CPU in large folders (measured savings: around 10% in Icon view and 8% in Details view).
+- Improved responsiveness, especially when locations respond slowly.
 
 <a id="161"></a>
 
