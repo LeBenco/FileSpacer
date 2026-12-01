@@ -1,0 +1,19 @@
+#include <common.h>
+#include <atlbase.h>
+#include <string>
+#define MACRO_TEXT_INNER(...) #__VA_ARGS__
+#define MACRO_TEXT(x) MACRO_TEXT_INNER(x)
+#pragma message("_DEBUG=" MACRO_TEXT(_DEBUG))
+#pragma message("_MT=" MACRO_TEXT(_MT))
+#pragma message("_DLL=" MACRO_TEXT(_DLL))
+#pragma message("_WINDLL=" MACRO_TEXT(_WINDLL))
+#pragma message("UNICODE=" MACRO_TEXT(UNICODE))
+#pragma message("_UNICODE=" MACRO_TEXT(_UNICODE))
+#pragma message("_MSC_VER=" MACRO_TEXT(_MSC_VER))
+#pragma message("_MSC_FULL_VER=" MACRO_TEXT(_MSC_FULL_VER))
+#pragma message("_M_X64=" MACRO_TEXT(_M_X64))
+#pragma message("_M_AMD64=" MACRO_TEXT(_M_AMD64))
+#pragma message("_CPPUNWIND=" MACRO_TEXT(_CPPUNWIND))
+#pragma message("_CPPRTTI=" MACRO_TEXT(_CPPRTTI))
+#pragma message("_CONTROL_FLOW_GUARD=" MACRO_TEXT(_CONTROL_FLOW_GUARD))
+#pragma message("_ITERATOR_DEBUG_LEVEL=" MACRO_TEXT(_ITERATOR_DEBUG_LEVEL))
