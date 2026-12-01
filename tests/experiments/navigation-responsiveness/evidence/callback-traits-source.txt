@@ -1,0 +1,13 @@
+#include <common.h>
+#include <string>
+#include <functional>
+#include <type_traits>
+void checkCallbackMoveContract() {
+    const std::wstring text(L"captured immutable input");
+    auto callback = [text] { (void)text.size(); };
+    static_assert(!std::is_nothrow_copy_constructible<decltype(callback)>::value, "A captured string copy can propagate allocation failure");
+    static_assert(!std::is_nothrow_move_constructible<decltype(callback)>::value, "Moving a closure with a const string is permitted to throw");
+    static_assert(std::is_nothrow_move_constructible<std::function<void()>>::value, "The function wrapper itself has a nonthrowing move");
+    std::function<void()> pending(callback);
+    pending();
+}
