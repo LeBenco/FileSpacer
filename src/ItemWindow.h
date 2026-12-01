@@ -8,6 +8,7 @@
 #include "PathBar.h"
 #include "WinUtils.h"
 #include <cstdint>
+#include <atomic>
 #include <memory>
 #include <string>
 #include <vector>
@@ -19,9 +20,33 @@ namespace filespacer {
 
 enum class FolderOpenResult;
 struct ItemValidation;
+struct FolderOpenPreparation;
+struct FolderOpenOptions;
+
+// Only copied identifiers/text cross the worker boundary, never a window's COM interfaces.
+struct NavigationMenuRequest {
+    static std::atomic<unsigned> active[2];
+    struct Entry {
+        std::wstring name, path;
+        std::shared_ptr<ITEMIDLIST> item;
+        UINT command = 0;
+    };
+    SRWLOCK lock = SRWLOCK_INIT;
+    HWND owner = nullptr;
+    UINT token = 0;
+    POINT point = {};
+    bool quickAccess = false;
+    bool admitted = false;
+    std::atomic_bool cancelled{false}, ready{false};
+    std::shared_ptr<ITEMIDLIST> root;
+    std::vector<Entry> entries;
+    HRESULT result = S_OK;
+    UINT stage = 0;
+    ~NavigationMenuRequest() { if (admitted) active[quickAccess ? 1 : 0].fetch_sub(1); }
+};
 
 class ItemWindow : public WindowImpl, public UnknownImpl {
-    friend FolderOpenResult openFolderWindow(IShellItem *, HMONITOR, int, const ClosedWindow *, HWND, const RECT *);
+    friend FolderOpenResult openFolderWindow(IShellItem *, HMONITOR, int, const ClosedWindow *, HWND, const RECT *, const FolderOpenPreparation *);
     friend ProxyIcon;
 protected:
     static HACCEL accelTable;
@@ -147,6 +172,7 @@ protected:
 	int trackContextMenu(POINT pos, HMENU menu, HWND owner = nullptr);
 
     void openChild(IShellItem *childItem, bool closeSource, const RECT *openingOrigin = nullptr);
+    FolderOpenOptions childOpenOptions(bool closeSource, const RECT *openingOrigin = nullptr) const;
     void openParent(bool closeSource);
     // Whether a part of the view state still waits to be saved.
     bool viewStateIsDirty(uint32_t mask) const { return (dirtyViewState & mask) != 0; }
@@ -169,6 +195,11 @@ protected:
     // for handling delayed context menu messages while open (eg. for Open With menu)
     CComQIPtr<IContextMenu2> contextMenu2;
     CComQIPtr<IContextMenu3> contextMenu3;
+
+    std::shared_ptr<NavigationMenuRequest> navigationMenu;
+    bool showingNavigationMenu = false; // UI-only: distinguishes a popup from a pending result.
+    bool prepareNavigationMenu(bool quickAccess, POINT point = {});
+    void cancelNavigationMenu();
 
 private:
     bool create(RECT rect, int showCommand, const RECT *openingOrigin);
