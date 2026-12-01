@@ -1,0 +1,75 @@
+﻿{
+    "Foreground":  {
+                       "Handle":  8979640,
+                       "Process":  {
+                                       "ProcessId":  6888,
+                                       "Name":  "powershell.exe",
+                                       "ExecutablePath":  "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                                       "CreatedUtc":  "2026-12-01T00:43:47.5799840Z",
+                                       "ParentProcessId":  1564
+                                   },
+                       "Visible":  false,
+                       "Exists":  true,
+                       "Title":  "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                       "Bounds":  {
+                                      "Left":  0,
+                                      "Top":  0,
+                                      "Right":  1024,
+                                      "Bottom":  728,
+                                      "Width":  1024,
+                                      "Height":  728
+                                  },
+                       "Minimized":  false,
+                       "Class":  "ConsoleWindowClass",
+                       "Parent":  {
+                                      "ProcessId":  1564,
+                                      "Name":  "svchost.exe",
+                                      "ExecutablePath":  null,
+                                      "CreatedUtc":  "2026-11-22T21:01:13.1498650Z",
+                                      "ParentProcessId":  812
+                                  }
+                   },
+    "ConsoleWindows":  [
+
+                       ],
+    "CapturedUtc":  "2026-12-01T00:43:49.4265117Z",
+    "ScenarioProcess":  {
+                            "ProcessId":  7884,
+                            "Name":  "powershell.exe",
+                            "ExecutablePath":  "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                            "CreatedUtc":  "2026-12-01T00:43:48.9977650Z",
+                            "ParentProcessId":  3460
+                        },
+    "ScenarioConsole":  0,
+    "Action":  "Read-only; no window state or input changed.",
+    "OriginalCover":  {
+                          "Handle":  5309524,
+                          "Process":  {
+                                          "ProcessId":  5648,
+                                          "Name":  "cmd.exe",
+                                          "ExecutablePath":  "C:\\Windows\\system32\\cmd.exe",
+                                          "CreatedUtc":  "2026-11-25T23:17:32.9324710Z",
+                                          "ParentProcessId":  4144
+                                      },
+                          "Visible":  true,
+                          "Exists":  true,
+                          "Title":  "C:\\Windows\\system32\\cmd.exe",
+                          "Bounds":  {
+                                         "Left":  38,
+                                         "Top":  149,
+                                         "Right":  1031,
+                                         "Bottom":  668,
+                                         "Width":  993,
+                                         "Height":  519
+                                     },
+                          "Minimized":  false,
+                          "Class":  "ConsoleWindowClass",
+                          "Parent":  {
+                                         "ProcessId":  4144,
+                                         "Name":  "explorer.exe",
+                                         "ExecutablePath":  "C:\\Windows\\explorer.exe",
+                                         "CreatedUtc":  "2026-11-25T23:02:19.2855280Z",
+                                         "ParentProcessId":  948
+                                     }
+                      }
+}

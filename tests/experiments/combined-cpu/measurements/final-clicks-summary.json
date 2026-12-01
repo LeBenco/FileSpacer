@@ -1,0 +1,163 @@
+﻿{
+    "Scenario":  "clicks",
+    "ReferenceMedianCpuMs":  3656.250,
+    "CandidateMedianCpuMs":  3578.125,
+    "ReferenceMedianCycles":  14652608801,
+    "CandidateMedianCycles":  14222148032,
+    "CpuReductionPercent":  2.1367521367521367521367521400,
+    "CycleReductionPercent":  2.9377756196604543,
+    "Runs":  [
+                 {
+                     "Block":  0,
+                     "Arm":  "reference",
+                     "Index":  0,
+                     "RunId":  "daa3ae1d4c064ac38f9afe1901b995c3",
+                     "CpuMs":  3609.375,
+                     "Cycles":  14730608395,
+                     "ExeSHA256":  "B9C1C6C4221478A583642C889FC95B5B58F2F822D23A2007CAFE8E2B0895C8ED",
+                     "ProviderSHA256":  "3BDCE54F19E335A34CAB5638431B38A12DA1C9DA9C2839C0B371E909FCD6F26C",
+                     "CaseScriptSHA256":  "AC45A55CD6B380C416F80DC0FB79FCAB97563539D623256DCAF2CAA5E373F8CC",
+                     "RawSHA256":  {
+                                       "final-clicks-0-0-reference.json":  "AAA96B3143A2ED3BF07850CBFEEBBBAA71F5861F7E12C9273AE1EBA670219418",
+                                       "final-clicks-0-0-reference.csv":  "3D7AE1EA0ADB2DA5B98A9DCE74EDC293F4A915D6A1E5D6C766E1AD2878480A90"
+                                   },
+                     "Status":  "PASS",
+                     "CleanupErrors":  [
+
+                                       ]
+                 },
+                 {
+                     "Block":  0,
+                     "Arm":  "candidate",
+                     "Index":  1,
+                     "RunId":  "6b50527b62564a3ea7182fb28e9b80d5",
+                     "CpuMs":  3703.125,
+                     "Cycles":  14195837617,
+                     "ExeSHA256":  "E6FB735F57D96F9696B28933B9A68B02FA5B64DBFD1CEA7A6FAAB7D46F4023E9",
+                     "ProviderSHA256":  "61E9063022DDE17D11F44EA7EE64564C5B16FD58E78959AD6EEB7E68AE685E9E",
+                     "CaseScriptSHA256":  "AC45A55CD6B380C416F80DC0FB79FCAB97563539D623256DCAF2CAA5E373F8CC",
+                     "RawSHA256":  {
+                                       "final-clicks-0-1-candidate.json":  "FE12125268A0E618BD15646146709843179A072272EBAEB89324BB9D06BACF87",
+                                       "final-clicks-0-1-candidate.csv":  "31D47CF8B0E4D66AFD3423FCAEF3CD7D7B149C40687410B0C76A8EE1BD0F22F3"
+                                   },
+                     "Status":  "PASS",
+                     "CleanupErrors":  [
+
+                                       ]
+                 },
+                 {
+                     "Block":  0,
+                     "Arm":  "candidate",
+                     "Index":  2,
+                     "RunId":  "5e77f234671d4165a4f00d1a9c85ef73",
+                     "CpuMs":  3609.375,
+                     "Cycles":  14372218536,
+                     "ExeSHA256":  "E6FB735F57D96F9696B28933B9A68B02FA5B64DBFD1CEA7A6FAAB7D46F4023E9",
+                     "ProviderSHA256":  "61E9063022DDE17D11F44EA7EE64564C5B16FD58E78959AD6EEB7E68AE685E9E",
+                     "CaseScriptSHA256":  "AC45A55CD6B380C416F80DC0FB79FCAB97563539D623256DCAF2CAA5E373F8CC",
+                     "RawSHA256":  {
+                                       "final-clicks-0-2-candidate.json":  "BAB43011BE81B85A7C72457883B3834615068D99CEFE4F4E7D859CFA9A5933FE",
+                                       "final-clicks-0-2-candidate.csv":  "F552A1B42B4BF20999F91018CC118223AB32DA1EEFA81E7C87056942296F41BD"
+                                   },
+                     "Status":  "PASS",
+                     "CleanupErrors":  [
+
+                                       ]
+                 },
+                 {
+                     "Block":  0,
+                     "Arm":  "reference",
+                     "Index":  3,
+                     "RunId":  "800a832afaa548909e9c9fdacab33b9f",
+                     "CpuMs":  3484.375,
+                     "Cycles":  14654819076,
+                     "ExeSHA256":  "B9C1C6C4221478A583642C889FC95B5B58F2F822D23A2007CAFE8E2B0895C8ED",
+                     "ProviderSHA256":  "3BDCE54F19E335A34CAB5638431B38A12DA1C9DA9C2839C0B371E909FCD6F26C",
+                     "CaseScriptSHA256":  "AC45A55CD6B380C416F80DC0FB79FCAB97563539D623256DCAF2CAA5E373F8CC",
+                     "RawSHA256":  {
+                                       "final-clicks-0-3-reference.json":  "6ADE813ABB39F8E24019FF1DF6E39C69DC9D0962CF720B400F74058F23F68FF5",
+                                       "final-clicks-0-3-reference.csv":  "44F678ECD569BD0AF1665949AC56016FE7466D344C6FC5ABDDFE6A482AE6B922"
+                                   },
+                     "Status":  "PASS",
+                     "CleanupErrors":  [
+
+                                       ]
+                 },
+                 {
+                     "Block":  1,
+                     "Arm":  "reference",
+                     "Index":  0,
+                     "RunId":  "e974508aeebf449b9e2cdaf52f5047df",
+                     "CpuMs":  3875,
+                     "Cycles":  14645529323,
+                     "ExeSHA256":  "B9C1C6C4221478A583642C889FC95B5B58F2F822D23A2007CAFE8E2B0895C8ED",
+                     "ProviderSHA256":  "3BDCE54F19E335A34CAB5638431B38A12DA1C9DA9C2839C0B371E909FCD6F26C",
+                     "CaseScriptSHA256":  "AC45A55CD6B380C416F80DC0FB79FCAB97563539D623256DCAF2CAA5E373F8CC",
+                     "RawSHA256":  {
+                                       "final-clicks-1-0-reference.csv":  "E77698A681FFDE3BD432A9A4C749BCDA06B6019C9FD55766ED9BB47C56A4E753",
+                                       "final-clicks-1-0-reference.json":  "F4EFD9611B9BAFBCDF146C3B18D82ED1245C686214FF0FC844D071DBEE9E947B"
+                                   },
+                     "Status":  "PASS",
+                     "CleanupErrors":  [
+
+                                       ]
+                 },
+                 {
+                     "Block":  1,
+                     "Arm":  "candidate",
+                     "Index":  1,
+                     "RunId":  "57bf63a9251a4c9bbe297edf01fb3847",
+                     "CpuMs":  3437.5,
+                     "Cycles":  14248458447,
+                     "ExeSHA256":  "E6FB735F57D96F9696B28933B9A68B02FA5B64DBFD1CEA7A6FAAB7D46F4023E9",
+                     "ProviderSHA256":  "61E9063022DDE17D11F44EA7EE64564C5B16FD58E78959AD6EEB7E68AE685E9E",
+                     "CaseScriptSHA256":  "AC45A55CD6B380C416F80DC0FB79FCAB97563539D623256DCAF2CAA5E373F8CC",
+                     "RawSHA256":  {
+                                       "final-clicks-1-1-candidate.csv":  "7809C0DCA0644CEFAE6E4F21B69E6EADC1C5CDCB10B2C57867525F9757F3F8C5",
+                                       "final-clicks-1-1-candidate.json":  "2AF441FF258D182456C40A1CF524F00A62C56143DFE686C3769711A32438A2F1"
+                                   },
+                     "Status":  "PASS",
+                     "CleanupErrors":  [
+
+                                       ]
+                 },
+                 {
+                     "Block":  1,
+                     "Arm":  "candidate",
+                     "Index":  2,
+                     "RunId":  "be0cd2cf812643cd9099e29aed58054b",
+                     "CpuMs":  3546.875,
+                     "Cycles":  14154479090,
+                     "ExeSHA256":  "E6FB735F57D96F9696B28933B9A68B02FA5B64DBFD1CEA7A6FAAB7D46F4023E9",
+                     "ProviderSHA256":  "61E9063022DDE17D11F44EA7EE64564C5B16FD58E78959AD6EEB7E68AE685E9E",
+                     "CaseScriptSHA256":  "AC45A55CD6B380C416F80DC0FB79FCAB97563539D623256DCAF2CAA5E373F8CC",
+                     "RawSHA256":  {
+                                       "final-clicks-1-2-candidate.json":  "876A8D36EBD34ABB2F5734B0885F30B9A0739A05865D5A537242DD94E2794C1B",
+                                       "final-clicks-1-2-candidate.csv":  "D549F7B0A221CAD7E9FB5C401F77BB0CCD066646FA3D09C6DF9AB249189B0423"
+                                   },
+                     "Status":  "PASS",
+                     "CleanupErrors":  [
+
+                                       ]
+                 },
+                 {
+                     "Block":  1,
+                     "Arm":  "reference",
+                     "Index":  3,
+                     "RunId":  "936663713e6a4fa3a27febb62f70b858",
+                     "CpuMs":  3703.125,
+                     "Cycles":  14650398526,
+                     "ExeSHA256":  "B9C1C6C4221478A583642C889FC95B5B58F2F822D23A2007CAFE8E2B0895C8ED",
+                     "ProviderSHA256":  "3BDCE54F19E335A34CAB5638431B38A12DA1C9DA9C2839C0B371E909FCD6F26C",
+                     "CaseScriptSHA256":  "AC45A55CD6B380C416F80DC0FB79FCAB97563539D623256DCAF2CAA5E373F8CC",
+                     "RawSHA256":  {
+                                       "final-clicks-1-3-reference.json":  "2105276531426CDA7D945D5F3503249801B4EB3FD9A057C82DE977A47672CEB9",
+                                       "final-clicks-1-3-reference.csv":  "BDE3909ECC15DE285B7FA64FBA3D1A297A881340AEFB335EDF78AABC47CC2D94"
+                                   },
+                     "Status":  "PASS",
+                     "CleanupErrors":  [
+
+                                       ]
+                 }
+             ]
+}

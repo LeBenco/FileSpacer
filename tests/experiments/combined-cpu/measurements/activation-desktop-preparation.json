@@ -1,0 +1,35 @@
+﻿{
+    "Windows":  [
+                    {
+                        "Handle":  38208326,
+                        "Class":  "CabinetWClass",
+                        "ProcessId":  4144,
+                        "Process":  "explorer.exe",
+                        "CreatedUtc":  "2026-11-25T23:02:19.2855280Z",
+                        "Title":  "Kit-Windows10-v1",
+                        "MinimizedBefore":  false,
+                        "MinimizedAfter":  true
+                    },
+                    {
+                        "Handle":  28247196,
+                        "Class":  "ConsoleWindowClass",
+                        "ProcessId":  2684,
+                        "Process":  "powershell.exe",
+                        "CreatedUtc":  "2026-11-25T23:08:20.5533690Z",
+                        "Title":  "Windows PowerShell",
+                        "MinimizedBefore":  false,
+                        "MinimizedAfter":  true
+                    },
+                    {
+                        "Handle":  4457558,
+                        "Class":  "ApplicationFrameWindow",
+                        "ProcessId":  8012,
+                        "Process":  "ApplicationFrameHost.exe",
+                        "CreatedUtc":  "2026-11-24T12:52:34.5278690Z",
+                        "Title":  "Paramètres",
+                        "MinimizedBefore":  false,
+                        "MinimizedAfter":  true
+                    }
+                ],
+    "Action":  "Minimized only the three independently identified old foreign application frames before product tests. No process stopped, action retried or foreground forced."
+}

@@ -1,0 +1,51 @@
+{
+    "ReferenceRevision":  "3c898417 (product source identical to v1.6.1)",
+    "CandidateRevision":  "37a7e175",
+    "CandidateProductionChanges":  "None beyond validated main; temporary diagnostic probes removed byte-for-byte.",
+    "VM":  "AgentWin11",
+    "Configuration":  "Release",
+    "Sequence":  [
+                     "reference",
+                     "candidate",
+                     "candidate",
+                     "reference"
+                 ],
+    "Counter":  "Whole FileSpacer process user+kernel CPU through normal exit; process cycles complementary; no elapsed-time score.",
+    "Scenarios":  [
+                      {
+                          "WarmupExcluded":  true,
+                          "Name":  "AutoPreview",
+                          "Items":  5000,
+                          "Rounds":  8,
+                          "View":  "Icons"
+                      },
+                      {
+                          "WarmupIncluded":  true,
+                          "Clicks":  48,
+                          "Name":  "Clicks",
+                          "Items":  3000,
+                          "View":  "Icons"
+                      },
+                      {
+                          "TargetSorts":  24,
+                          "Name":  "Sort",
+                          "Resets":  24,
+                          "WarmupIncluded":  true,
+                          "Items":  2048,
+                          "View":  "Details"
+                      },
+                      {
+                          "WarmupExcluded":  true,
+                          "Name":  "Details",
+                          "Selections":  32,
+                          "Items":  5000,
+                          "View":  "Details"
+                      }
+                  ],
+    "Aggregation":  "For each view, sum the arm medians of its fixed complete workloads, then compute 1-candidate/reference. No addition of percentages or native-host timings.",
+    "Exclusions":  "Free-placement preview against the old executable fails exact selection and remains excluded. Do not repair or weaken the reference for a faster comparison.",
+    "ReferenceExeSHA256":  "B9C1C6C4221478A583642C889FC95B5B58F2F822D23A2007CAFE8E2B0895C8ED",
+    "CandidateExeSHA256":  "E6FB735F57D96F9696B28933B9A68B02FA5B64DBFD1CEA7A6FAAB7D46F4023E9",
+    "CandidateProviderSHA256":  "61E9063022DDE17D11F44EA7EE64564C5B16FD58E78959AD6EEB7E68AE685E9E",
+    "PlannedUtc":  "2026-11-30T23:47:17.4621224Z"
+}

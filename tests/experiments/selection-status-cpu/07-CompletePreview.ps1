@@ -1,5 +1,5 @@
 # Test-Category: UI
-param([string]$ProjectRoot)
+param([string]$ProjectRoot,[bool]$AutoArrange=$false)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot '../../../regression/cases/28-apercu-affichage/ViewMenu.ps1')
 Add-Type -Path (Join-Path $PSScriptRoot 'CpuCounters.cs')
@@ -8,14 +8,14 @@ function Invoke-CompletePreview {
     $popup=Open-PreviewMenu $window
     [FileSpacerViewMenuTests.MenuUi]::Hover($popup,0)
     Wait-PreviewMode $window @{Mode=1;Size=256}
-    Wait-Ui {(Use-UiView $window {param($view) $view.SelectedCount})-eq5000} 'complete selection in extra-large preview'
+    Wait-Ui {Use-UiView $window {param($view) $view.SelectedCount-eq5000-and$view.AutoArrange-eq$AutoArrange}} 'complete selection and requested placement in extra-large preview'
     [FileSpacerViewMenuTests.MenuUi]::Hover($popup,2)
     Wait-PreviewMode $window @{Mode=1;Size=48}
-    Wait-Ui {(Use-UiView $window {param($view) $view.SelectedCount})-eq5000} 'complete selection in medium preview'
+    Wait-Ui {Use-UiView $window {param($view) $view.SelectedCount-eq5000-and$view.AutoArrange-eq$AutoArrange}} 'complete selection and requested placement in medium preview'
     [FileSpacerViewMenuTests.MenuUi]::Escape($window)
     Wait-PreviewMenuClosed $window
     Wait-PreviewMode $window @{Mode=1;Size=48}
-    Wait-Ui {(Use-UiView $window {param($view) $view.SelectedCount})-eq5000} 'complete selection after cancellation'
+    Wait-Ui {Use-UiView $window {param($view) $view.SelectedCount-eq5000-and$view.AutoArrange-eq$AutoArrange}} 'complete selection and requested placement after cancellation'
 }
 try {
     Initialize-Ui 'complete-preview-cpu' -FixtureParent (Join-Path $ProjectRoot 'build')
@@ -25,8 +25,8 @@ try {
     $window=Open-UiFolder $folder 5000
     Use-UiView $window {param($view) $view.SetViewModeAndIconSize(1,48)}
     Wait-PreviewMode $window @{Mode=1;Size=48}
-    Use-UiView $window {param($view) $view.AutoArrange=$false}
-    Wait-Ui {Use-UiView $window {param($view) $view.Mode-eq1-and!$view.AutoArrange}} 'stable free icon view'
+    Use-UiView $window {param($view) $view.AutoArrange=$AutoArrange}
+    Wait-Ui {Use-UiView $window {param($view) $view.Mode-eq1-and$view.AutoArrange-eq$AutoArrange}} 'stable requested icon placement'
     Activate-Ui $window
     [FileSpacerRegression.Native]::Keys($window,0x41,$true,$false)
     Wait-Ui {(Use-UiView $window {param($view) $view.SelectedCount})-eq5000} 'initial complete selection'
@@ -54,7 +54,7 @@ try {
     Assert-Ui ((Use-UiView $window {param($view) $view.Focused()})-ceq$focus) 'Focused identity changed.'
     Close-UiFolder $window
     Assert-Ui ($process.WaitForExit(30000)-and$process.ExitCode-eq0) 'Preview workload did not exit normally.'
-    [pscustomobject]@{ExeSHA256=$exe;ProviderSHA256=$provider;Items=5000;Rounds=8;HoverModes=@(256,48);IncludesStartupSetupWarmup=$false;IncludesObservationAndClose=$true;ProcessCpuMs=([FileSpacerCpuBench.Counters]::ProcessCpuTicks($handle)-$wholeCpu)/10000.0;ProcessCycles=[FileSpacerCpuBench.Counters]::ProcessCycles($handle)-$wholeCycles}|ConvertTo-Json|Set-Content (Join-Path $env:FS_REGRESSION_RUN 'complete-preview-cpu.json') -Encoding UTF8
+    [pscustomobject]@{ExeSHA256=$exe;ProviderSHA256=$provider;Items=5000;Rounds=8;AutoArrange=$AutoArrange;HoverModes=@(256,48);IncludesStartupSetupWarmup=$false;IncludesObservationAndClose=$true;ProcessCpuMs=([FileSpacerCpuBench.Counters]::ProcessCpuTicks($handle)-$wholeCpu)/10000.0;ProcessCycles=[FileSpacerCpuBench.Counters]::ProcessCycles($handle)-$wholeCycles}|ConvertTo-Json|Set-Content (Join-Path $env:FS_REGRESSION_RUN 'complete-preview-cpu.json') -Encoding UTF8
     $rows|Export-Csv (Join-Path $env:FS_REGRESSION_RUN 'complete-preview-cpu.csv') -NoTypeInformation -Encoding UTF8
     Write-Host 'PASS: actual application preview/cancellation CPU through normal exit; complete selection and focus preserved.'
 }catch{$failure=$_;throw}finally{Stop-Ui -Failure $failure}

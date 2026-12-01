@@ -1,0 +1,595 @@
+﻿{
+    "SecondForeground":  {
+                             "Handle":  38208326,
+                             "RootClass":  "CabinetWClass",
+                             "Process":  {
+                                             "ProcessId":  4144,
+                                             "Name":  "explorer.exe",
+                                             "ExecutablePath":  "C:\\Windows\\explorer.exe",
+                                             "CreatedUtc":  "2026-11-25T23:02:19.2855280Z",
+                                             "ParentProcessId":  948
+                                         },
+                             "Visible":  true,
+                             "Exists":  true,
+                             "Title":  "Kit-Windows10-v1",
+                             "RootHandle":  38208326,
+                             "Bounds":  {
+                                            "Left":  -7,
+                                            "Top":  94,
+                                            "Right":  1031,
+                                            "Bottom":  735,
+                                            "Width":  1038,
+                                            "Height":  641
+                                        },
+                             "Minimized":  false,
+                             "Class":  "CabinetWClass",
+                             "Parent":  {
+                                            "ProcessId":  948,
+                                            "Name":  "svchost.exe",
+                                            "ExecutablePath":  null,
+                                            "CreatedUtc":  "2026-11-22T21:01:12.6573950Z",
+                                            "ParentProcessId":  812
+                                        }
+                         },
+    "SecondCover":  {
+                        "Handle":  23921730,
+                        "RootClass":  "CabinetWClass",
+                        "Process":  {
+                                        "ProcessId":  4144,
+                                        "Name":  "explorer.exe",
+                                        "ExecutablePath":  "C:\\Windows\\explorer.exe",
+                                        "CreatedUtc":  "2026-11-25T23:02:19.2855280Z",
+                                        "ParentProcessId":  948
+                                    },
+                        "Visible":  true,
+                        "Exists":  true,
+                        "Title":  "",
+                        "RootHandle":  38208326,
+                        "Bounds":  {
+                                       "Left":  161,
+                                       "Top":  184,
+                                       "Right":  1023,
+                                       "Bottom":  704,
+                                       "Width":  862,
+                                       "Height":  520
+                                   },
+                        "Minimized":  false,
+                        "Class":  "DirectUIHWND",
+                        "Parent":  {
+                                       "ProcessId":  948,
+                                       "Name":  "svchost.exe",
+                                       "ExecutablePath":  null,
+                                       "CreatedUtc":  "2026-11-22T21:01:12.6573950Z",
+                                       "ParentProcessId":  812
+                                   }
+                    },
+    "Action":  "Read-only; no window state or input changed.",
+    "Foreground":  {
+                       "Handle":  15074058,
+                       "RootClass":  "ConsoleWindowClass",
+                       "Process":  {
+                                       "ProcessId":  5416,
+                                       "Name":  "powershell.exe",
+                                       "ExecutablePath":  "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                                       "CreatedUtc":  "2026-12-01T00:51:22.4802340Z",
+                                       "ParentProcessId":  1564
+                                   },
+                       "Visible":  false,
+                       "Exists":  true,
+                       "Title":  "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                       "RootHandle":  15074058,
+                       "Bounds":  {
+                                      "Left":  0,
+                                      "Top":  0,
+                                      "Right":  1024,
+                                      "Bottom":  728,
+                                      "Width":  1024,
+                                      "Height":  728
+                                  },
+                       "Minimized":  false,
+                       "Class":  "ConsoleWindowClass",
+                       "Parent":  {
+                                      "ProcessId":  1564,
+                                      "Name":  "svchost.exe",
+                                      "ExecutablePath":  null,
+                                      "CreatedUtc":  "2026-11-22T21:01:13.1498650Z",
+                                      "ParentProcessId":  812
+                                  }
+                   },
+    "OriginalCover":  {
+                          "Handle":  5309524,
+                          "RootClass":  "ConsoleWindowClass",
+                          "Process":  {
+                                          "ProcessId":  5648,
+                                          "Name":  "cmd.exe",
+                                          "ExecutablePath":  "C:\\Windows\\system32\\cmd.exe",
+                                          "CreatedUtc":  "2026-11-25T23:17:32.9324710Z",
+                                          "ParentProcessId":  4144
+                                      },
+                          "Visible":  true,
+                          "Exists":  true,
+                          "Title":  "C:\\Windows\\system32\\cmd.exe",
+                          "RootHandle":  5309524,
+                          "Bounds":  {
+                                         "Left":  -32000,
+                                         "Top":  -32000,
+                                         "Right":  -31840,
+                                         "Bottom":  -31972,
+                                         "Width":  160,
+                                         "Height":  28
+                                     },
+                          "Minimized":  true,
+                          "Class":  "ConsoleWindowClass",
+                          "Parent":  {
+                                         "ProcessId":  4144,
+                                         "Name":  "explorer.exe",
+                                         "ExecutablePath":  "C:\\Windows\\explorer.exe",
+                                         "CreatedUtc":  "2026-11-25T23:02:19.2855280Z",
+                                         "ParentProcessId":  948
+                                     }
+                      },
+    "VisibleWindows":  [
+                           {
+                               "Handle":  65774,
+                               "RootClass":  "Shell_TrayWnd",
+                               "Process":  {
+                                               "ProcessId":  5572,
+                                               "Name":  "explorer.exe",
+                                               "ExecutablePath":  "C:\\Windows\\Explorer.EXE",
+                                               "CreatedUtc":  "2026-11-24T12:49:40.5891520Z",
+                                               "ParentProcessId":  5520
+                                           },
+                               "Visible":  true,
+                               "Exists":  true,
+                               "Title":  "",
+                               "RootHandle":  65774,
+                               "Bounds":  {
+                                              "Left":  0,
+                                              "Top":  728,
+                                              "Right":  1024,
+                                              "Bottom":  768,
+                                              "Width":  1024,
+                                              "Height":  40
+                                          },
+                               "Minimized":  false,
+                               "Class":  "Shell_TrayWnd",
+                               "Parent":  {
+                                              "Exists":  false,
+                                              "ProcessId":  5520
+                                          }
+                           },
+                           {
+                               "Handle":  38208326,
+                               "RootClass":  "CabinetWClass",
+                               "Process":  {
+                                               "ProcessId":  4144,
+                                               "Name":  "explorer.exe",
+                                               "ExecutablePath":  "C:\\Windows\\explorer.exe",
+                                               "CreatedUtc":  "2026-11-25T23:02:19.2855280Z",
+                                               "ParentProcessId":  948
+                                           },
+                               "Visible":  true,
+                               "Exists":  true,
+                               "Title":  "Kit-Windows10-v1",
+                               "RootHandle":  38208326,
+                               "Bounds":  {
+                                              "Left":  -7,
+                                              "Top":  94,
+                                              "Right":  1031,
+                                              "Bottom":  735,
+                                              "Width":  1038,
+                                              "Height":  641
+                                          },
+                               "Minimized":  false,
+                               "Class":  "CabinetWClass",
+                               "Parent":  {
+                                              "ProcessId":  948,
+                                              "Name":  "svchost.exe",
+                                              "ExecutablePath":  null,
+                                              "CreatedUtc":  "2026-11-22T21:01:12.6573950Z",
+                                              "ParentProcessId":  812
+                                          }
+                           },
+                           {
+                               "Handle":  16253914,
+                               "RootClass":  "ApplicationFrameWindow",
+                               "Process":  {
+                                               "ProcessId":  5572,
+                                               "Name":  "explorer.exe",
+                                               "ExecutablePath":  "C:\\Windows\\Explorer.EXE",
+                                               "CreatedUtc":  "2026-11-24T12:49:40.5891520Z",
+                                               "ParentProcessId":  5520
+                                           },
+                               "Visible":  true,
+                               "Exists":  true,
+                               "Title":  "",
+                               "RootHandle":  16253914,
+                               "Bounds":  {
+                                              "Left":  0,
+                                              "Top":  0,
+                                              "Right":  1024,
+                                              "Bottom":  728,
+                                              "Width":  1024,
+                                              "Height":  728
+                                          },
+                               "Minimized":  false,
+                               "Class":  "ApplicationFrameWindow",
+                               "Parent":  {
+                                              "Exists":  false,
+                                              "ProcessId":  5520
+                                          }
+                           },
+                           {
+                               "Handle":  20645008,
+                               "RootClass":  "ApplicationFrameWindow",
+                               "Process":  {
+                                               "ProcessId":  5572,
+                                               "Name":  "explorer.exe",
+                                               "ExecutablePath":  "C:\\Windows\\Explorer.EXE",
+                                               "CreatedUtc":  "2026-11-24T12:49:40.5891520Z",
+                                               "ParentProcessId":  5520
+                                           },
+                               "Visible":  true,
+                               "Exists":  true,
+                               "Title":  "",
+                               "RootHandle":  20645008,
+                               "Bounds":  {
+                                              "Left":  -8,
+                                              "Top":  -8,
+                                              "Right":  1032,
+                                              "Bottom":  776,
+                                              "Width":  1040,
+                                              "Height":  784
+                                          },
+                               "Minimized":  false,
+                               "Class":  "ApplicationFrameWindow",
+                               "Parent":  {
+                                              "Exists":  false,
+                                              "ProcessId":  5520
+                                          }
+                           },
+                           {
+                               "Handle":  28247196,
+                               "RootClass":  "ConsoleWindowClass",
+                               "Process":  {
+                                               "ProcessId":  2684,
+                                               "Name":  "powershell.exe",
+                                               "ExecutablePath":  "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                                               "CreatedUtc":  "2026-11-25T23:08:20.5533690Z",
+                                               "ParentProcessId":  5572
+                                           },
+                               "Visible":  true,
+                               "Exists":  true,
+                               "Title":  "Windows PowerShell",
+                               "RootHandle":  28247196,
+                               "Bounds":  {
+                                              "Left":  84,
+                                              "Top":  0,
+                                              "Right":  957,
+                                              "Bottom":  735,
+                                              "Width":  873,
+                                              "Height":  735
+                                          },
+                               "Minimized":  false,
+                               "Class":  "ConsoleWindowClass",
+                               "Parent":  {
+                                              "ProcessId":  5572,
+                                              "Name":  "explorer.exe",
+                                              "ExecutablePath":  "C:\\Windows\\Explorer.EXE",
+                                              "CreatedUtc":  "2026-11-24T12:49:40.5891520Z",
+                                              "ParentProcessId":  5520
+                                          }
+                           },
+                           {
+                               "Handle":  16908320,
+                               "RootClass":  "Windows.UI.Core.CoreWindow",
+                               "Process":  {
+                                               "ProcessId":  1080,
+                                               "Name":  "SystemSettings.exe",
+                                               "ExecutablePath":  "C:\\Windows\\ImmersiveControlPanel\\SystemSettings.exe",
+                                               "CreatedUtc":  "2026-11-25T15:21:30.6748910Z",
+                                               "ParentProcessId":  948
+                                           },
+                               "Visible":  true,
+                               "Exists":  true,
+                               "Title":  "Paramètres",
+                               "RootHandle":  16908320,
+                               "Bounds":  {
+                                              "Left":  0,
+                                              "Top":  8,
+                                              "Right":  1024,
+                                              "Bottom":  736,
+                                              "Width":  1024,
+                                              "Height":  728
+                                          },
+                               "Minimized":  false,
+                               "Class":  "Windows.UI.Core.CoreWindow",
+                               "Parent":  {
+                                              "ProcessId":  948,
+                                              "Name":  "svchost.exe",
+                                              "ExecutablePath":  null,
+                                              "CreatedUtc":  "2026-11-22T21:01:12.6573950Z",
+                                              "ParentProcessId":  812
+                                          }
+                           },
+                           {
+                               "Handle":  4457558,
+                               "RootClass":  "ApplicationFrameWindow",
+                               "Process":  {
+                                               "ProcessId":  8012,
+                                               "Name":  "ApplicationFrameHost.exe",
+                                               "ExecutablePath":  "C:\\Windows\\system32\\ApplicationFrameHost.exe",
+                                               "CreatedUtc":  "2026-11-24T12:52:34.5278690Z",
+                                               "ParentProcessId":  948
+                                           },
+                               "Visible":  true,
+                               "Exists":  true,
+                               "Title":  "Paramètres",
+                               "RootHandle":  4457558,
+                               "Bounds":  {
+                                              "Left":  -8,
+                                              "Top":  -8,
+                                              "Right":  1032,
+                                              "Bottom":  736,
+                                              "Width":  1040,
+                                              "Height":  744
+                                          },
+                               "Minimized":  false,
+                               "Class":  "ApplicationFrameWindow",
+                               "Parent":  {
+                                              "ProcessId":  948,
+                                              "Name":  "svchost.exe",
+                                              "ExecutablePath":  null,
+                                              "CreatedUtc":  "2026-11-22T21:01:12.6573950Z",
+                                              "ParentProcessId":  812
+                                          }
+                           },
+                           {
+                               "Handle":  262568,
+                               "RootClass":  "ApplicationFrameWindow",
+                               "Process":  {
+                                               "ProcessId":  5572,
+                                               "Name":  "explorer.exe",
+                                               "ExecutablePath":  "C:\\Windows\\Explorer.EXE",
+                                               "CreatedUtc":  "2026-11-24T12:49:40.5891520Z",
+                                               "ParentProcessId":  5520
+                                           },
+                               "Visible":  true,
+                               "Exists":  true,
+                               "Title":  "",
+                               "RootHandle":  262568,
+                               "Bounds":  {
+                                              "Left":  -8,
+                                              "Top":  -8,
+                                              "Right":  1032,
+                                              "Bottom":  776,
+                                              "Width":  1040,
+                                              "Height":  784
+                                          },
+                               "Minimized":  false,
+                               "Class":  "ApplicationFrameWindow",
+                               "Parent":  {
+                                              "Exists":  false,
+                                              "ProcessId":  5520
+                                          }
+                           },
+                           {
+                               "Handle":  28835884,
+                               "RootClass":  "EdgeUiInputTopWndClass",
+                               "Process":  {
+                                               "ProcessId":  5572,
+                                               "Name":  "explorer.exe",
+                                               "ExecutablePath":  "C:\\Windows\\Explorer.EXE",
+                                               "CreatedUtc":  "2026-11-24T12:49:40.5891520Z",
+                                               "ParentProcessId":  5520
+                                           },
+                               "Visible":  true,
+                               "Exists":  true,
+                               "Title":  "",
+                               "RootHandle":  28835884,
+                               "Bounds":  {
+                                              "Left":  15,
+                                              "Top":  0,
+                                              "Right":  1024,
+                                              "Bottom":  4,
+                                              "Width":  1009,
+                                              "Height":  4
+                                          },
+                               "Minimized":  false,
+                               "Class":  "EdgeUiInputTopWndClass",
+                               "Parent":  {
+                                              "Exists":  false,
+                                              "ProcessId":  5520
+                                          }
+                           },
+                           {
+                               "Handle":  65962,
+                               "RootClass":  "DummyDWMListenerWindow",
+                               "Process":  {
+                                               "ProcessId":  5572,
+                                               "Name":  "explorer.exe",
+                                               "ExecutablePath":  "C:\\Windows\\Explorer.EXE",
+                                               "CreatedUtc":  "2026-11-24T12:49:40.5891520Z",
+                                               "ParentProcessId":  5520
+                                           },
+                               "Visible":  true,
+                               "Exists":  true,
+                               "Title":  "",
+                               "RootHandle":  65962,
+                               "Bounds":  {
+                                              "Left":  0,
+                                              "Top":  0,
+                                              "Right":  0,
+                                              "Bottom":  0,
+                                              "Width":  0,
+                                              "Height":  0
+                                          },
+                               "Minimized":  false,
+                               "Class":  "DummyDWMListenerWindow",
+                               "Parent":  {
+                                              "Exists":  false,
+                                              "ProcessId":  5520
+                                          }
+                           },
+                           {
+                               "Handle":  65928,
+                               "RootClass":  "DummyDWMListenerWindow",
+                               "Process":  {
+                                               "ProcessId":  5572,
+                                               "Name":  "explorer.exe",
+                                               "ExecutablePath":  "C:\\Windows\\Explorer.EXE",
+                                               "CreatedUtc":  "2026-11-24T12:49:40.5891520Z",
+                                               "ParentProcessId":  5520
+                                           },
+                               "Visible":  true,
+                               "Exists":  true,
+                               "Title":  "",
+                               "RootHandle":  65928,
+                               "Bounds":  {
+                                              "Left":  0,
+                                              "Top":  0,
+                                              "Right":  0,
+                                              "Bottom":  0,
+                                              "Width":  0,
+                                              "Height":  0
+                                          },
+                               "Minimized":  false,
+                               "Class":  "DummyDWMListenerWindow",
+                               "Parent":  {
+                                              "Exists":  false,
+                                              "ProcessId":  5520
+                                          }
+                           },
+                           {
+                               "Handle":  65926,
+                               "RootClass":  "DummyDWMListenerWindow",
+                               "Process":  {
+                                               "ProcessId":  5572,
+                                               "Name":  "explorer.exe",
+                                               "ExecutablePath":  "C:\\Windows\\Explorer.EXE",
+                                               "CreatedUtc":  "2026-11-24T12:49:40.5891520Z",
+                                               "ParentProcessId":  5520
+                                           },
+                               "Visible":  true,
+                               "Exists":  true,
+                               "Title":  "",
+                               "RootHandle":  65926,
+                               "Bounds":  {
+                                              "Left":  0,
+                                              "Top":  0,
+                                              "Right":  0,
+                                              "Bottom":  0,
+                                              "Width":  0,
+                                              "Height":  0
+                                          },
+                               "Minimized":  false,
+                               "Class":  "DummyDWMListenerWindow",
+                               "Parent":  {
+                                              "Exists":  false,
+                                              "ProcessId":  5520
+                                          }
+                           },
+                           {
+                               "Handle":  1639290,
+                               "RootClass":  "Windows.UI.Core.CoreWindow",
+                               "Process":  {
+                                               "ProcessId":  2916,
+                                               "Name":  "TextInputHost.exe",
+                                               "ExecutablePath":  "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe",
+                                               "CreatedUtc":  "2026-11-24T22:53:31.1494410Z",
+                                               "ParentProcessId":  948
+                                           },
+                               "Visible":  true,
+                               "Exists":  true,
+                               "Title":  "Microsoft Text Input Application",
+                               "RootHandle":  1639290,
+                               "Bounds":  {
+                                              "Left":  0,
+                                              "Top":  0,
+                                              "Right":  1024,
+                                              "Bottom":  768,
+                                              "Width":  1024,
+                                              "Height":  768
+                                          },
+                               "Minimized":  false,
+                               "Class":  "Windows.UI.Core.CoreWindow",
+                               "Parent":  {
+                                              "ProcessId":  948,
+                                              "Name":  "svchost.exe",
+                                              "ExecutablePath":  null,
+                                              "CreatedUtc":  "2026-11-22T21:01:12.6573950Z",
+                                              "ParentProcessId":  812
+                                          }
+                           },
+                           {
+                               "Handle":  5309524,
+                               "RootClass":  "ConsoleWindowClass",
+                               "Process":  {
+                                               "ProcessId":  5648,
+                                               "Name":  "cmd.exe",
+                                               "ExecutablePath":  "C:\\Windows\\system32\\cmd.exe",
+                                               "CreatedUtc":  "2026-11-25T23:17:32.9324710Z",
+                                               "ParentProcessId":  4144
+                                           },
+                               "Visible":  true,
+                               "Exists":  true,
+                               "Title":  "C:\\Windows\\system32\\cmd.exe",
+                               "RootHandle":  5309524,
+                               "Bounds":  {
+                                              "Left":  -32000,
+                                              "Top":  -32000,
+                                              "Right":  -31840,
+                                              "Bottom":  -31972,
+                                              "Width":  160,
+                                              "Height":  28
+                                          },
+                               "Minimized":  true,
+                               "Class":  "ConsoleWindowClass",
+                               "Parent":  {
+                                              "ProcessId":  4144,
+                                              "Name":  "explorer.exe",
+                                              "ExecutablePath":  "C:\\Windows\\explorer.exe",
+                                              "CreatedUtc":  "2026-11-25T23:02:19.2855280Z",
+                                              "ParentProcessId":  948
+                                          }
+                           },
+                           {
+                               "Handle":  65878,
+                               "RootClass":  "Progman",
+                               "Process":  {
+                                               "ProcessId":  5572,
+                                               "Name":  "explorer.exe",
+                                               "ExecutablePath":  "C:\\Windows\\Explorer.EXE",
+                                               "CreatedUtc":  "2026-11-24T12:49:40.5891520Z",
+                                               "ParentProcessId":  5520
+                                           },
+                               "Visible":  true,
+                               "Exists":  true,
+                               "Title":  "Program Manager",
+                               "RootHandle":  65878,
+                               "Bounds":  {
+                                              "Left":  0,
+                                              "Top":  0,
+                                              "Right":  1024,
+                                              "Bottom":  768,
+                                              "Width":  1024,
+                                              "Height":  768
+                                          },
+                               "Minimized":  false,
+                               "Class":  "Progman",
+                               "Parent":  {
+                                              "Exists":  false,
+                                              "ProcessId":  5520
+                                          }
+                           }
+                       ],
+    "ScenarioConsole":  0,
+    "CapturedUtc":  "2026-12-01T00:51:24.9416602Z",
+    "ScenarioProcess":  {
+                            "ProcessId":  920,
+                            "Name":  "powershell.exe",
+                            "ExecutablePath":  "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                            "CreatedUtc":  "2026-12-01T00:51:23.8352530Z",
+                            "ParentProcessId":  9692
+                        }
+}

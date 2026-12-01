@@ -1,0 +1,19 @@
+{
+  "FirstBlockPlan": "plan.json",
+  "AddedUtc": "2026-11-30T23:52:25.4560709Z",
+  "Reason": "Earlier complete workloads showed appreciable run variation. Add a second balanced block for every final scenario, retaining both blocks, to strengthen the cumulative estimate.",
+  "Scenarios": [
+    "AutoPreview",
+    "Clicks",
+    "Sort",
+    "Details"
+  ],
+  "AdditionalSequence": [
+    "reference",
+    "candidate",
+    "candidate",
+    "reference"
+  ],
+  "FinalObservationsPerArmPerScenario": 4,
+  "Aggregation": "Median of all four observations in each arm, per workload; sum CPU medians within each predeclared view workload mix. Do not select the better block."
+}

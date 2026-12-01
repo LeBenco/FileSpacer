@@ -1,0 +1,74 @@
+[
+  {
+    "Phase": "apply-spacing",
+    "Calls": 6,
+    "ThreadMs": 4453.125,
+    "ProcessMs": 4453.125
+  },
+  {
+    "Phase": "apply-total",
+    "Calls": 774,
+    "ThreadMs": 13953.125,
+    "ProcessMs": 13953.125
+  },
+  {
+    "Phase": "capture-positions",
+    "Calls": 3,
+    "ThreadMs": 562.5,
+    "ProcessMs": 562.5
+  },
+  {
+    "Phase": "capture-scroll",
+    "Calls": 3,
+    "ThreadMs": 0.0,
+    "ProcessMs": 0.0
+  },
+  {
+    "Phase": "capture-selection",
+    "Calls": 3,
+    "ThreadMs": 0.0,
+    "ProcessMs": 0.0
+  },
+  {
+    "Phase": "native-display-command",
+    "Calls": 3,
+    "ThreadMs": 4453.125,
+    "ProcessMs": 4453.125
+  },
+  {
+    "Phase": "native-restore-options",
+    "Calls": 3,
+    "ThreadMs": 4453.125,
+    "ProcessMs": 4453.125
+  },
+  {
+    "Phase": "prepare-chunks",
+    "Calls": 3,
+    "ThreadMs": 0.0,
+    "ProcessMs": 0.0
+  },
+  {
+    "Phase": "prepare-total",
+    "Calls": 6,
+    "ThreadMs": 562.5,
+    "ProcessMs": 562.5
+  },
+  {
+    "Phase": "restore-details-total",
+    "Calls": 6,
+    "ThreadMs": 15.625,
+    "ProcessMs": 15.625
+  },
+  {
+    "Phase": "restore-position-chunk",
+    "Calls": 120,
+    "ThreadMs": 906.25,
+    "ProcessMs": 906.25
+  },
+  {
+    "Phase": "restore-selection",
+    "Calls": 3,
+    "ThreadMs": 15.625,
+    "ProcessMs": 15.625
+  }
+]
