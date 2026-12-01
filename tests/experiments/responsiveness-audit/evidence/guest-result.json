@@ -1,0 +1,55 @@
+﻿{
+    "Status":  "PASS",
+    "RunId":  "vm-152493c758bf44adb3ca0364ac70fa7f",
+    "GuestMachine":  "DESKTOP-EUQ7UGE",
+    "SessionId":  2,
+    "IsAdministrator":  false,
+    "SessionQuery":  " NOMDESESSION           UTILISATEUR              ID  ÉTAT    TYPE        APPAREIL\r\n\u003econsole                   Benco                     2  Actif                       \r\n",
+    "SessionQueryExitCode":  1,
+    "DesktopProcesses":  [
+                             {
+                                 "ProcessName":  "explorer",
+                                 "Id":  6224,
+                                 "SessionId":  2
+                             },
+                             {
+                                 "ProcessName":  "explorer",
+                                 "Id":  8900,
+                                 "SessionId":  2
+                             }
+                         ],
+    "BuildLocation":  "Host",
+    "Configuration":  "Debug",
+    "GuestCompilation":  false,
+    "ExecutableSha256":  "08501DD54BCDDF1161F3334B09C0D518AAF2D58D8F9521E647BF1E03E3A5C952",
+    "Gesture":  null,
+    "StateRestored":  true,
+    "ProductionUnchanged":  true,
+    "FormerPackages":  {
+                           "Removed":  2,
+                           "Kept":  [
+
+                                    ],
+                           "Error":  null
+                       },
+    "Error":  null,
+    "CleanupErrors":  [
+
+                      ],
+    "EverythingShutdown":  [
+
+                           ],
+    "RunnerExitCode":  0,
+    "RegressionSummary":  {
+                              "Status":  "PASS",
+                              "Expected":  2,
+                              "Executed":  2,
+                              "Passed":  2,
+                              "Failed":  0,
+                              "Blocked":  0,
+                              "NotRun":  0,
+                              "Error":  null,
+                              "Suite":  "Regression",
+                              "Configuration":  "Debug"
+                          }
+}
