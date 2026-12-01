@@ -1,0 +1,17 @@
+HOT batch=1 commits=42
+PASS lock-free read, blocking write and controlled release
+PASS timed-out save, preservation and same-connection recovery
+LIMIT initialization_failure_persists_in_same_instance=true new_instance_recovers=true singleton_not_exercised=true
+PASS abandoned owner, uncommitted WAL recovery and preserved histories
+PASS independent database isolation
+PASS failed unopened connection closes before the blocking mutex is released
+OBS non_waiting_mutex_init_attempts=3 elapsed_ms=0
+OBS non_waiting_sqlite_init_ms=0
+PASS non-waiting initialization retries, serialized failed cleanup, recovery and restored deadlines
+PASS external SQLite writer, rollback, preservation and retry
+OBS shared_wait_budget_ms=3063
+PASS single wait bound shared by the mutex and SQLite
+FAIRNESS mode=hot1 requests=40 median_us=3554 p95_us=14908 max_us=27705
+HOT batch=3 commits=126
+FAIRNESS mode=hot3 requests=40 median_us=7290 p95_us=20829 max_us=36434
+PASS mutex protocol and integrity; LIMIT raw-store fixture does not exercise the product singleton
