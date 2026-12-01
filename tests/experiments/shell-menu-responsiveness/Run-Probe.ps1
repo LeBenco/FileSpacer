@@ -1,5 +1,5 @@
 param([ValidateSet('AgentWin10','AgentWin11')][string]$VM='AgentWin11',
-    [ValidateSet('Apartment','Popup','Application','ApplicationQuick','ApplicationExit','Attributes')][string]$Case='Apartment',
+    [ValidateSet('Apartment','Popup','Application','ApplicationQuick','ApplicationExit','Attributes','VerbFailure')][string]$Case='Apartment',
     [string]$ProjectRoot=(Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path)
 $ErrorActionPreference='Stop'
 $names=if($Case-eq'Attributes'){@('KeyboardMenuUi.cs')}else{@('MenuProbeControl.h','MenuStallHandler.cpp','ShellMenuApartmentProbe.cpp')}
@@ -9,7 +9,7 @@ $targets=@($script)+@($names|ForEach-Object{Join-Path $folder $_})
 foreach($target in $targets){if(Test-Path -LiteralPath $target){throw ('Staging target exists: '+$target)}}
 try {
     foreach($name in $names){Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination (Join-Path $folder $name)}
-    $probe=if($Case-eq'Attributes'){'04-NativeOwnerAttributes.ps1'}elseif($Case-like'Application*'){'03-ApplicationStalls.ps1'}elseif($Case-eq'Popup'){'02-PopupOwnership.ps1'}else{'01-ApartmentOwnership.ps1'}
+    $probe=if($Case-eq'VerbFailure'){'05-VerbFailure.ps1'}elseif($Case-eq'Attributes'){'04-NativeOwnerAttributes.ps1'}elseif($Case-like'Application*'){'03-ApplicationStalls.ps1'}elseif($Case-eq'Popup'){'02-PopupOwnership.ps1'}else{'01-ApartmentOwnership.ps1'}
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $probe) -Destination $script
     if($Case-eq'ApplicationQuick'){
         $text=[IO.File]::ReadAllText($script).Replace('$quickAccess = $false # Run-Probe','$quickAccess = $true # Run-Probe')
