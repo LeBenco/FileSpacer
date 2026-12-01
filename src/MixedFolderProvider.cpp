@@ -437,14 +437,15 @@ HRESULT decorateDropTarget(IIconDropPolicySite *site, PCUITEMID_CHILD id, void *
 }
 
 // Only background callers acquire a slot. Bound simultaneous customization
-// reads across views, including slow or unavailable shares.
+// reads across views, including slow or unavailable shares. Busy optional work
+// falls back immediately instead of consuming waiting Shell workers.
 class ShareIconReadSlot {
     HANDLE semaphore = nullptr; // Borrowed; this object owns one acquired slot.
 public:
     ShareIconReadSlot() {
         static const std::unique_ptr<void, decltype(&CloseHandle)> slots(
             CreateSemaphoreW(nullptr, 4, 4, nullptr), &CloseHandle);
-        if (slots && WaitForSingleObject(slots.get(), INFINITE) == WAIT_OBJECT_0)
+        if (slots && WaitForSingleObject(slots.get(), 0) == WAIT_OBJECT_0)
             semaphore = slots.get();
     }
     ~ShareIconReadSlot() { if (semaphore) ReleaseSemaphore(semaphore, 1, nullptr); }
@@ -465,8 +466,6 @@ struct ShareIconLocation {
     void load(const wchar_t *folder) {
         if (loaded) return;
         loaded = true; // Cache failures too, until the next enumeration.
-        ShareIconReadSlot slot;
-        if (!slot) return;
         const DWORD attributes = GetFileAttributesW(folder);
         if (attributes == INVALID_FILE_ATTRIBUTES || !(attributes & FILE_ATTRIBUTE_DIRECTORY)
                 || !(attributes & (FILE_ATTRIBUTE_READONLY | FILE_ATTRIBUTE_SYSTEM))) return;
@@ -547,8 +546,11 @@ public:
         if (flags & GIL_DEFAULTICON) return S_FALSE;
         if (flags & GIL_ASYNC) return E_PENDING;
         if (!ownerThread || GetCurrentThreadId() == ownerThread) return S_FALSE;
+        ShareIconReadSlot slot;
+        if (!slot) return S_FALSE;
         try {
-            std::lock_guard<std::mutex> lock(location->mutex);
+            std::unique_lock<std::mutex> lock(location->mutex, std::try_to_lock);
+            if (!lock.owns_lock()) return S_FALSE;
             location->load(folder.c_str());
             if (!location->file.empty()) {
                 const HRESULT hr = StringCchCopyW(file, count, location->file.c_str());
