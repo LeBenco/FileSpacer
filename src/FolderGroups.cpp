@@ -139,13 +139,22 @@ void openFolderGroupsDialog(HWND owner) {
     const INT_PTR result = DialogBoxParamW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(IDD_FOLDER_GROUPS),
         owner, groupsProc, reinterpret_cast<LPARAM>(&state));
     if (result != IDC_GROUPS_RECALL || state.groups.empty()) return;
-    bool failed = false;
+    struct Recall {
+        size_t remaining = 0;
+        bool failed = false, cancelled = false;
+    };
+    auto recall = std::make_shared<Recall>();
+    recall->remaining = state.groups[0].paths.size();
+    FolderOpenOptions options;
+    options.owner = owner;
+    options.foldersOnly = true;
     for (const auto &path : state.groups[0].paths) {
-        CComPtr<IShellItem> item;
-        if (FAILED(SHCreateItemFromParsingName(path.c_str(), nullptr, IID_PPV_ARGS(&item)))) { failed = true; continue; }
-        if (openFolderWindow(item, nullptr, SW_SHOWNORMAL) == FolderOpenResult::Failed) failed = true;
+        requestFolderOpen(nullptr, path.c_str(), options, [recall, owner](FolderOpenResult opened, HRESULT error) {
+            if (error == HRESULT_FROM_WIN32(ERROR_CANCELLED)) recall->cancelled = true;
+            if (opened == FolderOpenResult::Failed && error != HRESULT_FROM_WIN32(ERROR_CANCELLED)) recall->failed = true;
+            if (!--recall->remaining && recall->failed && !recall->cancelled && IsWindow(owner))
+                MessageBoxW(owner, getString(IDS_GROUPS_OPEN_ERROR), getString(IDS_ERROR_CAPTION), MB_OK | MB_ICONERROR);
+        });
     }
-    if (failed) MessageBoxW(IsWindow(owner) ? owner : nullptr, getString(IDS_GROUPS_OPEN_ERROR),
-        getString(IDS_ERROR_CAPTION), MB_OK | MB_ICONERROR);
 }
 } // namespace filespacer
