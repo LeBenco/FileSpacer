@@ -52,7 +52,9 @@ try {
         if([DateTime]::UtcNow-ge$deadline){throw ('No matching completed runner result before deadline: '+$run)}
         Start-Sleep -Milliseconds 250
     }while($true)
-    $taskDeadline=[DateTime]::UtcNow.AddSeconds(10)
+    # The result precedes powershell.exe teardown and the launcher's stream drain.
+    # Keep a separate bounded exit grace, then still verify the actual task result.
+    $taskDeadline=[DateTime]::UtcNow.AddSeconds(60)
     while((Get-ScheduledTask -TaskName $config.TaskName).State-eq'Running'){
         if([DateTime]::UtcNow-ge$taskDeadline){throw 'The host controller did not exit after its result.'}
         Start-Sleep -Milliseconds 100
