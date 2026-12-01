@@ -74,6 +74,7 @@ OBJECTS = \
     $(OUTDIR)\TitleMenuDialog.obj \
     $(OUTDIR)\TitleMenuRenderer.obj \
     $(OUTDIR)\ShellUtils.obj \
+    $(OUTDIR)\ShellItemMenu.obj \
     $(OUTDIR)\MixedFolder.obj \
     $(OUTDIR)\ShellViewHost.obj \
     $(OUTDIR)\ShellViewFilter.obj \
