@@ -1,0 +1,30 @@
+[
+  {
+    "View": "Icons",
+    "Block": 0,
+    "ReferenceCpuMs": 5382.8125,
+    "CandidateCpuMs": 5007.8125,
+    "CpuReductionPercent": 6.9666182873730043541364296100
+  },
+  {
+    "View": "Icons",
+    "Block": 1,
+    "ReferenceCpuMs": 5718.7500,
+    "CandidateCpuMs": 4898.4375,
+    "CpuReductionPercent": 14.344262295081967213114754100
+  },
+  {
+    "View": "Details",
+    "Block": 0,
+    "ReferenceCpuMs": 16429.6875,
+    "CandidateCpuMs": 15195.3125,
+    "CpuReductionPercent": 7.5130765572990965287684260600
+  },
+  {
+    "View": "Details",
+    "Block": 1,
+    "ReferenceCpuMs": 16382.8125,
+    "CandidateCpuMs": 15085.9375,
+    "CpuReductionPercent": 7.9160705770147830233667143500
+  }
+]
