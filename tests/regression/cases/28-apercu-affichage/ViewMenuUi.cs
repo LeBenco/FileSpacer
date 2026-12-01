@@ -48,6 +48,9 @@ namespace FileSpacerViewMenuTests {
         }
         public static string OwnerParentClass(IntPtr window) {return Native.Class(OwnerParent(window));}
         public static string OwnerParentTitle(IntPtr window) {return Native.Text(OwnerParent(window));}
+        [DllImport("shell32.dll")] static extern void SHChangeNotify(int change,uint flags,IntPtr before,IntPtr after);
+        public static void AssociationsChanged() {SHChangeNotify(0x08000000,0x1000,IntPtr.Zero,IntPtr.Zero);} // ASSOCCHANGED, IDLIST | FLUSH
+        public static IntPtr Hit(int x,int y) {return WindowFromPoint(new Point{X=x,Y=y});}
         public static void Move(int x,int y) {if(!Native.SetCursorPos(x,y))throw new Win32Exception();}
         public static void Click(int x,int y,IntPtr owner) {
             if(Owner(WindowFromPoint(new Point{X=x,Y=y}))!=Owner(owner))throw new InvalidOperationException("Input target belongs to another process");
