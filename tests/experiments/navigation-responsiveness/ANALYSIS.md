@@ -5,6 +5,10 @@ The reference is the unchanged main checkout at `e963467f`; the last preceding
 C++ source change is `88c0f85e`. The analysis receipts record each source hash,
 command line, completion status and elapsed time. Both tools have a 300-second
 per-unit limit. A successful tool exit is not interpreted as absence of diagnostics.
+There are 84 completed executions including the targeted refreshes after runtime
+hardening. The final index selects 62 latest reference/candidate/probe coverage
+records and verifies their source hashes against the delivered checkout. Earlier
+records and raw output remain archived separately.
 
 ## Configuration and coverage
 
@@ -37,7 +41,7 @@ not rewritten or checks disabled merely to obtain a clean tool report.
 | --- | --- |
 | Cppcheck `nullPointer`, MenuIconTests | `MsgWaitForMultipleObjectsEx(0, nullptr, ...)` is the documented zero-handle message wait. The pointer is not dereferenced by this call. The native integration test exercises it. |
 | Cppcheck `intToPointerCast`, NetworkShareIconTests | Intentional non-null HICON sentinel checks that refusal clears the output; it is never used as an icon or destroyed. |
-| clang-tidy `bugprone-exception-escape`, ClosedWindows/PathBar capture lambdas | Trace concerns implicit movement/copying of captured const strings. These closure operations are not declared `noexcept`. An MSVC trait probe verifies that they can throw while moving the enclosing `std::function` is nonthrowing. No demonstrated exception crossing a nonthrowing application boundary; retain the heuristic warning. |
+| clang-tidy `bugprone-exception-escape`, ClosedWindows/PathBar capture lambdas | Trace concerns implicit movement/copying of captured const strings. These closure operations are not declared `noexcept`. An MSVC trait probe verifies this distinction for a representative const-string closure and the nonthrowing move of `std::function`. No demonstrated exception crossing a nonthrowing application boundary; retain the heuristic warning. |
 | clang-tidy `performance-unnecessary-copy-initialization`, worker shared pointers | Explicit local strong references keep each worker's data alive throughout its operation and COM teardown. A const reference is an optional simplification, not a required correctness fix. |
 | clang-tidy `performance-use-std-move`, parent Shell item | Local CComPtr assignment; optional reference-count optimization. |
 | Cppcheck `constVariableReference`, cancellation callbacks | Optional const qualification; callback ordering and UI reentrancy are explicitly tested. |
@@ -57,3 +61,7 @@ because a new include makes them visible in another unit.
 
 No product changes were made to satisfy an ambiguous diagnostic. Independent
 runtime qualification is required; this analysis verdict does not replace it.
+Runtime qualification did expose stale NTFS preparation and delayed-notification
+defects. Their corrections add a final publication check, positive identity
+checks for affected notifications and early generation invalidation. The changed
+units and their relevant header coverage were reanalyzed with both tools.
