@@ -7,7 +7,11 @@ function Submit-Address([string]$Text,[bool]$Control=$false) {
     [FileSpacerRegression.Native]::Keys($script:addressOwner,0x4C,$true,$false)
     $bar=Get-UiControl $script:addressOwner 'FileSpacer Path Bar'
     $script:addressEdit=Get-UiControl $bar 'Edit'
+    # SendInput queues Ctrl+L; a sent WM_SETTEXT can otherwise overtake it.
+    Wait-Ui {[FileSpacerRegression.Native]::IsWindowVisible($script:addressEdit)-and[FileSpacerRegression.Native]::FocusedWindowInOwningThread($script:addressOwner)-eq$script:addressEdit} 'focused address editor after Ctrl+L'
     [FileSpacerRegression.Native]::SetText($script:addressEdit,$Text)
+    Assert-Ui ([FileSpacerRegression.Native]::Text($script:addressEdit)-eq$Text) 'Submitted address text changed before Enter.'
+    Write-Host "STEP: submitting address '$Text', Ctrl=$Control"
     [FileSpacerRegression.Native]::Keys($script:addressOwner,0x0D,$Control,$false)
 }
 function Reject-Address([string]$Text) {
