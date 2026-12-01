@@ -1,0 +1,12 @@
+﻿{
+    "Status":  "FAIL",
+    "Expected":  36,
+    "Executed":  27,
+    "Passed":  25,
+    "Failed":  2,
+    "Blocked":  0,
+    "NotRun":  9,
+    "Error":  "18-vue-shell-native\\04-SelectionCache.ps1 : timed out; descendants were preserved, so subsequent tests cannot be isolated.",
+    "Suite":  "Regression",
+    "Configuration":  "Debug"
+}
