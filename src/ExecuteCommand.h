@@ -46,7 +46,7 @@ public:
 
 private:
     HRESULT openArray(IShellItemArray *array);
-    void openItem(IShellItem *item);
+    bool openItem(IShellItem *item);
 
     CComPtr<IShellItemArray> selection;
     HMONITOR monitor = nullptr;
