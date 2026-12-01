@@ -4,6 +4,7 @@
 #include "FolderOpeningAnimation.h"
 #include "ClosedWindows.h"
 #include "ShellMenuIcons.h"
+#include "ShellItemMenu.h"
 #include "FolderIdentity.h"
 #include <ctime>
 #include "main.h"
@@ -887,6 +888,9 @@ LRESULT ItemWindow::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
     const bool lifecycle = message == WM_CLOSE || message == MSG_CLOSE_AUTOMATIC || message == WM_DESTROY
         || message == WM_NCDESTROY;
     if (lifecycle) cancelFolderOpens(hwnd);
+    if (lifecycle || message == WM_ENTERSIZEMOVE || message == WM_CANCELMODE
+            || message == WM_SYSCOMMAND || message == WM_COMMAND || message == WM_CONTEXTMENU || message == WM_NCRBUTTONUP)
+        cancelShellItemMenu(!lifecycle);
     if (lifecycle || message == WM_ENTERSIZEMOVE || ((message == WM_CANCELMODE || message == WM_SYSCOMMAND
             || message == WM_NCRBUTTONUP || message == WM_CONTEXTMENU || message == WM_COMMAND)
             && navigationMenu && !showingNavigationMenu)) cancelNavigationMenu();
@@ -1025,16 +1029,52 @@ LRESULT ItemWindow::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
                 Release(); // allow window to be deleted
             }
             return 0;
-        case WM_ACTIVATE:
-            if (LOWORD(wParam) == WA_INACTIVE) cancelNavigationMenu();
+        case WM_ACTIVATE: {
+            CComPtr<ItemWindow> keepAlive(this);
+            const auto menu = shellItemMenu;
+            const HWND other = reinterpret_cast<HWND>(lParam);
+            const bool ownMenu = menu && ((LOWORD(wParam) != WA_INACTIVE && !other
+                    && menu->phase >= ShellItemMenu::Showing && activeWindow == this && GetForegroundWindow() == hwnd)
+                || menu->ownsWindow(other)
+                || (LOWORD(wParam) == WA_INACTIVE && !other && (menu->ownsWindow(GetForegroundWindow())
+                    || (menu->phase == ShellItemMenu::Showing && GetForegroundWindow() == hwnd))));
+            if (LOWORD(wParam) == WA_INACTIVE && !ownMenu) {
+                cancelNavigationMenu(); cancelShellItemMenu();
+            }
             if (useCustomFrame() && compositionEnabled) {
                 // Microsoft custom-frame sample extends on activation, not creation.
                 const MARGINS margins = {0, 0, CAPTION_HEIGHT, 0};
                 checkHR(DwmExtendFrameIntoClientArea(hwnd, &margins));
             }
-            onActivate(LOWORD(wParam), (HWND)lParam);
+            if (ownMenu) {
+                // A menu is part of this window logically. Avoid saving the view,
+                // absorbing a new activation click or focusing the view in place
+                // of the control which owned focus before this popup.
+                if (LOWORD(wParam) != WA_INACTIVE && menu->phase < ShellItemMenu::Complete) {
+                    // Retain the focus snapshot through the following native
+                    // WM_SETFOCUS/SC_MOVE; cancellation prevents any late action.
+                    menu->restoreKeyboardLayout();
+                    if (!isWindowOperational() || shellItemMenu != menu) return 0;
+                    menu->cancel();
+                    if (!menu->quickAccess) proxyIcon.setPressedState(false);
+                }
+            } else onActivate(LOWORD(wParam), other);
             return 0;
+        }
+        case WM_SETFOCUS: {
+            const auto menu = shellItemMenu;
+            if (menu && menu->phase >= ShellItemMenu::Showing && GetForegroundWindow() == hwnd
+                    && menu->originalFocus && IsChild(hwnd, menu->originalFocus)
+                    && IsWindowVisible(menu->originalFocus) && IsWindowEnabled(menu->originalFocus)) {
+                CComPtr<ItemWindow> keepAlive(this);
+                SetFocus(menu->originalFocus);
+                return 0;
+            }
+            break;
+        }
         case WM_NCACTIVATE: {
+            if (!wParam && shellItemMenu && (shellItemMenu->ownsWindow(GetForegroundWindow())
+                    || (shellItemMenu->phase == ShellItemMenu::Showing && GetForegroundWindow() == hwnd))) wParam = TRUE;
             proxyIcon.setActive(!!wParam);
             LRESULT res = DefWindowProc(hwnd, message, wParam, lParam);
             if (!compositionEnabled)
@@ -1230,6 +1270,36 @@ LRESULT ItemWindow::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
         }
     }
 
+    if (message == ShellItemMenu::message()) {
+        CComPtr<ItemWindow> keepAlive(this);
+        const auto request = shellItemMenu;
+        if (!request || request->token != wParam || !isWindowOperational()) return 0;
+        const auto phase = request->phase.load(std::memory_order_acquire);
+        if (phase == ShellItemMenu::Ready) {
+            if (request->current() && GetForegroundWindow() == hwnd) request->show();
+            else cancelShellItemMenu();
+        } else if (phase == ShellItemMenu::Complete) {
+            const bool cancelled = request->cancelled.load();
+            request->restoreKeyboardLayout();
+            if (!isWindowOperational() || shellItemMenu != request) return 0;
+            shellItemMenu.reset();
+            request->cancel(); // Acknowledge before calling UI code that may reenter.
+            if (!request->quickAccess) proxyIcon.setPressedState(false);
+            if (!isWindowOperational()) return 0;
+            if (GetForegroundWindow() != hwnd) {
+                SendMessageW(hwnd, WM_NCACTIVATE, FALSE, -1);
+                if (isWindowOperational()) onActivate(WA_INACTIVE, GetForegroundWindow());
+            } else {
+                const HWND focus = GetFocus();
+                if ((!focus || focus == hwnd) && request->originalFocus && IsChild(hwnd, request->originalFocus)
+                        && IsWindowVisible(request->originalFocus) && IsWindowEnabled(request->originalFocus))
+                    SetFocus(request->originalFocus);
+            }
+            pathBar.finishMenu();
+            if (!cancelled && isWindowOperational()) onShellItemMenuClosed(*request);
+        }
+        return 0;
+    }
     if (navigationMenuReadyMessage && message == navigationMenuReadyMessage) {
         CComPtr<ItemWindow> keepAlive(this);
         const auto request = navigationMenu;
@@ -1271,8 +1341,8 @@ bool ItemWindow::handleTopLevelMessage(MSG *msg) {
     // The message loop owns a local reference throughout pretranslation.
     if (!isWindowOperational())
         return false;
-    if (msg->message == WM_KEYDOWN && msg->wParam == VK_ESCAPE && navigationMenu) {
-        cancelNavigationMenu();
+    if (msg->message == WM_KEYDOWN && msg->wParam == VK_ESCAPE && (navigationMenu || shellItemMenu)) {
+        cancelNavigationMenu(); cancelShellItemMenu();
         return true;
     }
     if (pathBar.handleTopLevelMessage(msg))
@@ -1587,11 +1657,7 @@ bool ItemWindow::onCommand(WORD command) {
             CComPtr<ItemWindow> keepAlive(this);
             if (!isWindowOperational())
                 return true;
-            proxyIcon.setPressedState(true);
-            if (isWindowOperational())
-                openProxyContextMenu();
-            if (isWindowOperational())
-                proxyIcon.setPressedState(false);
+            openProxyContextMenu();
             return true;
         }
         case IDM_TOGGLE_STATE_LOCK:
@@ -1728,6 +1794,7 @@ LRESULT ItemWindow::onNotify(NMHDR *nmHdr) {
             }
         }
     } else if (nmHdr->code == TBN_DROPDOWN) {
+        cancelShellItemMenu();
         NMTOOLBAR *nmToolbar = (NMTOOLBAR *)nmHdr;
         RECT buttonRect = {};
         if (!SendMessage(nmHdr->hwndFrom, TB_GETRECT, nmToolbar->iItem, (LPARAM)&buttonRect))
@@ -1789,6 +1856,17 @@ LRESULT ItemWindow::onNotify(NMHDR *nmHdr) {
 }
 
 void ItemWindow::onActivate(WORD state, HWND prevWindow) {
+    CComPtr<ItemWindow> keepAlive(this);
+    if (state != WA_INACTIVE && activeWindow && activeWindow != this && activeWindow->shellItemMenu) {
+        const CComPtr<ItemWindow> previous = activeWindow;
+        previous->cancelShellItemMenu();
+        if (previous->isWindowOperational()) {
+            SendMessageW(previous->hwnd, WM_NCACTIVATE, FALSE, -1);
+            if (previous->isWindowOperational()) previous->onActivate(WA_INACTIVE, hwnd);
+        }
+        if (activeWindow != previous && activeWindow != this) return;
+    }
+    if (!isWindowOperational()) return;
     if (state == WA_INACTIVE)
         persistViewState();
     if (state != WA_INACTIVE) {
@@ -2475,6 +2553,7 @@ void ItemWindow::onItemChanged() {
     ++shellNotifyGeneration; // Invalidate comparisons before the calls below can reenter.
     cancelFolderOpens(hwnd);
     cancelNavigationMenu();
+    cancelShellItemMenu();
     // Invalidate preparations too: saving the link can dispatch a change of item.
     validationToken = ++nextValidationToken;
     // A check of the former item in flight no longer concerns this window.
@@ -2592,6 +2671,7 @@ void ItemWindow::cancelNavigationMenu() {
 }
 
 bool ItemWindow::prepareNavigationMenu(bool quickAccess, POINT point) {
+    cancelShellItemMenu();
     if (showingNavigationMenu && navigationMenu && navigationMenu->quickAccess == quickAccess
             && navigationMenu->ready.load(std::memory_order_acquire)) return false;
     cancelNavigationMenu();
@@ -3140,54 +3220,58 @@ void ItemWindow::deleteProxy() {
     }
 }
 
-void ItemWindow::openProxyContextMenu() {
-    // IDM_PROXY_MENU owns this object through the final button restoration.
-    if (!isWindowOperational())
-        return;
-    CComPtr<IContextMenu> contextMenu;
-    if (!checkHR(item->BindToHandler(nullptr, BHID_SFUIObject, IID_PPV_ARGS(&contextMenu)))
-            || !isWindowOperational())
-        return;
-    auto destroyMenu = [](HMENU handle) { checkLE(DestroyMenu(handle)); };
-    std::unique_ptr<std::remove_pointer_t<HMENU>, decltype(destroyMenu)>
-        popupMenu(CreatePopupMenu(), destroyMenu);
-    if (!popupMenu)
-        return;
-    UINT contextFlags = CMF_ITEMMENU | (useCustomFrame() ? CMF_CANRENAME : 0);
-    if (GetKeyState(VK_SHIFT) < 0)
-        contextFlags |= CMF_EXTENDEDVERBS;
-    if (!checkHR(contextMenu->QueryContextMenu(popupMenu.get(), 0, IDM_SHELL_FIRST,
-            IDM_SHELL_LAST, contextFlags)) || !isWindowOperational())
-        return;
-    contextMenu2 = contextMenu;
-    if (isWindowOperational())
-        contextMenu3 = contextMenu;
-    int cmd = 0;
-    POINT point = {};
-    if (isWindowOperational()) {
-        point = proxyIcon.getMenuPoint(hwnd);
-        if (isWindowOperational())
-            cmd = TrackPopupMenuEx(popupMenu.get(), TPM_RETURNCMD | TPM_RIGHTBUTTON,
-                point.x, point.y, hwnd, nullptr);
+void ItemWindow::cancelShellItemMenu(bool restoreFocus) {
+    if (!shellItemMenu) return;
+    CComPtr<ItemWindow> keepAlive(this);
+    const auto request = std::move(shellItemMenu);
+    if (restoreFocus && isWindowOperational()) request->restoreKeyboardLayout();
+    if (restoreFocus && isWindowOperational() && request->phase >= ShellItemMenu::Showing && GetForegroundWindow() == hwnd) {
+        const HWND focus = GetFocus();
+        if ((!focus || focus == hwnd) && request->originalFocus && IsChild(hwnd, request->originalFocus)
+                && IsWindowVisible(request->originalFocus) && IsWindowEnabled(request->originalFocus))
+            SetFocus(request->originalFocus);
     }
-    contextMenu2 = nullptr;
-    contextMenu3 = nullptr;
-    if (isWindowOperational() && cmd >= IDM_SHELL_FIRST && cmd <= IDM_SHELL_LAST) {
-        cmd -= IDM_SHELL_FIRST;
-        wchar_t verb[64] = {};
-        bool hasVerb = checkHR(contextMenu->GetCommandString(cmd, GCS_VERBW, nullptr,
-            (char*)verb, _countof(verb)));
-        if (!isWindowOperational())
-            return;
-        if (hasVerb && lstrcmpi(verb, L"rename") == 0) {
-            proxyIcon.beginRename();
-        } else {
-            auto info = makeInvokeInfo(cmd, point);
-            checkHR(invokeShellCommand(contextMenu, (CMINVOKECOMMANDINFO *)&info));
-        }
+    request->cancel();
+    if (shellItemMenu) return; // A focus callback installed a newer session.
+    pathBar.finishMenu();
+    if (!request->quickAccess && isWindowOperational()) proxyIcon.setPressedState(false);
+}
+
+void ItemWindow::startShellItemMenu() {
+    CComPtr<ItemWindow> keepAlive(this);
+    const auto request = shellItemMenu;
+    if (!request || !isWindowOperational()) return;
+    if (!request->quickAccess) proxyIcon.setPressedState(true);
+    if (!request->start()) {
+        cancelShellItemMenu();
+        if (isWindowOperational()) onShellItemMenuClosed(*request);
     }
 }
 
+void ItemWindow::onShellItemMenuClosed(const ShellItemMenu &request) {
+    checkHR(request.error);
+    if (request.outcome == ShellItemMenu::Rename && isWindowOperational()) proxyIcon.beginRename();
+}
+
+void ItemWindow::openProxyContextMenu() {
+    CComPtr<ItemWindow> keepAlive(this);
+    if (!isWindowOperational()) return;
+    cancelNavigationMenu();
+    cancelShellItemMenu();
+    const POINT point = proxyIcon.getMenuPoint(hwnd);
+    if (!isWindowOperational()) return;
+    const auto request = std::make_shared<ShellItemMenu>(hwnd, false, point);
+    shellItemMenu = request;
+    CComHeapPtr<ITEMIDLIST> id;
+    const HRESULT result = SHGetIDListFromObject(item, &id);
+    if (shellItemMenu != request || !isWindowOperational()) return;
+    if (!checkHR(result)) { cancelShellItemMenu(); return; }
+    request->flags = CMF_ITEMMENU | (useCustomFrame() ? CMF_CANRENAME : 0);
+    if (GetKeyState(VK_SHIFT) < 0) request->flags |= CMF_EXTENDEDVERBS;
+    request->applicationID = appUserModelID();
+    request->entries.push_back({{}, {}, std::shared_ptr<ITEMIDLIST>(id.Detach(), &CoTaskMemFree)});
+    startShellItemMenu();
+}
 CMINVOKECOMMANDINFOEX ItemWindow::makeInvokeInfo(int cmd, POINT point) {
     CMINVOKECOMMANDINFOEX info = {sizeof(info)};
     // invokeShellCommand publishes the thread reference during invocation.
