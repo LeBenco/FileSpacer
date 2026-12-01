@@ -30,6 +30,8 @@ namespace FileSpacerViewMenuTests {
             public Rect CaretBounds;
         }
         [DllImport("user32.dll",SetLastError=true)] static extern bool GetGUIThreadInfo(uint thread,ref GuiThreadInfo info);
+        [DllImport("user32.dll",EntryPoint="GetPropW",CharSet=CharSet.Unicode)] static extern IntPtr GetProp(IntPtr window,string name);
+        [DllImport("user32.dll",SetLastError=true)] static extern bool GetLayeredWindowAttributes(IntPtr window,out uint color,out byte alpha,out uint flags);
         [DllImport("user32.dll")] static extern IntPtr WindowFromPoint(Point point);
         [DllImport("user32.dll",SetLastError=true)] static extern bool GetMenuBarInfo(IntPtr window,int obj,int item,ref MenuBarInfo info);
         [DllImport("user32.dll")] static extern int GetMenuItemCount(IntPtr menu);
@@ -52,17 +54,54 @@ namespace FileSpacerViewMenuTests {
             Move(x,y);
             if(SendInput(2,new Input[]{new Input{MouseFlags=2},new Input{MouseFlags=4}},40)!=2)throw new Win32Exception();
         }
+        public static void RightClick(int x,int y,IntPtr owner) {
+            if(Owner(WindowFromPoint(new Point{X=x,Y=y}))!=Owner(owner))throw new InvalidOperationException("Input target belongs to another process");
+            Move(x,y);
+            if(SendInput(2,new Input[]{new Input{MouseFlags=8},new Input{MouseFlags=16}},40)!=2)throw new Win32Exception();
+        }
         public static void Escape(IntPtr owner) {
-            if(Native.GetForegroundWindow()!=owner)throw new InvalidOperationException("Escape target is not foreground");
+            InputOwner(owner);
             if(SendInput(2,new Input[]{new Input{Type=1,VirtualKey=27},new Input{Type=1,VirtualKey=27,KeyFlags=2}},40)!=2)throw new Win32Exception();
         }
         public static void Key(IntPtr owner,ushort key,int count) {
-            if(Native.GetForegroundWindow()!=owner)throw new InvalidOperationException("Key target is not foreground");
+            InputOwner(owner);
             uint flags=key>=0x21&&key<=0x28?1u:0u; // Navigation keys are extended keys.
             for(int i=0;i<count;++i) {
                 if(SendInput(2,new Input[]{new Input{Type=1,VirtualKey=key,KeyFlags=flags},new Input{Type=1,VirtualKey=key,KeyFlags=flags|2u}},40)!=2)throw new Win32Exception();
                 Thread.Sleep(80);
             }
+        }
+        public static void Control(IntPtr owner,bool down) {
+            if(down)InputOwner(owner);
+            // Release our injected modifier even if choosing a destination
+            // has already closed the original window.
+            if(SendInput(1,new Input[]{new Input{Type=1,VirtualKey=0x11,KeyFlags=down?0u:2u}},40)!=1)throw new Win32Exception();
+        }
+        static void InputOwner(IntPtr owner) {
+            IntPtr foreground=Native.GetForegroundWindow();
+            if(foreground==owner)return;
+            IntPtr token=GetProp(foreground,"FileSpacer.ItemMenuToken");
+            if(Native.Class(foreground)=="FileSpacer Item Menu Owner"&&Owner(foreground)==Owner(owner)
+                &&GetProp(foreground,"FileSpacer.ItemMenuSource")==owner&&token!=IntPtr.Zero
+                &&GetProp(owner,"FileSpacer.ItemMenuToken")==token) {
+                uint process;uint thread=Native.GetWindowThreadProcessId(foreground,out process);
+                var info=new GuiThreadInfo{Size=(uint)Marshal.SizeOf(typeof(GuiThreadInfo))};
+                if(GetGUIThreadInfo(thread,ref info)&&info.MenuOwner==foreground)return;
+            }
+            throw new InvalidOperationException("Menu input target is not the source or its current native menu host");
+        }
+        public static IntPtr ItemHost(IntPtr source) {
+            IntPtr token=GetProp(source,"FileSpacer.ItemMenuToken");
+            if(token==IntPtr.Zero)return IntPtr.Zero;
+            foreach(IntPtr window in Native.Top("FileSpacer Item Menu Owner",null,Owner(source)))
+                if(GetProp(window,"FileSpacer.ItemMenuSource")==source&&GetProp(window,"FileSpacer.ItemMenuToken")==token)return window;
+            return IntPtr.Zero;
+        }
+        public static IntPtr ItemSource(IntPtr host) {return GetProp(host,"FileSpacer.ItemMenuSource");}
+        public static byte Alpha(IntPtr window) {
+            uint color,flags;byte alpha;
+            if(!GetLayeredWindowAttributes(window,out color,out alpha,out flags))throw new Win32Exception();
+            return alpha;
         }
         [DllImport("dwmapi.dll",PreserveSig=true)] static extern int DwmGetWindowAttribute(IntPtr window,int attribute,out uint value,int size);
         public static bool Cloaked(IntPtr window) {
@@ -70,7 +109,7 @@ namespace FileSpacerViewMenuTests {
             Marshal.ThrowExceptionForHR(DwmGetWindowAttribute(window,14,out value,4));
             return (value&1u)!=0;
         }
-        public static Popup Active(IntPtr owner,bool includeAll=false,uint requiredCommand=0) {
+        public static Popup Active(IntPtr owner,bool includeAll=false,uint requiredCommand=0,string requiredLabel=null) {
             foreach(IntPtr window in Native.Top("#32768",null,Owner(owner))) {
                 if(!Native.IsWindowVisible(window))continue;
                 var bar=new MenuBarInfo{Size=(uint)Marshal.SizeOf(typeof(MenuBarInfo))};
@@ -97,7 +136,7 @@ namespace FileSpacerViewMenuTests {
                         separatorBefore=false;
                     }finally{Marshal.FreeHGlobal(text);}
                 }
-                if(!vanished&&(requiredCommand==0?entries.Count>=6:entries.Exists(entry=>entry.Command==requiredCommand)))return new Popup{Window=window,Entries=entries.ToArray()};
+                if(!vanished&&(requiredLabel!=null?entries.Exists(entry=>entry.Label==requiredLabel):(requiredCommand==0?entries.Count>=6:entries.Exists(entry=>entry.Command==requiredCommand))))return new Popup{Window=window,Entries=entries.ToArray()};
             }
             return null;
         }
