@@ -1033,6 +1033,7 @@ LRESULT ItemWindow::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
             CComPtr<ItemWindow> keepAlive(this);
             const auto menu = shellItemMenu;
             const HWND other = reinterpret_cast<HWND>(lParam);
+            if (menu && menu->phase >= ShellItemMenu::Showing) shellMenuSourceInactive = LOWORD(wParam) == WA_INACTIVE;
             const bool ownMenu = menu && ((LOWORD(wParam) != WA_INACTIVE && !other
                     && menu->phase >= ShellItemMenu::Showing && activeWindow == this && GetForegroundWindow() == hwnd)
                 || menu->ownsWindow(other)
@@ -1059,6 +1060,8 @@ LRESULT ItemWindow::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
                     if (!menu->quickAccess) proxyIcon.setPressedState(false);
                 }
             } else onActivate(LOWORD(wParam), other);
+            if (menu && shellItemMenu == menu && menu->phase == ShellItemMenu::Complete && LOWORD(wParam) != WA_INACTIVE)
+                PostMessageW(hwnd, ShellItemMenu::message(), menu->token, 0);
             return 0;
         }
         case WM_SETFOCUS: {
@@ -1279,6 +1282,26 @@ LRESULT ItemWindow::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
             if (request->current() && GetForegroundWindow() == hwnd) request->show();
             else cancelShellItemMenu();
         } else if (phase == ShellItemMenu::Complete) {
+            // Foreground may temporarily be null between independent input
+            // queues. Keep the focus snapshot until the native transition ends.
+            const HWND foreground = GetForegroundWindow();
+            if (!foreground) {
+                if (!shellMenuForegroundHook) shellMenuForegroundHook.reset(SetWinEventHook(
+                    EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, nullptr, shellMenuForegroundChanged,
+                    0, 0, WINEVENT_OUTOFCONTEXT));
+                if (!shellMenuForegroundHook) {
+                    checkHR(E_FAIL);
+                    cancelShellItemMenu();
+                } else if (GetForegroundWindow()) {
+                    PostMessageW(hwnd, ShellItemMenu::message(), request->token, 0);
+                }
+                return 0;
+            }
+            // A foreground event can precede this thread's WM_ACTIVATE. Its
+            // handler reposts completion after restoring the native focus path.
+            if (foreground == hwnd && shellMenuSourceInactive) return 0;
+            shellMenuForegroundHook.reset();
+            shellMenuSourceInactive = false;
             const bool cancelled = request->cancelled.load();
             request->restoreKeyboardLayout();
             if (!isWindowOperational() || shellItemMenu != request) return 0;
@@ -3220,7 +3243,16 @@ void ItemWindow::deleteProxy() {
     }
 }
 
+void CALLBACK ItemWindow::shellMenuForegroundChanged(HWINEVENTHOOK hook, DWORD, HWND, LONG, LONG, DWORD, DWORD) {
+    // Out-of-context WinEvents run on the registering UI thread. Only post;
+    // completing inside this callback would introduce another activation edge.
+    const auto window = activeWindow;
+    if (window && window->shellMenuForegroundHook.get() == hook && window->shellItemMenu)
+        PostMessageW(window->hwnd, ShellItemMenu::message(), window->shellItemMenu->token, 0);
+}
 void ItemWindow::cancelShellItemMenu(bool restoreFocus) {
+    shellMenuForegroundHook.reset();
+    shellMenuSourceInactive = false;
     if (!shellItemMenu) return;
     CComPtr<ItemWindow> keepAlive(this);
     const auto request = std::move(shellItemMenu);
