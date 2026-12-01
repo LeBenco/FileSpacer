@@ -1,4 +1,5 @@
 #include "PathBar.h"
+#include "ShellItemMenu.h"
 #include "CreateItemWindow.h"
 #include "FolderOpeningAnimation.h"
 #include "DPI.h"
@@ -260,6 +261,7 @@ void PathBar::show(bool visible) {
 
 bool PathBar::isWindow(HWND window) const { return hwnd && window == hwnd; }
 bool PathBar::hasFocus() const { return edit && GetFocus() == edit; }
+void PathBar::finishMenu() { if (!hasFocus()) endEdit(false); }
 
 void PathBar::beginEdit() {
     if (!hwnd || !IsWindowVisible(hwnd))
@@ -441,7 +443,11 @@ LRESULT PathBar::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
             if ((HWND)lParam == edit && HIWORD(wParam) == EN_CHANGE && addressRequest)
                 addressRequest->store(true);
             if ((HWND)lParam == edit && HIWORD(wParam) == EN_KILLFOCUS) {
-                endEdit(false);
+                const HWND foreground = GetForegroundWindow();
+                const HANDLE token = GetPropW(owner, ShellItemMenu::tokenProperty());
+                // A verified independent menu is still part of this source window.
+                if (!token || GetPropW(foreground, ShellItemMenu::sourceProperty()) != owner
+                        || GetPropW(foreground, ShellItemMenu::tokenProperty()) != token) endEdit(false);
                 return 0;
             }
             if ((HWND)lParam == toolbar && HIWORD(wParam) == 0) {
