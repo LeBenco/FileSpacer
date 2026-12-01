@@ -2,6 +2,7 @@
 // Based on ChromaFiler, Copyright (C) 2023 J. van't Hoog.
 #include <common.h>
 #include "FolderWindow.h"
+#include "CreateItemWindow.h"
 #include "UIStrings.h"
 #include "FolderWindowInternal.h"
 #include "MixedFolder.h"
@@ -102,6 +103,23 @@ bool FolderWindow::handleTopLevelMessage(MSG *msg) {
     CComPtr<ItemWindow> messageKeepAlive(this);
     if (!isWindowOperational())
         return false;
+    const bool key = msg->message == WM_KEYDOWN || msg->message == WM_SYSKEYDOWN;
+    const bool modifier = msg->wParam == VK_SHIFT || msg->wParam == VK_CONTROL || msg->wParam == VK_MENU
+        || msg->wParam == VK_LWIN || msg->wParam == VK_RWIN;
+    if (navigationMenu && !showingNavigationMenu && ((key && !modifier)
+            || msg->message == WM_LBUTTONDOWN || msg->message == WM_RBUTTONDOWN
+            || msg->message == WM_MBUTTONDOWN || msg->message == WM_MOUSEWHEEL)) {
+        cancelNavigationMenu();
+        if (key && msg->wParam == VK_ESCAPE) return true;
+    }
+    if (msg->message == WM_KEYDOWN && msg->wParam == VK_ESCAPE && pathBar.hasFocus())
+        return ItemWindow::handleTopLevelMessage(msg);
+    if (msg->message == WM_KEYDOWN && msg->wParam == VK_ESCAPE && cancelFolderOpens(hwnd))
+        return true;
+    if (msg->message == WM_KEYDOWN && msg->wParam == VK_ESCAPE && navigationMenu) {
+        cancelNavigationMenu();
+        return true;
+    }
     if (spacingPopup && (msg->hwnd == spacingPopup || IsChild(spacingPopup, msg->hwnd))) {
         if (msg->message == WM_KEYDOWN && msg->wParam == VK_ESCAPE) {
             readSpacingSlider(true);
