@@ -159,6 +159,9 @@ HACCEL ItemWindow::accelTable;
 UINT ItemWindow::settingsChangedMessage = 0;
 UINT ItemWindow::closeDescendantsMessage = 0;
 UINT ItemWindow::itemValidatedMessage = 0;
+static UINT navigationMenuReadyMessage = 0;
+static UINT nextNavigationMenuToken = 0; // Main STA only, distinct across windows.
+std::atomic<unsigned> NavigationMenuRequest::active[2] = {};
 
 // Shared by the asking window and the pool work item: the window may be gone,
 // or on another item, when the worker finishes, and the worker never touches
@@ -300,6 +303,7 @@ void ItemWindow::init() {
     settingsChangedMessage = checkLE(RegisterWindowMessage(L"FileSpacer.SettingsChanged"));
     closeDescendantsMessage = checkLE(RegisterWindowMessageW(L"FileSpacer.CloseDescendants"));
     itemValidatedMessage = checkLE(RegisterWindowMessageW(L"FileSpacer.ItemValidated"));
+    navigationMenuReadyMessage = checkLE(RegisterWindowMessageW(L"FileSpacer.NavigationMenuReady"));
     ProxyIcon::init();
     PathBar::init();
 
@@ -881,6 +885,10 @@ LRESULT ItemWindow::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
         closing = true; // Publish closure before any external callback.
     const bool lifecycle = message == WM_CLOSE || message == MSG_CLOSE_AUTOMATIC || message == WM_DESTROY
         || message == WM_NCDESTROY;
+    if (lifecycle) cancelFolderOpens(hwnd);
+    if (lifecycle || message == WM_ENTERSIZEMOVE || ((message == WM_CANCELMODE || message == WM_SYSCOMMAND
+            || message == WM_NCRBUTTONUP || message == WM_CONTEXTMENU || message == WM_COMMAND)
+            && navigationMenu && !showingNavigationMenu)) cancelNavigationMenu();
     CComPtr<ItemWindow> menuKeepAlive;
     if (!lifecycle && (contextMenu2 || contextMenu3))
         menuKeepAlive = this;
@@ -1017,6 +1025,7 @@ LRESULT ItemWindow::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
             }
             return 0;
         case WM_ACTIVATE:
+            if (LOWORD(wParam) == WA_INACTIVE) cancelNavigationMenu();
             if (useCustomFrame() && compositionEnabled) {
                 // Microsoft custom-frame sample extends on activation, not creation.
                 const MARGINS margins = {0, 0, CAPTION_HEIGHT, 0};
@@ -1220,6 +1229,21 @@ LRESULT ItemWindow::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
         }
     }
 
+    if (navigationMenuReadyMessage && message == navigationMenuReadyMessage) {
+        CComPtr<ItemWindow> keepAlive(this);
+        const auto request = navigationMenu;
+        if (request && request->token == wParam && request->ready.load(std::memory_order_acquire)
+                && isWindowOperational() && !showingNavigationMenu) {
+            if (GetForegroundWindow() == hwnd) {
+                showingNavigationMenu = true;
+                if (request->quickAccess) onDropdown(IDM_QUICK_ACCESS, request->point);
+                else openParentMenu();
+                showingNavigationMenu = false;
+            }
+            if (navigationMenu == request) cancelNavigationMenu();
+        }
+        return 0;
+    }
     if (itemValidatedMessage && message == itemValidatedMessage) {
         // Another token is stale: a check this window no longer waits for, or
         // one asked by a destroyed window whose HWND this window reused.
@@ -1246,7 +1270,13 @@ bool ItemWindow::handleTopLevelMessage(MSG *msg) {
     // The message loop owns a local reference throughout pretranslation.
     if (!isWindowOperational())
         return false;
+    if (msg->message == WM_KEYDOWN && msg->wParam == VK_ESCAPE && navigationMenu) {
+        cancelNavigationMenu();
+        return true;
+    }
     if (pathBar.handleTopLevelMessage(msg))
+        return true;
+    if (msg->message == WM_KEYDOWN && msg->wParam == VK_ESCAPE && cancelFolderOpens(hwnd))
         return true;
     if (!isWindowOperational() || pathBar.hasFocus())
         return false; // Leave native edit shortcuts to the edit control.
@@ -1955,40 +1985,20 @@ void ItemWindow::onPaint(PAINTSTRUCT paint) {
     }
 }
 
+FolderOpenOptions ItemWindow::childOpenOptions(bool closeSource, const RECT *openingOrigin) const {
+    FolderOpenOptions options;
+    options.owner = hwnd;
+    options.monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
+    options.closeSource = closeSource;
+    options.navigation = true;
+    if (openingOrigin) options.origin = *openingOrigin;
+    return options;
+}
+
 void ItemWindow::openChild(IShellItem *const childItem, bool closeSource, const RECT *openingOrigin) {
-    CComPtr<ItemWindow> keepAlive(this); // a COM wait may dispatch window messages
-    if (!isWindowOperational())
-        return;
-    CComPtr<IShellItem> resolved = resolveLink(childItem);
-    SFGAOF attributes = 0;
-    if (!isWindowOperational() || !resolved) return;
-    HRESULT access = resolved->GetAttributes(SFGAO_FOLDER, &attributes);
-    if (!isWindowOperational())
-        return;
-    if (!checkHR(access)) {
-        recordFolderItemFailure(resolved, access);
-        return;
-    }
-    if (!(attributes & SFGAO_FOLDER)) {
-        invokeDefaultVerb(childItem, hwnd, SW_SHOWNORMAL);
-        return;
-    }
-    // A shortcut can point back to the source folder itself.
-    const std::wstring targetProperty = folderWindowProperty(getFolderIdentity(resolved));
-    if (!isWindowOperational())
-        return;
-    if (targetProperty == identityProperty) {
-        ShowWindow(hwnd, IsIconic(hwnd) ? SW_RESTORE : SW_SHOW);
-        if (isWindowOperational())
-            setForeground();
-        return;
-    }
-    HMONITOR monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
-    FolderOpenResult result = openFolderWindow(resolved, monitor, SW_SHOWNORMAL,
-        nullptr, closeSource ? hwnd : nullptr, openingOrigin);
-    if (isWindowOperational() && closeSource
-            && (result == FolderOpenResult::Created || result == FolderOpenResult::Activated))
-        close(false);
+    CComPtr<ItemWindow> keepAlive(this);
+    if (!isWindowOperational()) return;
+    requestFolderOpen(childItem, nullptr, childOpenOptions(closeSource, openingOrigin));
 }
 
 
@@ -1996,13 +2006,12 @@ void ItemWindow::openParent(bool closeSource) {
     CComPtr<ItemWindow> keepAlive(this);
     if (!isWindowOperational())
         return;
-    CComPtr<IShellItem> parentItem;
-    if (SUCCEEDED(item->GetParent(&parentItem)) && isWindowOperational()) {
-        RECT origin = {};
-        if (FolderOpeningAnimation::isEnabled() && parentToolbar && IsWindowVisible(parentToolbar))
-            origin = windowRect(parentToolbar);
-        openChild(parentItem, closeSource, IsRectEmpty(&origin) ? nullptr : &origin);
-    }
+    RECT origin = {};
+    if (FolderOpeningAnimation::isEnabled() && parentToolbar && IsWindowVisible(parentToolbar))
+        origin = windowRect(parentToolbar);
+    auto options = childOpenOptions(closeSource, IsRectEmpty(&origin) ? nullptr : &origin);
+    options.parent = true;
+    requestFolderOpen(item, nullptr, options);
 }
 
 
@@ -2441,6 +2450,8 @@ void ItemWindow::itemMoved(IShellItem *const newItem) {
 }
 
 void ItemWindow::onItemChanged() {
+    cancelFolderOpens(hwnd);
+    cancelNavigationMenu();
     // Invalidate preparations too: saving the link can dispatch a change of item.
     validationToken = ++nextValidationToken;
     // A check of the former item in flight no longer concerns this window.
@@ -2491,18 +2502,125 @@ void ItemWindow::refresh() {
     iconThread->start();
 }
 
+namespace {
+DWORD WINAPI prepareMenuEntries(void *parameter) {
+    const std::unique_ptr<std::shared_ptr<NavigationMenuRequest>> owner(
+        static_cast<std::shared_ptr<NavigationMenuRequest> *>(parameter));
+    const auto request = *owner;
+    if (request->cancelled.load()) return 0;
+    try {
+        StaApartment apartment;
+        request->result = apartment.status();
+        request->stage = IDS_QUICK_ACCESS_OPEN;
+        std::vector<CComPtr<IShellItem>> folders;
+        if (SUCCEEDED(request->result) && request->quickAccess) {
+            request->result = enumerateQuickAccessFolders(&folders, &request->stage, true);
+        } else if (SUCCEEDED(request->result)) {
+            CComPtr<IShellItem> current;
+            request->result = SHCreateItemFromIDList(request->root.get(), IID_PPV_ARGS(&current));
+            while (SUCCEEDED(request->result) && !request->cancelled.load()) {
+                CComPtr<IShellItem> parent;
+                if (FAILED(current->GetParent(&parent))) break;
+                folders.push_back(parent);
+                current = parent;
+            }
+        }
+        UINT command = 0;
+        for (const auto &folder : folders) {
+            if (FAILED(request->result) || request->cancelled.load()) break;
+            ++command;
+            CComHeapPtr<wchar_t> name, path;
+            CComHeapPtr<ITEMIDLIST> id;
+            request->stage = IDS_QUICK_ACCESS_TARGET;
+            HRESULT result = folder->GetDisplayName(SIGDN_NORMALDISPLAY, &name);
+            if (SUCCEEDED(result) && request->quickAccess)
+                result = folder->GetDisplayName(SIGDN_DESKTOPABSOLUTEPARSING, &path);
+            if (SUCCEEDED(result)) result = SHGetIDListFromObject(folder, &id);
+            if (FAILED(result)) {
+                if (request->quickAccess) request->result = result;
+                continue; // An unreadable ancestor keeps its command gap.
+            }
+            request->entries.push_back({std::wstring(name), path ? std::wstring(path) : std::wstring(),
+                std::shared_ptr<ITEMIDLIST>(id.Detach(), &CoTaskMemFree), command});
+        }
+    } catch (const std::bad_alloc &) { request->result = E_OUTOFMEMORY; }
+    catch (...) { request->result = E_FAIL; }
+    // Both posting and invalidating the HWND use the same lock. The message carries
+    // only a token: an old request cannot address a recycled window or menu object.
+    AcquireSRWLockExclusive(&request->lock);
+    if (!request->cancelled.load() && request->owner) {
+        request->ready.store(true, std::memory_order_release);
+        PostMessageW(request->owner, navigationMenuReadyMessage, request->token, 0);
+    }
+    ReleaseSRWLockExclusive(&request->lock);
+    return 0;
+}
+}
+
+void ItemWindow::cancelNavigationMenu() {
+    if (!navigationMenu) return;
+    AcquireSRWLockExclusive(&navigationMenu->lock);
+    navigationMenu->cancelled.store(true);
+    navigationMenu->owner = nullptr;
+    ReleaseSRWLockExclusive(&navigationMenu->lock);
+    navigationMenu.reset();
+}
+
+bool ItemWindow::prepareNavigationMenu(bool quickAccess, POINT point) {
+    if (showingNavigationMenu && navigationMenu && navigationMenu->quickAccess == quickAccess
+            && navigationMenu->ready.load(std::memory_order_acquire)) return false;
+    cancelNavigationMenu();
+    auto request = std::make_shared<NavigationMenuRequest>();
+    request->owner = hwnd;
+    request->token = ++nextNavigationMenuToken;
+    request->point = point;
+    request->quickAccess = quickAccess;
+    // Independent parent/Quick Access admission, never an unbounded thread per
+    // repeated click. Cancelled workers keep their slot until their call returns.
+    const unsigned prior = NavigationMenuRequest::active[quickAccess ? 1 : 0].fetch_add(1);
+    if (prior >= 2) {
+        NavigationMenuRequest::active[quickAccess ? 1 : 0].fetch_sub(1);
+        request->result = HRESULT_FROM_WIN32(ERROR_BUSY);
+        request->stage = IDS_QUICK_ACCESS_ENUM;
+        request->ready.store(true, std::memory_order_release);
+        navigationMenu = request;
+        PostMessageW(hwnd, navigationMenuReadyMessage, request->token, 0);
+        return true;
+    }
+    request->admitted = true;
+    navigationMenu = request;
+    if (!quickAccess) {
+        CComHeapPtr<ITEMIDLIST> id;
+        if (!checkHR(SHGetIDListFromObject(item, &id)) || !isWindowOperational()) {
+            if (navigationMenu == request) cancelNavigationMenu();
+            return true;
+        }
+        if (navigationMenu != request) return true;
+        request->root = std::shared_ptr<ITEMIDLIST>(id.Detach(), &CoTaskMemFree);
+    }
+    auto parameter = new std::shared_ptr<NavigationMenuRequest>(request);
+    if (!checkLE(SHCreateThread(prepareMenuEntries, parameter, 0, nullptr))) {
+        delete parameter;
+        cancelNavigationMenu();
+    }
+    return true; // Return to the ordinary UI loop while preparation is pending.
+}
+
 void ItemWindow::openParentMenu() {
     CComPtr<ItemWindow> keepAlive(this);
     if (!isWindowOperational())
         return;
+    if (prepareNavigationMenu(false)) return;
+    const auto prepared = navigationMenu;
+    if (FAILED(prepared->result)) {
+        const DWORD error = HRESULT_FACILITY(prepared->result) == FACILITY_WIN32
+            ? HRESULT_CODE(prepared->result) : static_cast<DWORD>(prepared->result);
+        MessageBoxW(hwnd, getErrorMessage(error).get(), getString(IDS_ERROR_CAPTION), MB_OK | MB_ICONERROR);
+        return;
+    }
     int iconSize = GetSystemMetrics(SM_CXSMICON);
+    ShellMenuIcons icons; // Outlives the menu; a blocked worker retains only its own state.
     auto destroyMenu = [](HMENU handle) {
-        for (int i = 0, count = GetMenuItemCount(handle); i < count; i++) {
-            MENUITEMINFO info = {sizeof(info)};
-            info.fMask = MIIM_BITMAP;
-            if (checkLE(GetMenuItemInfo(handle, i, TRUE, &info)) && info.hbmpItem)
-                DeleteBitmap(info.hbmpItem);
-        }
         checkLE(DestroyMenu(handle));
     };
     std::unique_ptr<std::remove_pointer_t<HMENU>, decltype(destroyMenu)>
@@ -2511,50 +2629,14 @@ void ItemWindow::openParentMenu() {
     if (!menu)
         return;
 
-    int id = 0;
-    CComPtr<IShellItem> curItem = item, parentItem;
-
-    while (isWindowOperational() && SUCCEEDED(curItem->GetParent(&parentItem))) {
-        if (!isWindowOperational())
-            return;
-        curItem = parentItem;
-        parentItem = nullptr;
-        id++;
-
-        CComHeapPtr<wchar_t> name;
-        if (!isWindowOperational())
-            return;
-        if (!checkHR(curItem->GetDisplayName(SIGDN_NORMALDISPLAY, &name)))
-            continue;
-
-        if (!isWindowOperational())
-            return;
-        AppendMenu(menu, MF_STRING, id, name);
-
-        SHFILEINFO fileInfo = {};
-        CComHeapPtr<ITEMIDLIST> idList;
-
-        if (checkHR(SHGetIDListFromObject(curItem, &idList)) && isWindowOperational()) {
-            checkLE(SHGetFileInfo(
-                (wchar_t *)(ITEMIDLIST *)idList,
-                0,
-                &fileInfo,
-                sizeof(fileInfo),
-                SHGFI_PIDL | SHGFI_ICON | SHGFI_ADDOVERLAYS | SHGFI_SMALLICON));
-        }
-
-        if (fileInfo.hIcon) {
-            MENUITEMINFO itemInfo = {sizeof(itemInfo)};
-            itemInfo.fMask = MIIM_BITMAP;
-            itemInfo.hbmpItem =
-                iconToPARGB32Bitmap(fileInfo.hIcon, iconSize, iconSize);
-
-            DestroyIcon(fileInfo.hIcon);
-            SetMenuItemInfo(menu, id, FALSE, &itemInfo);
-        }
+    std::vector<std::shared_ptr<ITEMIDLIST>> iconItems;
+    for (const auto &entry : prepared->entries) {
+        AppendMenuW(menu, MF_STRING, entry.command, entry.name.c_str());
+        iconItems.resize(entry.command);
+        iconItems.back() = entry.item;
     }
 
-    if (!isWindowOperational() || id == 0)
+    if (!isWindowOperational() || prepared->entries.empty())
         return;
 
     POINT point;
@@ -2590,6 +2672,7 @@ void ItemWindow::openParentMenu() {
 
     if (!isWindowOperational())
         return;
+    icons.startItems(hwnd, menu, iconSize, std::move(iconItems));
     int cmd = TrackPopupMenuEx(
         menu,
         TPM_RETURNCMD | TPM_RIGHTBUTTON,
@@ -2597,6 +2680,8 @@ void ItemWindow::openParentMenu() {
         point.y,
         hwnd,
         nullptr);
+    icons.stop();
+    ownedMenu.reset();
 
     const bool closeSource = settings::getKeepSourceWindowOpen()
         == (GetKeyState(VK_CONTROL) < 0);
@@ -2611,28 +2696,16 @@ void ItemWindow::openParentMenu() {
 
     // Spatial mode: locate the selected ancestor directly instead of
     // following window links.
-    if (isWindowOperational() && cmd > 0) {
-        CComPtr<IShellItem> targetItem = item;
-        CComPtr<IShellItem> nextItem;
-
-        bool found = true;
-
-        for (int i = 0; i < cmd; i++) {
-            nextItem = nullptr;
-
-            if (!isWindowOperational() || FAILED(targetItem->GetParent(&nextItem))) {
-                found = false;
-                break;
-            }
-
-            targetItem = nextItem;
-        }
-
-        if (isWindowOperational() && found && targetItem) {
+    if (isWindowOperational() && navigationMenu == prepared && cmd > 0) {
+        const auto entry = std::find_if(prepared->entries.begin(), prepared->entries.end(),
+            [cmd](const NavigationMenuRequest::Entry &value) { return value.command == static_cast<UINT>(cmd); });
+        if (entry != prepared->entries.end() && isWindowOperational()) {
             RECT origin = {};
             if (FolderOpeningAnimation::isEnabled() && parentToolbar && IsWindowVisible(parentToolbar))
                 origin = windowRect(parentToolbar);
-            openChild(targetItem, closeSource, IsRectEmpty(&origin) ? nullptr : &origin);
+            auto options = childOpenOptions(closeSource, IsRectEmpty(&origin) ? nullptr : &origin);
+            options.item = entry->item;
+            requestFolderOpen(nullptr, nullptr, options);
         }
     }
 
