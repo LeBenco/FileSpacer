@@ -6,7 +6,7 @@
 
 ## 1.6.2
 
-- Use less CPU in large folders in Icon and Details views, with measured savings of around 5% during clicks and sorting and 55% for large selections in Details view.
+- Use less CPU in large folders (measured savings: around 10% in Icon view and 8% in Details view).
 
 <a id="161"></a>
 
