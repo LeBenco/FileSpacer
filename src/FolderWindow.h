@@ -399,7 +399,7 @@ private:
     CComPtr<IContextMenu> queryBackgroundMenu(HMENU *popupMenu);
     void newItem(const char *verb);
     void openQuickAccessMenu(POINT point);
-    int trackQuickAccessContextMenu(IShellItem *target, POINT point, CComPtr<IContextMenu> &handler);
+    void onShellItemMenuClosed(const ShellItemMenu &request) override;
     void openViewMenu(POINT point);
     void openBackgroundSubMenu(IContextMenu *contextMenu, HMENU subMenu, POINT point);
     UINT trackViewMenuPopup(HMENU menu, POINT point, UINT flags, const std::shared_ptr<ViewMenuPreview> &preview);
