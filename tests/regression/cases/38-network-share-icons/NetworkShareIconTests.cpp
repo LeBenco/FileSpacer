@@ -90,6 +90,44 @@ void run(const wchar_t *directory, const wchar_t *icon) {
     require(extractor->GetIconLocation(0, output, ARRAYSIZE(output), &index, &flags) == S_FALSE,
         "Synchronous view-thread request must not perform I/O");
     require(!cached->loaded, "View-thread requests read customization");
+    auto refusedWorker = [&] {
+        require(SUCCEEDED(CoInitializeEx(nullptr, COINIT_MULTITHREADED)), "Admission worker COM initialization failed");
+        wchar_t file[MAX_PATH]; int iconIndex = 123; UINT iconFlags = 123;
+        HICON image = reinterpret_cast<HICON>(1);
+        const HRESULT located = extractor->GetIconLocation(GIL_FORSHELL, file, ARRAYSIZE(file), &iconIndex, &iconFlags);
+        const HRESULT extracted = extractor->Extract(resource.c_str(), 0, &image, nullptr, 48);
+        CoUninitialize();
+        return located == S_FALSE && !file[0] && iconIndex == 0 && iconFlags == 0
+            && extracted == S_FALSE && image == nullptr;
+    };
+    {
+        // Hold the real production admission slots, independently of any SMB server.
+        std::vector<std::unique_ptr<filespacer::ShareIconReadSlot>> held;
+        for (unsigned i = 0; i < 4; ++i) {
+            held.emplace_back(new filespacer::ShareIconReadSlot);
+            require(static_cast<bool>(*held.back()), "Available icon slot was refused");
+        }
+        auto refused = std::async(std::launch::async, refusedWorker);
+        const bool ready = refused.wait_for(std::chrono::seconds(2)) == std::future_status::ready;
+        held.clear(); // Release the fixture even when diagnosing the old blocking behavior.
+        require(ready,
+            "Saturated icon admission blocked a Shell caller");
+        require(refused.get() && !cached->loaded, "Saturation must preserve default icons and an unmodified cache");
+    }
+    {
+        std::unique_lock<std::mutex> held(cached->mutex);
+        auto duplicate = std::async(std::launch::async, [&] {
+            require(SUCCEEDED(CoInitializeEx(nullptr, COINIT_MULTITHREADED)), "Duplicate worker COM initialization failed");
+            wchar_t file[MAX_PATH]; int iconIndex = 0; UINT iconFlags = 0;
+            const HRESULT result = extractor->GetIconLocation(GIL_FORSHELL, file, ARRAYSIZE(file), &iconIndex, &iconFlags);
+            CoUninitialize();
+            return result == S_FALSE;
+        });
+        const bool returned = duplicate.wait_for(std::chrono::seconds(2)) == std::future_status::ready;
+        held.unlock(); // A failed assertion must not strand the diagnostic worker.
+        require(returned && duplicate.get(), "A duplicate icon request waited for a busy cache entry");
+    }
+    std::puts("PASS: saturated admission and busy cache return native defaults without waiting or caching failure.");
     auto worker = std::async(std::launch::async, [&] {
         require(SUCCEEDED(CoInitializeEx(nullptr, COINIT_MULTITHREADED)), "Worker COM initialization failed");
         const HRESULT hr = extractor->GetIconLocation(GIL_FORSHELL, output, ARRAYSIZE(output), &index, &flags);
