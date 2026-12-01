@@ -73,10 +73,10 @@ STDMETHODIMP FSExecute::Execute() {
         if (!workingDir)
             return E_UNEXPECTED;
         // this happens when invoked on background
-        CComPtr<IShellItem> item;
-        if (checkHR(SHCreateItemFromParsingName(workingDir.get(), nullptr, IID_PPV_ARGS(&item)))) {
-            openItem(item);
-        }
+        FolderOpenOptions options;
+        options.monitor = monitor;
+        options.showCmd = showCommand;
+        if (requestFolderOpen(nullptr, workingDir.get(), options) == FolderOpenResult::Failed) return E_FAIL;
     } else {
         HRESULT hr;
         if (FAILED(hr = openArray(selection))) return hr;
@@ -125,27 +125,17 @@ HRESULT FSExecute::openArray(IShellItemArray *const array) {
         return hr;
     CComPtr<IShellItem> item;
     while (enumItems->Next(1, &item, nullptr) == S_OK) {
-        openItem(item);
+        if (!openItem(item)) return E_FAIL;
         item = nullptr;
     }
     return S_OK;
 }
 
-void FSExecute::openItem(IShellItem *const item) {
-    CComPtr<IShellItem> resolved = resolveLink(item);
-    SFGAOF attributes = 0;
-    if (!resolved) return;
-    HRESULT access = resolved->GetAttributes(SFGAO_FOLDER, &attributes);
-    if (!checkHR(access)) {
-        recordFolderItemFailure(resolved, access);
-        return;
-    }
-    if (!(attributes & SFGAO_FOLDER)) {
-        invokeDefaultVerb(item, nullptr, showCommand);
-        return;
-    }
-
-    openFolderWindow(resolved, monitor, showCommand);
+bool FSExecute::openItem(IShellItem *const item) {
+    FolderOpenOptions options;
+    options.monitor = monitor;
+    options.showCmd = showCommand;
+    return requestFolderOpen(item, nullptr, options) != FolderOpenResult::Failed;
 }
 
 /* Factory */
