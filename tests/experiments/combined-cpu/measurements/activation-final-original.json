@@ -1,0 +1,55 @@
+﻿{
+    "Status":  "PASS",
+    "RunId":  "vm-e592ae5b035a462e8b9ac7b3a6c4d133",
+    "GuestMachine":  "AGENTWIN10",
+    "SessionId":  2,
+    "IsAdministrator":  false,
+    "SessionQuery":  " SESSION           UTILISATEUR              ID  ÉTAT    TYPE        PÉRIPHÉRIQUE\r\n\u003econsole           benco                     2  Actif                       \r\n",
+    "SessionQueryExitCode":  1,
+    "DesktopProcesses":  [
+                             {
+                                 "ProcessName":  "explorer",
+                                 "Id":  4144,
+                                 "SessionId":  2
+                             },
+                             {
+                                 "ProcessName":  "explorer",
+                                 "Id":  5572,
+                                 "SessionId":  2
+                             }
+                         ],
+    "BuildLocation":  "Host",
+    "Configuration":  "Debug",
+    "GuestCompilation":  false,
+    "ExecutableSha256":  "539E01865C69C9F8FECC52A593D3FD665CAE89054614FF4333F7692939420A4B",
+    "Gesture":  null,
+    "StateRestored":  true,
+    "ProductionUnchanged":  true,
+    "FormerPackages":  {
+                           "Removed":  1,
+                           "Kept":  [
+
+                                    ],
+                           "Error":  null
+                       },
+    "Error":  null,
+    "CleanupErrors":  [
+
+                      ],
+    "EverythingShutdown":  [
+
+                           ],
+    "RunnerExitCode":  0,
+    "RegressionSummary":  {
+                              "Status":  "PASS",
+                              "Expected":  1,
+                              "Executed":  1,
+                              "Passed":  1,
+                              "Failed":  0,
+                              "Blocked":  0,
+                              "NotRun":  0,
+                              "Error":  null,
+                              "Suite":  "Regression",
+                              "Configuration":  "Debug"
+                          }
+}
