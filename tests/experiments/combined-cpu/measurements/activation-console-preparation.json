@@ -1,0 +1,10 @@
+﻿{
+    "CreatedUtc":  "2026-11-25T23:17:32.9324710Z",
+    "Action":  "Minimized only the previously identified foreign console before starting product tests. No process stopped or foreground forced.",
+    "Process":  "cmd.exe",
+    "Handle":  5309524,
+    "MinimizedBefore":  false,
+    "MinimizedAfter":  true,
+    "ProcessId":  5648,
+    "ParentProcessId":  4144
+}
