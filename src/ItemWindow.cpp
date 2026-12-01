@@ -421,6 +421,7 @@ void ItemWindow::expireFolderState(HWND hwnd) {
 ItemWindow::ItemWindow(IShellItem *const item, const std::wstring &identity)
         : item(item),
           identityProperty(folderWindowProperty(identity)),
+          ntfsIdentity(identity.compare(0, 5, L"ntfs:") == 0),
           proxyIcon(this) {
     taskbarGrouped = settings::getGroupFolderWindows();
     stateKey = folderStateKey(identityProperty);
@@ -2267,6 +2268,15 @@ void ItemWindow::handleShellChange(LONG event, PCIDLIST_ABSOLUTE oldID,
     const bool matches = ancestorNotification ? !sameItem : sameItem;
     if (matches) {
         if (event & (SHCNE_DELETE | SHCNE_RMDIR)) {
+            if (ntfsIdentity) {
+                CComPtr<IShellItem> currentItem = item;
+                const auto currentIdentity = getFolderIdentity(currentItem);
+                if (!isWindowOperational() || generation != shellNotifyGeneration) return;
+                // Delayed path notifications can describe a former directory.
+                // A positively identified live item still owns this window.
+                if (!currentIdentity.empty() && folderWindowProperty(currentIdentity) == identityProperty)
+                    return;
+            }
             // Prevent close-time saves from recreating the deleted row. The
             // notification is dispatched from any nested message loop (navigation,
             // refresh, preview), so the window closes through the posted path
@@ -2279,8 +2289,20 @@ void ItemWindow::handleShellChange(LONG event, PCIDLIST_ABSOLUTE oldID,
             close(false);
         } else if ((event & (SHCNE_RENAMEITEM | SHCNE_RENAMEFOLDER)) && newID) {
             CComPtr<IShellItem> moved;
-            if (checkHR(SHCreateItemFromIDList(newID, IID_PPV_ARGS(&moved))))
+            if (checkHR(SHCreateItemFromIDList(newID, IID_PPV_ARGS(&moved)))) {
+                if (ntfsIdentity) {
+                    CComPtr<IShellItem> currentItem = item;
+                    const auto currentIdentity = getFolderIdentity(currentItem);
+                    if (!isWindowOperational() || generation != shellNotifyGeneration) return;
+                    if (!currentIdentity.empty() && folderWindowProperty(currentIdentity) == identityProperty) {
+                        const auto movedIdentity = getFolderIdentity(moved);
+                        if (!isWindowOperational() || generation != shellNotifyGeneration) return;
+                        if (!movedIdentity.empty() && folderWindowProperty(movedIdentity) != identityProperty)
+                            return; // A former item at our path was renamed, not this NTFS object.
+                    }
+                }
                 itemMoved(moved);
+            }
         } else {
             resolveItem();
         }
@@ -2450,6 +2472,7 @@ void ItemWindow::itemMoved(IShellItem *const newItem) {
 }
 
 void ItemWindow::onItemChanged() {
+    ++shellNotifyGeneration; // Invalidate comparisons before the calls below can reenter.
     cancelFolderOpens(hwnd);
     cancelNavigationMenu();
     // Invalidate preparations too: saving the link can dispatch a change of item.
@@ -2458,7 +2481,8 @@ void ItemWindow::onItemChanged() {
     validationPending = false;
     pendingValidation.reset();
     // Local NTFS identities survive rename/move; path-based identities follow the new path.
-    std::wstring property = folderWindowProperty(getFolderIdentity(item));
+    const auto identity = getFolderIdentity(item);
+    std::wstring property = folderWindowProperty(identity);
     if (!property.empty() && property != identityProperty
             && SetPropW(hwnd, property.c_str(), reinterpret_cast<HANDLE>(1))) {
         const std::string newKey = folderStateKey(property);
@@ -2471,6 +2495,7 @@ void ItemWindow::onItemChanged() {
         stateKey = newKey;
         RemovePropW(hwnd, identityProperty.c_str());
         identityProperty = std::move(property);
+        ntfsIdentity = identity.compare(0, 5, L"ntfs:") == 0;
     }
     CComHeapPtr<wchar_t> newTitle;
     if (checkHR(item->GetDisplayName(SIGDN_NORMALDISPLAY, &newTitle))) {
