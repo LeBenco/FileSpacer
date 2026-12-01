@@ -5,6 +5,7 @@
 #include "ProcessLifetime.h"
 #include "Settings.h"
 #include "WindowPlacement.h"
+#include "ShellUtils.h"
 #include <ctime>
 #include <algorithm>
 #include <vector>
@@ -15,6 +16,9 @@
 #include <sherrors.h>
 #include <strsafe.h>
 #include <propkey.h>
+#include <atomic>
+#include <memory>
+#include <utility>
 
 namespace filespacer {
 
@@ -152,14 +156,372 @@ static bool isControlPanelFolder(IShellItem *item) {
     return false;
 }
 
+HRESULT prepareFolderOpen(IShellItem *item, FolderOpenPreparation *prepared, const std::atomic_bool *cancel) {
+    const auto cancelled = [cancel] { return cancel && cancel->load(); };
+    if (cancelled()) return E_ABORT;
+    CComPtr<IShellItem> resolved = resolveLink(item);
+    if (!resolved) return E_FAIL;
+    if (cancelled()) return E_ABORT;
+    HRESULT result = resolved->GetAttributes(SFGAO_FOLDER, &prepared->attributes);
+    prepared->accessResult = result;
+    if (FAILED(result)) {
+        CComHeapPtr<wchar_t> path;
+        if (!cancelled() && SUCCEEDED(resolved->GetDisplayName(SIGDN_FILESYSPATH, &path))) prepared->failurePath = path;
+        return result;
+    }
+    if (cancelled()) return E_ABORT;
+    if (prepared->attributes & SFGAO_FOLDER) {
+        prepared->controlPanel = isControlPanelFolder(resolved);
+        if (cancelled()) return E_ABORT;
+        if (!prepared->controlPanel) {
+            prepared->identity = getFolderIdentity(resolved);
+            if (prepared->identity.empty()) return E_FAIL;
+        }
+    }
+    if (cancelled()) return E_ABORT;
+    CComHeapPtr<ITEMIDLIST> id;
+    result = SHGetIDListFromObject(resolved, &id);
+    if (SUCCEEDED(result)) prepared->item = std::shared_ptr<ITEMIDLIST>(id.Detach(), &CoTaskMemFree);
+    return result;
+}
+
+namespace {
+const wchar_t OPEN_COMPLETION_CLASS[] = L"FileSpacer Folder Open Completion";
+const wchar_t OPEN_REQUEST_PROPERTY[] = L"FileSpacer.CurrentFolderOpen";
+HWND openCompletionWindow = nullptr;
+std::unique_ptr<void, decltype(&CloseHandle)> openCompletionSignal(nullptr, &CloseHandle);
+UINT openReadyMessage = 0, nextOpenToken = 0;
+unsigned runningOpens = 0;
+struct OpenWork {
+    SRWLOCK lock = SRWLOCK_INIT;
+    HWND receiver = nullptr;
+    HANDLE signal = nullptr; // Borrowed, invalidated under lock before teardown.
+    UINT token = 0;
+    std::shared_ptr<std::atomic_bool> cancelled;
+    std::atomic_bool ready{false};
+    std::wstring path, failurePath;
+    std::shared_ptr<ITEMIDLIST> original;
+    std::shared_ptr<ITEMIDLIST> relativeTo;
+    bool relativePath = false;
+    bool parent = false;
+    FolderOpenPreparation prepared;
+    HRESULT result = S_OK;
+    bool parseFailed = false;
+    explicit OpenWork(std::shared_ptr<std::atomic_bool> cancellation)
+        : cancelled(cancellation ? std::move(cancellation) : std::make_shared<std::atomic_bool>(false)) {}
+};
+struct PendingOpen {
+    std::shared_ptr<OpenWork> work;
+    FolderOpenOptions options;
+    FolderOpenCompletion completion; // UI-only: never retained by OpenWork.
+    LONG_PTR ownerIdentity = 0;
+    bool started = false, holdsProcess = true;
+    PendingOpen() { lockProcess(); }
+    ~PendingOpen() {
+        if (options.navigation && options.owner && work
+                && GetPropW(options.owner, OPEN_REQUEST_PROPERTY) == work.get())
+            RemovePropW(options.owner, OPEN_REQUEST_PROPERTY);
+        if (holdsProcess) unlockProcess();
+    }
+};
+std::vector<std::unique_ptr<PendingOpen>> folderOpens; // Main STA only.
+
+void publishOpenResult(OpenWork &work) {
+    AcquireSRWLockExclusive(&work.lock);
+    work.ready.store(true, std::memory_order_release);
+    if (work.receiver) {
+        SetEvent(work.signal);
+        PostMessageW(work.receiver, openReadyMessage, work.token, 0);
+    }
+    ReleaseSRWLockExclusive(&work.lock);
+}
+
+DWORD WINAPI prepareFolderOpenJob(void *parameter) {
+    const std::unique_ptr<std::shared_ptr<OpenWork>> argument(static_cast<std::shared_ptr<OpenWork> *>(parameter));
+    const auto work = *argument;
+    try {
+        StaApartment apartment;
+        work->result = apartment.status();
+        if (SUCCEEDED(work->result) && !work->cancelled->load()) {
+            CComPtr<IShellItem> item;
+            if (work->relativePath) {
+                CComPtr<IShellItem> parent;
+                work->result = work->relativeTo ? SHCreateItemFromIDList(work->relativeTo.get(), IID_PPV_ARGS(&parent)) : E_INVALIDARG;
+                if (SUCCEEDED(work->result)) work->result = SHCreateItemFromRelativeName(parent, work->path.c_str(), nullptr, IID_PPV_ARGS(&item));
+            } else {
+                work->result = work->original
+                    ? SHCreateItemFromIDList(work->original.get(), IID_PPV_ARGS(&item))
+                    : SHCreateItemFromParsingName(work->path.c_str(), nullptr, IID_PPV_ARGS(&item));
+            }
+            work->parseFailed = FAILED(work->result);
+            if (SUCCEEDED(work->result) && work->parent && !work->cancelled->load()) {
+                CComPtr<IShellItem> parent;
+                work->result = item->GetParent(&parent);
+                if (SUCCEEDED(work->result)) { item = parent; work->original.reset(); }
+            }
+            if (SUCCEEDED(work->result) && !work->cancelled->load()) {
+                if (!work->original) {
+                    CComHeapPtr<ITEMIDLIST> id;
+                    work->result = SHGetIDListFromObject(item, &id);
+                    if (SUCCEEDED(work->result)) work->original = std::shared_ptr<ITEMIDLIST>(id.Detach(), &CoTaskMemFree);
+                }
+                if (SUCCEEDED(work->result)) work->result = prepareFolderOpen(item, &work->prepared, work->cancelled.get());
+                work->failurePath = work->prepared.failurePath;
+            }
+        }
+    } catch (const std::bad_alloc &) { work->result = E_OUTOFMEMORY; }
+    catch (...) { work->result = E_FAIL; }
+    publishOpenResult(*work);
+    return 0;
+}
+
+void startQueuedOpens() {
+    for (const auto &pending : folderOpens) {
+        if (runningOpens >= 4) break;
+        if (pending->started || pending->work->ready.load()) continue;
+        if (pending->work->cancelled->load()) {
+            pending->work->result = HRESULT_FROM_WIN32(ERROR_CANCELLED);
+            publishOpenResult(*pending->work);
+            continue;
+        }
+        pending->started = true;
+        ++runningOpens;
+        auto argument = new std::shared_ptr<OpenWork>(pending->work);
+        if (!SHCreateThread(prepareFolderOpenJob, argument, 0, nullptr)) {
+            const DWORD error = GetLastError();
+            delete argument;
+            pending->work->result = HRESULT_FROM_WIN32(error);
+            publishOpenResult(*pending->work);
+        }
+    }
+}
+
+LRESULT CALLBACK folderOpenProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam) {
+    if (message != openReadyMessage) return DefWindowProcW(window, message, wParam, lParam);
+    const auto found = std::find_if(folderOpens.begin(), folderOpens.end(), [wParam](const std::unique_ptr<PendingOpen> &pending) {
+        return pending->work->token == wParam;
+    });
+    if (found == folderOpens.end() || !(*found)->work->ready.load(std::memory_order_acquire)) return 0;
+    auto pending = std::move(*found);
+    folderOpens.erase(found);
+    if (pending->started) --runningOpens;
+    startQueuedOpens();
+    const auto work = pending->work;
+    if (work->cancelled->load()) return 0;
+    const auto &options = pending->options;
+    const auto current = [&] {
+        return !work->cancelled->load() && (!options.owner || (IsWindow(options.owner)
+            && GetWindowLongPtrW(options.owner, GWLP_USERDATA) == pending->ownerIdentity))
+            && (!options.navigation || GetPropW(options.owner, OPEN_REQUEST_PROPERTY) == work.get());
+    };
+    const bool ownerValid = current();
+    FolderOpenResult opened = FolderOpenResult::Failed;
+    HRESULT result = ownerValid && !isProcessQuitRequested() ? work->result : HRESULT_FROM_WIN32(ERROR_CANCELLED);
+    if (FAILED(result)) {
+        if (work->parseFailed || FAILED(work->prepared.accessResult))
+            recordFolderPathFailure(work->failurePath.empty() ? work->path.c_str() : work->failurePath.c_str(), result);
+        if (work->parseFailed && options.retryPath && ownerValid && !isProcessQuitRequested()) {
+            const int choice = MessageBoxW(options.owner, formatString(IDS_CANT_FIND_ITEM, work->path.c_str()).get(),
+                getString(IDS_ERROR_CAPTION), MB_CANCELTRYCONTINUE | MB_ICONERROR);
+            if (!current() || isProcessQuitRequested()) {
+                if (pending->completion) pending->completion(FolderOpenResult::Failed, HRESULT_FROM_WIN32(ERROR_CANCELLED));
+                return 0;
+            }
+            if (choice == IDTRYAGAIN) {
+                requestFolderOpen(nullptr, work->path.c_str(), options, std::move(pending->completion));
+                return 0;
+            }
+            if (choice == IDCONTINUE) {
+                CComPtr<IShellItem> desktop;
+                if (checkHR(SHGetKnownFolderItem(FOLDERID_Desktop, KF_FLAG_DEFAULT, nullptr, IID_PPV_ARGS(&desktop)))) {
+                    requestFolderOpen(desktop, nullptr, options, std::move(pending->completion));
+                    return 0;
+                }
+            }
+        }
+    } else {
+        CComPtr<IShellItem> item;
+        result = SHCreateItemFromIDList(work->prepared.item.get(), IID_PPV_ARGS(&item));
+        if (SUCCEEDED(result) && (!current() || isProcessQuitRequested())) result = HRESULT_FROM_WIN32(ERROR_CANCELLED);
+        if (SUCCEEDED(result)) {
+            if (work->prepared.attributes & SFGAO_FOLDER) {
+                const std::wstring property = folderWindowProperty(work->prepared.identity);
+                const bool sourceTarget = options.owner && !property.empty() && GetPropW(options.owner, property.c_str());
+                opened = openFolderWindow(item, options.monitor, options.showCmd,
+                    options.restore ? &options.reopening : nullptr, options.closeSource ? options.owner : nullptr,
+                    IsRectEmpty(&options.origin) ? nullptr : &options.origin, &work->prepared);
+                if (sourceTarget && opened == FolderOpenResult::Activated) opened = FolderOpenResult::ActivatedSource;
+            } else {
+                CComPtr<IShellItem> original;
+                result = options.foldersOnly ? HRESULT_FROM_WIN32(ERROR_DIRECTORY)
+                    : SHCreateItemFromIDList(work->original.get(), IID_PPV_ARGS(&original));
+                if (SUCCEEDED(result) && invokeDefaultVerb(original, options.owner, options.showCmd))
+                    opened = FolderOpenResult::OpenedExternally;
+            }
+        }
+    }
+    if (pending->completion) pending->completion(opened, result);
+    if (options.closeSource && (opened == FolderOpenResult::Created || opened == FolderOpenResult::Activated)
+            && (!options.navigation || GetPropW(options.owner, OPEN_REQUEST_PROPERTY) == work.get())
+            && IsWindow(options.owner) && GetWindowLongPtrW(options.owner, GWLP_USERDATA) == pending->ownerIdentity) {
+        CComPtr<ItemWindow> source = ItemWindow::fromChildWindow(options.owner);
+        if (source) source->close(false);
+    }
+    return 0;
+}
+
+bool ensureOpenCompletionWindow() {
+    if (openCompletionWindow) return true;
+    openReadyMessage = RegisterWindowMessageW(L"FileSpacer.FolderOpenReady");
+    if (!openReadyMessage) return false;
+    WNDCLASSW cls = {};
+    cls.hInstance = GetModuleHandleW(nullptr);
+    cls.lpszClassName = OPEN_COMPLETION_CLASS;
+    cls.lpfnWndProc = folderOpenProc;
+    if (!RegisterClassW(&cls)) return false;
+    openCompletionSignal.reset(CreateEventW(nullptr, TRUE, FALSE, nullptr));
+    if (!openCompletionSignal) {
+        const DWORD error = GetLastError();
+        UnregisterClassW(cls.lpszClassName, cls.hInstance);
+        SetLastError(error);
+        return false;
+    }
+    openCompletionWindow = CreateWindowExW(0, cls.lpszClassName, L"", 0, 0, 0, 0, 0,
+        HWND_MESSAGE, nullptr, cls.hInstance, nullptr);
+    if (!openCompletionWindow) {
+        const DWORD error = GetLastError();
+        openCompletionSignal.reset();
+        UnregisterClassW(cls.lpszClassName, cls.hInstance);
+        SetLastError(error);
+    }
+    return openCompletionWindow != nullptr;
+}
+} // namespace
+
+static bool cancelOpens(HWND owner, bool all, bool navigationOnly);
+
+FolderOpenResult requestFolderOpen(IShellItem *item, const wchar_t *path,
+        const FolderOpenOptions &options, FolderOpenCompletion completion) {
+    if (options.navigation) cancelOpens(options.owner, false, true);
+    HRESULT result = S_OK;
+    if (isProcessQuitRequested()) result = HRESULT_FROM_WIN32(ERROR_CANCELLED);
+    else if (folderOpens.size() >= 256) result = HRESULT_FROM_WIN32(ERROR_BUSY);
+    else if (!ensureOpenCompletionWindow()) result = HRESULT_FROM_WIN32(GetLastError());
+    if (FAILED(result)) {
+        if (completion) completion(FolderOpenResult::Failed, result);
+        else if (options.owner && result == HRESULT_FROM_WIN32(ERROR_BUSY))
+            MessageBoxW(options.owner, getErrorMessage(ERROR_BUSY).get(), getString(IDS_ERROR_CAPTION), MB_OK | MB_ICONERROR);
+        return FolderOpenResult::Failed;
+    }
+    auto pending = std::unique_ptr<PendingOpen>(new PendingOpen);
+    pending->options = options;
+    pending->ownerIdentity = options.owner ? GetWindowLongPtrW(options.owner, GWLP_USERDATA) : 0;
+    pending->completion = std::move(completion);
+    auto work = std::make_shared<OpenWork>(options.cancelled);
+    work->receiver = openCompletionWindow;
+    work->signal = openCompletionSignal.get();
+    work->token = ++nextOpenToken;
+    work->relativeTo = options.relativeTo;
+    work->relativePath = options.relativePath;
+    work->original = options.item;
+    work->parent = options.parent;
+    pending->work = work;
+    if (options.navigation && !SetPropW(options.owner, OPEN_REQUEST_PROPERTY, work.get())) {
+        result = HRESULT_FROM_WIN32(GetLastError());
+        if (pending->completion) pending->completion(FolderOpenResult::Failed, result);
+        return FolderOpenResult::Failed;
+    }
+    if (path) work->path = path;
+    if (item) {
+        CComHeapPtr<ITEMIDLIST> id;
+        result = SHGetIDListFromObject(item, &id);
+        if (FAILED(result)) {
+            if (pending->completion) pending->completion(FolderOpenResult::Failed, result);
+            return FolderOpenResult::Failed;
+        }
+        work->original = std::shared_ptr<ITEMIDLIST>(id.Detach(), &CoTaskMemFree);
+    }
+    if (isProcessQuitRequested() || (options.owner && (!IsWindow(options.owner)
+            || GetWindowLongPtrW(options.owner, GWLP_USERDATA) != pending->ownerIdentity))
+            || (options.navigation && GetPropW(options.owner, OPEN_REQUEST_PROPERTY) != work.get())) {
+        if (pending->completion) pending->completion(FolderOpenResult::Failed, HRESULT_FROM_WIN32(ERROR_CANCELLED));
+        return FolderOpenResult::Failed;
+    }
+    pending->work = std::move(work);
+    folderOpens.push_back(std::move(pending));
+    startQueuedOpens();
+    return FolderOpenResult::Pending;
+}
+
+static bool cancelOpens(HWND owner, bool all, bool navigationOnly) {
+    // Callbacks can reenter this collection. Cancel a snapshot and release all
+    // UI captures on this STA; running jobs retain only their independent data.
+    std::vector<FolderOpenCompletion> callbacks;
+    bool cancelled = false;
+    for (auto &pending : folderOpens) {
+        if ((!all && pending->options.owner != owner) || !pending->holdsProcess
+                || (navigationOnly && !pending->options.navigation)) continue;
+        pending->work->cancelled->store(true);
+        cancelled = true;
+        callbacks.push_back(std::move(pending->completion));
+        if (pending->holdsProcess) { pending->holdsProcess = false; unlockProcess(); }
+    }
+    folderOpens.erase(std::remove_if(folderOpens.begin(), folderOpens.end(), [](const std::unique_ptr<PendingOpen> &pending) {
+        return !pending->started && pending->work->cancelled->load();
+    }), folderOpens.end());
+    for (auto &callback : callbacks) if (callback) callback(FolderOpenResult::Failed, HRESULT_FROM_WIN32(ERROR_CANCELLED));
+    return cancelled;
+}
+bool cancelFolderOpens(HWND owner) {
+    RemovePropW(owner, OPEN_REQUEST_PROPERTY);
+    return cancelOpens(owner, false, false);
+}
+void cancelAllFolderOpens() { cancelOpens(nullptr, true, false); }
+HANDLE folderOpenCompletionEvent() { return openCompletionSignal.get(); }
+bool takeFolderOpenCompletion(MSG &message) {
+    if (!openCompletionWindow) return false;
+    // Called only when the ordinary queue is empty, preserving close/input order.
+    // Return through the normal dispatch path, including its Shell thread reference.
+    ResetEvent(openCompletionSignal.get());
+    for (const auto &pending : folderOpens) {
+        if (!pending->work->ready.load(std::memory_order_acquire)) continue;
+        message = {};
+        message.hwnd = openCompletionWindow;
+        message.message = openReadyMessage;
+        message.wParam = pending->work->token;
+        message.time = GetTickCount();
+        GetCursorPos(&message.pt);
+        SetEvent(openCompletionSignal.get()); // Recheck remaining completions after dispatch.
+        return true;
+    }
+    return false;
+}
+void uninitFolderOpens() {
+    cancelAllFolderOpens();
+    for (auto &pending : folderOpens) {
+        AcquireSRWLockExclusive(&pending->work->lock);
+        pending->work->receiver = nullptr;
+        pending->work->signal = nullptr;
+        ReleaseSRWLockExclusive(&pending->work->lock);
+    }
+    folderOpens.clear();
+    if (openCompletionWindow) {
+        DestroyWindow(openCompletionWindow);
+        openCompletionWindow = nullptr;
+        UnregisterClassW(OPEN_COMPLETION_CLASS, GetModuleHandleW(nullptr));
+    }
+    openCompletionSignal.reset();
+}
+
 FolderOpenResult openFolderWindow(IShellItem *item, HMONITOR monitor, int showCmd,
-        const ClosedWindow *reopening, HWND replacingWindow, const RECT *openingOrigin) {
+        const ClosedWindow *reopening, HWND replacingWindow, const RECT *openingOrigin,
+        const FolderOpenPreparation *prepared) {
     // The caller keeps its C++ window object alive, but Shell calls below may
     // destroy its HWND. Do not withdraw a subsequently recycled window handle.
     const LONG_PTR replacingIdentity = replacingWindow
         ? GetWindowLongPtrW(replacingWindow, GWLP_USERDATA) : 0;
     if (isProcessQuitRequested()) return FolderOpenResult::Failed;
-    if (isControlPanelFolder(item)) {
+    if (prepared ? prepared->controlPanel : isControlPanelFolder(item)) {
         if (isProcessQuitRequested()) return FolderOpenResult::Failed;
         CComPtr<IOpenControlPanel> panel;
         HRESULT result = panel.CoCreateInstance(CLSID_OpenControlPanel);
@@ -168,7 +530,7 @@ FolderOpenResult openFolderWindow(IShellItem *item, HMONITOR monitor, int showCm
             static_cast<unsigned long>(result));
         return checkHR(result) ? FolderOpenResult::OpenedExternally : FolderOpenResult::Failed;
     }
-    std::wstring identity = getFolderIdentity(item);
+    std::wstring identity = prepared ? prepared->identity : getFolderIdentity(item);
     std::wstring property = folderWindowProperty(identity);
     if (property.empty())
         return FolderOpenResult::Failed;
