@@ -222,6 +222,8 @@ void FolderWindow::openQuickAccessMenu(POINT point) {
     CComPtr<ItemWindow> keepAlive(this);
     if (!isWindowOperational())
         return;
+    if (prepareNavigationMenu(true, point)) return;
+    const auto prepared = navigationMenu;
     // The Explorer namespace and property are resolved at runtime by
     // enumerateQuickAccessFolders; fail visibly if either is unavailable.
     auto unavailable = [this](UINT stage, HRESULT error) {
@@ -231,13 +233,11 @@ void FolderWindow::openQuickAccessMenu(POINT point) {
             getString(stage), (DWORD)error).get(), getString(IDS_QUICK_ACCESS),
             MB_OK | MB_ICONWARNING);
     };
-    std::vector<CComPtr<IShellItem>> folders;
-    UINT stage = 0;
-    HRESULT result = enumerateQuickAccessFolders(&folders, &stage, true);
+    HRESULT result = prepared->result;
     if (!isWindowOperational())
         return;
     if (FAILED(result)) {
-        unavailable(stage, result);
+        unavailable(prepared->stage, result);
         return;
     }
     struct Entry {
@@ -245,25 +245,14 @@ void FolderWindow::openQuickAccessMenu(POINT point) {
         std::wstring path;
     };
     std::vector<Entry> entries;
-    for (const auto &entry : folders) {
-        // Use the enumerated Shell item; resolve the destination only after selection.
-        CComHeapPtr<wchar_t> name, path;
-        result = entry->GetDisplayName(SIGDN_NORMALDISPLAY, &name);
-        if (SUCCEEDED(result) && isWindowOperational())
-            result = entry->GetDisplayName(SIGDN_DESKTOPABSOLUTEPARSING, &path);
-        if (FAILED(result)) {
-            unavailable(IDS_QUICK_ACCESS_TARGET, result);
-            return;
-        }
-        if (!isWindowOperational())
-            return;
+    for (const auto &entry : prepared->entries) {
         std::wstring label;
-        for (const wchar_t *character = name; *character; ++character) {
-            label += *character;
-            if (*character == L'&')
+        for (const wchar_t character : entry.name) {
+            label += character;
+            if (character == L'&')
                 label += L'&'; // A folder name must not become a menu mnemonic.
         }
-        entries.push_back({label, std::wstring(path)});
+        entries.push_back({label, entry.path});
     }
 
     if (!isWindowOperational())
@@ -329,12 +318,12 @@ void FolderWindow::openQuickAccessMenu(POINT point) {
     struct ContextTarget {
         FolderWindow &owner;
         HMENU menu;
-        const std::vector<CComPtr<IShellItem>> &folders;
+        const std::vector<NavigationMenuRequest::Entry> &folders;
         CComPtr<IContextMenu> handler;
         int command = 0;
         POINT point = {};
         bool tracking = false;
-    } contextTarget{*this, menu, folders};
+    } contextTarget{*this, menu, prepared->entries};
     const auto menuProc = [](HWND window, UINT message, WPARAM wParam, LPARAM lParam,
             UINT_PTR, DWORD_PTR data) -> LRESULT {
         auto &target = *reinterpret_cast<ContextTarget *>(data);
@@ -344,8 +333,10 @@ void FolderWindow::openQuickAccessMenu(POINT point) {
             if (!target.tracking && GetCursorPos(&position)) {
                 target.tracking = true;
                 CComPtr<IContextMenu> handler;
-                const int selected = target.owner.trackQuickAccessContextMenu(
-                    target.folders[wParam], position, handler);
+                CComPtr<IShellItem> item;
+                const int selected = SUCCEEDED(SHCreateItemFromIDList(target.folders[wParam].item.get(),
+                    IID_PPV_ARGS(&item))) && target.owner.isWindowOperational()
+                    ? target.owner.trackQuickAccessContextMenu(item, position, handler) : 0;
                 target.tracking = false;
                 if (selected >= IDM_SHELL_FIRST && selected <= IDM_SHELL_LAST) {
                     target.handler = handler;
@@ -377,7 +368,7 @@ void FolderWindow::openQuickAccessMenu(POINT point) {
     icons.stop();
     ownedMenu.reset();
     ownedEmptyIcon.reset();
-    if (!isWindowOperational())
+    if (!isWindowOperational() || navigationMenu != prepared)
         return;
     if (FAILED(result)) {
         unavailable(IDS_QUICK_ACCESS_MENU, result);
@@ -391,22 +382,17 @@ void FolderWindow::openQuickAccessMenu(POINT point) {
         return;
     }
     if (command > 0 && static_cast<size_t>(command) <= entries.size()) {
-        CComPtr<IShellItem> target;
-        result = SHCreateItemFromParsingName(entries[command - 1].path.c_str(), nullptr,
-            IID_PPV_ARGS(&target));
-        if (!isWindowOperational())
-            return;
-        if (FAILED(result)) {
-            recordFolderPathFailure(entries[command - 1].path.c_str(), result);
-            unavailable(IDS_QUICK_ACCESS_TARGET, result);
-            return;
-        }
         RECT origin = {};
         if (FolderOpeningAnimation::isEnabled()) {
             const HWND toolbar = getQuickAccessToolbar();
             if (toolbar && IsWindowVisible(toolbar)) origin = windowRect(toolbar);
         }
-        openChild(target, closeSource, IsRectEmpty(&origin) ? nullptr : &origin);
+        auto options = childOpenOptions(closeSource, IsRectEmpty(&origin) ? nullptr : &origin);
+        requestFolderOpen(nullptr, entries[command - 1].path.c_str(), options,
+            [keepAlive, unavailable](FolderOpenResult, HRESULT error) {
+                if (FAILED(error) && error != HRESULT_FROM_WIN32(ERROR_CANCELLED))
+                    unavailable(IDS_QUICK_ACCESS_TARGET, error);
+            });
     }
 }
 
