@@ -63,9 +63,9 @@ public network access or changes to the user's registry/proxy settings.
 
 The application probe substitutes the endpoint in `Update.obj` only. All other
 objects, the native view and main-loop shutdown are the normal product. The
-normal executable is restored and its SHA-256 verified after each probe. Its
-temporary staged scripts and live-endpoint helper have been removed from default
-test discovery; diagnostic inputs are retained only in the evidence archive.
+normal executable was restored and its SHA-256 verified after each probe.
+Temporary staged scripts, the live-endpoint helper and diagnostic inputs were
+removed after recording their results.
 
 Earlier failures are retained: `3a1390cf5b2c4a99b5c2ba99f0435c84` failed to load
 the native helper because its Common Controls v6 manifest was absent; the case
