@@ -17,9 +17,8 @@ an entered/release gate. No CPU saving or percentage acceleration is inferred.
 
 ## Decisions established by experiments
 
-* Marshaling a UI-created menu does not isolate its callbacks. The original
-  apartment qualification remains in [README.md](README.md) and its original
-  evidence is unchanged.
+* Marshaling a UI-created menu does not isolate its callbacks. The initial
+  apartment qualification established execution on the original owning STA.
 * A popup owned by the source window recouples input queues. Message pings can
   succeed while real input remains blocked. The physical popup comparison
   requires real input for the unowned alternative; it records the owned
@@ -128,7 +127,7 @@ controlled failing-verb case and the specialized qualifications above. The full
 suite is reused for unchanged behavior; it is not presented as an execution of
 the final binary. No product code changed after the final targeted validations.
 
-The preceding full run `67d4e4bccb9345fa9c04b2f0925d13cb` is retained as a
+The preceding full run `67d4e4bccb9345fa9c04b2f0925d13cb` is recorded as a
 **122/123 failure**, not a delivery pass: Windows 11 lost address focus after
 an outside caption click. Trace `bd99fad56fb04b3ab91324a587590d46` reproduces it:
 Complete arrives while foreground is null, before WM_NCLBUTTONDOWN/WM_ACTIVATE.
@@ -137,17 +136,17 @@ its focus. The correction passes the complete native-command scenario in
 `dbceeed7dd574f5b8ed800f1b3bd7b09` on Windows 11 and all five menu cases in
 `fcb4ece0030f4abbb9326e622585c5d5` on Windows 10, including Properties receiving
 foreground without any test activation. The final full suite includes that
-strengthened assertion too. Earlier diagnostic receipts retain their own executable hashes and distinct
-qualification scopes in the evidence index.
+strengthened assertion too. These earlier diagnostic runs have distinct
+qualification scopes and do not add final-code coverage.
 
-Three precondition failures remain failures in the evidence:
+Three precondition failures remain recorded as failures:
 `1f073ea8535d4f6880e0cb87eb9c6c88` (Quick Access),
 `0ccd500a1f344c0fabb62c8b104e0f58` and
 `0f31be765b4146b0b88427e308903bd1` (exit). The intended extension gate was not
 entered, so none qualifies callback isolation. Diagnostics confirm the exact
 eligible Desktop path and show correct source focus/menu ownership in the exit
-attempt. Instrumented and breadcrumb controls are retained separately; their
-success does not replace the original failures.
+attempt. Successful instrumented and breadcrumb controls do not replace the
+original failures.
 
 The fixture protocol omitted the documented
 [association-change notification after handler registration](https://learn.microsoft.com/en-us/windows/win32/shell/reg-shell-exts).
@@ -155,7 +154,7 @@ Both installation and removal now notify the Shell synchronously. Quick Access
 also establishes physical pointer motion, exact popup exposure and the intended
 native highlight before one right click. These fix concrete fixture omissions
 without extending timeouts or retrying gestures. The final uninstrumented runs
-above reach every required gate with that protocol. The receipts do not assert
+above reach every required gate with that protocol. The observations do not establish
 which internal Shell cache or input ordering caused each earlier missed gate.
 
 The permanent addition is one native folder-command scenario, covering the
@@ -214,8 +213,8 @@ timeout/crash and no reduced ATL coverage. Retained diagnostics are:
 Qualification found and fixed actual menu cancellation/focus defects and the
 test extension's last-reference cleanup ordering. The caller also avoids opening
 the old controller-state generation during its initial Set-Content rewrite;
-the failed pre-guest launch and a controlled file-sharing reproduction are
-preserved. Protected controller files are unchanged.
+the failed pre-guest launch was diagnosed with a controlled file-sharing
+reproduction. Protected controller files are unchanged.
 
 This is not a guarantee for every installed third-party extension. In-process
 extensions can still crash the process, block their lane indefinitely or impose
@@ -223,7 +222,8 @@ their own modality. No forced thread termination is introduced. The tested
 boundary is native item menus without a live view site; this does not establish
 safe isolation of view/background menus.
 
-Raw outcomes, restoration results, original analysis output, source/binary hashes
-and byte-verified archive entry hashes are indexed in
-[evidence/delivery-index.json](evidence/delivery-index.json). Earlier apartment
-qualification archives and their historical index are retained unchanged.
+After validation, raw logs, build archives, binary evidence packages and the
+historical prototype report were removed at the user's request. This report
+retains the useful results, run identities, final binary identity, diagnosed
+failures, static-analysis verdict and compatibility limits. Product code and
+test sources remain in Git; the removed material remains in earlier commits.
