@@ -417,11 +417,11 @@ uint64_t builtFingerprint = 0;
 bool built = false, purged = false;
 } // namespace
 
-void updateReopenJumpLists() {
+bool updateReopenJumpLists() {
     // Serialize writers across processes. Each reads the latest committed history
     // after acquiring the mutex, so an older refresh cannot overwrite a newer one.
     HANDLE mutex = CreateMutexW(nullptr, FALSE, L"Local\\FileSpacer.JumpListUpdate");
-    if (!mutex) return;
+    if (!mutex) return false;
     // Bounded: the holder may be validating a network folder. A skipped refresh
     // is redone by the next trigger, and the process can exit meanwhile.
     const DWORD waited = WaitForSingleObject(mutex, 10000);
@@ -532,6 +532,7 @@ void updateReopenJumpLists() {
         ReleaseMutex(mutex);
     }
     CloseHandle(mutex);
+    return waited == WAIT_OBJECT_0 || waited == WAIT_ABANDONED;
 }
 
 void refreshReopenJumpLists() {
@@ -554,7 +555,15 @@ void refreshReopenJumpLists() {
                 }
                 refreshPending = false;
                 ReleaseSRWLockExclusive(&refreshLock);
-                updateReopenJumpLists();
+                if (!updateReopenJumpLists()) {
+                    // This batch already exhausted its mutex wait. Requests
+                    // coalesced during that wait must not immediately repeat it.
+                    // A later trigger can start a fresh update as usual.
+                    AcquireSRWLockExclusive(&refreshLock);
+                    refreshPending = refreshRunning = false;
+                    ReleaseSRWLockExclusive(&refreshLock);
+                    break;
+                }
             }
             unlockProcess();
             return 0;
