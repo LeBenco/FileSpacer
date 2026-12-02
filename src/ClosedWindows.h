@@ -36,7 +36,9 @@ bool getClosedWindowInfo(IShellItem *item, const wchar_t *title, ClosedWindow *w
 std::wstring closedWindowName(const ClosedWindow &window);
 std::wstring closedWindowPath(const ClosedWindow &window);
 FolderOpenResult reopenLastWindow(HWND owner);
-void updateReopenJumpLists();
+// False if no update was admitted (the cross-process mutex was unavailable).
+// True means the locked attempt finished, not that every Shell operation succeeded.
+bool updateReopenJumpLists();
 void refreshReopenJumpLists();
 // stateKey tags the registry key with the folder's stored state key, so a
 // later start can drop the key once that state is gone and no window is open.
