@@ -17,6 +17,80 @@ static UpdateInfo updateInfo;
 static HANDLE updateThread = nullptr;
 static std::atomic_bool stoppingUpdates{false};
 static std::atomic<HWND> notificationWindow{nullptr};
+// Created/reset only when starting a new worker, after its predecessor has
+// finished. Resuming the UI must not revoke cancellation of an existing worker.
+static std::unique_ptr<void, decltype(&CloseHandle)> updateStopEvent(nullptr, &CloseHandle);
+
+namespace {
+struct UpdateRequest {
+    std::unique_ptr<void, decltype(&CloseHandle)> completed{nullptr, &CloseHandle}, closed{nullptr, &CloseHandle};
+    std::unique_ptr<void, decltype(&InternetCloseHandle)> internet{nullptr, &InternetCloseHandle},
+        connection{nullptr, &InternetCloseHandle}, request{nullptr, &InternetCloseHandle};
+    DWORD error = ERROR_SUCCESS;
+    bool callbackRegistered = false;
+    char buffer[256];
+    DWORD received = 0;
+
+    static void CALLBACK status(HINTERNET, DWORD_PTR context, DWORD notification, void *information, DWORD) {
+        auto self = reinterpret_cast<UpdateRequest *>(context);
+        if (notification == INTERNET_STATUS_REQUEST_COMPLETE) {
+            self->error = static_cast<INTERNET_ASYNC_RESULT *>(information)->dwError;
+            SetEvent(self->completed.get());
+        } else if (notification == INTERNET_STATUS_HANDLE_CLOSING) {
+            SetEvent(self->closed.get()); // Last callback: context/buffers may be released after this signal.
+        }
+    }
+    ~UpdateRequest() {
+        if (request) {
+            // Only this worker calls the request APIs, and each call has returned
+            // before cleanup. Closing cancels pending asynchronous I/O. Keep the
+            // context and read buffer alive through the final native callback.
+            request.reset();
+            if (callbackRegistered) WaitForSingleObject(closed.get(), INFINITE);
+        }
+    }
+    DWORD open() {
+        completed.reset(CreateEventW(nullptr, TRUE, FALSE, nullptr));
+        if (!completed) return GetLastError();
+        closed.reset(CreateEventW(nullptr, TRUE, FALSE, nullptr));
+        if (!closed) return GetLastError();
+        internet.reset(InternetOpenW(L"FileSpacer/" _T(FILESPACER_VERSION_STRING),
+            INTERNET_OPEN_TYPE_PRECONFIG, nullptr, nullptr, INTERNET_FLAG_ASYNC));
+        if (!internet) return GetLastError();
+        DWORD timeout = 15000;
+        InternetSetOptionW(internet.get(), INTERNET_OPTION_CONNECT_TIMEOUT, &timeout, sizeof(timeout));
+        InternetSetOptionW(internet.get(), INTERNET_OPTION_SEND_TIMEOUT, &timeout, sizeof(timeout));
+        InternetSetOptionW(internet.get(), INTERNET_OPTION_RECEIVE_TIMEOUT, &timeout, sizeof(timeout));
+        URL_COMPONENTS url = {sizeof(url)};
+        url.dwHostNameLength = url.dwUrlPathLength = static_cast<DWORD>(-1);
+        if (!InternetCrackUrlW(UPDATE_URL, 0, 0, &url)) return GetLastError();
+        const std::wstring host(url.lpszHostName, url.dwHostNameLength), path(url.lpszUrlPath, url.dwUrlPathLength);
+        // HTTP InternetConnect creates a session without connecting. The actual
+        // network work starts in the asynchronous HttpSendRequest below.
+        connection.reset(InternetConnectW(internet.get(), host.c_str(), url.nPort,
+            nullptr, nullptr, INTERNET_SERVICE_HTTP, 0, 0));
+        if (!connection) return GetLastError();
+        request.reset(HttpOpenRequestW(connection.get(), nullptr, path.c_str(), nullptr, nullptr, nullptr,
+            INTERNET_FLAG_SECURE | INTERNET_FLAG_NO_CACHE_WRITE | INTERNET_FLAG_NO_COOKIES | INTERNET_FLAG_RELOAD,
+            reinterpret_cast<DWORD_PTR>(this)));
+        if (!request) return GetLastError();
+        if (InternetSetStatusCallbackW(request.get(), status) == INTERNET_INVALID_STATUS_CALLBACK)
+            return GetLastError();
+        callbackRegistered = true;
+        return ERROR_SUCCESS;
+    }
+    DWORD await(BOOL success, HANDLE cancelEvent) {
+        if (success) return ERROR_SUCCESS;
+        const DWORD failure = GetLastError();
+        if (failure != ERROR_IO_PENDING) return failure;
+        const HANDLE events[] = {completed.get(), cancelEvent};
+        const DWORD waited = WaitForMultipleObjects(cancelEvent ? 2 : 1, events, FALSE, INFINITE);
+        if (waited == WAIT_OBJECT_0) return error;
+        if (waited == WAIT_OBJECT_0 + 1) return ERROR_CANCELLED;
+        return GetLastError();
+    }
+};
+}
 
 DWORD WINAPI updateCheckProc(void *);
 
@@ -37,6 +111,9 @@ void autoUpdateCheck() {
                     return; // still running!
                 }
             }
+            if (!updateStopEvent) updateStopEvent.reset(CreateEventW(nullptr, TRUE, FALSE, nullptr));
+            if (!checkLE(updateStopEvent != nullptr)) return;
+            ResetEvent(updateStopEvent.get());
             if (checkLE(SHCreateThreadWithHandle(updateCheckProc, nullptr, CTF_COINIT_STA,
                     nullptr, &updateThread)))
                 settings::setLastUpdateCheck(curTime);
@@ -46,6 +123,7 @@ void autoUpdateCheck() {
 
 void stopUpdateChecks() {
     stoppingUpdates.store(true);
+    if (updateStopEvent) SetEvent(updateStopEvent.get());
     HWND window = notificationWindow.load();
     if (window) PostMessageW(window, WM_CLOSE, 0, 0);
 }
@@ -79,7 +157,7 @@ LRESULT CALLBACK notifyWindowProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM
 
 DWORD WINAPI updateCheckProc(void *) {
     debugPrintf(L"Checking for updates...\n");
-    if (checkUpdate(&updateInfo, &stoppingUpdates) || !updateInfo.isNewer
+    if (checkUpdate(&updateInfo, &stoppingUpdates, updateStopEvent.get()) || !updateInfo.isNewer
             || stoppingUpdates.load())
         return 0;
     debugPrintf(L"Update available!\n");
@@ -130,43 +208,37 @@ DWORD WINAPI updateCheckProc(void *) {
     return 0;
 }
 
-DWORD checkUpdate(UpdateInfo *info, const std::atomic_bool *cancel) {
+DWORD checkUpdate(UpdateInfo *info, const std::atomic_bool *cancel, HANDLE cancelEvent) {
     if (!info) return ERROR_INVALID_PARAMETER;
-    auto cancelled = [cancel]() { return cancel && cancel->load(); };
+    auto cancelled = [cancel, cancelEvent]() {
+        return (cancel && cancel->load())
+            || (cancelEvent && WaitForSingleObject(cancelEvent, 0) == WAIT_OBJECT_0);
+    };
     if (cancelled()) return ERROR_CANCELLED;
-    HINTERNET internet = InternetOpenW(L"FileSpacer/" _T(FILESPACER_VERSION_STRING),
-        INTERNET_OPEN_TYPE_PRECONFIG, nullptr, nullptr, 0);
-    if (!internet) return GetLastError();
-    DWORD timeout = 15000;
-    InternetSetOptionW(internet, INTERNET_OPTION_CONNECT_TIMEOUT, &timeout, sizeof(timeout));
-    InternetSetOptionW(internet, INTERNET_OPTION_SEND_TIMEOUT, &timeout, sizeof(timeout));
-    InternetSetOptionW(internet, INTERNET_OPTION_RECEIVE_TIMEOUT, &timeout, sizeof(timeout));
-    HINTERNET connection = InternetOpenUrlW(internet, UPDATE_URL, nullptr, 0,
-        INTERNET_FLAG_NO_CACHE_WRITE | INTERNET_FLAG_NO_COOKIES | INTERNET_FLAG_RELOAD, 0);
-    DWORD error = connection ? ERROR_SUCCESS : GetLastError();
+    UpdateRequest request;
+    DWORD error = request.open();
+    if (error) return error;
+    if (cancelled()) return ERROR_CANCELLED;
+    error = request.await(HttpSendRequestW(request.request.get(), nullptr, 0, nullptr, 0), cancelEvent);
     std::string data;
-    if (connection) {
+    if (!error) {
         DWORD status = 0, size = sizeof(status);
-        if (!HttpQueryInfoW(connection, HTTP_QUERY_STATUS_CODE | HTTP_QUERY_FLAG_NUMBER,
+        if (!HttpQueryInfoW(request.request.get(), HTTP_QUERY_STATUS_CODE | HTTP_QUERY_FLAG_NUMBER,
                 &status, &size, nullptr)) error = GetLastError();
         else if (status != HTTP_STATUS_OK) error = status == HTTP_STATUS_NOT_FOUND
             ? ERROR_FILE_NOT_FOUND : ERROR_HTTP_INVALID_SERVER_RESPONSE;
-        char buffer[256];
         while (!error) {
             if (cancelled()) { error = ERROR_CANCELLED; break; }
-            DWORD received = 0;
-            if (!InternetReadFile(connection, buffer, sizeof(buffer), &received)) {
-                error = GetLastError(); break;
-            }
-            if (!received) break;
-            if (data.size() + received > MAX_DOWNLOAD_SIZE) {
+            ResetEvent(request.completed.get());
+            error = request.await(InternetReadFile(request.request.get(), request.buffer,
+                sizeof(request.buffer), &request.received), cancelEvent);
+            if (error || !request.received) break;
+            if (data.size() + request.received > MAX_DOWNLOAD_SIZE) {
                 error = ERROR_INVALID_DATA; break;
             }
-            data.append(buffer, received);
+            data.append(request.buffer, request.received);
         }
-        InternetCloseHandle(connection);
     }
-    InternetCloseHandle(internet);
     if (cancelled()) return ERROR_CANCELLED;
     if (error) return error;
     ReleaseManifest manifest;
