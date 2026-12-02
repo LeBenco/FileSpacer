@@ -64,8 +64,11 @@ switch ($Mode) {
     }
     'JumpLists' {
         $source=Read-Source 'ClosedWindows.cpp'
-        Save-Source 'JumpListProduction.inc' (Get-SourceBlock $source 'bool updateReopenJumpLists()')
+        Save-Source 'JumpListProduction.inc' (Get-SourceBlock $source 'bool updateReopenJumpLists(')
+        Save-Source 'JumpListStateProduction.inc' ((Get-SourceBlock $source 'struct JumpListWorker {')+';'+"`nJumpListWorker refresh;")
+        Save-Source 'JumpListMutexProduction.inc' (Get-SourceBlock $source 'bool acquireJumpListMutex(')
         Save-Source 'JumpListWorkerProduction.inc' (Get-SourceBlock $source 'void refreshReopenJumpLists()')
+        Save-Source 'JumpListStopProduction.inc' (Get-SourceBlock $source 'void stopReopenJumpLists()')
     }
     'Documentation' {
         $source=Read-Source 'SettingsDialog.cpp'
