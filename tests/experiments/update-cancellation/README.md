@@ -4,10 +4,8 @@ This is the automatic-update part of R10 in the
 [responsiveness audit](../responsiveness-audit/README.md), developed from
 `afcd30a9` on `codex/update-cancellation`. R07's immediate icon fallback was
 already implemented and covered by the navigation work; it is not a new change.
-The completed item-menu worktree was removed after its entire ignored build
-directory was moved to the main checkout's
-`build/archives/shell-menu-responsiveness-afcd30a9-20261202/build` (27,461 files,
-4,228,960,003 bytes). Its branch and committed compact evidence remain intact.
+The completed item-menu worktree was removed. Its branch is retained; after
+validation, the user chose to keep the useful reports and remove raw artifacts.
 
 ## Cause and change
 
@@ -110,12 +108,13 @@ already closed/null. Existing version-bit operations and enum/configuration
 advisories are also present in the baseline. No checks were suppressed and no
 source was changed merely to silence these diagnostics.
 
-## Evidence and limits
+## Retained summary and limits
 
-[evidence/index.json](evidence/index.json) identifies source/binary hashes, all
-nine runs and archive contents. [evidence/qualification.zip](evidence/qualification.zip)
-preserves logs, results, native control/helper binaries, analysis commands and
-diagnostic inputs. Full raw builds remain in this worktree's ignored `build`.
+After validation, the raw logs, binary evidence packages, temporary probe inputs
+and artifact indexes were removed at the user's request. This report retains
+the useful results, run identities, diagnosed failures, analysis verdict and
+remaining limits. Product code and durable tests remain in Git; the removed
+committed material remains available in earlier commits.
 
 The normal executable SHA-256 is
 `7173AF06C1C6E3FC4CF05C52BB37C084605667D2645D8D7B70DA82025FF92EC8`;
