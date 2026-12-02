@@ -1,0 +1,1674 @@
+﻿{
+    "Date":  "2026-12-02",
+    "Branch":  "codex/update-cancellation",
+    "Baseline":  "afcd30a95aa4d146c4d2655ef4620ada7d9c45ca",
+    "SourceCommit":  "7852a9de",
+    "StaticVerdict":  "REVIEW",
+    "SourceAndBinaries":  [
+                              {
+                                  "Path":  "src/Update.cpp",
+                                  "Bytes":  11707,
+                                  "Sha256":  "75163BB2D69F35949F512C9DA2403BDAB64D868B7B89C51B4CFB491E38F977AE"
+                              },
+                              {
+                                  "Path":  "src/Update.h",
+                                  "Bytes":  839,
+                                  "Sha256":  "4481E58E0A55330C213BFFFA530A292FA9C16B7D52C99C60EDC55AF0043D95A4"
+                              },
+                              {
+                                  "Path":  "tests/regression/cases/10-manifeste-maj/UpdateCancellationTests.cpp",
+                                  "Bytes":  9782,
+                                  "Sha256":  "FB80FBA3D64B27FE40147A86C30D6AE435804FC3DDCF43A3CB017239C3B7D681"
+                              },
+                              {
+                                  "Path":  "tests/regression/cases/10-manifeste-maj/02-AnnulationReseau.ps1",
+                                  "Bytes":  476,
+                                  "Sha256":  "E8A5219D64AF069352A8BC9CA0EEB1704B27F13B19B5B0D566745F40CCE73F58"
+                              },
+                              {
+                                  "Path":  "tests/experiments/update-cancellation/README.md",
+                                  "Bytes":  9162,
+                                  "Sha256":  "C048D9692FFBFA54098783E086C5BD8A873B882E2564F6F10E7D20C5C21021CF"
+                              },
+                              {
+                                  "Path":  "build/debug/FileSpacer.exe",
+                                  "Bytes":  7275520,
+                                  "Sha256":  "7173AF06C1C6E3FC4CF05C52BB37C084605667D2645D8D7B70DA82025FF92EC8"
+                              },
+                              {
+                                  "Path":  "build/debug/FileSpacerFolder.dll",
+                                  "Bytes":  1106944,
+                                  "Sha256":  "5FD9D8733AE43202E0E8D21A7AA08CE37C20A29D242DE8139789857086859C29"
+                              },
+                              {
+                                  "Path":  "build/gated-update/FileSpacer.exe",
+                                  "Bytes":  7276032,
+                                  "Sha256":  "15C420ED53E06A7C03FA3AD282A37EC91A6174CE2EC463327698E17AEA40C29E"
+                              },
+                              {
+                                  "Path":  "build/gated-update-inputs/UpdateProbe.h",
+                                  "Bytes":  1899,
+                                  "Sha256":  "17793EE617D1F8DAB1B776C8D0FE69600684289B04AF2344145FFE11BC05AF3B"
+                              }
+                          ],
+    "Runs":  [
+                 {
+                     "RunId":  "09f3442bd3794af2bf8e53a14960f25c",
+                     "VM":  "AgentWin11",
+                     "Status":  "PASS",
+                     "RunnerExitCode":  0,
+                     "StateRestored":  true,
+                     "ProductionUnchanged":  true,
+                     "CleanupErrors":  [
+
+                                       ],
+                     "ExecutableSha256":  "D24994785CDA5D15599ADAC41232664A1B896629FA6581E7EFD35A17583F27B3",
+                     "RegressionSummary":  {
+                                               "Status":  "PASS",
+                                               "Expected":  2,
+                                               "Executed":  2,
+                                               "Passed":  2,
+                                               "Failed":  0,
+                                               "Blocked":  0,
+                                               "NotRun":  0,
+                                               "Error":  null,
+                                               "Suite":  "Regression",
+                                               "Configuration":  "Debug"
+                                           }
+                 },
+                 {
+                     "RunId":  "3a1390cf5b2c4a99b5c2ba99f0435c84",
+                     "VM":  "AgentWin11",
+                     "Status":  "FAIL",
+                     "RunnerExitCode":  1,
+                     "StateRestored":  true,
+                     "ProductionUnchanged":  true,
+                     "CleanupErrors":  [
+
+                                       ],
+                     "ExecutableSha256":  "01654339DC4A5B93E50BEC5F2CFA3CC57AD1B1F73A49BAE4DCE78F9DF7903F5D",
+                     "RegressionSummary":  {
+                                               "Status":  "FAIL",
+                                               "Expected":  1,
+                                               "Executed":  1,
+                                               "Passed":  0,
+                                               "Failed":  1,
+                                               "Blocked":  0,
+                                               "NotRun":  0,
+                                               "Error":  null,
+                                               "Suite":  "Regression",
+                                               "Configuration":  "Debug"
+                                           }
+                 },
+                 {
+                     "RunId":  "59343a1518ac4541a5dec5c2c7b534e7",
+                     "VM":  "AgentWin11",
+                     "Status":  "PASS",
+                     "RunnerExitCode":  0,
+                     "StateRestored":  true,
+                     "ProductionUnchanged":  true,
+                     "CleanupErrors":  [
+
+                                       ],
+                     "ExecutableSha256":  "15C420ED53E06A7C03FA3AD282A37EC91A6174CE2EC463327698E17AEA40C29E",
+                     "RegressionSummary":  {
+                                               "Status":  "PASS",
+                                               "Expected":  1,
+                                               "Executed":  1,
+                                               "Passed":  1,
+                                               "Failed":  0,
+                                               "Blocked":  0,
+                                               "NotRun":  0,
+                                               "Error":  null,
+                                               "Suite":  "Regression",
+                                               "Configuration":  "Debug"
+                                           }
+                 },
+                 {
+                     "RunId":  "7ab72e0406674d999d0479b20cb35108",
+                     "VM":  "AgentWin11",
+                     "Status":  "PASS",
+                     "RunnerExitCode":  0,
+                     "StateRestored":  true,
+                     "ProductionUnchanged":  true,
+                     "CleanupErrors":  [
+
+                                       ],
+                     "ExecutableSha256":  "7173AF06C1C6E3FC4CF05C52BB37C084605667D2645D8D7B70DA82025FF92EC8",
+                     "RegressionSummary":  {
+                                               "Status":  "PASS",
+                                               "Expected":  1,
+                                               "Executed":  1,
+                                               "Passed":  1,
+                                               "Failed":  0,
+                                               "Blocked":  0,
+                                               "NotRun":  0,
+                                               "Error":  null,
+                                               "Suite":  "Regression",
+                                               "Configuration":  "Debug"
+                                           }
+                 },
+                 {
+                     "RunId":  "979f434124bf4ce4b31bba018d2ae9c8",
+                     "VM":  "AgentWin11",
+                     "Status":  "PASS",
+                     "RunnerExitCode":  0,
+                     "StateRestored":  true,
+                     "ProductionUnchanged":  true,
+                     "CleanupErrors":  [
+
+                                       ],
+                     "ExecutableSha256":  "D24994785CDA5D15599ADAC41232664A1B896629FA6581E7EFD35A17583F27B3",
+                     "RegressionSummary":  {
+                                               "Status":  "PASS",
+                                               "Expected":  1,
+                                               "Executed":  1,
+                                               "Passed":  1,
+                                               "Failed":  0,
+                                               "Blocked":  0,
+                                               "NotRun":  0,
+                                               "Error":  null,
+                                               "Suite":  "Regression",
+                                               "Configuration":  "Debug"
+                                           }
+                 },
+                 {
+                     "RunId":  "b6ea787146cf4cbc89740afb1b77079d",
+                     "VM":  "AgentWin10",
+                     "Status":  "PASS",
+                     "RunnerExitCode":  0,
+                     "StateRestored":  true,
+                     "ProductionUnchanged":  true,
+                     "CleanupErrors":  [
+
+                                       ],
+                     "ExecutableSha256":  "15C420ED53E06A7C03FA3AD282A37EC91A6174CE2EC463327698E17AEA40C29E",
+                     "RegressionSummary":  {
+                                               "Status":  "PASS",
+                                               "Expected":  1,
+                                               "Executed":  1,
+                                               "Passed":  1,
+                                               "Failed":  0,
+                                               "Blocked":  0,
+                                               "NotRun":  0,
+                                               "Error":  null,
+                                               "Suite":  "Regression",
+                                               "Configuration":  "Debug"
+                                           }
+                 },
+                 {
+                     "RunId":  "bbb87ecb65bc417cadb36d27e01b2d54",
+                     "VM":  "AgentWin10",
+                     "Status":  "PASS",
+                     "RunnerExitCode":  0,
+                     "StateRestored":  true,
+                     "ProductionUnchanged":  true,
+                     "CleanupErrors":  [
+
+                                       ],
+                     "ExecutableSha256":  "7173AF06C1C6E3FC4CF05C52BB37C084605667D2645D8D7B70DA82025FF92EC8",
+                     "RegressionSummary":  {
+                                               "Status":  "PASS",
+                                               "Expected":  2,
+                                               "Executed":  2,
+                                               "Passed":  2,
+                                               "Failed":  0,
+                                               "Blocked":  0,
+                                               "NotRun":  0,
+                                               "Error":  null,
+                                               "Suite":  "Regression",
+                                               "Configuration":  "Debug"
+                                           }
+                 },
+                 {
+                     "RunId":  "c7dcfd9303264274814e81804e57ef95",
+                     "VM":  "AgentWin11",
+                     "Status":  "FAIL",
+                     "RunnerExitCode":  1,
+                     "StateRestored":  true,
+                     "ProductionUnchanged":  true,
+                     "CleanupErrors":  [
+
+                                       ],
+                     "ExecutableSha256":  "01654339DC4A5B93E50BEC5F2CFA3CC57AD1B1F73A49BAE4DCE78F9DF7903F5D",
+                     "RegressionSummary":  {
+                                               "Status":  "FAIL",
+                                               "Expected":  1,
+                                               "Executed":  1,
+                                               "Passed":  0,
+                                               "Failed":  1,
+                                               "Blocked":  0,
+                                               "NotRun":  0,
+                                               "Error":  null,
+                                               "Suite":  "Regression",
+                                               "Configuration":  "Debug"
+                                           }
+                 },
+                 {
+                     "RunId":  "fceb8f34b9e14fe1b14ecc46abd46b15",
+                     "VM":  "AgentWin11",
+                     "Status":  "PASS",
+                     "RunnerExitCode":  0,
+                     "StateRestored":  true,
+                     "ProductionUnchanged":  true,
+                     "CleanupErrors":  [
+
+                                       ],
+                     "ExecutableSha256":  "7173AF06C1C6E3FC4CF05C52BB37C084605667D2645D8D7B70DA82025FF92EC8",
+                     "RegressionSummary":  {
+                                               "Status":  "PASS",
+                                               "Expected":  2,
+                                               "Executed":  2,
+                                               "Passed":  2,
+                                               "Failed":  0,
+                                               "Blocked":  0,
+                                               "NotRun":  0,
+                                               "Error":  null,
+                                               "Suite":  "Regression",
+                                               "Configuration":  "Debug"
+                                           }
+                 }
+             ],
+    "Archive":  {
+                    "Path":  "qualification.zip",
+                    "Bytes":  5410938,
+                    "Sha256":  "A4FCFAC227F1C6D34B2F4589434088C872D645C0BA687F11E668B9E3B7DC588C",
+                    "Entries":  [
+                                    {
+                                        "Entry":  "build/analysis-cppcheck-caller.log",
+                                        "Bytes":  278,
+                                        "Sha256":  "4C7BD022D8218F43381273ED78664BAFFB75467EE6F726E07E2B8B7280A7B20D"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-tidy-caller.log",
+                                        "Bytes":  258,
+                                        "Sha256":  "A12D16F70F424C022F8CB5248EFF383232B9B5441F9A5906C3B682D2573B5210"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-information-Update.err.log",
+                                        "Bytes":  116,
+                                        "Sha256":  "5B52DA9B77EBDCF97F515AE83A363597872168DC555A5E611108F204D4B18517"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-information-Update.out.log",
+                                        "Bytes":  95,
+                                        "Sha256":  "4CF375893B816CE8942791818608964BC61A3907159B5341AFA9660F06220C5A"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-information-UpdateCancellationTests.err.log",
+                                        "Bytes":  116,
+                                        "Sha256":  "5B52DA9B77EBDCF97F515AE83A363597872168DC555A5E611108F204D4B18517"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-information-UpdateCancellationTests.out.log",
+                                        "Bytes":  148,
+                                        "Sha256":  "09983E86DEA1A8765882E737FA0707F4956D3CE5008E927C2A27F7C510BAD852"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-information-UpdateInstaller.err.log",
+                                        "Bytes":  116,
+                                        "Sha256":  "5B52DA9B77EBDCF97F515AE83A363597872168DC555A5E611108F204D4B18517"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-information-UpdateInstaller.out.log",
+                                        "Bytes":  104,
+                                        "Sha256":  "E9A4540331BDFF3D2E36643581E81EA34698305A4CC1CB441550A790EC3B068A"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-missing-Update.err.log",
+                                        "Bytes":  4708,
+                                        "Sha256":  "8E774A42B24C5B14992874B84461A1D59F0774FB7F4817FCA4061FAEC86FF6C6"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-missing-Update.out.log",
+                                        "Bytes":  95,
+                                        "Sha256":  "4CF375893B816CE8942791818608964BC61A3907159B5341AFA9660F06220C5A"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-missing-UpdateCancellationTests.err.log",
+                                        "Bytes":  8305,
+                                        "Sha256":  "7A0419971FAFF4A298EE3E019E456A2D7B5C82CADC878D6BB8393BDE6A363DE1"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-missing-UpdateCancellationTests.out.log",
+                                        "Bytes":  148,
+                                        "Sha256":  "09983E86DEA1A8765882E737FA0707F4956D3CE5008E927C2A27F7C510BAD852"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-missing-UpdateInstaller.err.log",
+                                        "Bytes":  8574,
+                                        "Sha256":  "C688077333C0F02BD4443F90CA810C267ECB14145150164A8095BC00F8E53DCB"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-missing-UpdateInstaller.out.log",
+                                        "Bytes":  104,
+                                        "Sha256":  "E9A4540331BDFF3D2E36643581E81EA34698305A4CC1CB441550A790EC3B068A"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-Update.err.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-Update.out.log",
+                                        "Bytes":  95,
+                                        "Sha256":  "4CF375893B816CE8942791818608964BC61A3907159B5341AFA9660F06220C5A"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-UpdateCancellationTests.err.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-UpdateCancellationTests.out.log",
+                                        "Bytes":  148,
+                                        "Sha256":  "09983E86DEA1A8765882E737FA0707F4956D3CE5008E927C2A27F7C510BAD852"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-UpdateInstaller.err.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/config-UpdateInstaller.out.log",
+                                        "Bytes":  104,
+                                        "Sha256":  "E9A4540331BDFF3D2E36643581E81EA34698305A4CC1CB441550A790EC3B068A"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/cppcheck-baseline-Update.err.log",
+                                        "Bytes":  285,
+                                        "Sha256":  "E611B73B3332DD1025EAF0373510144412345EAE31341E5A54DD1BFBD86EEF1B"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/cppcheck-baseline-Update.out.log",
+                                        "Bytes":  305,
+                                        "Sha256":  "1A8CDFB1D201DD208F9A5CCBD930A73812CA84E13D04CA56DE2FFE07C7A5155F"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/cppcheck-baseline-UpdateInstaller.err.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/cppcheck-baseline-UpdateInstaller.out.log",
+                                        "Bytes":  323,
+                                        "Sha256":  "B7B7ED6FC13A15E63BF1E5605D2733E47D9CD8DD34863BC5FFC2074F1C8D478B"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/cppcheck-candidate-Update.err.log",
+                                        "Bytes":  529,
+                                        "Sha256":  "44BD4D9C9E4C6E322F8395E4B1037D757DCE2BC863D7E2A8A4019CF0FE112860"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/cppcheck-candidate-Update.out.log",
+                                        "Bytes":  365,
+                                        "Sha256":  "E9C12158AD0D088F7B5903E9BE9AE50F35104CC537FE27006E429E60BA13D698"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/cppcheck-candidate-UpdateCancellationTests.err.log",
+                                        "Bytes":  1507,
+                                        "Sha256":  "E7B6EE9CEC7E33EC91C8FD1A84ADB91F9B7D2071641CA554119605247D76E05E"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/cppcheck-candidate-UpdateCancellationTests.out.log",
+                                        "Bytes":  456,
+                                        "Sha256":  "0AB31B4B1645B53358DE0C5DE077E5A271B940629D2568D27FCA605090549E5C"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/cppcheck-candidate-UpdateInstaller.err.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/cppcheck-candidate-UpdateInstaller.out.log",
+                                        "Bytes":  383,
+                                        "Sha256":  "C8D71A046CB83C57B9DEA33E351EEB16691CDC5C2D4E3A0F3B8AE61EE632AA97"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/cppcheck-runs.json",
+                                        "Bytes":  10585,
+                                        "Sha256":  "D001D6EC3AB24ED0F5698EDEF7C8D0E42B0061E7030632C2F0F324C9F66A8427"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/tidy-baseline-Update.err.log",
+                                        "Bytes":  234,
+                                        "Sha256":  "24B5DA4314E7343176B142112EAD2D7DF7D481B6DCB9686DD4DE34CE26727DB5"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/tidy-baseline-Update.out.log",
+                                        "Bytes":  2873,
+                                        "Sha256":  "BDAED8694A5A7C022BF7B95D891993A7F5C37E0AEC8F91D3298162D7459B3327"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/tidy-baseline-UpdateInstaller.err.log",
+                                        "Bytes":  244,
+                                        "Sha256":  "09EDE7E711CD8B5CED1603E62CAC8049DCD3075D133F6BED70672BF62F2A2FEC"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/tidy-baseline-UpdateInstaller.out.log",
+                                        "Bytes":  4783,
+                                        "Sha256":  "26CFC1A0323955AA8D75C1C52C4E34A9072206AF9D3231741A00E29330D96C90"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/tidy-candidate-Update.err.log",
+                                        "Bytes":  234,
+                                        "Sha256":  "8376AE283590B480D90DC33A04F9A20F3E1214F87C7BB5D38B31B8F11BD5CC76"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/tidy-candidate-Update.out.log",
+                                        "Bytes":  5283,
+                                        "Sha256":  "C8B9AAC92701F41C4AB26E00A518503602C953AE7FF59B0F83BAD5905EB1A83A"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/tidy-candidate-UpdateCancellationTests.err.log",
+                                        "Bytes":  234,
+                                        "Sha256":  "9A7189A32C002ACD4003B08D74973537D8E8392F4F96B1419391A3FA98D1DBBD"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/tidy-candidate-UpdateCancellationTests.out.log",
+                                        "Bytes":  11129,
+                                        "Sha256":  "AD5A506E8B4DE402565DF09BD19DC1BB9FD13D19EC64D614AB5D787667DF32F6"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/tidy-candidate-UpdateInstaller.err.log",
+                                        "Bytes":  244,
+                                        "Sha256":  "09EDE7E711CD8B5CED1603E62CAC8049DCD3075D133F6BED70672BF62F2A2FEC"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/tidy-candidate-UpdateInstaller.out.log",
+                                        "Bytes":  5233,
+                                        "Sha256":  "8155CC5C45A1028BACC5A59A16EB5A83CA236B59D7FBA43956D6BE399ACC6E5D"
+                                    },
+                                    {
+                                        "Entry":  "build/analysis-update/tidy-runs.json",
+                                        "Bytes":  12872,
+                                        "Sha256":  "958A0FEC4FB5A05C63069DA13D06689A1A9A79EE4F1BC186DD868B23455501BA"
+                                    },
+                                    {
+                                        "Entry":  "build/analyze-update.ps1",
+                                        "Bytes":  4770,
+                                        "Sha256":  "C8748877FC4A076B7701F70B035C93864293EC435DAE5630BE815681E688588C"
+                                    },
+                                    {
+                                        "Entry":  "build/build-baseline-caller.log",
+                                        "Bytes":  8470,
+                                        "Sha256":  "233E8B4860B04C7A9843324AF660983C2FE77DE9B8D81A2414C876DDE84FCA96"
+                                    },
+                                    {
+                                        "Entry":  "build/build-baseline-v2-caller.log",
+                                        "Bytes":  2400,
+                                        "Sha256":  "B38BF48AF406BFE06B088282C002EC7705B4C2E478C071FD3302FF6C0FC553AB"
+                                    },
+                                    {
+                                        "Entry":  "build/build-baseline-v3-caller.log",
+                                        "Bytes":  1534,
+                                        "Sha256":  "7F2CCA4B1088498CED3E9815B02DA8BF30AE69F6F584A66A6EB1EFEB0A61968B"
+                                    },
+                                    {
+                                        "Entry":  "build/build-candidate-v1-caller.log",
+                                        "Bytes":  6068,
+                                        "Sha256":  "E3ED19C1664F9291F8C254F21D1D44161245D3E2CD295B92CF12CBD257D8EB7E"
+                                    },
+                                    {
+                                        "Entry":  "build/build-candidate-v2-caller.log",
+                                        "Bytes":  3824,
+                                        "Sha256":  "EB0C2AC2384C049A9FFBC55752A8F4AABC2CA6741E5DF97AE6FE64935CF2FFEE"
+                                    },
+                                    {
+                                        "Entry":  "build/build-candidate-win10-caller.log",
+                                        "Bytes":  1655,
+                                        "Sha256":  "0B3B079D29B059093D6B1869BA2E8AC72E4865DF8754F2E34DCA65BC8D6FABAC"
+                                    },
+                                    {
+                                        "Entry":  "build/build-gated-update.cmd",
+                                        "Bytes":  510,
+                                        "Sha256":  "45408B8C3D401AF1816796CD05263132E9933E93E7991669685AB9F392F63E57"
+                                    },
+                                    {
+                                        "Entry":  "build/build-gated-update.log",
+                                        "Bytes":  161,
+                                        "Sha256":  "5183BEA62553D44A93F4F6856F81D2F86B1B05B5B1353903903780A48C84E5CB"
+                                    },
+                                    {
+                                        "Entry":  "build/build-gated-update-v2.log",
+                                        "Bytes":  2395,
+                                        "Sha256":  "54375937AD7CAEF6CDADFDE537EFD6808190E7AD703347305BA356951AEADE6D"
+                                    },
+                                    {
+                                        "Entry":  "build/collect-update-evidence.ps1",
+                                        "Bytes":  4597,
+                                        "Sha256":  "F730AEB7BDB748BE90AF1BC2BFCFC9DB67986414ADAB79F3DC3551E9791EE0E3"
+                                    },
+                                    {
+                                        "Entry":  "build/gated-update-inputs/01-ProcessExit.ps1",
+                                        "Bytes":  3460,
+                                        "Sha256":  "147F4471AD95E471856CBFA118147DDA3A38778606493E61CB9A23363C3AEDB7"
+                                    },
+                                    {
+                                        "Entry":  "build/gated-update-inputs/91-LiveEndpoint.ps1",
+                                        "Bytes":  468,
+                                        "Sha256":  "F48663B58FD91445FB154ADE110CBEB8561438D31C7B0D2B014A546FDB26FFFF"
+                                    },
+                                    {
+                                        "Entry":  "build/gated-update-inputs/LiveUpdateProbe.cpp",
+                                        "Bytes":  616,
+                                        "Sha256":  "B91CDFD3EBE0E8887A3EA9F63918B3594E8C96ECBFF0926C07FA3F3A288CC991"
+                                    },
+                                    {
+                                        "Entry":  "build/gated-update-inputs/UpdateProbe.h",
+                                        "Bytes":  1899,
+                                        "Sha256":  "17793EE617D1F8DAB1B776C8D0FE69600684289B04AF2344145FFE11BC05AF3B"
+                                    },
+                                    {
+                                        "Entry":  "build/live-endpoint-win11-caller.log",
+                                        "Bytes":  1522,
+                                        "Sha256":  "151E96E121DA3614E580760E75095209BFD66761A5F3ACE290A1C34296BB73BF"
+                                    },
+                                    {
+                                        "Entry":  "build/process-exit-win10-caller.log",
+                                        "Bytes":  848,
+                                        "Sha256":  "96373D0993667111CF38A19DE6D025B418E4760CE3FF7C3BEDF1E705BFE4CFBF"
+                                    },
+                                    {
+                                        "Entry":  "build/process-exit-win11-caller.log",
+                                        "Bytes":  848,
+                                        "Sha256":  "639ED4051A0B7B1B263A00F3CF1552D3B940EFA61F276123EC54F3378B57E6CF"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/connection.json",
+                                        "Bytes":  6894,
+                                        "Sha256":  "C272207D01388D689C4A2D52E3C35A8379328788DCCA32CDB1473BEE30B1BE90"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/controller-result.json",
+                                        "Bytes":  372,
+                                        "Sha256":  "120A8EC44D0831DF0EFD38AB486CE631202CEE4F7132ED6AF33F756BD0788CF0"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/host-controller.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/host-controller.stdout.log",
+                                        "Bytes":  65,
+                                        "Sha256":  "81A161B4AFDE944B4B10926A17FE44C567CC7F2002DE4EB4B8362F23431B06DC"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/output/regression/10-manifeste-maj/01-Manifeste/errors.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/output/regression/10-manifeste-maj/01-Manifeste/native-f3e12023c8d647c2b394a45c6151d25d.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/output/regression/10-manifeste-maj/01-Manifeste/native-f3e12023c8d647c2b394a45c6151d25d.stdout.log",
+                                        "Bytes":  31,
+                                        "Sha256":  "5C2596EC3B1008E8267C4FB3B683A6D409292636EB8CDBBC018F67A6103ED8A2"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/output/regression/10-manifeste-maj/01-Manifeste/output.log",
+                                        "Bytes":  31,
+                                        "Sha256":  "5C2596EC3B1008E8267C4FB3B683A6D409292636EB8CDBBC018F67A6103ED8A2"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/output/regression/10-manifeste-maj/02-AnnulationReseau/errors.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/output/regression/10-manifeste-maj/02-AnnulationReseau/native-3eac0844c7524d278e49c313f1820faa.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/output/regression/10-manifeste-maj/02-AnnulationReseau/native-3eac0844c7524d278e49c313f1820faa.stdout.log",
+                                        "Bytes":  205,
+                                        "Sha256":  "E73CD052252EBB0D41F6955AD8195CE2448B3A08303D3C77A1A29F78085AA3E6"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/output/regression/10-manifeste-maj/02-AnnulationReseau/output.log",
+                                        "Bytes":  205,
+                                        "Sha256":  "E73CD052252EBB0D41F6955AD8195CE2448B3A08303D3C77A1A29F78085AA3E6"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/output/regression/10-manifeste-maj/02-AnnulationReseau/UpdateCancellationTests/UpdateCancellationTests.exe",
+                                        "Bytes":  1403392,
+                                        "Sha256":  "2418C957E3E96691596850B2351579BB95F313E5BF8DE18F12E7759E241517A7"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/output/regression/progress.json",
+                                        "Bytes":  110,
+                                        "Sha256":  "B71B0C775CC927025373C3519A4AD29386F83EB8EDB2C5D9ABF63C2D2999C0E3"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/output/regression/results.json",
+                                        "Bytes":  977,
+                                        "Sha256":  "8D2449F8090029A9A3A2EBDECB8B064D2EFD2FE111CE3C754CF2CEDAB31E38B3"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/output/regression/summary.json",
+                                        "Bytes":  233,
+                                        "Sha256":  "1202781B5C258B17247CA2EF4E15FF5CE616691198C7DBA18C27AC705EA1931C"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/output/result.json",
+                                        "Bytes":  2127,
+                                        "Sha256":  "17149972750AFF1AA1D3270F463BC834210A20C3CFDEC962B117C649C030806F"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/output/runner.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/output/runner.stdout.log",
+                                        "Bytes":  450,
+                                        "Sha256":  "08D8039FF9D71B34A3FF9A61EB13D7B3DFC5564D7DBB67C4A96FA58E4A2F0599"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/output/worker.log",
+                                        "Bytes":  940,
+                                        "Sha256":  "B0CCE2B1CBC85A73841F2A5900F4025CCD721BD1509B23F0FADC66F38895C1D8"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/package/prepared/index.json",
+                                        "Bytes":  3079,
+                                        "Sha256":  "099CC9DC4AC36F9C1FBDF49751FE8C2D01DBB37900EF290C0CB97912C284A4EF"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/package/prepared/native-1/UpdateCancellationTests.exe",
+                                        "Bytes":  1403392,
+                                        "Sha256":  "2418C957E3E96691596850B2351579BB95F313E5BF8DE18F12E7759E241517A7"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/package/selection.json",
+                                        "Bytes":  338,
+                                        "Sha256":  "362111B0DC203A87B71CBE4E83C1AFA9311CEC28B543ABB9B74AC6C4CD4AFC0A"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/preparation.log",
+                                        "Bytes":  1291,
+                                        "Sha256":  "9E13BC7C08CEB3DF5D0C760BE597501EBEEFC321607DA667C4D100829E63D920"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-09f3442bd3794af2bf8e53a14960f25c/smoke.json",
+                                        "Bytes":  4401,
+                                        "Sha256":  "383FA27E41DF2280C56C8E3903C6A9C90889E4046E8A384627A2D9CA43FEC1FF"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/connection.json",
+                                        "Bytes":  7026,
+                                        "Sha256":  "6BE2203A18DC9CF431910B1CA373C51F5D58FB0E7391702294FE414E7AEBFB99"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/controller-result.json",
+                                        "Bytes":  449,
+                                        "Sha256":  "FB87175C85642C83B2A4F2D262619716EA79E32D6B5E0F4D8C3E8634EDFE861D"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/host-controller.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/host-controller.stdout.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/output/regression/10-manifeste-maj/02-AnnulationReseau/errors.log",
+                                        "Bytes":  734,
+                                        "Sha256":  "CBB415B61B4685E5FA399543855F2F875AF82D4CB959E925168A1FBB6D05423A"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/output/regression/10-manifeste-maj/02-AnnulationReseau/native-30a909dd19a34a68a45c603a42b6bd72.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/output/regression/10-manifeste-maj/02-AnnulationReseau/native-30a909dd19a34a68a45c603a42b6bd72.stdout.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/output/regression/10-manifeste-maj/02-AnnulationReseau/output.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/output/regression/10-manifeste-maj/02-AnnulationReseau/UpdateCancellationTests/UpdateCancellationTests.exe",
+                                        "Bytes":  1404928,
+                                        "Sha256":  "5EFE661FE4D1D4AB517EC503A5A6837DEC63994ECF927C6B0D95FB4E4DF70BB9"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/output/regression/progress.json",
+                                        "Bytes":  110,
+                                        "Sha256":  "76A0DF3F5D04629A316DD6B88F875B749D15E4DB4D294A5190848A1925B1D3F7"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/output/regression/results.json",
+                                        "Bytes":  629,
+                                        "Sha256":  "E62C658EF0EE896E0B59CE551AED4DF89BE05721649335003AC22F8F885E327D"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/output/regression/summary.json",
+                                        "Bytes":  233,
+                                        "Sha256":  "4401103A7562C70F0A79614CEFAC01E8A0516283A923E806EF89FF6DB0D8D17E"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/output/result.json",
+                                        "Bytes":  2172,
+                                        "Sha256":  "F0A2CCF0E02F74FA8F17F881B8CFA31BE461EB19E0E35886D22887B4B3E04C58"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/output/runner.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/output/runner.stdout.log",
+                                        "Bytes":  767,
+                                        "Sha256":  "EEFA8644717B6C7D13978048FEF357D649D21E2956A29D0B127673C9B604D3EB"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/output/worker.log",
+                                        "Bytes":  940,
+                                        "Sha256":  "C2CC091BD547D7CE956C31A51A29174A79740257EFFF3B1CA3E6C842EA279678"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/package/prepared/index.json",
+                                        "Bytes":  1881,
+                                        "Sha256":  "C0A884AAFA3D5E2A20E84FCFF958DB97B4BECBF1F11C824900A8FA648E4ADD5B"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/package/prepared/native-0/UpdateCancellationTests.exe",
+                                        "Bytes":  1404928,
+                                        "Sha256":  "5EFE661FE4D1D4AB517EC503A5A6837DEC63994ECF927C6B0D95FB4E4DF70BB9"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/package/selection.json",
+                                        "Bytes":  281,
+                                        "Sha256":  "ACC541C2A3375B028D5A559B75C97631C5E943E5A7ED3C13E23320F6536CBFB8"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/preparation.log",
+                                        "Bytes":  1172,
+                                        "Sha256":  "F07AF2D78D1A6921C4617E6730C73E9B07C280D4CA1AF9C58C6EBBE8FA9FBB4E"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-3a1390cf5b2c4a99b5c2ba99f0435c84/smoke.json",
+                                        "Bytes":  4491,
+                                        "Sha256":  "F93B53803E675A941F7EAC7BAC0AC3511B3549214039BE4EA1DBFE289E440EBE"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/connection.json",
+                                        "Bytes":  6894,
+                                        "Sha256":  "C2F826DD4A737360CC21360078CDE6FA2CAE80948473A06BE0C626D027EEC40F"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/controller-result.json",
+                                        "Bytes":  372,
+                                        "Sha256":  "6C6A723B9FF9510029A286F10BBCCD3F484F2B5C0C2A2E28745FBE53739F7BE7"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/host-controller.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/host-controller.stdout.log",
+                                        "Bytes":  65,
+                                        "Sha256":  "81A161B4AFDE944B4B10926A17FE44C567CC7F2002DE4EB4B8362F23431B06DC"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/regression/10-manifeste-maj/90-ProcessExit/application-2548.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/regression/10-manifeste-maj/90-ProcessExit/application-2548.stdout.log",
+                                        "Bytes":  1022,
+                                        "Sha256":  "A698D255D939C42F1D28A33195FD14448D341E52EBC3E89FF02F0FACB202A2A0"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/regression/10-manifeste-maj/90-ProcessExit/application-5204.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/regression/10-manifeste-maj/90-ProcessExit/application-5204.stdout.log",
+                                        "Bytes":  1013,
+                                        "Sha256":  "7A82AEBB38DE256806B64F0C04670CA65C94BA0E603BE4B56DB2607041315D5D"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/regression/10-manifeste-maj/90-ProcessExit/application-exits.json",
+                                        "Bytes":  324,
+                                        "Sha256":  "BB2E710D971513642406A48BC0567068A8F75F627E28895824FD9AB67F7CE394"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/regression/10-manifeste-maj/90-ProcessExit/application-processes.json",
+                                        "Bytes":  206,
+                                        "Sha256":  "49F7C8C8461C054811FB989A53C0040360424F41792A3752176AA574B17C0F76"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/regression/10-manifeste-maj/90-ProcessExit/application-state/snapshot.json",
+                                        "Bytes":  365,
+                                        "Sha256":  "16F0DE7EF76AFB495DFCB15B53782276E2EA0E620B1FC8BDC1C6CD86803375DD"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/regression/10-manifeste-maj/90-ProcessExit/case-fixture.json",
+                                        "Bytes":  132,
+                                        "Sha256":  "328F0AF1582765216711CEBCAB8B6F2459B1767C32DE279BD46D0174E1176641"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/regression/10-manifeste-maj/90-ProcessExit/cleanup-complete.json",
+                                        "Bytes":  58,
+                                        "Sha256":  "DFBCE0A397C689B794EB5B50AB808085A4126F876186E79CA2462F8F327DCC69"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/regression/10-manifeste-maj/90-ProcessExit/errors.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/regression/10-manifeste-maj/90-ProcessExit/output.log",
+                                        "Bytes":  1087,
+                                        "Sha256":  "6D6F7C17594513EB9B0294482D10D9343FEE69B1B3F6A54E10CAA746F60E071F"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/regression/desktop-activity.json",
+                                        "Bytes":  74,
+                                        "Sha256":  "15F74910A290529B332E635B9CC3E32F90579A16EEB368E4504D32963E3A6542"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/regression/progress.json",
+                                        "Bytes":  105,
+                                        "Sha256":  "4EC36D348A1512C75E99394D804B92086A5B0CF50601A9610C00C01D7D04C9C3"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/regression/results.json",
+                                        "Bytes":  482,
+                                        "Sha256":  "7AFC6E8621F57BA806B5B8ADFE6619D6E66873D3EBA31FE9858F85CA9F597967"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/regression/summary.json",
+                                        "Bytes":  233,
+                                        "Sha256":  "AD678EFFF0792845C39A056C124A50C1A4BB8BD630576B723E8866775BB6C3D4"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/result.json",
+                                        "Bytes":  2127,
+                                        "Sha256":  "5EC8542444793EC63AF23DD5267232E1F92B417018A1C634FDCB1043A8D4CA56"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/runner.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/runner.stdout.log",
+                                        "Bytes":  354,
+                                        "Sha256":  "8258528A211D298872EDC1EEDAFA1DEC55FB9184A6DEF8AD86CA6D031B21099B"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/output/worker.log",
+                                        "Bytes":  940,
+                                        "Sha256":  "9E8C8F7A00F8267C9E15F4AF2A1BEDCC2EB49282C35E0D1B71288E90E79D0B18"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/package/prepared/index.json",
+                                        "Bytes":  1013,
+                                        "Sha256":  "444D0A7FA5BB5BDD917D62EAE1BFCB32C8A9986C4E22002B1FB1B14FB21F1431"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/package/selection.json",
+                                        "Bytes":  277,
+                                        "Sha256":  "496DC1A6DC3C215DD6E5EEC395D788B70A3767E77AAC7645F495C9B187393F38"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/preparation.log",
+                                        "Bytes":  860,
+                                        "Sha256":  "9BA1F9B72DDECEA50ED39FAAA9DEC512C54C0D37CEF761DFEB68FF3C4638252C"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-59343a1518ac4541a5dec5c2c7b534e7/smoke.json",
+                                        "Bytes":  4401,
+                                        "Sha256":  "A17F7D0ABFAED71BBD8BB57B1257E51D00B83A319FA7FA74D173BFE1B2774DEA"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/connection.json",
+                                        "Bytes":  6894,
+                                        "Sha256":  "2AF44DD9F9F2D1CD126FCB34DF31B613B43BA984B9BE931373CBB71CE7E0C3D4"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/controller-result.json",
+                                        "Bytes":  372,
+                                        "Sha256":  "2D109621EDF3F5C2C234847FDB62DFB035EBA4BBB927644F8901006CC9B2EF26"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/host-controller.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/host-controller.stdout.log",
+                                        "Bytes":  65,
+                                        "Sha256":  "81A161B4AFDE944B4B10926A17FE44C567CC7F2002DE4EB4B8362F23431B06DC"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/output/regression/10-manifeste-maj/91-LiveEndpoint/errors.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/output/regression/10-manifeste-maj/91-LiveEndpoint/LiveUpdateProbe/LiveUpdateProbe.exe",
+                                        "Bytes":  1250816,
+                                        "Sha256":  "C311B923DB3540373BA27E07A27FE60CDAE9259B4B0B2AEA6FC080B499241C45"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/output/regression/10-manifeste-maj/91-LiveEndpoint/native-49b9feabb4a94bb88f99d5fbc0d5a9fd.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/output/regression/10-manifeste-maj/91-LiveEndpoint/native-49b9feabb4a94bb88f99d5fbc0d5a9fd.stdout.log",
+                                        "Bytes":  129,
+                                        "Sha256":  "F203833ED0FF8AE01A8F8477C43CC4FA3D00B3EC56B35CF6398D0D2A32C049E1"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/output/regression/10-manifeste-maj/91-LiveEndpoint/output.log",
+                                        "Bytes":  129,
+                                        "Sha256":  "F203833ED0FF8AE01A8F8477C43CC4FA3D00B3EC56B35CF6398D0D2A32C049E1"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/output/regression/progress.json",
+                                        "Bytes":  106,
+                                        "Sha256":  "28558FE1548335EA68A96238E97B23FE042F5CCAE29142FFCD3BB24FABF19071"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/output/regression/results.json",
+                                        "Bytes":  488,
+                                        "Sha256":  "FF468D4572D403323923B9F6068A67F0B24167482084221C7DEBF9FB0A533F2C"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/output/regression/summary.json",
+                                        "Bytes":  233,
+                                        "Sha256":  "AD678EFFF0792845C39A056C124A50C1A4BB8BD630576B723E8866775BB6C3D4"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/output/result.json",
+                                        "Bytes":  2127,
+                                        "Sha256":  "9592B9FC6A1C5BDC10908B8E658621DBF7018D89C638C63D49FB21BFD7FD473C"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/output/runner.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/output/runner.stdout.log",
+                                        "Bytes":  354,
+                                        "Sha256":  "F6A6C3BD2FE6D2368187E35D6A42AF16AB6A308EBD90753F7E8B6F54677F40D6"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/output/worker.log",
+                                        "Bytes":  940,
+                                        "Sha256":  "4BF5EAFF6E732341B5A6F75E2F3D335213E7AFA8947C76DB4FBAA354FDC4152C"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/package/prepared/index.json",
+                                        "Bytes":  1840,
+                                        "Sha256":  "3CF3B4986A471DB19B8D410EAAFDD73436C71EFE90214D0B8F3E1788605128B5"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/package/prepared/native-0/LiveUpdateProbe.exe",
+                                        "Bytes":  1250816,
+                                        "Sha256":  "C311B923DB3540373BA27E07A27FE60CDAE9259B4B0B2AEA6FC080B499241C45"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/package/selection.json",
+                                        "Bytes":  277,
+                                        "Sha256":  "AD39FE2E9BD9B946203B00817316FFBC3AAAE703F9385D8600038FB96E91DC15"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/preparation.log",
+                                        "Bytes":  1160,
+                                        "Sha256":  "AADE26E87C196A01E2BD6160B57BB8C2D26CC0C8F833E98BACAF3B1723D6EE7E"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-7ab72e0406674d999d0479b20cb35108/smoke.json",
+                                        "Bytes":  4401,
+                                        "Sha256":  "819D49EC1C6FE59FC58004B5A46F808ADAAE404EB9DB0C40B2699E1436C34D00"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/connection.json",
+                                        "Bytes":  6894,
+                                        "Sha256":  "42C7FE7220AA7641B70B8F9B053DE38A8D934C8690266EA81738A4565D0DF8A3"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/controller-result.json",
+                                        "Bytes":  372,
+                                        "Sha256":  "7812971AED1E8D047F21A49B1AFD2D120798088E81C8C327EFADAB4BF67A87F7"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/host-controller.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/host-controller.stdout.log",
+                                        "Bytes":  65,
+                                        "Sha256":  "81A161B4AFDE944B4B10926A17FE44C567CC7F2002DE4EB4B8362F23431B06DC"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/output/regression/10-manifeste-maj/02-AnnulationReseau/errors.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/output/regression/10-manifeste-maj/02-AnnulationReseau/native-5874bff4701440f3904292a1a967366b.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/output/regression/10-manifeste-maj/02-AnnulationReseau/native-5874bff4701440f3904292a1a967366b.stdout.log",
+                                        "Bytes":  213,
+                                        "Sha256":  "215D302AEBDD9E2BADC6349DBE1787FFF84DED50AD3D90465F576A4116A4A577"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/output/regression/10-manifeste-maj/02-AnnulationReseau/output.log",
+                                        "Bytes":  213,
+                                        "Sha256":  "215D302AEBDD9E2BADC6349DBE1787FFF84DED50AD3D90465F576A4116A4A577"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/output/regression/10-manifeste-maj/02-AnnulationReseau/UpdateCancellationTests/UpdateCancellationTests.exe",
+                                        "Bytes":  1405440,
+                                        "Sha256":  "102241DCB175F3EAA2E42AB00E91A8E9047B99603C16AC6A3A339EA478798299"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/output/regression/progress.json",
+                                        "Bytes":  110,
+                                        "Sha256":  "76A0DF3F5D04629A316DD6B88F875B749D15E4DB4D294A5190848A1925B1D3F7"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/output/regression/results.json",
+                                        "Bytes":  503,
+                                        "Sha256":  "628B2C4DA77A15D1D335C131259666145255B15CB2E5B1475DB185B8CBCDCEA6"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/output/regression/summary.json",
+                                        "Bytes":  233,
+                                        "Sha256":  "AD678EFFF0792845C39A056C124A50C1A4BB8BD630576B723E8866775BB6C3D4"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/output/result.json",
+                                        "Bytes":  2127,
+                                        "Sha256":  "C9A1A62299EAF1396E7FF5575957ED26B6AABB60D44EF323B7CC23ACF501419E"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/output/runner.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/output/runner.stdout.log",
+                                        "Bytes":  364,
+                                        "Sha256":  "6A77BC10E26A583F257C35196778EEB670F0EB0C5FB9732588C4D27162DDBB43"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/output/worker.log",
+                                        "Bytes":  939,
+                                        "Sha256":  "ABCF705EBC80BAC21C0DDB31A9248A520BAAD56F52FFD5E3DB35E45568AA80B8"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/package/prepared/index.json",
+                                        "Bytes":  1885,
+                                        "Sha256":  "D0CB592EE0AEF061D07E4188A022A7741263F02B9EBF4AA3F553DCA30D7EF4B0"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/package/prepared/native-0/UpdateCancellationTests.exe",
+                                        "Bytes":  1405440,
+                                        "Sha256":  "102241DCB175F3EAA2E42AB00E91A8E9047B99603C16AC6A3A339EA478798299"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/package/selection.json",
+                                        "Bytes":  281,
+                                        "Sha256":  "ACC541C2A3375B028D5A559B75C97631C5E943E5A7ED3C13E23320F6536CBFB8"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/preparation.log",
+                                        "Bytes":  1172,
+                                        "Sha256":  "BA7ECADF07BA9B42A765864F03B50656206BFD26844D255D8441D4244BC38258"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-979f434124bf4ce4b31bba018d2ae9c8/smoke.json",
+                                        "Bytes":  4401,
+                                        "Sha256":  "EE6DDDAFAC63952D4DE51814DB043B4C0E0D8BBFE8036173B595B1524E1933E5"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/connection.json",
+                                        "Bytes":  6830,
+                                        "Sha256":  "E63A305E577E8016B2CD872BE5C7AECB77C35DE5E3FD5432CD9C95EFBFEA68DF"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/controller-result.json",
+                                        "Bytes":  372,
+                                        "Sha256":  "A143054CD37975CE2BBB3A2A7BED3136BC4867FCD9FECA4E8709FD742FFBFFD1"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/host-controller.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/host-controller.stdout.log",
+                                        "Bytes":  65,
+                                        "Sha256":  "81A161B4AFDE944B4B10926A17FE44C567CC7F2002DE4EB4B8362F23431B06DC"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/regression/10-manifeste-maj/90-ProcessExit/application-2472.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/regression/10-manifeste-maj/90-ProcessExit/application-2472.stdout.log",
+                                        "Bytes":  1022,
+                                        "Sha256":  "160CB3B903A643502433F0EDDF8F9728CB99BC1EA02741C7B06F85B8437FCA04"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/regression/10-manifeste-maj/90-ProcessExit/application-6548.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/regression/10-manifeste-maj/90-ProcessExit/application-6548.stdout.log",
+                                        "Bytes":  1013,
+                                        "Sha256":  "76D72A0BE316719A69541A2C9E209004462A0DCF97826F2F46614F706BE7AF98"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/regression/10-manifeste-maj/90-ProcessExit/application-exits.json",
+                                        "Bytes":  324,
+                                        "Sha256":  "0BCB2FC83D8A8F30771B0A6254C5B2F20D8FA1E51CC568ED4F76DCBDFA91120B"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/regression/10-manifeste-maj/90-ProcessExit/application-processes.json",
+                                        "Bytes":  206,
+                                        "Sha256":  "2024B847A6DCEF40EDB24B919345550FE1E68EECBDDE9B9BD1FE7D65DC945B45"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/regression/10-manifeste-maj/90-ProcessExit/application-state/snapshot.json",
+                                        "Bytes":  365,
+                                        "Sha256":  "BE26A43EF029501C5944DAFE913A4B0227666CA5B0ED0E6867262F24E29F0438"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/regression/10-manifeste-maj/90-ProcessExit/case-fixture.json",
+                                        "Bytes":  132,
+                                        "Sha256":  "328F0AF1582765216711CEBCAB8B6F2459B1767C32DE279BD46D0174E1176641"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/regression/10-manifeste-maj/90-ProcessExit/cleanup-complete.json",
+                                        "Bytes":  58,
+                                        "Sha256":  "DFBCE0A397C689B794EB5B50AB808085A4126F876186E79CA2462F8F327DCC69"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/regression/10-manifeste-maj/90-ProcessExit/errors.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/regression/10-manifeste-maj/90-ProcessExit/output.log",
+                                        "Bytes":  1087,
+                                        "Sha256":  "C3C997A7788A42982E0A8FCE501D5D6AF23A3BF76F2CACAE33D95FA84FEA53ED"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/regression/desktop-activity.json",
+                                        "Bytes":  74,
+                                        "Sha256":  "15F74910A290529B332E635B9CC3E32F90579A16EEB368E4504D32963E3A6542"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/regression/progress.json",
+                                        "Bytes":  105,
+                                        "Sha256":  "4EC36D348A1512C75E99394D804B92086A5B0CF50601A9610C00C01D7D04C9C3"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/regression/results.json",
+                                        "Bytes":  481,
+                                        "Sha256":  "DC3584B3BA9545AF52D3F0F0EB74178F171C048DD8EFE425A883FC697866126A"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/regression/summary.json",
+                                        "Bytes":  233,
+                                        "Sha256":  "AD678EFFF0792845C39A056C124A50C1A4BB8BD630576B723E8866775BB6C3D4"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/result.json",
+                                        "Bytes":  2115,
+                                        "Sha256":  "73582119B403A1A23F0E964B759E6DC1AF0A58899ABB3864022FC1ABB26F0926"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/runner.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/runner.stdout.log",
+                                        "Bytes":  354,
+                                        "Sha256":  "A92E133C43236C3F16DEBB4AED9D9B238161CA54EBB19CA5B468255C1B928781"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/output/worker.log",
+                                        "Bytes":  925,
+                                        "Sha256":  "2A68A75901A6FD75239F53B2C805C91B323C974500AD2CCC5CE6DE68FF17864B"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/package/prepared/index.json",
+                                        "Bytes":  1013,
+                                        "Sha256":  "BFC925619214AB3E282D7E087EE0D6356FEAE7E2E5A3DAAC3D3B86B568FC503E"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/package/selection.json",
+                                        "Bytes":  277,
+                                        "Sha256":  "496DC1A6DC3C215DD6E5EEC395D788B70A3767E77AAC7645F495C9B187393F38"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/preparation.log",
+                                        "Bytes":  860,
+                                        "Sha256":  "2E5D125FCA523A83C17E2DD1693A28CDBDDDC096ED4192275968379CF0FF5878"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-b6ea787146cf4cbc89740afb1b77079d/smoke.json",
+                                        "Bytes":  4375,
+                                        "Sha256":  "6CF636DD09ACF56FD7402E92AAEE09D8D8714C52DB88EB6A5BD8F3F612EB2E6F"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/connection.json",
+                                        "Bytes":  6830,
+                                        "Sha256":  "6E27874191B2DABC6395E674644D1C68DB1CC567F56586C31FB5700886ED6B31"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/controller-result.json",
+                                        "Bytes":  372,
+                                        "Sha256":  "5C8ED422CC7C4EB66952855BAA6154E7DC7A70A619B7DB892A8A8A84C54585AB"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/host-controller.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/host-controller.stdout.log",
+                                        "Bytes":  65,
+                                        "Sha256":  "81A161B4AFDE944B4B10926A17FE44C567CC7F2002DE4EB4B8362F23431B06DC"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/output/regression/10-manifeste-maj/01-Manifeste/errors.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/output/regression/10-manifeste-maj/01-Manifeste/native-52713064737e4dcf8f262cdc59d660bb.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/output/regression/10-manifeste-maj/01-Manifeste/native-52713064737e4dcf8f262cdc59d660bb.stdout.log",
+                                        "Bytes":  31,
+                                        "Sha256":  "5C2596EC3B1008E8267C4FB3B683A6D409292636EB8CDBBC018F67A6103ED8A2"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/output/regression/10-manifeste-maj/01-Manifeste/output.log",
+                                        "Bytes":  31,
+                                        "Sha256":  "5C2596EC3B1008E8267C4FB3B683A6D409292636EB8CDBBC018F67A6103ED8A2"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/output/regression/10-manifeste-maj/02-AnnulationReseau/errors.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/output/regression/10-manifeste-maj/02-AnnulationReseau/native-aec30af4565a4fe59e8c3e890adf274f.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/output/regression/10-manifeste-maj/02-AnnulationReseau/native-aec30af4565a4fe59e8c3e890adf274f.stdout.log",
+                                        "Bytes":  205,
+                                        "Sha256":  "A54CA92CC704A4121B27381A92417FFBE2A3965C8C3C80FA59A8B85038A10270"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/output/regression/10-manifeste-maj/02-AnnulationReseau/output.log",
+                                        "Bytes":  205,
+                                        "Sha256":  "A54CA92CC704A4121B27381A92417FFBE2A3965C8C3C80FA59A8B85038A10270"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/output/regression/10-manifeste-maj/02-AnnulationReseau/UpdateCancellationTests/UpdateCancellationTests.exe",
+                                        "Bytes":  1404928,
+                                        "Sha256":  "8939DAC20DFD38E02CC8F0F947E444D6C54169F63D49F0BDF476E219F34EE37A"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/output/regression/progress.json",
+                                        "Bytes":  110,
+                                        "Sha256":  "B71B0C775CC927025373C3519A4AD29386F83EB8EDB2C5D9ABF63C2D2999C0E3"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/output/regression/results.json",
+                                        "Bytes":  977,
+                                        "Sha256":  "852332ED5E09B3D606C550E4C158F1E7A72ACEFB4CF8445E6C42D7129E73295E"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/output/regression/summary.json",
+                                        "Bytes":  233,
+                                        "Sha256":  "1202781B5C258B17247CA2EF4E15FF5CE616691198C7DBA18C27AC705EA1931C"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/output/result.json",
+                                        "Bytes":  2115,
+                                        "Sha256":  "7A56A7800D9B0382CE57C39AEED927CC9279F4387B11E41166AAF2C9209DB4EA"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/output/runner.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/output/runner.stdout.log",
+                                        "Bytes":  450,
+                                        "Sha256":  "BE12725B1193AA99C191CA04B3F6A8297551BA997B19C73B682C56E2F447B61E"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/output/worker.log",
+                                        "Bytes":  925,
+                                        "Sha256":  "A78D1AA8768CF3F80DAED19D6F149CB65DBD1DD7461D16ABF0F9511B2EFDB818"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/package/prepared/index.json",
+                                        "Bytes":  3079,
+                                        "Sha256":  "2F7A308617C5851442111A579ED35E5D44626EE76A64C10C902FAC599D13787C"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/package/prepared/native-1/UpdateCancellationTests.exe",
+                                        "Bytes":  1404928,
+                                        "Sha256":  "8939DAC20DFD38E02CC8F0F947E444D6C54169F63D49F0BDF476E219F34EE37A"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/package/selection.json",
+                                        "Bytes":  338,
+                                        "Sha256":  "362111B0DC203A87B71CBE4E83C1AFA9311CEC28B543ABB9B74AC6C4CD4AFC0A"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/preparation.log",
+                                        "Bytes":  1291,
+                                        "Sha256":  "30207189371EE1F2FB47A4D13E97097A9D3A6370E10B1D49055B7E795F5F64F8"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-bbb87ecb65bc417cadb36d27e01b2d54/smoke.json",
+                                        "Bytes":  4375,
+                                        "Sha256":  "75F39EC6A49432EC069DF26A3B7B40FB2AACAF172C7F9EA47AA3359AC68D58FD"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/connection.json",
+                                        "Bytes":  7026,
+                                        "Sha256":  "0C8D78931DBBA4E98376B021334A7A9C62B0D3A0C0149B69974E81BC8C4EAFC2"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/controller-result.json",
+                                        "Bytes":  449,
+                                        "Sha256":  "DC371AFB6BD36BCD68D53F1A80C370901F26E05FA30E64EF1204D9A31CBAA54C"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/host-controller.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/host-controller.stdout.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/output/regression/10-manifeste-maj/02-AnnulationReseau/errors.log",
+                                        "Bytes":  769,
+                                        "Sha256":  "4F6794E02AFDD76DC3CDBA0E1B958B4AA5568E9BD3144405A37E7F6F186BD7CF"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/output/regression/10-manifeste-maj/02-AnnulationReseau/native-d7b96c10bc4849f4906a2c633e11219f.stderr.log",
+                                        "Bytes":  55,
+                                        "Sha256":  "91114DA8DE544F5D0671DA5AFCE7E2D0D9CD9C211DFD247DAF374C87545DDA06"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/output/regression/10-manifeste-maj/02-AnnulationReseau/native-d7b96c10bc4849f4906a2c633e11219f.stdout.log",
+                                        "Bytes":  127,
+                                        "Sha256":  "574FE6916C6D721A7104954F2F6DBD7A6DC9056016D813FFAE17ED707974CF0D"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/output/regression/10-manifeste-maj/02-AnnulationReseau/output.log",
+                                        "Bytes":  127,
+                                        "Sha256":  "574FE6916C6D721A7104954F2F6DBD7A6DC9056016D813FFAE17ED707974CF0D"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/output/regression/10-manifeste-maj/02-AnnulationReseau/UpdateCancellationTests/UpdateCancellationTests.exe",
+                                        "Bytes":  1404928,
+                                        "Sha256":  "7C4B3F33B4428729686268254086B3B42FEA6A4ABBFE74DE32B60CB38258D3DF"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/output/regression/progress.json",
+                                        "Bytes":  110,
+                                        "Sha256":  "76A0DF3F5D04629A316DD6B88F875B749D15E4DB4D294A5190848A1925B1D3F7"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/output/regression/results.json",
+                                        "Bytes":  556,
+                                        "Sha256":  "D397C863C2DC39F663457BBBCC710B912E86B2A896F032C5CA3CC33844565386"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/output/regression/summary.json",
+                                        "Bytes":  233,
+                                        "Sha256":  "4401103A7562C70F0A79614CEFAC01E8A0516283A923E806EF89FF6DB0D8D17E"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/output/result.json",
+                                        "Bytes":  2172,
+                                        "Sha256":  "BDC0D6B4009EF0C0715F320777BC0D05641D76F0EB0309E867135E53F00135F8"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/output/runner.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/output/runner.stdout.log",
+                                        "Bytes":  633,
+                                        "Sha256":  "21635D8C81656D660312D46976CF4B6397CE917663C565BA07F8FAE07582108D"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/output/worker.log",
+                                        "Bytes":  940,
+                                        "Sha256":  "8941C49054D3E918CE97B38F7C2A5CBCC8F5C7D81C343C94CC7CDE9AD4D005FA"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/package/prepared/index.json",
+                                        "Bytes":  1885,
+                                        "Sha256":  "D78FA21EBCB0ECCF27F43E8C0408AEBBD3595D06AF38EC16E96B081FEFF9CD72"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/package/prepared/native-0/UpdateCancellationTests.exe",
+                                        "Bytes":  1404928,
+                                        "Sha256":  "7C4B3F33B4428729686268254086B3B42FEA6A4ABBFE74DE32B60CB38258D3DF"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/package/selection.json",
+                                        "Bytes":  281,
+                                        "Sha256":  "ACC541C2A3375B028D5A559B75C97631C5E943E5A7ED3C13E23320F6536CBFB8"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/preparation.log",
+                                        "Bytes":  1172,
+                                        "Sha256":  "6EAEB6DC08EB865FB89181836E0A7880A988D1305592C80C49357B8F085CBA3C"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-c7dcfd9303264274814e81804e57ef95/smoke.json",
+                                        "Bytes":  4491,
+                                        "Sha256":  "80951BDE0AB4F2B1C5998579A7371FBB736E852491E74079C847049AEAEE0B90"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/connection.json",
+                                        "Bytes":  6894,
+                                        "Sha256":  "C61BF8C050540F8EB715825D206853278E450B385CC8D34041CB9DECAECA2240"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/controller-result.json",
+                                        "Bytes":  372,
+                                        "Sha256":  "1B3C33F8C90556AA437F53C09A0AAD77EAF56EDCF69913D09D641E2325814F73"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/host-controller.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/host-controller.stdout.log",
+                                        "Bytes":  65,
+                                        "Sha256":  "81A161B4AFDE944B4B10926A17FE44C567CC7F2002DE4EB4B8362F23431B06DC"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/output/regression/10-manifeste-maj/01-Manifeste/errors.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/output/regression/10-manifeste-maj/01-Manifeste/native-179a2ad9a2ed455198a1673d19910769.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/output/regression/10-manifeste-maj/01-Manifeste/native-179a2ad9a2ed455198a1673d19910769.stdout.log",
+                                        "Bytes":  31,
+                                        "Sha256":  "5C2596EC3B1008E8267C4FB3B683A6D409292636EB8CDBBC018F67A6103ED8A2"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/output/regression/10-manifeste-maj/01-Manifeste/output.log",
+                                        "Bytes":  31,
+                                        "Sha256":  "5C2596EC3B1008E8267C4FB3B683A6D409292636EB8CDBBC018F67A6103ED8A2"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/output/regression/10-manifeste-maj/02-AnnulationReseau/errors.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/output/regression/10-manifeste-maj/02-AnnulationReseau/native-9cb038a918794ecfaae5208826e67ea9.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/output/regression/10-manifeste-maj/02-AnnulationReseau/native-9cb038a918794ecfaae5208826e67ea9.stdout.log",
+                                        "Bytes":  205,
+                                        "Sha256":  "61D050055E4121CF0AFA3A8660C185EFBD19D761598EC4C5CCDC5ED1C67724B3"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/output/regression/10-manifeste-maj/02-AnnulationReseau/output.log",
+                                        "Bytes":  205,
+                                        "Sha256":  "61D050055E4121CF0AFA3A8660C185EFBD19D761598EC4C5CCDC5ED1C67724B3"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/output/regression/10-manifeste-maj/02-AnnulationReseau/UpdateCancellationTests/UpdateCancellationTests.exe",
+                                        "Bytes":  1404928,
+                                        "Sha256":  "4AE3813C4B44D5FD29C4659DD02C799C4C5FFB5943F8AAA2A5BB8813306F3B68"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/output/regression/progress.json",
+                                        "Bytes":  110,
+                                        "Sha256":  "B71B0C775CC927025373C3519A4AD29386F83EB8EDB2C5D9ABF63C2D2999C0E3"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/output/regression/results.json",
+                                        "Bytes":  978,
+                                        "Sha256":  "920883F08FDE29ECF9F64EE3E3AA7339EC1C9BAB5E0EE849C0CBB3F69F8EEE77"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/output/regression/summary.json",
+                                        "Bytes":  233,
+                                        "Sha256":  "1202781B5C258B17247CA2EF4E15FF5CE616691198C7DBA18C27AC705EA1931C"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/output/result.json",
+                                        "Bytes":  2127,
+                                        "Sha256":  "B69543DF10F59A63456BC74E7C63F3AAED29F15F987049A967334B7837D448ED"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/output/runner.stderr.log",
+                                        "Bytes":  0,
+                                        "Sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/output/runner.stdout.log",
+                                        "Bytes":  451,
+                                        "Sha256":  "F3D3A4FAA44F460AEAF900611ABED48809A68A85B35C0B4004CE5DC5CA50420D"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/output/worker.log",
+                                        "Bytes":  940,
+                                        "Sha256":  "F4011DD4C46749220B7DC16F4BB4109475370C5B4BC98E71F02B25D7E0FC9DEE"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/package/prepared/index.json",
+                                        "Bytes":  3079,
+                                        "Sha256":  "C7AD3DF2CF237DEAAE5A964914B0958BE447B6ADB161C5C7D95D5CE9F4923317"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/package/prepared/native-1/UpdateCancellationTests.exe",
+                                        "Bytes":  1404928,
+                                        "Sha256":  "4AE3813C4B44D5FD29C4659DD02C799C4C5FFB5943F8AAA2A5BB8813306F3B68"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/package/selection.json",
+                                        "Bytes":  338,
+                                        "Sha256":  "362111B0DC203A87B71CBE4E83C1AFA9311CEC28B543ABB9B74AC6C4CD4AFC0A"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/preparation.log",
+                                        "Bytes":  1291,
+                                        "Sha256":  "37AA17050BD4483D946A3E7D2F7079CDF0AB25EEB647E5EAEE2B7E4B855B4256"
+                                    },
+                                    {
+                                        "Entry":  "build/regression/vm-fceb8f34b9e14fe1b14ecc46abd46b15/smoke.json",
+                                        "Bytes":  4401,
+                                        "Sha256":  "8920A3AE6978F16BE3C546CDADCAD1954C625662737AC01B10F777D563560E62"
+                                    },
+                                    {
+                                        "Entry":  "build/run-gated-update.cmd",
+                                        "Bytes":  327,
+                                        "Sha256":  "44890591AF1EA5F3115FFE083B0032DF14C7D5FAB6A1A995C489F9E03708979C"
+                                    },
+                                    {
+                                        "Entry":  "build/run-gated-update.ps1",
+                                        "Bytes":  2524,
+                                        "Sha256":  "280CA2A9B0A8D6D12A9ACDDD1992D9B7A1DEEC06FDCCED6D5BAFC8FE508C286C"
+                                    },
+                                    {
+                                        "Entry":  "build/update-cancellation-baseline/Update.cpp",
+                                        "Bytes":  7522,
+                                        "Sha256":  "DE328462C05766AC09C1C8C8FD743FE3663146D2E9F1714198277D42FA6FF3D0"
+                                    },
+                                    {
+                                        "Entry":  "build/update-cancellation-baseline/UpdateBaseline.cpp",
+                                        "Bytes":  7530,
+                                        "Sha256":  "95F4B4EFEF8D8ED9D4FD07A80A101FE0F5FE78DF657CCEF8BE61825715ADB35F"
+                                    },
+                                    {
+                                        "Entry":  "build/update-cancellation-baseline/UpdateBaseline.h",
+                                        "Bytes":  624,
+                                        "Sha256":  "9FBC687829542AFFE77C198C6576A2BB1111DA4A7EB75EEAB9C42289237A268A"
+                                    },
+                                    {
+                                        "Entry":  "build/update-cancellation-baseline/UpdateCancellationTests.cpp",
+                                        "Bytes":  8563,
+                                        "Sha256":  "A5D94E7C9930AB406ED3AD1AC06D149B2F3A907468864BE42A8E7834D72C9957"
+                                    }
+                                ]
+                }
+}
