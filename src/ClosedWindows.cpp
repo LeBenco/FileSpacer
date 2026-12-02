@@ -409,25 +409,49 @@ bool jumpListKeyStale(FolderStateStore &store, const wchar_t *appID) {
     return !folderWindowOpen(tag); // The window property is the state key itself.
 }
 
-SRWLOCK refreshLock = SRWLOCK_INIT;
-bool refreshRunning = false, refreshPending = false;
+struct JumpListWorker {
+    SRWLOCK lock = SRWLOCK_INIT;
+    bool stopping = false;
+    std::unique_ptr<void, decltype(&CloseHandle)> thread{nullptr, &CloseHandle},
+        wake{nullptr, &CloseHandle}, cancel{nullptr, &CloseHandle};
+};
+JumpListWorker refresh;
+
+bool acquireJumpListMutex(HANDLE mutex, HANDLE cancel) {
+    // Observe shutdown before another blocking wait. Keep all handles alive
+    // until the wait returns, including during process shutdown.
+    const HANDLE events[] = {cancel, mutex};
+    DWORD mutexIndex = cancel ? 1 : 0;
+    DWORD waited = WaitForMultipleObjects(mutexIndex + 1,
+        events + (cancel ? 0 : 1), FALSE, 10000);
+    const bool stopped = cancel && waited == WAIT_OBJECT_0;
+    if (stopped) {
+        // Preserve the last closure's Jump List when it can be updated now,
+        // without extending shutdown by another process's mutex wait.
+        waited = WaitForSingleObject(mutex, 0);
+        mutexIndex = 0;
+    }
+    if (waited == WAIT_TIMEOUT && !stopped) {
+        debugPrintf(L"Jump List refresh skipped: update mutex still held after 10 s\n");
+    }
+    if (waited != WAIT_OBJECT_0 + mutexIndex && waited != WAIT_ABANDONED_0 + mutexIndex)
+        return false;
+    return true;
+}
 // Read and written only while the cross-process mutex is held. Memory only:
 // every start rebuilds once, then skips rebuilds whose inputs are unchanged.
 uint64_t builtFingerprint = 0;
 bool built = false, purged = false;
 } // namespace
 
-bool updateReopenJumpLists() {
+bool updateReopenJumpLists(HANDLE cancel) {
     // Serialize writers across processes. Each reads the latest committed history
     // after acquiring the mutex, so an older refresh cannot overwrite a newer one.
     HANDLE mutex = CreateMutexW(nullptr, FALSE, L"Local\\FileSpacer.JumpListUpdate");
     if (!mutex) return false;
-    // Bounded: the holder may be validating a network folder. A skipped refresh
-    // is redone by the next trigger, and the process can exit meanwhile.
-    const DWORD waited = WaitForSingleObject(mutex, 10000);
-    if (waited == WAIT_TIMEOUT) {
-        debugPrintf(L"Jump List refresh skipped: update mutex still held after 10 s\n");
-    } else if (waited == WAIT_OBJECT_0 || waited == WAIT_ABANDONED) {
+    // Optional work must not hold shutdown while another process owns the mutex.
+    const bool admitted = acquireJumpListMutex(mutex, cancel);
+    if (admitted) {
         [&]() {
             std::vector<wchar_t> executable(32768);
             const DWORD length = GetModuleFileNameW(nullptr, executable.data(), static_cast<DWORD>(executable.size()));
@@ -532,46 +556,71 @@ bool updateReopenJumpLists() {
         ReleaseMutex(mutex);
     }
     CloseHandle(mutex);
-    return waited == WAIT_OBJECT_0 || waited == WAIT_ABANDONED;
+    return admitted;
 }
 
 void refreshReopenJumpLists() {
-    AcquireSRWLockExclusive(&refreshLock);
-    refreshPending = true;
-    if (refreshRunning) {
-        ReleaseSRWLockExclusive(&refreshLock);
-        return;
+    AcquireSRWLockExclusive(&refresh.lock);
+    if (!refresh.stopping) {
+        if (!refresh.wake) refresh.wake.reset(checkLE(CreateEventW(nullptr, FALSE, FALSE, nullptr)));
+        if (!refresh.cancel) refresh.cancel.reset(checkLE(CreateEventW(nullptr, TRUE, FALSE, nullptr)));
+        // A failed/unexpectedly ended worker can be retried by a later trigger,
+        // but only after its complete thread/COM teardown has finished.
+        if (refresh.thread && WaitForSingleObject(refresh.thread.get(), 0) == WAIT_OBJECT_0)
+            refresh.thread.reset();
+        if (refresh.wake && refresh.cancel && !refresh.thread) {
+            ResetEvent(refresh.cancel.get());
+            HANDLE thread = nullptr;
+            if (checkLE(SHCreateThreadWithHandle([](void *) -> DWORD {
+                    const HANDLE events[] = {refresh.cancel.get(), refresh.wake.get()};
+                    for (;;) {
+                        const DWORD waited = MsgWaitForMultipleObjectsEx(ARRAYSIZE(events), events,
+                            INFINITE, QS_ALLINPUT, MWMO_INPUTAVAILABLE);
+                        if (waited == WAIT_OBJECT_0) {
+                            if (WaitForSingleObject(refresh.wake.get(), 0) == WAIT_OBJECT_0)
+                                updateReopenJumpLists(refresh.cancel.get());
+                            return 0;
+                        }
+                        if (waited == WAIT_FAILED) return 0;
+                        if (waited == WAIT_OBJECT_0 + 1 && !updateReopenJumpLists(refresh.cancel.get())) {
+                            // Do not immediately repeat a refused batch's exhausted wait.
+                            AcquireSRWLockExclusive(&refresh.lock);
+                            ResetEvent(refresh.wake.get());
+                            ReleaseSRWLockExclusive(&refresh.lock);
+                        }
+                        if (WaitForSingleObject(refresh.cancel.get(), 0) == WAIT_OBJECT_0) continue;
+                        // The persistent OLE STA must also dispatch native callbacks
+                        // while idle and between coalesced update requests.
+                        MSG message;
+                        while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE)) {
+                            if (message.message == WM_QUIT) return 0;
+                            TranslateMessage(&message);
+                            DispatchMessageW(&message);
+                            if (WaitForSingleObject(refresh.cancel.get(), 0) == WAIT_OBJECT_0) break;
+                        }
+                    }
+                }, nullptr, CTF_COINIT_STA, nullptr, &thread)))
+                refresh.thread.reset(thread);
+        }
+        if (refresh.thread) SetEvent(refresh.wake.get());
     }
-    refreshRunning = true;
-    lockProcess();
-    ReleaseSRWLockExclusive(&refreshLock);
-    if (!SHCreateThread([](void *) -> DWORD {
-            for (;;) {
-                AcquireSRWLockExclusive(&refreshLock);
-                if (!refreshPending) {
-                    refreshRunning = false;
-                    ReleaseSRWLockExclusive(&refreshLock);
-                    break;
-                }
-                refreshPending = false;
-                ReleaseSRWLockExclusive(&refreshLock);
-                if (!updateReopenJumpLists()) {
-                    // This batch already exhausted its mutex wait. Requests
-                    // coalesced during that wait must not immediately repeat it.
-                    // A later trigger can start a fresh update as usual.
-                    AcquireSRWLockExclusive(&refreshLock);
-                    refreshPending = refreshRunning = false;
-                    ReleaseSRWLockExclusive(&refreshLock);
-                    break;
-                }
-            }
-            unlockProcess();
-            return 0;
-        }, nullptr, CTF_COINIT_STA, nullptr)) {
-        AcquireSRWLockExclusive(&refreshLock);
-        refreshRunning = false;
-        ReleaseSRWLockExclusive(&refreshLock);
-        unlockProcess();
+    ReleaseSRWLockExclusive(&refresh.lock);
+}
+
+void stopReopenJumpLists() {
+    AcquireSRWLockExclusive(&refresh.lock);
+    refresh.stopping = true;
+    if (refresh.cancel) SetEvent(refresh.cancel.get());
+    HANDLE thread = refresh.thread.get();
+    ReleaseSRWLockExclusive(&refresh.lock);
+    // No new worker can be admitted. Retain the handles until the actual thread
+    // has ended, including the Shell wrapper's CoUninitialize after our callback.
+    if (thread) {
+        // A provider can call back into this STA while its owning worker ends.
+        DWORD index = 0;
+        checkHR(CoWaitForMultipleHandles(COWAIT_DEFAULT, INFINITE, 1, &thread, &index));
+        // Never release globals early even if COM's wait reports an error.
+        WaitForSingleObject(thread, INFINITE);
     }
 }
 
