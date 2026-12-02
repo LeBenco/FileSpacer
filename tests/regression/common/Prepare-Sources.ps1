@@ -64,7 +64,8 @@ switch ($Mode) {
     }
     'JumpLists' {
         $source=Read-Source 'ClosedWindows.cpp'
-        Save-Source 'JumpListProduction.inc' (Get-SourceBlock $source 'void updateReopenJumpLists()')
+        Save-Source 'JumpListProduction.inc' (Get-SourceBlock $source 'bool updateReopenJumpLists()')
+        Save-Source 'JumpListWorkerProduction.inc' (Get-SourceBlock $source 'void refreshReopenJumpLists()')
     }
     'Documentation' {
         $source=Read-Source 'SettingsDialog.cpp'
