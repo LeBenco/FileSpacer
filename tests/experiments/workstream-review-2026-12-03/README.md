@@ -32,9 +32,10 @@ Their rejected prototype code is not integrated.
 
 ## Registered worktrees
 
-Paths below are relative to `worktrees/`. Branches are retained. Removal is a
-separate pending cleanup decision; no registered worktree was removed by this
-review.
+Paths below are relative to `worktrees/`. Following explicit cleanup approval,
+all ten completed/abandoned worktrees were removed. Their branches are retained
+at the inspected tips. Only `shell-default-opening` remains registered alongside
+the main checkout.
 
 | Worktree | Tip inspected | Outcome |
 | --- | --- | --- |
@@ -52,9 +53,15 @@ review.
 
 All eleven had clean tracked/untracked development state at inspection.
 Ignored builds, VM packages and investigation files were inspected separately.
-The ten completed/abandoned worktrees other than `shell-default-opening` are
-ready for retirement after the cleanup decision. Useful qualification results
-are retained in Git rather than a new binary evidence archive.
+The ten completed/abandoned worktrees other than `shell-default-opening` were
+retired with `git worktree remove`. A remaining navigation directory caused by
+Windows path-length limits was removed after Git deregistration. All ten
+directories are verified absent and all eleven branch tips remain unchanged.
+Useful qualification results are retained in Git rather than a new binary
+evidence archive. Generated builds, raw logs and temporary investigation inputs
+were discarded. The grid worktree's junction to the main website dependencies
+was detached without deleting its shared target. The 20H2 worktree, diagnostic
+script and test package remain intact.
 
 Old branches with rewritten ancestry are not automatically unfinished code.
 Equivalent patch checks confirmed representative installer, site navigation,
