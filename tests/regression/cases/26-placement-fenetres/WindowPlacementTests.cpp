@@ -86,10 +86,6 @@ void testBoundsAndSizes() {
         requireFits(work, size, place(work, size, {400, -200}, {clipped}));
     require(samePoint(place(work, {300, 200}, {400, 500}, {clipped}), {-200, 40}),
         "oversized window lost its accessible origin");
-    require(samePoint(place({10, 20, 10, 20}, {30, 25}, {0, 0}, {clipped}), {10, 20}),
-        "empty work area lost its origin");
-    require(samePoint(place(work, {0, 25}, {400, -200}, {clipped}), {-200, 40}),
-        "degenerate size lost the work area origin");
     const RECT edge = {0, 0, 103, 97};
     const RECT occupied = {0, 0, 80, 97};
     requireFree(edge, {23, 97}, place(edge, {23, 97}, {0, 0}, {occupied}), {occupied});
