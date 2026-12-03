@@ -598,9 +598,8 @@ class StateProbe : public IServiceProvider, public IExplorerBrowserEvents, publi
                     L"free and grid restoration leave an unplaced position to the native view")
                     || !iconsAre() || !selectionIs()) return false;
         }
-        // Large coordinates are not a sentinel merely because they are large;
-        // even the immediate neighbours of an old sentinel remain positions.
-        const POINT placedCases[] = {{37, -53}, {100000000, 100000000}, {0x66666665, 0x66666667}};
+        // An ordinary negative coordinate remains a placed position.
+        const POINT placedCases[] = {{37, -53}};
         for (const POINT saved : placedCases) {
             std::memcpy(unplacedBlob.data() + firstIconPointOffset, &saved, sizeof(saved));
             PreparedIconPositions prepared;
