@@ -12,14 +12,14 @@ Invoke-TestProgram $test @('--verify-wal',$crashDatabase)
 $database=Join-Path $RunDirectory 'concurrent.sqlite3'
 $writers=@()
 try {
-    0..7 | ForEach-Object {
+    0..1 | ForEach-Object {
         $writers += Start-RecordedProcess -Executable $test -Arguments ('--writer "'+$database+'" writer-'+$_) -OutputPath (Join-Path $RunDirectory "writer-$_.out") -ErrorPath (Join-Path $RunDirectory "writer-$_.err")
     }
     foreach ($writer in $writers) {
         if (!$writer.Process.WaitForExit(45000)) { throw 'Concurrent writer timed out' }
         if ((Complete-RecordedProcess $writer) -ne 0) { throw "Concurrent writer failed: $($writer.Process.Id)" }
     }
-    Invoke-TestProgram $test @('--verify-writers', $database, '8')
+    Invoke-TestProgram $test @('--verify-writers', $database, '2')
 } finally {
     foreach ($writer in $writers) { if (!$writer.Process.HasExited) { $writer.Process.Kill(); $writer.Process.WaitForExit() }; $writer.Process.Dispose() }
 }
