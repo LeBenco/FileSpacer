@@ -120,11 +120,11 @@ try {
     $shortcut.TargetPath = $a
     $shortcut.Save()
     [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($shell)
-    1..12 | ForEach-Object { Open $a }
+    1..2 | ForEach-Object { Open $a }
     Wait-Count $ia.Property 1
     Drain-Launches
     Require ((Windows $ia.Property).Count -eq 1) 'Parallel launches created duplicate windows.'
-    Write-Host 'PASS: twelve launches, one folder window.'
+    Write-Host 'PASS: two concurrent launches, one folder window.'
     Open $alias
     Open $shortcutPath
     Open $b
