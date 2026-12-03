@@ -152,3 +152,20 @@ start from a material complete-workload CPU cost with enough application-owned
 work to remove, rather than automatically adding another cache or another
 software audit. Existing native view-mode/spacing costs remain distinct from
 these small owned-menu costs.
+
+## Documentation integration and changelog check, 3 December 2026
+
+At the user's request, main fast-forwarded to audit commit `d3f0aec8`. Only this
+report is integrated; the earlier statements about no merge describe the audit
+delivery before that request. No abandoned prototype is merged.
+
+The existing 1.6.2 performance entry remains unchanged: around 10% less CPU in
+Icon view and 8% in Details. The four observations per arm in each of the four
+retained workload summaries reproduce their recorded medians. Summing those
+medians by view gives 5,585.9375 → 4,953.125 ms (11.3287%) for Icons and
+16,382.8125 → 15,093.75 ms (7.8684%) for Details, consistent with the end-user
+rounding and the previously documented variation. This is a check of existing
+measurements, not a new benchmark of the current application. Neither this
+audit nor a rejected prototype contributes an additional saving or changelog
+entry. No build, UI test or static analysis is rerun for this documentation-only
+integration.
