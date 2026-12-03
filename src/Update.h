@@ -20,7 +20,9 @@ void autoUpdateCheck();
 void waitForUpdateThread();
 void stopUpdateChecks();
 void resumeUpdateChecks();
-DWORD checkUpdate(UpdateInfo *info, const std::atomic_bool *cancel = nullptr);
+// The optional event is borrowed until this call returns. It cancels pending
+// network work; the atomic flag also protects publication between operations.
+DWORD checkUpdate(UpdateInfo *info, const std::atomic_bool *cancel = nullptr, HANDLE cancelEvent = nullptr);
 void openUpdate(const UpdateInfo &info);
 
 } // namespace

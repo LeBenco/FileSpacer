@@ -36,8 +36,14 @@ bool getClosedWindowInfo(IShellItem *item, const wchar_t *title, ClosedWindow *w
 std::wstring closedWindowName(const ClosedWindow &window);
 std::wstring closedWindowPath(const ClosedWindow &window);
 FolderOpenResult reopenLastWindow(HWND owner);
-void updateReopenJumpLists();
+// False if no update was admitted. A signaled cancel event forbids waiting for
+// the mutex, but still permits immediate acquisition for a final pending update.
+// True means the locked attempt finished, not that every Shell operation succeeded.
+bool updateReopenJumpLists(HANDLE cancel = nullptr);
 void refreshReopenJumpLists();
+// Main STA, after ordinary process references end: stop waiting, finish at most
+// one pending update if its mutex is free, and join before destroying globals.
+void stopReopenJumpLists();
 // stateKey tags the registry key with the folder's stored state key, so a
 // later start can drop the key once that state is gone and no window is open.
 void scheduleReopenJumpList(const std::wstring &appID, const std::string &stateKey);

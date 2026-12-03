@@ -65,7 +65,6 @@ LaunchType createStartingWindow(wchar_t *path, int showCommand);
 DWORD WINAPI checkLastVersion(void *);
 void showWelcomeDialog();
 HRESULT WINAPI welcomeDialogCallback(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam, LONG_PTR data);
-DWORD WINAPI updateJumpList(void *);
 
 namespace {
 
@@ -482,9 +481,9 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int showCommand) {
         checkHR(regHR);
     }
 
-    HANDLE jumpListThread = nullptr, versionThread = nullptr;
+    HANDLE versionThread = nullptr;
     if (runServer) {
-        SHCreateThreadWithHandle(updateJumpList, nullptr, CTF_COINIT_STA, nullptr, &jumpListThread);
+        refreshReopenJumpLists();
         SHCreateThreadWithHandle(checkLastVersion, nullptr, 0, nullptr, &versionThread);
     }
 
@@ -543,15 +542,16 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int showCommand) {
 #endif
     }
 
+    // Optional Jump List work does not retain the main loop. Cancel its mutex
+    // wait and join its STA before releasing the application/Shell globals.
+    stopReopenJumpLists();
     checkHR(CoRegisterMessageFilter(nullptr, nullptr));
 
     if (SUCCEEDED(regHR))
         checkHR(CoRevokeClassObject(regCookie));
 
     if (runServer) {
-        WaitForSingleObject(jumpListThread, INFINITE);
         WaitForSingleObject(versionThread, INFINITE);
-        checkLE(CloseHandle(jumpListThread));
         checkLE(CloseHandle(versionThread));
     }
     stopUpdateChecks();
@@ -720,11 +720,6 @@ HRESULT WINAPI welcomeDialogCallback(HWND hwnd, UINT msg, WPARAM wParam, LPARAM,
         return S_FALSE;
     }
     return S_OK;
-}
-
-DWORD WINAPI updateJumpList(void *) {
-    updateReopenJumpLists();
-    return 0;
 }
 
 namespace filespacer {    
