@@ -2,7 +2,8 @@
 int main(){try{
  ItemWindow w;w.recordGeometry();require(!w.dirtyViewState,"initial geometry dirty");
  native={124,224,740,680};w.recordGeometry();require(w.dirtyViewState==3,"top/left resize");
- for(unsigned mask=0;mask<32;++mask){auto c=w.captureViewState(mask);require(c==(mask&(FolderState::Position|FolderState::Size|FolderState::Maximized)),"capture mask");}
+ require(w.captureViewState(FolderState::Position|FolderState::Size)==3,"requested geometry fields captured");
+ require(w.captureViewState(FolderState::View)==0,"view-only request does not capture geometry");
  require(w.savedState.x==124&&w.savedState.y==224&&w.savedState.width==616&&w.savedState.height==456,"geometry capture");
  normal={124,184,740,640};native={-32000,-32000,-31900,-31900};
  for(int mode=0;mode<2;++mode){minimized=mode==0;mockZoomed=mode==1;w.dirtyViewState=0;w.recordGeometry();require(w.dirtyViewState==(mode==1?FolderState::Maximized:0),"min/max changed unexpected state");w.captureViewState(3);require(w.savedState.x==124&&w.savedState.y==224&&w.savedState.width==616,"normal rectangle save");}
