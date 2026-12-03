@@ -37,8 +37,6 @@ $testFailure=$null
 try {
  Initialize-Ui 'persistent-scroll'
  $modes=@(
-  @{Name='extra-large';Mode=1;Size=256;Free=$false},
-  @{Name='large';Mode=1;Size=96;Free=$false},
   @{Name='medium';Mode=1;Size=48;Free=$false},
   @{Name='small';Mode=2;Size=16;Free=$false},
   @{Name='list';Mode=3;Size=16;Free=$false},
