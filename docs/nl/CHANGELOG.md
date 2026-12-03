@@ -2,6 +2,20 @@
 
 # Wijzigingsgeschiedenis
 
+<a id="162"></a>
+
+## 1.6.2
+
+- Minder CPU gebruiken in grote mappen (gemeten besparing: ongeveer 10% in de pictogramweergave en 8% in de detailweergave).
+- De reactiesnelheid verbeteren, vooral wanneer locaties traag reageren, en vertraging bij het afsluiten door achtergrondtaken verminderen.
+
+<a id="161"></a>
+
+## 1.6.1
+
+- De horizontale en verticale pictogramafstand per map aanpassen via het menu Beeld, met optionele live-updates en afzonderlijk herstel van de standaardwaarden.
+- De voorkeuren opnieuw indelen en een tabblad Bestanden toevoegen met een opdracht om de standaardafstand tussen pictogrammen in alle mappen te herstellen.
+
 <a id="160"></a>
 
 ## 1.6.0

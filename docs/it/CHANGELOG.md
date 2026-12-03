@@ -2,6 +2,20 @@
 
 # Cronologia delle versioni
 
+<a id="162"></a>
+
+## 1.6.2
+
+- Usare meno CPU nelle cartelle grandi (risparmio misurato: circa il 10% nella vista Icone e l’8% nella vista Dettagli).
+- Migliorare la reattività, soprattutto quando i percorsi rispondono lentamente, e ridurre i ritardi nella chiusura causati dalle attività in background.
+
+<a id="161"></a>
+
+## 1.6.1
+
+- Regolare la spaziatura orizzontale e verticale delle icone per cartella dal menu Visualizza, con aggiornamenti in tempo reale facoltativi e ripristini separati.
+- Riorganizzare le preferenze e aggiungere una scheda File con un comando per ripristinare la spaziatura predefinita delle icone in tutte le cartelle.
+
 <a id="160"></a>
 
 ## 1.6.0

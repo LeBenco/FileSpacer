@@ -2,6 +2,20 @@
 
 # Historial de versiones
 
+<a id="162"></a>
+
+## 1.6.2
+
+- Usar menos CPU en carpetas grandes (ahorro medido: alrededor del 10 % en la vista Iconos y del 8 % en la vista Detalles).
+- Mejorar la capacidad de respuesta, especialmente cuando las ubicaciones responden lentamente, y reducir los retrasos al salir causados por tareas en segundo plano.
+
+<a id="161"></a>
+
+## 1.6.1
+
+- Ajustar el espaciado horizontal y vertical de los iconos por carpeta desde el menú Ver, con actualización en directo opcional y restablecimientos independientes.
+- Reorganizar las preferencias y añadir una pestaña Archivos con un comando para restaurar el espaciado predeterminado de los iconos en todas las carpetas.
+
 <a id="160"></a>
 
 ## 1.6.0

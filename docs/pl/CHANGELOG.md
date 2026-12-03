@@ -2,6 +2,20 @@
 
 # Historia zmian
 
+<a id="162"></a>
+
+## 1.6.2
+
+- Mniejsze zużycie CPU w dużych folderach (zmierzone oszczędności: około 10% w widoku ikon i 8% w widoku szczegółów).
+- Lepsza responsywność, zwłaszcza gdy lokalizacje odpowiadają powoli, oraz krótsze opóźnienia przy zamykaniu powodowane zadaniami w tle.
+
+<a id="161"></a>
+
+## 1.6.1
+
+- Dostosowanie poziomych i pionowych odstępów między ikonami dla każdego folderu w menu Widok, z opcjonalną aktualizacją na żywo i osobnym przywracaniem ustawień domyślnych.
+- Reorganizacja preferencji i dodanie karty Pliki z poleceniem przywrócenia domyślnych odstępów między ikonami we wszystkich folderach.
+
 <a id="160"></a>
 
 ## 1.6.0

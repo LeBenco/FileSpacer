@@ -2,6 +2,20 @@
 
 # Versionsverlauf
 
+<a id="162"></a>
+
+## 1.6.2
+
+- Weniger CPU in großen Ordnern verwenden (gemessene Einsparungen: etwa 10 % in der Symbolansicht und 8 % in der Detailansicht).
+- Die Reaktionsfähigkeit verbessern, insbesondere bei langsam antwortenden Speicherorten, und Verzögerungen beim Beenden durch Hintergrundaufgaben verringern.
+
+<a id="161"></a>
+
+## 1.6.1
+
+- Den horizontalen und vertikalen Symbolabstand pro Ordner über das Menü Ansicht anpassen, mit optionaler Live-Aktualisierung und getrennten Zurücksetzungen.
+- Die Einstellungen neu ordnen und die Registerkarte Dateien mit einem Befehl zum Wiederherstellen des Standardsymbolabstands in allen Ordnern hinzufügen.
+
 <a id="160"></a>
 
 ## 1.6.0

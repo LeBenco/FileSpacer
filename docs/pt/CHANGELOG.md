@@ -2,6 +2,20 @@
 
 # Histórico de versões
 
+<a id="162"></a>
+
+## 1.6.2
+
+- Usar menos CPU em pastas grandes (poupança medida: cerca de 10% na vista Ícones e 8% na vista Detalhes).
+- Melhorar a capacidade de resposta, sobretudo quando as localizações respondem lentamente, e reduzir os atrasos ao sair causados por tarefas em segundo plano.
+
+<a id="161"></a>
+
+## 1.6.1
+
+- Ajustar o espaçamento horizontal e vertical dos ícones por pasta no menu Ver, com atualização em tempo real opcional e reposições separadas.
+- Reorganizar as preferências e adicionar um separador Ficheiros com um comando para repor o espaçamento predefinido dos ícones em todas as pastas.
+
 <a id="160"></a>
 
 ## 1.6.0

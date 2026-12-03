@@ -2,6 +2,20 @@
 
 # Historique des versions
 
+<a id="162"></a>
+
+## 1.6.2
+
+- Réduire l’utilisation du CPU dans les grands dossiers (gains mesurés : environ 10 % en vue Icônes et 8 % en vue Détails).
+- Améliorer la réactivité, notamment lorsque les emplacements répondent lentement, et réduire les délais de fermeture dus aux tâches en arrière-plan.
+
+<a id="161"></a>
+
+## 1.6.1
+
+- Régler l’espacement horizontal et vertical des icônes par dossier depuis le menu Affichage, avec une mise à jour en direct facultative et des réinitialisations séparées.
+- Réorganiser les préférences et ajouter un onglet Fichiers avec une commande pour rétablir l’espacement des icônes par défaut dans tous les dossiers.
+
 <a id="160"></a>
 
 ## 1.6.0
