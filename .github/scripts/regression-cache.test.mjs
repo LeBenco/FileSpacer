@@ -11,7 +11,7 @@ test('documentation, screenshots, stress-only and NSIS-only changes preserve the
   for (const file of ['README.md', 'docs/en/privacy-policy.md', 'docs/pl/images/overview.png',
     'website/generate.mjs', 'installer/install.nsi', 'installer/generate-notes.mjs', '.github/workflows/winget.yml',
     'stress-tests.cmd', 'tests/stress/cases/18-vue-shell-native/05-SelectionAll.ps1',
-    'tests/stress/cases/10-manifeste-maj/UpdateManifestStressTests.cpp', 'tests/stress/common/PrivateDiagnostics.ps1']) {
+    'tests/stress/cases/example/StressTests.cpp', 'tests/stress/common/PrivateDiagnostics.ps1']) {
     assert.equal(applicationInput(file), false, file);
     assert.equal(fingerprint(base + entry(file, 'b'.repeat(40))), original, file);
   }
