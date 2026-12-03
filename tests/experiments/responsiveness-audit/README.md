@@ -181,7 +181,7 @@ tests.cmd -VM AgentWin11 -Pattern "01-stockage-sqlite\0[58]-*" -TimeoutSeconds 1
   cleanup errors. Executable SHA-256:
   `08501DD54BCDDF1161F3334B09C0D518AAF2D58D8F9521E647BF1E03E3A5C952`.
 
-Compact raw evidence is preserved under [evidence](evidence/). Full run artifacts
+Compact raw evidence is preserved under [evidence](evidence). Full run artifacts
 remain under `build/regression/vm-152493c758bf44adb3ca0364ac70fa7f`.
 Two launcher attempts preceding this run did not execute cases: the restricted
 Restart Manager query failed; the direct elevated command then reported no

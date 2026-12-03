@@ -105,7 +105,7 @@ case through the existing runner, restores the normal EXE/DLL byte for byte and
 removes the staging case in `finally`. Run it with the repository's CMD/MSVC
 environment and no concurrent build or packaging operation in this checkout.
 
-Validation receipts are preserved in [evidence](evidence/); the
+Validation receipts are preserved in [evidence](evidence); the
 [static analysis review](ANALYSIS.md) records coverage and diagnostic dispositions.
 Archives retain original receipt bytes, with entry and archive SHA-256 hashes.
 The final analysis index selects the latest coverage records; earlier executions
