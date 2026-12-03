@@ -2,9 +2,9 @@
 
 # Wijzigingsgeschiedenis
 
-<a id="162"></a>
+<a id="170"></a>
 
-## 1.6.2
+## 1.7.0
 
 - Minder CPU gebruiken in grote mappen (gemeten besparing: ongeveer 10% in de pictogramweergave en 8% in de detailweergave).
 - De reactiesnelheid verbeteren, vooral wanneer locaties traag reageren, en vertraging bij het afsluiten door achtergrondtaken verminderen.

@@ -2,9 +2,9 @@
 
 # Historia zmian
 
-<a id="162"></a>
+<a id="170"></a>
 
-## 1.6.2
+## 1.7.0
 
 - Mniejsze zużycie CPU w dużych folderach (zmierzone oszczędności: około 10% w widoku ikon i 8% w widoku szczegółów).
 - Lepsza responsywność, zwłaszcza gdy lokalizacje odpowiadają powoli, oraz krótsze opóźnienia przy zamykaniu powodowane zadaniami w tle.

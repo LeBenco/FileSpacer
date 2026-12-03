@@ -2,9 +2,9 @@
 
 # Historial de versiones
 
-<a id="162"></a>
+<a id="170"></a>
 
-## 1.6.2
+## 1.7.0
 
 - Usar menos CPU en carpetas grandes (ahorro medido: alrededor del 10 % en la vista Iconos y del 8 % en la vista Detalles).
 - Mejorar la capacidad de respuesta, especialmente cuando las ubicaciones responden lentamente, y reducir los retrasos al salir causados por tareas en segundo plano.

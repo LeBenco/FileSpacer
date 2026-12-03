@@ -2,9 +2,9 @@
 
 # Versionsverlauf
 
-<a id="162"></a>
+<a id="170"></a>
 
-## 1.6.2
+## 1.7.0
 
 - Weniger CPU in großen Ordnern verwenden (gemessene Einsparungen: etwa 10 % in der Symbolansicht und 8 % in der Detailansicht).
 - Die Reaktionsfähigkeit verbessern, insbesondere bei langsam antwortenden Speicherorten, und Verzögerungen beim Beenden durch Hintergrundaufgaben verringern.

@@ -2,9 +2,9 @@
 
 # Historique des versions
 
-<a id="162"></a>
+<a id="170"></a>
 
-## 1.6.2
+## 1.7.0
 
 - Réduire l’utilisation du CPU dans les grands dossiers (gains mesurés : environ 10 % en vue Icônes et 8 % en vue Détails).
 - Améliorer la réactivité, notamment lorsque les emplacements répondent lentement, et réduire les délais de fermeture dus aux tâches en arrière-plan.

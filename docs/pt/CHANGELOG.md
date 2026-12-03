@@ -2,9 +2,9 @@
 
 # Histórico de versões
 
-<a id="162"></a>
+<a id="170"></a>
 
-## 1.6.2
+## 1.7.0
 
 - Usar menos CPU em pastas grandes (poupança medida: cerca de 10% na vista Ícones e 8% na vista Detalhes).
 - Melhorar a capacidade de resposta, sobretudo quando as localizações respondem lentamente, e reduzir os atrasos ao sair causados por tarefas em segundo plano.

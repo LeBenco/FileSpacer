@@ -2,9 +2,9 @@
 
 # Cronologia delle versioni
 
-<a id="162"></a>
+<a id="170"></a>
 
-## 1.6.2
+## 1.7.0
 
 - Usare meno CPU nelle cartelle grandi (risparmio misurato: circa il 10% nella vista Icone e l’8% nella vista Dettagli).
 - Migliorare la reattività, soprattutto quando i percorsi rispondono lentamente, e ridurre i ritardi nella chiusura causati dalle attività in background.

@@ -2,9 +2,9 @@
 
 # Changelog
 
-<a id="162"></a>
+<a id="170"></a>
 
-## 1.6.2
+## 1.7.0
 
 - Use less CPU in large folders (measured savings: around 10% in Icon view and 8% in Details view).
 - Improved responsiveness, especially when locations respond slowly, and reduced shutdown delays from background tasks.
