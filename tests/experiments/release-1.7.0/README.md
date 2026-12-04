@@ -129,3 +129,42 @@ There was no timeout, crash, reduced ATL coverage, missing clang dependency,
 local include/parsing failure or new diagnostic in the final comparison.
 Existing advisory/style diagnostics compare against the real baseline; none
 required a new source correction.
+
+## Publication and distribution
+
+Annotated tag `v1.7.0` points to `0fd817249488dc09b47a50e25e6fe0547ffb9ccc`
+and selects both distribution channels. The [release workflow](https://github.com/LeBenco/FileSpacer/actions/runs/47214914495)
+passed its final **122/122 application regression**, offline documentation,
+Release installer build and executable/tag version check. The stable
+[GitHub release](https://github.com/LeBenco/FileSpacer/releases/tag/v1.7.0)
+was published on 3 December 2026 at 22:38:13 UTC.
+
+The public installer is 74,705,826 bytes, SHA-256
+`9b413d983a9f19d019582fb5b123bad33876847ce4ad86b1ce727c53b30fcee1`.
+The downloaded update manifest has version `01070000`, the expected release and
+installer URLs, and the same installer hash and size. Its own SHA-256 matches
+GitHub asset metadata:
+`bf766399098f4caee0f6d7229948dd2839b10f2209ce5b0738733de3919e39c6`.
+
+The [post-publication website workflow](https://github.com/LeBenco/FileSpacer/actions/runs/47219462229)
+passed and deployed. Its README/link-reference commits `a68db4cf` and `8596aad1`
+were fast-forwarded into the local main checkout; application sources are
+unchanged from the tag.
+
+In [distribution run 47219462244](https://github.com/LeBenco/FileSpacer/actions/runs/47219462244),
+Chocolatey built the package, installed and checked the real 1.7.0 installation
+on the disposable runner, uninstalled it successfully and pushed the package.
+[Chocolatey 1.7.0](https://community.chocolatey.org/packages/filespacer/1.7.0)
+is submitted for moderation; submission does not establish catalogue acceptance.
+
+WinGet validated all three manifests and preserved them in the
+[workflow artifact](https://github.com/LeBenco/FileSpacer/actions/runs/47219462244/artifacts/15781057525).
+Submission then failed while WingetCreate 1.12.13.0 synchronized
+`LeBenco/winget-pkgs`: its generic synchronization failure corresponds to HTTP 422
+in the [tool's source](https://github.com/microsoft/winget-create/blob/v1.12.13.0/src/WingetCreateCore/Common/GitHub.cs).
+The previous unmerged 1.5.2 PR was closed as superseded; no 1.7.0 PR was found.
+The fork's master has no independent commit and is over 7,400 commits behind
+upstream. A non-forcing Git fast-forward was prepared and its ancestry checked,
+but Git requires an interactive GitHub sign-in before the push. At the
+4 December 2026 00:35 UTC status check, the durable WinGet queue still retains
+the failed attempt as uncertain. It has not been reset or blindly retried.
