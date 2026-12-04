@@ -163,8 +163,31 @@ Submission then failed while WingetCreate 1.12.13.0 synchronized
 `LeBenco/winget-pkgs`: its generic synchronization failure corresponds to HTTP 422
 in the [tool's source](https://github.com/microsoft/winget-create/blob/v1.12.13.0/src/WingetCreateCore/Common/GitHub.cs).
 The previous unmerged 1.5.2 PR was closed as superseded; no 1.7.0 PR was found.
-The fork's master has no independent commit and is over 7,400 commits behind
-upstream. A non-forcing Git fast-forward was prepared and its ancestry checked,
-but Git requires an interactive GitHub sign-in before the push. At the
-4 December 2026 00:35 UTC status check, the durable WinGet queue still retains
-the failed attempt as uncertain. It has not been reset or blindly retried.
+The fork's master had no independent commit and was over 7,400 commits behind
+upstream. Its ancestry was checked and a normal, non-forcing Git push using the
+repository's configured publishing identity fast-forwarded it from `856bb8f8`
+to `4b9cc6c1`. The separate temporary Git checkout initially requested an
+interactive sign-in; the existing main-checkout Git publishing configuration
+completed the push. No credential was extracted or passed manually.
+
+The publishing CLI initially had another account active. Temporarily selecting
+its already authenticated `LeBenco` account allowed the normal explicit WinGet
+retry; the previously active account was restored afterwards. No global Git
+identity or distribution state was rewritten. The approved two release entries
+were also retained verbatim while removing a next-section HTML anchor from the
+GitHub release notes.
+
+[Retry run 47239037760](https://github.com/LeBenco/FileSpacer/actions/runs/47239037760)
+created [WinGet PR 496540](https://github.com/microsoft/winget-pkgs/pull/496540).
+The three added manifests, including both x64 installation scopes, reference
+the correct 1.7.0 installer and verified hash. The queue now records this PR as
+submitted; the initial uncertain attempt was resolved through the supported
+retry path, not a manual queue reset. Catalogue acceptance remains external.
+The CLA check reports "All CLA requirements met"; an initial Needs-CLA label
+and bot comment were still present when checked. No agreement was accepted
+on the user's behalf.
+
+Only this qualification summary is retained locally from the preparation:
+the five VM run directories and temporary analysis/build/synchronization files
+were removed after their results were recorded. Existing application build
+outputs, unrelated files and the Windows 10 20H2 diagnostic worktree remain.
