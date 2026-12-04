@@ -179,6 +179,7 @@ GitHub release notes.
 
 [Retry run 47239037760](https://github.com/LeBenco/FileSpacer/actions/runs/47239037760)
 created [WinGet PR 496540](https://github.com/microsoft/winget-pkgs/pull/496540).
+Its WinGet submission job completed successfully at 01:03:27 UTC on 4 December.
 The three added manifests, including both x64 installation scopes, reference
 the correct 1.7.0 installer and verified hash. The queue now records this PR as
 submitted; the initial uncertain attempt was resolved through the supported
