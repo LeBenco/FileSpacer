@@ -6,7 +6,7 @@
 
 # FileSpacer — Przestrzenny menedżer plików dla Windows
 
-[![Pobierz najnowsze wydanie](https://img.shields.io/badge/Pobierz-najnowsze%20wydanie-blue)](https://github.com/LeBenco/FileSpacer/releases/latest) &emsp;
+[![Pobierz](https://img.shields.io/github/v/release/LeBenco/FileSpacer?label=Pobierz&color=blue)](https://github.com/LeBenco/FileSpacer/releases/latest) &emsp;
 [![Windows 10+](https://img.shields.io/badge/Windows%2010%2B-0078D6?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgxMXYxMUgwem0xMyAwaDExdjExSDEzem0tMTMgMTNoMTF2MTFIMHptMTMgMGgxMXYxMUgxM3oiLz48L3N2Zz4=)](#system--languages)
 [![Bez telemetrii](https://img.shields.io/badge/telemetria-brak-2ea44f)](#privacy)
 [![Licencja: GPL v3](https://img.shields.io/badge/Licencja-GPLv3-blue.svg)](#license-and-credits)
