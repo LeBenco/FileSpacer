@@ -2,7 +2,7 @@
 
 # Third-party notices
 
-FileSpacer is based on [ChromaFiler](https://github.com/vanjac/chromafiler),
+FileSpacer is a fork of [ChromaFiler](https://github.com/vanjac/chromafiler),
 Copyright (c) 2023 J. van't Hoog, distributed under the
 [GNU General Public License v3.0](https://github.com/LeBenco/FileSpacer/blob/main/LICENSE).
 

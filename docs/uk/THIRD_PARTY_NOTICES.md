@@ -2,7 +2,7 @@
 
 # Повідомлення про сторонні компоненти
 
-FileSpacer засновано на [ChromaFiler](https://github.com/vanjac/chromafiler), Copyright (c) 2023 J. van't Hoog, що поширюється за [GNU General Public License v3.0](../../LICENSE).
+FileSpacer є форком [ChromaFiler](https://github.com/vanjac/chromafiler), Copyright (c) 2023 J. van't Hoog, що поширюється за [GNU General Public License v3.0](../../LICENSE).
 
 <a id="sqlite"></a>
 

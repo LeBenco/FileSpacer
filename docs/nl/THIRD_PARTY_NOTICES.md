@@ -2,7 +2,7 @@
 
 # Vermeldingen van derden
 
-FileSpacer is gebaseerd op [ChromaFiler](https://github.com/vanjac/chromafiler), Copyright (c) 2023 J. van't Hoog, verspreid onder de [GNU General Public License v3.0](../../LICENSE).
+FileSpacer is een fork van [ChromaFiler](https://github.com/vanjac/chromafiler), Copyright (c) 2023 J. van't Hoog, verspreid onder de [GNU General Public License v3.0](../../LICENSE).
 
 <a id="sqlite"></a>
 
