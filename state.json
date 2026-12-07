@@ -2,14 +2,7 @@
   "version": 1,
   "channel": "chocolatey",
   "initialized": true,
-  "accepted": "v1.5.2",
-  "active": [
-    {
-      "tag": "v1.7.0",
-      "phase": "submitted",
-      "runId": "47219462244",
-      "status": "pending"
-    }
-  ],
+  "accepted": "v1.7.0",
+  "active": [],
   "pending": null
 }
