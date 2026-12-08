@@ -101,6 +101,7 @@ struct MenuThread {
     bool done = false;
 
     ~MenuThread() {
+        lane.current = nullptr; // Messages dispatched during cleanup no longer reach this session.
         icons.stop();
         root.reset();
         placeholder.reset();
@@ -109,7 +110,6 @@ struct MenuThread {
             RemovePropW(window, ShellItemMenu::sourceProperty());
             RemovePropW(window, ShellItemMenu::tokenProperty());
         }
-        lane.current = nullptr;
     }
     bool usable() const { return request->current() && !request->cancelled.load(); }
     bool foreground() const { return request->ownsWindow(GetForegroundWindow()); }
@@ -141,7 +141,10 @@ struct MenuThread {
             BITMAPINFO info = {{sizeof(BITMAPINFOHEADER), request->iconSize, -request->iconSize, 1, 32, BI_RGB}};
             void *pixels = nullptr;
             placeholder.reset(CreateDIBSection(nullptr, &info, DIB_RGB_COLORS, &pixels, nullptr, 0));
-            if (!placeholder) return HRESULT_FROM_WIN32(GetLastError());
+            if (!placeholder) {
+                const DWORD failure = GetLastError(); // Not set by every failure.
+                return failure ? HRESULT_FROM_WIN32(failure) : E_OUTOFMEMORY;
+            }
             ZeroMemory(pixels, static_cast<size_t>(request->iconSize) * request->iconSize * sizeof(DWORD));
         }
         for (size_t index = 0; index < request->entries.size(); ++index) {
@@ -245,7 +248,8 @@ struct MenuThread {
                 request->destination = command - 1; request->outcome = ShellItemMenu::OpenDestination;
             } else if (!request->quickAccess && command >= IDM_SHELL_FIRST && command <= IDM_SHELL_LAST) {
                 wchar_t verb[64] = {};
-                const bool hasVerb = checkHR(handler->GetCommandString(command - IDM_SHELL_FIRST, GCS_VERBW, nullptr,
+                // Many handlers have no canonical verb: failure is ordinary here.
+                const bool hasVerb = SUCCEEDED(handler->GetCommandString(command - IDM_SHELL_FIRST, GCS_VERBW, nullptr,
                     reinterpret_cast<char *>(verb), _countof(verb)));
                 if (usable() && foreground()) {
                     if (hasVerb && lstrcmpiW(verb, L"rename") == 0) request->outcome = ShellItemMenu::Rename;
@@ -333,17 +337,33 @@ bool ShellItemMenu::start() {
         if (!lane.busy.compare_exchange_strong(available, true)) continue;
         std::unique_ptr<std::shared_ptr<ShellItemMenu>> argument(new (std::nothrow) std::shared_ptr<ShellItemMenu>(shared_from_this()));
         if (!argument) { error = E_OUTOFMEMORY; lane.busy = false; return false; }
-        lane.pending.store(argument.release(), std::memory_order_release);
+        // A lane that stopped between an admission and its final check can leave
+        // that request behind: complete it as abandoned rather than leak it.
+        const std::unique_ptr<std::shared_ptr<ShellItemMenu>> residual(
+            lane.pending.exchange(argument.release(), std::memory_order_acq_rel));
+        if (residual) {
+            const auto &orphan = *residual;
+            orphan->error = E_ABORT;
+            orphan->phase.store(Complete, std::memory_order_release);
+            PostMessageW(orphan->source, message(), orphan->token, 0);
+        }
         bool stopped = false;
+        DWORD failure = ERROR_SUCCESS;
         if (lane.started.compare_exchange_strong(stopped, true)) {
             if (SHCreateThread(run, &lane, CTF_KEYBOARD_LOCALE, nullptr)) return true;
-            error = HRESULT_FROM_WIN32(GetLastError());
+            failure = GetLastError();
             lane.started = false;
         } else {
-            if (PostMessageW(lane.window.load(), WM_NULL, 0, 0)) return true;
-            error = HRESULT_FROM_WIN32(GetLastError());
+            // A stopping lane has withdrawn its window: posting to null would
+            // reach this thread and report a delivery that never happens.
+            const HWND window = lane.window.load();
+            if (window && PostMessageW(window, WM_NULL, 0, 0)) return true;
+            failure = window ? GetLastError() : ERROR_INVALID_WINDOW_HANDLE;
         }
-        delete lane.pending.exchange(nullptr);
+        const std::unique_ptr<std::shared_ptr<ShellItemMenu>> reclaimed(lane.pending.exchange(nullptr));
+        // The lane took the request meanwhile: it reports the completion itself.
+        if (!reclaimed) return true;
+        error = failure ? HRESULT_FROM_WIN32(failure) : E_FAIL;
         lane.busy = false;
         cancel(); return false;
     }
