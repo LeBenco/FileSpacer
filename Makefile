@@ -41,6 +41,9 @@ ICON_ICO = src\res\FileSpacer.ico
 LOCK_BADGE_ICO = src\res\window-state-lock.ico
 UNLOCK_BADGE_ICO = src\res\window-state-unlock.ico
 ICON_GENERATOR = generate-icon.py
+# Checked-in frame table of the About page easter egg, drawn from the projected tesseract.
+TESSERACT_FRAMES = src\res\tesseract-frames.bin
+TESSERACT_GENERATOR = animate-tesseract.py
 OBJECTS = \
     $(OUTDIR)\ClosedWindows.obj \
     $(OUTDIR)\COMUtils.obj \
@@ -71,6 +74,7 @@ OBJECTS = \
     $(OUTDIR)\Settings.obj \
     $(OUTDIR)\SettingsDialog.obj \
     $(OUTDIR)\ShortcutSettingsPage.obj \
+    $(OUTDIR)\TesseractEasterEgg.obj \
     $(OUTDIR)\TitleMenuDialog.obj \
     $(OUTDIR)\TitleMenuRenderer.obj \
     $(OUTDIR)\ShellUtils.obj \
@@ -126,12 +130,16 @@ $(SQLITE_OBJECT): $(SQLITE_DIR)\sqlite3.c $(SQLITE_DIR)\sqlite3.h Makefile
 $(RESOURCE): src\*.rc src\resource.h src\dialog.h \
     src\res\title-menu-backdrop.bmp \
     src\res\FileSpacer.exe.manifest $(ICON_ICO) $(LOCK_BADGE_ICO) \
-    $(UNLOCK_BADGE_ICO) Makefile
+    $(UNLOCK_BADGE_ICO) $(TESSERACT_FRAMES) Makefile
 	rc.exe /D _UNICODE /D UNICODE /n /I src /fo $(RESOURCE) src\resource.rc
 
 # Regenerate the optical small sizes and the larger vector sizes together.
 $(ICON_ICO): $(ICON_SVG) $(ICON_GENERATOR) Makefile
 	"$(ICON_PYTHON)" "$(ICON_GENERATOR)" --source "$(ICON_SVG)" --output "$(ICON_ICO)" --work-dir "$(OUTDIR)" --inkscape "$(INKSCAPE)"
+
+# Precompute the quarter turn that the easter egg plays at a variable speed.
+$(TESSERACT_FRAMES): $(TESSERACT_GENERATOR) project-tesseract.py Makefile
+	"$(ICON_PYTHON)" "$(TESSERACT_GENERATOR)" --table "$(TESSERACT_FRAMES)"
 
 clean:
 	@if exist "build\debug" rmdir /s /q "build\debug"
