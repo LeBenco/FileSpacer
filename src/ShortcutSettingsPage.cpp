@@ -127,9 +127,12 @@ public:
             frames[i] = units(7, top, 286, y - top + 1);
             y += 4;
         }
+        // A long notice with two-line hints can reach the button's template row.
+        place(GetDlgItem(page, IDC_SHORTCUT_REVERT), 238, y + 1 > 280 ? y + 1 : 280, 55, 14);
         place(child(IDC_SHORTCUT_LEFT_HINT), 0, 70, 86, hintHeight);
         place(child(IDC_SHORTCUT_RIGHT_HINT), 180, 70, 86, hintHeight);
         place(child(IDC_SHORTCUT_FEEDBACK), 0, 87 + hintExtra, feedbackWidth, feedbackHeight);
+        place(child(IDC_SHORTCUT_EXCHANGE), 209, 87 + hintExtra, 61, 14);
         place(child(IDC_SHORTCUT_RECORD), 0, 106 + extra, recording ? 164 : 210, 14);
         place(child(IDC_SHORTCUT_CAPTURE), 0, 126 + extra, 270, 22);
         place(child(IDC_SHORTCUT_CAPTURE_HINT), 0, 151 + extra, 270, 9);
