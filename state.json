@@ -3,6 +3,12 @@
   "channel": "chocolatey",
   "initialized": true,
   "accepted": "v1.7.0",
-  "active": [],
-  "pending": "v1.7.1"
+  "active": [
+    {
+      "tag": "v1.7.1",
+      "phase": "uncertain",
+      "runId": "48109824745"
+    }
+  ],
+  "pending": null
 }
