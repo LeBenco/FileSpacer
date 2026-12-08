@@ -302,6 +302,12 @@ LRESULT CALLBACK folderOpenProc(HWND window, UINT message, WPARAM wParam, LPARAM
         return pending->work->token == wParam;
     });
     if (found == folderOpens.end() || !(*found)->work->ready.load(std::memory_order_acquire)) return 0;
+    // The worker publishes ready before signalling under this lock. Wait for it
+    // and withdraw the borrowed endpoints before this entry leaves teardown's reach.
+    AcquireSRWLockExclusive(&(*found)->work->lock);
+    (*found)->work->receiver = nullptr;
+    (*found)->work->signal = nullptr;
+    ReleaseSRWLockExclusive(&(*found)->work->lock);
     auto pending = std::move(*found);
     folderOpens.erase(found);
     if (pending->started) --runningOpens;
@@ -479,6 +485,9 @@ static bool cancelOpens(HWND owner, bool all, bool navigationOnly) {
     return cancelled;
 }
 bool cancelFolderOpens(HWND owner) {
+    // Ownerless requests (Explorer, Jump List) belong to no window: a destroyed
+    // window's null handle must not select them.
+    if (!owner) return false;
     RemovePropW(owner, OPEN_REQUEST_PROPERTY);
     return cancelOpens(owner, false, false);
 }
