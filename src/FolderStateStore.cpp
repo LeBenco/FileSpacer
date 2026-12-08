@@ -736,6 +736,23 @@ FolderStateStore::Recovery FolderStateStore::recoverFrom(const char *utf8Source)
         }
         if (!written) break;
     }
+    // Open windows compare their spacing writes with the global reset
+    // generation: keep it, without counting it as recovered folder data.
+    if (written) {
+        sqlite3_stmt *rawGeneration = nullptr;
+        const int prepared = sqlite3_prepare_v2(rawSource,
+            "SELECT max(value) FROM icon_spacing_generation", -1, &rawGeneration, nullptr);
+        const Statement generation(rawGeneration, sqlite3_finalize);
+        if (prepared == SQLITE_OK && sqlite3_step(rawGeneration) == SQLITE_ROW
+                && sqlite3_column_type(rawGeneration, 0) == SQLITE_INTEGER) {
+            sqlite3_stmt *rawUpdate = nullptr;
+            written = result(sqlite3_prepare_v2(db,
+                "UPDATE icon_spacing_generation SET value=?1 WHERE ?1>value", -1, &rawUpdate, nullptr));
+            const Statement update(rawUpdate, sqlite3_finalize);
+            written = written && result(sqlite3_bind_int64(rawUpdate, 1, sqlite3_column_int64(rawGeneration, 0)))
+                && result(sqlite3_step(rawUpdate));
+        }
+    }
     if (!written) {
         finishWrite(false);
         return Recovery::Failed;
