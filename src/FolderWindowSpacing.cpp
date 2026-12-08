@@ -118,20 +118,22 @@ ExplorerIconSpacingResult FolderWindow::applyIconSpacing(IShellView *source, con
     auto ratios = customIconSpacing ? spacing.ratios : std::array<int, 2>{1000, 1000};
     if (spacingPopup) ratios[spacingAxis] = spacingPreview;
     auto next = spacingMetrics;
-    const auto result = useExplorerIconSpacing(source, ratios, next, current, beforeChange);
+    const auto result = useExplorerIconSpacing(source, ratios, next, current, beforeChange,
+        hwnd, MSG_SPACING_REFERENCE_READY, viewGeneration);
     if (current()) {
         spacingMetrics = next;
-        // Bound the startup wait to the first four delays (480 ms total).
-        // Pending means a retry is armed, so the caller can defer restoration.
-        const unsigned retryLimit = initialStateApplied ? 7 : 4;
-        if (result == ExplorerIconSpacingResult::Pending && spacingReferenceRetries < retryLimit
-                && checkLE(SetTimer(hwnd, TIMER_SPACING_REFERENCE, 32u << spacingReferenceRetries, nullptr))) {
-            ++spacingReferenceRetries;
+        // Pending: the reference's EnumDone posts MSG_SPACING_REFERENCE_READY.
+        // The caller can then defer restoration; the deadline armed during
+        // initialization only abandons the wait (native pitch), it never measures.
+        if (result == ExplorerIconSpacingResult::Pending && !spacingReferenceExpired) {
+            if (!initialStateApplied && !spacingReferenceWaiting)
+                spacingReferenceWaiting = checkLE(SetTimer(hwnd, TIMER_SPACING_REFERENCE,
+                    SPACING_REFERENCE_DEADLINE, nullptr)) != 0;
             return result;
         }
-        if (spacingReferenceRetries) {
+        if (spacingReferenceWaiting) {
             KillTimer(hwnd, TIMER_SPACING_REFERENCE);
-            spacingReferenceRetries = 0;
+            spacingReferenceWaiting = false;
         }
     }
     return result == ExplorerIconSpacingResult::Pending ? ExplorerIconSpacingResult::Unchanged : result;
@@ -279,7 +281,9 @@ void FolderWindow::ViewMenuPreview::spacingMenuShown(HWND popup) {
     wantedCommand = 0;
     apply(0);
     finishPositions();
-    if (currentCommand || !current() || !owner.customIconSpacing) return;
+    // A refill started by a preview replays the initial state on its EnumDone,
+    // which needs this session: keep it until the view is complete again.
+    if (currentCommand || !current() || !owner.customIconSpacing || !owner.enumerationComplete) return;
     prepared = capturedIcons = false;
     initial = {};
     initialSpacing = {};
