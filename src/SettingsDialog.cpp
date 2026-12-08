@@ -14,6 +14,7 @@
 #include "UIStrings.h"
 #include "DPI.h"
 #include "ShellViewHost.h"
+#include "TesseractEasterEgg.h"
 #include <atlbase.h>
 #include <prsht.h>
 #include <shellapi.h>
@@ -1113,6 +1114,11 @@ INT_PTR CALLBACK aboutProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam
         case WM_COMMAND:
             if (LOWORD(wParam) == IDC_HELP_LINK && HIWORD(wParam) == BN_CLICKED) {
                 openDocumentation(hwnd);
+                return TRUE;
+            }
+            // A double-click on the logo, whose template style includes SS_NOTIFY.
+            if (LOWORD(wParam) == IDC_ABOUT_ICON && HIWORD(wParam) == STN_DBLCLK) {
+                showTesseractEasterEgg(GetParent(hwnd));
                 return TRUE;
             }
 #if 0 // Deferred public help, website and donation links.
