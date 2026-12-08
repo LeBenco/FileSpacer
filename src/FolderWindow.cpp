@@ -168,6 +168,9 @@ void FolderWindow::onCreateContent() {
             bottomStatusHeight,
             SWP_NOZORDER | SWP_NOACTIVATE);
 
+        // One borderless text part for now.
+        const int parts[] = {-1};
+        SendMessage(bottomStatusBar, SB_SETPARTS, 1, (LPARAM)parts);
         SendMessage(bottomStatusBar, SB_SETTEXTW, SBT_NOBORDERS, (LPARAM)L"");
     }
 
@@ -701,6 +704,10 @@ void FolderWindow::onSize(SIZE size) {
             size.cx,
             bottomStatusHeight,
             SWP_NOZORDER | SWP_NOACTIVATE);
+
+        // Keep the single part stretched to the right edge.
+        const int parts[] = {-1};
+        SendMessage(bottomStatusBar, SB_SETPARTS, 1, (LPARAM)parts);
     }
 
     if (viewHost) {
@@ -907,6 +914,15 @@ LRESULT FolderWindow::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) 
     if (message == MSG_EXPLORER_ICON_SPACING) {
         explorerIconSpacingQueued = false;
         if (wParam == viewGeneration) updateExplorerIconSpacing();
+        return 0;
+    }
+    if (message == MSG_SPACING_REFERENCE_READY) {
+        if (wParam != viewGeneration || !isWindowOperational()) return 0;
+        KillTimer(hwnd, TIMER_SPACING_REFERENCE);
+        spacingReferenceWaiting = false;
+        spacingReferenceExpired = false;
+        if (initialStateApplied) queueExplorerIconSpacing();
+        else finishViewInitialization();
         return 0;
     }
     if (message == WM_CANCELMODE && !hasPendingIconPlacement()) iconSnap.reset();
@@ -1171,9 +1187,12 @@ LRESULT FolderWindow::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) 
             break;
         case WM_TIMER:
             if (wParam == TIMER_SPACING_REFERENCE) {
+                // The reference never reported its enumeration: initialize at the
+                // native pitch. A later notification still applies the calibration.
                 KillTimer(hwnd, TIMER_SPACING_REFERENCE);
-                if (initialStateApplied) queueExplorerIconSpacing();
-                else finishViewInitialization();
+                spacingReferenceWaiting = false;
+                spacingReferenceExpired = true;
+                if (!initialStateApplied) finishViewInitialization();
                 return 0;
             }
             if (wParam == TIMER_LOADING) {
@@ -1795,7 +1814,8 @@ STDMETHODIMP FolderWindow::OnNavigationPending(PCIDLIST_ABSOLUTE) {
     closeSpacingSlider();
     spacingMetrics = {};
     KillTimer(hwnd, TIMER_SPACING_REFERENCE);
-    spacingReferenceRetries = 0;
+    spacingReferenceWaiting = false;
+    spacingReferenceExpired = false;
     viewGeneration = 0;
     selectionClear.reset();
     provisionalViewWindow = nullptr; // The previous view's HWND may be reused.
@@ -1803,7 +1823,6 @@ STDMETHODIMP FolderWindow::OnNavigationPending(PCIDLIST_ABSOLUTE) {
     initialEnumerationReady = false;
     viewOptionsApplied = false;
     viewOptionsEnumerationBaseline = 0;
-    initialIconSpacingDeferred = false;
     initialStateApplied = false;
     restoreIconsPending = true;
     restoreIconsUnpruned = false;
