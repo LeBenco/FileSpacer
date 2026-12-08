@@ -494,15 +494,17 @@ struct ReferenceLocations {
 };
 
 // Windows waiting for the reference are told once its items exist (the view's
-// public EnumDone) or once it cannot be used, never after a delay or an item
-// count. Shared with the COM sink, which can outlive the reference.
+// public EnumDone, then its later notifications while the items are still
+// absent from its tree) or once it cannot be used, never after a delay or an
+// item count. Shared with the COM sink, which can outlive the reference.
 struct ReferenceSignal {
     struct Waiter { HWND window; UINT message; WPARAM argument; };
     std::vector<Waiter> waiters;
     bool ready = false, failed = false;
 
-    void wait(const Waiter &waiter) {
-        if (ready || failed) {
+    // untilNextEvent: enumerated, but no item is placed yet; wait for the view's next notification.
+    void wait(const Waiter &waiter, bool untilNextEvent = false) {
+        if (failed || (ready && !untilNextEvent)) {
             PostMessageW(waiter.window, waiter.message, waiter.argument, 0);
             return;
         }
@@ -585,6 +587,10 @@ public:
         if (result) VariantInit(result);
         if (id == DISPID_FILELISTENUMDONE && !signal->ready && !signal->failed) {
             signal->ready = true;
+            signal->notify();
+        } else if (signal->ready && !signal->failed) {
+            // The view can report EnumDone while it refills its tree: windows
+            // that found no item yet measure again at each later notification.
             signal->notify();
         }
         return S_OK;
@@ -669,6 +675,13 @@ public:
         HWND body = nullptr;
         if (!shell || FAILED(shell->GetWindow(&body)) || !body) return {};
         POINT result = layout(body, viewport, cell);
+        if (!cell.x && !cell.y) {
+            // No item located: EnumDone can precede the items' return to the
+            // view's tree while it refills. Measure at its next notification.
+            pending = true;
+            wait(waiter, true);
+            return {};
+        }
         if (!result.x || !result.y) {
             // Very narrow and very wide viewports can have only one column
             // or row. Measure the missing axis in a second native layout.
@@ -702,8 +715,8 @@ private:
     std::vector<ReferenceSignal::Waiter> deferred;
     std::wstring directory;
 
-    void wait(const ReferenceSignal::Waiter &waiter) const {
-        if (waiter.window && signal) signal->wait(waiter);
+    void wait(const ReferenceSignal::Waiter &waiter, bool untilNextEvent = false) const {
+        if (waiter.window && signal) signal->wait(waiter, untilNextEvent);
     }
 
     bool changeChildDirectory(int index, bool create) const {

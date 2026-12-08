@@ -53,9 +53,10 @@ UINT shellViewOperationsReadyMessage();
 int runShellViewOperationsWorker(const wchar_t *cacheRoot = nullptr);
 
 // Match the standard Shell icon view for this viewport and monitor.
-// Pending: the reference view has not finished enumerating. A given waiter then
-// receives readyMessage (wParam = argument) once it has (EnumDone) or once it
-// cannot be used; asking again at that point gives the final result.
+// Pending: the reference view has not finished enumerating or placing its items.
+// A given waiter then receives readyMessage (wParam = argument) at its EnumDone,
+// at a later view notification if no item was placed yet, or once it cannot be
+// used; asking again at that point gives the result or another Pending.
 enum class ExplorerIconSpacingResult { Unchanged, AlreadyApplied, Applied, Pending };
 struct IconSpacingMetrics {
     POINT standard = {}, cell = {};
