@@ -172,7 +172,9 @@ protected:
         MSG_COLUMNS_CHANGED = WM_APP + 56,
         MSG_ICON_SNAP = WM_APP + 57,
         MSG_EXPLORER_ICON_SPACING = WM_APP + 58,
-        MSG_SPACING_AXIS_MENU = WM_APP + 59
+        MSG_SPACING_AXIS_MENU = WM_APP + 59,
+        // WPARAM: viewGeneration. The spacing reference finished enumerating, or cannot be used.
+        MSG_SPACING_REFERENCE_READY = WM_APP + 60
     };
     LRESULT handleMessage(UINT message, WPARAM wParam, LPARAM lParam) override;
 
@@ -243,8 +245,9 @@ private:
     static LRESULT CALLBACK spacingPopupProc(HWND, UINT, WPARAM, LPARAM, UINT_PTR, DWORD_PTR);
     void queueExplorerIconSpacing();
     bool explorerIconSpacingQueued = false;
-    bool initialIconSpacingDeferred = false;
-    unsigned spacingReferenceRetries = 0;
+    // Initialization waits for the spacing reference; the deadline abandons only this wait.
+    static constexpr UINT SPACING_REFERENCE_DEADLINE = 5000;
+    bool spacingReferenceWaiting = false, spacingReferenceExpired = false;
     void watchIconDrag(const MSG *message);
     bool takeUnmovedIconClick(const MSG *message);
     LRESULT handleIconSnap(WPARAM wParam, LPARAM lParam);

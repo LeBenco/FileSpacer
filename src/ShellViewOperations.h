@@ -53,6 +53,9 @@ UINT shellViewOperationsReadyMessage();
 int runShellViewOperationsWorker(const wchar_t *cacheRoot = nullptr);
 
 // Match the standard Shell icon view for this viewport and monitor.
+// Pending: the reference view has not finished enumerating. A given waiter then
+// receives readyMessage (wParam = argument) once it has (EnumDone) or once it
+// cannot be used; asking again at that point gives the final result.
 enum class ExplorerIconSpacingResult { Unchanged, AlreadyApplied, Applied, Pending };
 struct IconSpacingMetrics {
     POINT standard = {}, cell = {};
@@ -65,7 +68,8 @@ struct IconSpacingMetrics {
 };
 ExplorerIconSpacingResult useExplorerIconSpacing(IShellView *view, const std::array<int, 2> &ratios,
     IconSpacingMetrics &metrics, const std::function<bool()> &current,
-    const std::function<bool(HWND, POINT)> &beforeChange = {});
+    const std::function<bool(HWND, POINT)> &beforeChange = {}, HWND waiter = nullptr, UINT readyMessage = 0,
+    WPARAM argument = 0);
 void stopExplorerIconSpacing();
 
 // Native public grid alignment preserves selection, focus and placement flags.

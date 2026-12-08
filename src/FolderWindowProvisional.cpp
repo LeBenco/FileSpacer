@@ -593,15 +593,9 @@ void FolderWindow::finishViewInitialization() {
         const auto spacing = applyIconSpacing(view, current);
         if (!current()) return;
         restoringState = false;
-        if (spacing == ExplorerIconSpacingResult::Pending) {
-            // Restore positions and scroll only after the reference has set
-            // the pitch. A cold reference may need more than one dispatch.
-            if (!initialIconSpacingDeferred) {
-                initialIconSpacingDeferred = true;
-                checkLE(PostMessageW(hwnd, MSG_FINISH_VIEW_INITIALIZATION, generation, 0));
-            }
-            return; // The armed reference timer also resumes initialization.
-        }
+        // Restore positions and scroll only after the reference has set the
+        // pitch: its EnumDone notification (or the deadline) resumes initialization.
+        if (spacing == ExplorerIconSpacingResult::Pending) return;
         initialStateApplied = true;
         selectionClear.bind(view, current);
         if (!current()) return;
