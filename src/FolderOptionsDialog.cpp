@@ -1,4 +1,5 @@
 #include "FolderOptionsDialog.h"
+#include "ProcessLifetime.h"
 #include "UIStrings.h"
 #include <commctrl.h>
 #include <prsht.h>
@@ -223,6 +224,7 @@ void hideSection(HWND page, int firstID, int secondID, bool includeTop) {
     HWND notice = nullptr;
     bool ambiguousNotice = false;
     LONG hiddenTop = LONG_MAX, visibleTop = LONG_MAX;
+    std::vector<HWND> section;
     for (HWND child = GetWindow(page, GW_CHILD); child; child = GetWindow(child, GW_HWNDNEXT)) {
         RECT bounds = {};
         if (!GetWindowRect(child, &bounds)) continue;
@@ -238,12 +240,14 @@ void hideSection(HWND page, int firstID, int secondID, bool includeTop) {
                 ambiguousNotice = notice != nullptr;
                 notice = child;
             }
-            ShowWindow(child, SW_HIDE);
+            section.push_back(child);
         } else if (static_cast<DWORD>(GetWindowLongPtrW(child, GWL_STYLE)) & WS_VISIBLE) {
             visibleTop = (std::min)(visibleTop, bounds.top);
         }
     }
+    // Decide before hiding anything: an unexpected layout stays entirely native.
     if (hiddenTop == LONG_MAX || visibleTop == LONG_MAX || visibleTop <= hiddenTop) return;
+    for (const HWND child : section) ShowWindow(child, SW_HIDE);
     const LONG shift = visibleTop - hiddenTop;
     const int defaultsID = includeTop ? 30107 : 30121;
     const HWND defaults = GetDlgItem(page, defaultsID);
@@ -421,7 +425,6 @@ void adaptSheet(HWND window) {
             if (GetPropW(page, PAGE_LAYOUT)) widenPage(page, GetDlgItem(page, 30100) != nullptr);
         RedrawWindow(window, nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN | RDW_UPDATENOW);
     }
-    SetPropW(window, L"FileSpacer.FolderOptions", window);
 }
 
 void CALLBACK optionsEvent(HWINEVENTHOOK, DWORD event, HWND window, LONG object,
@@ -497,8 +500,33 @@ int runFolderOptionsDialog() {
     const Apartment apartment;
     if (FAILED(apartment.status)) return showError(static_cast<DWORD>(apartment.status));
 
+    wchar_t systemDirectory[MAX_PATH] = {};
+    const UINT length = GetSystemDirectoryW(systemDirectory, ARRAYSIZE(systemDirectory));
+    if (!length || length >= ARRAYSIZE(systemDirectory)) return showError(ERROR_PATH_NOT_FOUND);
+    const std::wstring executable = std::wstring(systemDirectory) + L"\\rundll32.exe";
+    SHELLEXECUTEINFOW launch = {sizeof(launch)};
+    launch.fMask = SEE_MASK_NOASYNC | SEE_MASK_NOCLOSEPROCESS;
+    launch.lpVerb = L"open";
+    launch.lpFile = executable.c_str();
+    launch.lpParameters = L"shell32.dll,Options_RunDLL 7";
+    launch.nShow = SW_SHOWNORMAL;
+
     GetWindowThreadProcessId(GetShellWindow(), &explorerProcess);
-    if (!explorerProcess) return showError(ERROR_NOT_FOUND);
+    if (!explorerProcess) {
+        // Without an identified Shell process, present the native dialog unadapted.
+        launch.fMask = SEE_MASK_NOASYNC;
+        return ShellExecuteExW(&launch) ? 0 : showError(GetLastError());
+    }
+    // Answer the application's close protocol (updates, session end) without
+    // touching the dialog, and stop observing if the Shell process exits.
+    struct Lifetime {
+        bool ready = initProcessLifetime([] { PostQuitMessage(0); }, nullptr,
+            [](const wchar_t *) { return true; });
+        ~Lifetime() { if (ready) uninitProcessLifetime(); }
+    };
+    const Lifetime lifetime;
+    std::unique_ptr<void, decltype(&CloseHandle)> shell(
+        OpenProcess(SYNCHRONIZE, FALSE, explorerProcess), CloseHandle);
     EnumWindows([](HWND window, LPARAM) -> BOOL {
         if (isOptionsSheet(window)) previousSheets.push_back(window);
         return TRUE;
@@ -514,36 +542,31 @@ int runFolderOptionsDialog() {
             explorerProcess, 0, WINEVENT_OUTOFCONTEXT), UnhookWinEvent);
     if (!foregroundHook) return showError(GetLastError());
 
-    wchar_t systemDirectory[MAX_PATH] = {};
-    const UINT length = GetSystemDirectoryW(systemDirectory, ARRAYSIZE(systemDirectory));
-    if (!length || length >= ARRAYSIZE(systemDirectory)) return showError(ERROR_PATH_NOT_FOUND);
-    const std::wstring executable = std::wstring(systemDirectory) + L"\\rundll32.exe";
-    SHELLEXECUTEINFOW launch = {sizeof(launch)};
-    launch.fMask = SEE_MASK_NOASYNC | SEE_MASK_NOCLOSEPROCESS;
-    launch.lpVerb = L"open";
-    launch.lpFile = executable.c_str();
-    launch.lpParameters = L"shell32.dll,Options_RunDLL 7";
-    launch.nShow = SW_SHOWNORMAL;
     if (!ShellExecuteExW(&launch)) return showError(GetLastError());
     std::unique_ptr<void, decltype(&CloseHandle)> launcher(launch.hProcess, CloseHandle);
     findOptionsSheet(); // Includes an existing singleton reused by Windows.
 
     // Await public window events. Ten seconds is a failure watchdog for startup,
     // never a delay after which a page is presumed ready or an adaptation succeeds.
+    // An unrecognized sheet is already presented natively: stop without an error.
     const ULONGLONG deadline = GetTickCount64() + 10000;
     bool launcherExited = !launcher;
     for (;;) {
         if (optionsClosed) return 0;
         if (optionsSheet && !IsWindow(optionsSheet)) return 0;
         const ULONGLONG now = GetTickCount64();
-        if (!optionsSheet && now >= deadline) return showError(ERROR_TIMEOUT);
+        if (!optionsSheet && now >= deadline) return 0;
         const DWORD timeout = optionsSheet ? INFINITE : static_cast<DWORD>(deadline - now);
-        HANDLE process = launcher.get();
-        const DWORD count = launcherExited ? 0 : 1;
-        const DWORD waited = MsgWaitForMultipleObjectsEx(count, &process, timeout,
+        HANDLE handles[2] = {};
+        DWORD count = 0;
+        if (shell) handles[count++] = shell.get();
+        const DWORD launcherIndex = count;
+        if (!launcherExited) handles[count++] = launcher.get();
+        const DWORD waited = MsgWaitForMultipleObjectsEx(count, handles, timeout,
             QS_ALLINPUT, MWMO_INPUTAVAILABLE);
         if (waited == WAIT_FAILED) return showError(GetLastError());
-        if (count && waited == WAIT_OBJECT_0) {
+        if (shell && waited == WAIT_OBJECT_0) return 0; // The Shell process exited.
+        if (!launcherExited && waited == WAIT_OBJECT_0 + launcherIndex) {
             launcherExited = true;
             findOptionsSheet();
         }
