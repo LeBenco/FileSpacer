@@ -659,7 +659,12 @@ LSTATUS restoreOpenType(HKEY root, const std::wstring &prefix, const wchar_t *ty
         if (status != ERROR_SUCCESS) return status;
     }
     const LSTATUS removed = RegDeleteTreeW(root, backup.c_str());
-    return removed == ERROR_FILE_NOT_FOUND || removed == ERROR_PATH_NOT_FOUND ? ERROR_SUCCESS : removed;
+    if (removed != ERROR_SUCCESS && removed != ERROR_FILE_NOT_FOUND && removed != ERROR_PATH_NOT_FOUND)
+        return removed;
+    // A nested type (This PC: CLSID\{...}) also leaves its intermediate journal key.
+    const wchar_t *separator = wcsrchr(type, L'\\');
+    return separator ? removeEmptyMenuKey(root, prefix + L"FileSpacer.OpenVerbBackup\\"
+        + std::wstring(type, static_cast<size_t>(separator - type))) : ERROR_SUCCESS;
 }
 
 LSTATUS setDefaultType(const wchar_t *type, bool enable, bool &changed) {
