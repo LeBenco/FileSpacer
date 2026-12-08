@@ -129,8 +129,6 @@ template<class T> struct CComHeapPtr {
     T **operator&() { assert(!p); return &p; }
 };
 
-using COLORREF = unsigned;
-using HTHEME = void *;
 struct Bitmap {};
 using HBITMAP = Bitmap *;
 struct MENUITEMINFO {
@@ -140,7 +138,7 @@ struct MENUITEMINFO {
     wchar_t *dwTypeData = nullptr;
 };
 using MENUITEMINFOW = MENUITEMINFO;
-constexpr int COLOR_MENUTEXT=7, MENU_POPUPITEM=14, MPI_NORMAL=1, TMT_TEXTCOLOR=3803, SM_CXSMICON=49;
+constexpr int SM_CXSMICON=49;
 constexpr unsigned MIIM_BITMAP=128;
 constexpr unsigned MIIM_FTYPE=256, MFT_SEPARATOR=2048;
 constexpr unsigned MIIM_ID=2, MIIM_STRING=64, MIIM_STATE=1, MFS_UNCHECKED=0, MFS_CHECKED=8, SSF_ICONSONLY=1;
@@ -151,13 +149,8 @@ struct SHELLSTATE { bool fIconsOnly = false; };
 void SHGetSetSettings(SHELLSTATE *, unsigned flags, bool set) { assert(flags == SSF_ICONSONLY && !set); }
 const wchar_t *getString(int) { return L"fixture label"; }
 int lstrcmpiW(const wchar_t *first, const wchar_t *second) { return std::wcscmp(first, second); }
-constexpr wchar_t MDL2_SETTINGS=0xe713;
-COLORREF GetSysColor(int) { return 0; }
-HTHEME OpenThemeData(HWND, const wchar_t *) { return nullptr; }
-HRESULT GetThemeColor(HTHEME, int, int, int, COLORREF *) { return S_OK; }
-void CloseThemeData(HTHEME) {}
 int GetSystemMetrics(int) { return 16; }
-HBITMAP captionCommandBitmap(wchar_t, int, COLORREF) { return new Bitmap; }
+HBITMAP applicationMenuBitmap(int) { return new Bitmap; }
 bool DeleteObject(HBITMAP bitmap) { delete bitmap; return true; }
 struct Menu { std::vector<MENUITEMINFO> items; };
 using HMENU = Menu *;

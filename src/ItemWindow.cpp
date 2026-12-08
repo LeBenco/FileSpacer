@@ -68,6 +68,7 @@ const UINT TITLE_WINDOW_COMMAND_FIRST = 0x8000;
 }
 
 static HBITMAP captionCommandBitmap(const wchar_t *glyph, int size, COLORREF color);
+static HBITMAP applicationMenuBitmap(int size);
 
 ItemWindow *ItemWindow::fromChildWindow(HWND window) {
     const HWND root = GetAncestor(window, GA_ROOT);
@@ -1587,11 +1588,6 @@ int ItemWindow::trackContextMenu(POINT pos, HMENU menu, HWND menuOwner) {
         MM_ADDSEPARATOR);
     if (!isWindowOperational())
         return 0;
-    COLORREF iconColor = GetSysColor(COLOR_MENUTEXT);
-    if (HTHEME theme = OpenThemeData(hwnd, L"Menu")) {
-        GetThemeColor(theme, MENU_POPUPITEM, MPI_NORMAL, TMT_TEXTCOLOR, &iconColor);
-        CloseThemeData(theme);
-    }
     // The caller still owns the menu when this local bitmap is released.
     auto releaseSettingsIcon = [menu](HBITMAP bitmap) {
         MENUITEMINFO image = {sizeof(image)};
@@ -1600,8 +1596,7 @@ int ItemWindow::trackContextMenu(POINT pos, HMENU menu, HWND menuOwner) {
         checkLE(DeleteObject(bitmap));
     };
     std::unique_ptr<std::remove_pointer_t<HBITMAP>, decltype(releaseSettingsIcon)> settingsIcon(
-        captionCommandBitmap(MDL2_SETTINGS, GetSystemMetrics(SM_CXSMICON), iconColor),
-        releaseSettingsIcon);
+        applicationMenuBitmap(GetSystemMetrics(SM_CXSMICON)), releaseSettingsIcon);
     if (settingsIcon) {
         MENUITEMINFO image = {sizeof(image)};
         image.fMask = MIIM_BITMAP;
@@ -2878,6 +2873,17 @@ static HBITMAP captionCommandBitmap(const wchar_t *glyph, int size, COLORREF col
         std::memcpy(static_cast<BYTE *>(pixels) + row * stride,
             static_cast<BYTE *>(data.Scan0) + row * data.Stride, stride);
     image.UnlockBits(&data);
+    return bitmap;
+}
+
+// FileSpacer's own Settings command shows the application icon.
+static HBITMAP applicationMenuBitmap(int size) {
+    HICON icon = nullptr;
+    if (!checkHR(LoadIconWithScaleDown(GetModuleHandle(nullptr), MAKEINTRESOURCE(IDR_APP_ICON),
+            size, size, &icon)))
+        return nullptr;
+    HBITMAP bitmap = iconToPARGB32Bitmap(icon, size, size);
+    checkLE(DestroyIcon(icon));
     return bitmap;
 }
 
