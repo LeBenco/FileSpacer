@@ -2,6 +2,14 @@
 
 # Historique des versions
 
+<a id="171"></a>
+
+## 1.7.1
+
+- Corriger l’échec des mises à jour lorsque les Options des dossiers sont ouvertes depuis FileSpacer, et revenir à la boîte de dialogue Windows standard lorsqu’elle ne peut pas être adaptée.
+- Corriger les positions d’icônes enregistrées non appliquées après la suppression d’un fichier (ainsi qu’un faux message « introuvable » dans la barre d’adresse, des menus d’éléments bloqués et l’espacement des icônes de l’Explorateur de fichiers ignoré lors d’un démarrage lent).
+- Afficher l’icône de FileSpacer à côté de Paramètres de FileSpacer.
+
 <a id="170"></a>
 
 ## 1.7.0

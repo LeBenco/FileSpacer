@@ -2,6 +2,14 @@
 
 # Versionsverlauf
 
+<a id="171"></a>
+
+## 1.7.1
+
+- Fehlschlagende Aktualisierungen korrigieren, während die Ordneroptionen aus FileSpacer geöffnet sind, und auf das Standarddialogfeld von Windows zurückgreifen, wenn es nicht angepasst werden kann.
+- Nicht angewendete gespeicherte Symbolpositionen nach dem Entfernen einer Datei korrigieren (außerdem: eine fälschliche Meldung „Nicht gefunden“ in der Adressleiste, hängende Elementmenüs und den bei langsamem Start übersprungenen Symbolabstand des Datei-Explorers).
+- Das FileSpacer-Symbol neben FileSpacer-Einstellungen anzeigen.
+
 <a id="170"></a>
 
 ## 1.7.0

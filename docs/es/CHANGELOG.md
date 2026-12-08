@@ -2,6 +2,14 @@
 
 # Historial de versiones
 
+<a id="171"></a>
+
+## 1.7.1
+
+- Corregir el fallo de las actualizaciones mientras las Opciones de carpeta están abiertas desde FileSpacer, y volver al cuadro de diálogo estándar de Windows cuando no se puede adaptar.
+- Corregir las posiciones guardadas de los iconos que no se aplicaban tras eliminar un archivo (además: un falso mensaje «no encontrado» en la barra de direcciones, menús de elementos bloqueados y el espaciado de los iconos del Explorador de archivos omitido en inicios lentos).
+- Mostrar el icono de FileSpacer junto a Configuración de FileSpacer.
+
 <a id="170"></a>
 
 ## 1.7.0

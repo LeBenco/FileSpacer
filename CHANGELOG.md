@@ -2,6 +2,14 @@
 
 # Changelog
 
+<a id="171"></a>
+
+## 1.7.1
+
+- Fix updates failing while Folder Options opened from FileSpacer are open, and fall back to the standard Windows dialog when it cannot be adapted.
+- Fix saved icon positions not being applied after a file was removed (also: a spurious "not found" message in the address bar, stuck item menus, and Explorer icon spacing skipped on slow startups).
+- Show the FileSpacer icon next to FileSpacer Settings.
+
 <a id="170"></a>
 
 ## 1.7.0

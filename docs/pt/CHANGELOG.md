@@ -2,6 +2,14 @@
 
 # Histórico de versões
 
+<a id="171"></a>
+
+## 1.7.1
+
+- Corrigir a falha das atualizações enquanto as Opções de Pastas estão abertas a partir do FileSpacer e recorrer à caixa de diálogo padrão do Windows quando não pode ser adaptada.
+- Corrigir as posições guardadas dos ícones que não eram aplicadas após a remoção de um ficheiro (e ainda: uma falsa mensagem «não encontrado» na barra de endereço, menus de itens bloqueados e o espaçamento dos ícones do Explorador de Ficheiros ignorado em arranques lentos).
+- Mostrar o ícone do FileSpacer junto a Definições do FileSpacer.
+
 <a id="170"></a>
 
 ## 1.7.0

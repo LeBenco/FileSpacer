@@ -2,6 +2,14 @@
 
 # Cronologia delle versioni
 
+<a id="171"></a>
+
+## 1.7.1
+
+- Correggere il fallimento degli aggiornamenti mentre le Opzioni cartella sono aperte da FileSpacer e tornare alla finestra di dialogo standard di Windows quando non può essere adattata.
+- Correggere le posizioni salvate delle icone non applicate dopo la rimozione di un file (inoltre: un falso messaggio «non trovato» nella barra degli indirizzi, menu degli elementi bloccati e la spaziatura delle icone di Esplora file ignorata in caso di avvio lento).
+- Mostrare l’icona di FileSpacer accanto a Impostazioni di FileSpacer.
+
 <a id="170"></a>
 
 ## 1.7.0

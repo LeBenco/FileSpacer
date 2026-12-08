@@ -2,6 +2,14 @@
 
 # Historia zmian
 
+<a id="171"></a>
+
+## 1.7.1
+
+- Poprawić niepowodzenie aktualizacji, gdy Opcje folderów są otwarte z FileSpacer, i wracać do standardowego okna dialogowego systemu Windows, gdy nie można go dostosować.
+- Poprawić niestosowanie zapisanych położeń ikon po usunięciu pliku (a także: fałszywy komunikat „nie znaleziono” na pasku adresu, zablokowane menu elementów oraz pomijanie odstępów między ikonami Eksploratora plików przy wolnym uruchamianiu).
+- Wyświetlać ikonę FileSpacer obok polecenia Ustawienia FileSpacer.
+
 <a id="170"></a>
 
 ## 1.7.0

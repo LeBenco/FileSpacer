@@ -2,6 +2,14 @@
 
 # Wijzigingsgeschiedenis
 
+<a id="171"></a>
+
+## 1.7.1
+
+- Verhelpen dat updates mislukken terwijl de mapopties vanuit FileSpacer geopend zijn, en terugvallen op het standaard Windows-dialoogvenster wanneer het niet kan worden aangepast.
+- Verhelpen dat opgeslagen pictogramposities niet werden toegepast nadat een bestand was verwijderd (ook: een onterechte melding ‘niet gevonden’ in de adresbalk, vastgelopen itemmenu’s en de pictogramafstand van Bestandenverkenner die bij een trage start werd overgeslagen).
+- Het FileSpacer-pictogram naast FileSpacer-instellingen tonen.
+
 <a id="170"></a>
 
 ## 1.7.0
