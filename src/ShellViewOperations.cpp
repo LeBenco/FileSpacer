@@ -3,10 +3,14 @@
 #include "ShellSelectionRuntime.h"
 #include "ShellViewIcons.h"
 #include <shlwapi.h>
+#include <shldisp.h>
+#include <shdispid.h>
 #include <oleacc.h>
+#include <algorithm>
 #include <array>
 #include <new>
 #include <utility>
+#include <vector>
 
 #pragma comment(lib, "Oleacc.lib")
 
@@ -438,8 +442,10 @@ struct ReferenceLocations {
     std::array<bool, referenceItems> seen{};
     unsigned count = 0;
 
+    // Walked from the public IShellView window: its child windows, then the
+    // item list's own tree, are accessible children; no window class is assumed.
     void inspect(IAccessible *object, unsigned depth) {
-        if (depth == 6 || count == points.size()) return;
+        if (depth == 12 || count == points.size()) return;
         VARIANT children[64] = {};
         long available = 0, fetched = 0;
         if (FAILED(object->get_accChildCount(&available)) || available < 1 || available > _countof(children)
@@ -487,15 +493,113 @@ struct ReferenceLocations {
     }
 };
 
-BOOL CALLBACK readReferenceLocations(HWND window, LPARAM argument) {
-    wchar_t type[32] = {};
-    if (!GetClassNameW(window, type, _countof(type))
-            || (lstrcmpW(type, L"DirectUIHWND") && lstrcmpW(type, WC_LISTVIEWW))) return TRUE;
-    CComPtr<IAccessible> root;
-    if (SUCCEEDED(AccessibleObjectFromWindow(window, static_cast<DWORD>(OBJID_CLIENT), IID_PPV_ARGS(&root))) && root)
-        reinterpret_cast<ReferenceLocations *>(argument)->inspect(root, 0);
-    return TRUE;
-}
+// Windows waiting for the reference are told once its items exist (the view's
+// public EnumDone) or once it cannot be used, never after a delay or an item
+// count. Shared with the COM sink, which can outlive the reference.
+struct ReferenceSignal {
+    struct Waiter { HWND window; UINT message; WPARAM argument; };
+    std::vector<Waiter> waiters;
+    bool ready = false, failed = false;
+
+    void wait(const Waiter &waiter) {
+        if (ready || failed) {
+            PostMessageW(waiter.window, waiter.message, waiter.argument, 0);
+            return;
+        }
+        const auto existing = std::find_if(waiters.begin(), waiters.end(),
+            [&](const Waiter &other) { return other.window == waiter.window; });
+        if (existing != waiters.end()) *existing = waiter;
+        else waiters.push_back(waiter);
+    }
+    void notify() {
+        std::vector<Waiter> current;
+        current.swap(waiters);
+        for (const auto &waiter : current) PostMessageW(waiter.window, waiter.message, waiter.argument, 0);
+    }
+};
+
+class ReferenceEvents final : public IExplorerBrowserEvents, public IDispatch {
+public:
+    explicit ReferenceEvents(std::shared_ptr<ReferenceSignal> value) : signal(std::move(value)) {}
+    // Breaks the reference cycle with the view's connection point.
+    void detach() {
+        if (connection) connection->Unadvise(cookie);
+        connection.Release();
+        cookie = 0;
+    }
+    STDMETHODIMP QueryInterface(REFIID id, void **object) override {
+        if (!object) return E_POINTER;
+        *object = nullptr;
+        if (id == IID_IUnknown || id == __uuidof(IExplorerBrowserEvents))
+            *object = static_cast<IExplorerBrowserEvents *>(this);
+        else if (id == IID_IDispatch || id == DIID_DShellFolderViewEvents)
+            *object = static_cast<IDispatch *>(this);
+        else return E_NOINTERFACE;
+        AddRef();
+        return S_OK;
+    }
+    STDMETHODIMP_(ULONG) AddRef() override { return static_cast<ULONG>(InterlockedIncrement(&references)); }
+    STDMETHODIMP_(ULONG) Release() override {
+        const LONG remaining = InterlockedDecrement(&references);
+        if (!remaining) delete this;
+        return static_cast<ULONG>(remaining);
+    }
+    STDMETHODIMP OnNavigationPending(PCIDLIST_ABSOLUTE) override { return S_OK; }
+    // Subscribed when the view exists, before its enumeration can complete.
+    STDMETHODIMP OnViewCreated(IShellView *view) override {
+        detach();
+        CComPtr<IDispatch> automation;
+        HRESULT hr = view ? view->GetItemObject(SVGIO_BACKGROUND, IID_PPV_ARGS(&automation)) : E_POINTER;
+        CComQIPtr<IConnectionPointContainer> container(automation);
+        CComPtr<IConnectionPoint> point;
+        if (SUCCEEDED(hr))
+            hr = container ? container->FindConnectionPoint(DIID_DShellFolderViewEvents, &point) : E_NOINTERFACE;
+        if (SUCCEEDED(hr)) hr = point->Advise(static_cast<IDispatch *>(this), &cookie);
+        if (SUCCEEDED(hr)) connection.Attach(point.Detach());
+        else fail();
+        return S_OK;
+    }
+    STDMETHODIMP OnNavigationComplete(PCIDLIST_ABSOLUTE) override { return S_OK; }
+    STDMETHODIMP OnNavigationFailed(PCIDLIST_ABSOLUTE) override {
+        fail();
+        return S_OK;
+    }
+    STDMETHODIMP GetTypeInfoCount(UINT *count) override {
+        if (!count) return E_POINTER;
+        *count = 0;
+        return S_OK;
+    }
+    STDMETHODIMP GetTypeInfo(UINT, LCID, ITypeInfo **object) override {
+        if (!object) return E_POINTER;
+        *object = nullptr;
+        return DISP_E_BADINDEX;
+    }
+    STDMETHODIMP GetIDsOfNames(REFIID, LPOLESTR *, UINT count, LCID, DISPID *ids) override {
+        if (!ids) return E_POINTER;
+        for (UINT index = 0; index < count; ++index) ids[index] = DISPID_UNKNOWN;
+        return DISP_E_UNKNOWNNAME;
+    }
+    STDMETHODIMP Invoke(DISPID id, REFIID interfaceID, LCID, WORD, DISPPARAMS *,
+            VARIANT *result, EXCEPINFO *, UINT *) override {
+        if (interfaceID != IID_NULL) return DISP_E_UNKNOWNINTERFACE;
+        if (result) VariantInit(result);
+        if (id == DISPID_FILELISTENUMDONE && !signal->ready && !signal->failed) {
+            signal->ready = true;
+            signal->notify();
+        }
+        return S_OK;
+    }
+private:
+    void fail() {
+        if (signal->ready || signal->failed) return;
+        signal->failed = true;
+        signal->notify();
+    }
+    std::shared_ptr<ReferenceSignal> signal;
+    CComPtr<IConnectionPoint> connection;
+    DWORD cookie = 0;
+    LONG references = 1;
+};
 
 // A local standard Shell view is a reference for every provider. Never
 // enumerate the actual folder twice or persist the reference's view options.
@@ -509,28 +613,53 @@ public:
         }
     }
 
-    POINT measure(HWND list, int size, SIZE viewport, bool &pending, POINT &cell) {
+    // Pending: the reference is not enumerated yet; waiter is notified once it is.
+    POINT measure(HWND list, int size, SIZE viewport, const ReferenceSignal::Waiter &waiter, bool &pending,
+            POINT &cell) {
         const int dpi = static_cast<int>(GetDpiForWindow(list));
         if (!dpi) return {};
-        if (busy) { pending = true; return {}; }
+        if (busy) {
+            // A request nested in this measurement asks again once it has ended.
+            pending = true;
+            if (waiter.window) deferred.push_back(waiter);
+            return {};
+        }
         for (const auto &metric : measurements)
             if (metric.dpi == dpi && metric.size == size && metric.viewport.cx == viewport.cx
                     && metric.viewport.cy == viewport.cy) {
                 cell = metric.cell;
                 return metric.pitch;
             }
+        if (dpi != referenceDpi && signal && !signal->ready && !signal->failed) {
+            // Another monitor's reference is still enumerating: let it finish
+            // instead of replacing it, then this window asks again.
+            pending = true;
+            wait(waiter);
+            return {};
+        }
         busy = true;
-        struct BusyGuard { bool &busy; ~BusyGuard() { busy = false; } } guard{busy};
+        struct BusyGuard {
+            ExplorerIconSpacing &owner;
+            ~BusyGuard() {
+                owner.busy = false;
+                std::vector<ReferenceSignal::Waiter> nested;
+                nested.swap(owner.deferred);
+                for (const auto &waiter : nested) PostMessageW(waiter.window, waiter.message, waiter.argument, 0);
+            }
+        } guard{*this};
         if (dpi != referenceDpi) closeBrowser();
         if (!browser && !openBrowser(list, dpi)) return {};
+        if (signal->failed) return {};
+        if (!signal->ready) {
+            pending = true;
+            wait(waiter);
+            return {};
+        }
 
         CComPtr<IFolderView2> view;
         int count = 0;
         if (FAILED(browser->GetCurrentView(IID_PPV_ARGS(&view))) || !view
-                || FAILED(view->ItemCount(SVGIO_ALLVIEW, &count)) || count != referenceItems) {
-            pending = true;
-            return {};
-        }
+                || FAILED(view->ItemCount(SVGIO_ALLVIEW, &count)) || count != referenceItems) return {};
         FOLDERVIEWMODE mode = FVM_AUTO;
         int currentSize = 0;
         if (FAILED(view->GetViewModeAndIconSize(&mode, &currentSize))
@@ -551,10 +680,11 @@ public:
             if (!result.x) result.x = alternate.x;
             if (!result.y) result.y = alternate.y;
         }
+        // Enumerated and laid out: a missing axis now means no usable layout.
         if (result.x && result.y) {
             measurements[nextMeasurement] = {dpi, size, viewport, result, cell};
             nextMeasurement = (nextMeasurement + 1) % measurements.size();
-        } else pending = true;
+        }
         return result;
     }
 
@@ -563,10 +693,18 @@ private:
     std::array<Measurement, 16> measurements{};
     size_t nextMeasurement = 0;
     CComPtr<IExplorerBrowser> browser;
+    CComPtr<IExplorerBrowserEvents> events;
+    DWORD eventsCookie = 0;
+    std::shared_ptr<ReferenceSignal> signal;
     HWND frame = nullptr;
     int referenceDpi = 0;
     bool busy = false;
+    std::vector<ReferenceSignal::Waiter> deferred;
     std::wstring directory;
+
+    void wait(const ReferenceSignal::Waiter &waiter) const {
+        if (waiter.window && signal) signal->wait(waiter);
+    }
 
     bool changeChildDirectory(int index, bool create) const {
         wchar_t path[MAX_PATH] = {};
@@ -601,8 +739,16 @@ private:
 
     bool openBrowser(HWND list, int dpi) {
         if (!makeFixture()) return false;
+        // The signal exists before the navigation can raise any view event.
+        try { signal = std::make_shared<ReferenceSignal>(); }
+        catch (const std::bad_alloc &) { return false; }
+        events.Attach(new (std::nothrow) ReferenceEvents(signal));
+        if (!events) { signal.reset(); return false; }
         MONITORINFO monitor = {sizeof(monitor)};
-        if (!GetMonitorInfoW(MonitorFromWindow(list, MONITOR_DEFAULTTONEAREST), &monitor)) return false;
+        if (!GetMonitorInfoW(MonitorFromWindow(list, MONITOR_DEFAULTTONEAREST), &monitor)) {
+            closeBrowser();
+            return false;
+        }
         frame = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE, L"Static", nullptr, WS_POPUP,
             monitor.rcMonitor.left, monitor.rcMonitor.top, 1, 1, nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
         RECT client = {0, 0, MulDiv(960, dpi, USER_DEFAULT_SCREEN_DPI), MulDiv(658, dpi, USER_DEFAULT_SCREEN_DPI)};
@@ -610,6 +756,7 @@ private:
         CComHeapPtr<ITEMIDLIST_ABSOLUTE> id;
         if (frame && static_cast<int>(GetDpiForWindow(frame)) == dpi && SUCCEEDED(browser.CoCreateInstance(CLSID_ExplorerBrowser))
                 && SUCCEEDED(browser->SetOptions(EBO_NOPERSISTVIEWSTATE))
+                && SUCCEEDED(browser->Advise(events, &eventsCookie))
                 && SUCCEEDED(browser->Initialize(frame, &client, &settings))
                 && SUCCEEDED(SHParseDisplayName(directory.c_str(), nullptr, &id, 0, nullptr))
                 && SUCCEEDED(browser->BrowseToIDList(id, SBSP_ABSOLUTE))) {
@@ -621,18 +768,31 @@ private:
     }
 
     void closeBrowser() {
+        if (events) static_cast<ReferenceEvents *>(events.p)->detach();
+        if (browser && eventsCookie) browser->Unadvise(eventsCookie);
+        eventsCookie = 0;
         if (browser) browser->Destroy();
         browser.Release();
+        events.Release();
         if (frame) DestroyWindow(frame);
         frame = nullptr;
         referenceDpi = 0;
+        // Windows still waiting ask again, and open a reference for their monitor.
+        if (signal) {
+            const auto closed = std::move(signal);
+            closed->failed = !closed->ready;
+            closed->notify();
+        }
     }
 
     POINT layout(HWND body, SIZE viewport, POINT &cell) {
         RECT rect = {0, 0, viewport.cx, viewport.cy};
         if (FAILED(browser->SetRect(nullptr, rect))) return {};
+        // The layout is synchronous: the items are placed when SetRect returns.
         ReferenceLocations locations;
-        EnumChildWindows(body, readReferenceLocations, reinterpret_cast<LPARAM>(&locations));
+        CComPtr<IAccessible> root;
+        if (SUCCEEDED(AccessibleObjectFromWindow(body, static_cast<DWORD>(OBJID_CLIENT), IID_PPV_ARGS(&root))) && root)
+            locations.inspect(root, 0);
         cell = locations.cell;
         return locations.pitch();
     }
@@ -750,7 +910,7 @@ BOOL CALLBACK findIconList(HWND window, LPARAM data) {
 
 ExplorerIconSpacingResult useExplorerIconSpacing(IShellView *source, const std::array<int, 2> &ratios,
         IconSpacingMetrics &metrics, const std::function<bool()> &current,
-        const std::function<bool(HWND, POINT)> &beforeChange) {
+        const std::function<bool(HWND, POINT)> &beforeChange, HWND waiter, UINT readyMessage, WPARAM argument) {
     using Result = ExplorerIconSpacingResult;
     metrics.standard = {};
     metrics.cell = {};
@@ -784,7 +944,8 @@ ExplorerIconSpacingResult useExplorerIconSpacing(IShellView *source, const std::
     if (!explorerIconSpacing) explorerIconSpacing = std::make_unique<ExplorerIconSpacing>();
     bool pending = false;
     POINT cell = {};
-    const POINT standardPitch = explorerIconSpacing->measure(list, size, {bounds.right, bounds.bottom}, pending, cell);
+    const POINT standardPitch = explorerIconSpacing->measure(list, size, {bounds.right, bounds.bottom},
+        {waiter, readyMessage, argument}, pending, cell);
     if (!current() || ListView_GetView(list) != LV_VIEW_ICON) return Result::Unchanged;
     if (pending) return Result::Pending;
     if (standardPitch.x <= 0 || standardPitch.y <= 0 || standardPitch.x > MAXSHORT / 3
