@@ -110,26 +110,11 @@ bool FolderWindow::updateExplorerIconSpacing() {
     restoringState = true;
     POINT previous = {};
     std::vector<uint8_t> positions;
-    // Changing pitch or reinstating Snap can clear native selection. Indexes
-    // here live only across this synchronous change of the same enumeration.
-    HWND list = nullptr;
-    int count = 0, focused = -1;
-    bool allSelected = false;
-    std::vector<int> selectedIndexes;
-    const auto result = applyIconSpacing(source, current, [&](HWND control, POINT spacing) {
+    // Selection and focus survive the pitch change and the grid replay below
+    // (positions are applied in batches that carry each item's selection).
+    const auto result = applyIconSpacing(source, current, [&](HWND, POINT spacing) {
         if (!gridPlacement(view)) return current();
         if (!current() || !enumerationComplete || !searchText.empty()) return false;
-        if (spacingPopup) {
-            list = control;
-            count = ListView_GetItemCount(list);
-            focused = ListView_GetNextItem(list, -1, LVNI_FOCUSED);
-            allSelected = count && ListView_GetSelectedCount(list) == static_cast<UINT>(count);
-            if (!allSelected) {
-                for (int i = ListView_GetNextItem(list, -1, LVNI_SELECTED); i >= 0 && current();
-                        i = ListView_GetNextItem(list, i, LVNI_SELECTED))
-                    selectedIndexes.push_back(i);
-            }
-        }
         previous = spacing;
         return captureIconPositions(view, current, true, {}, positions) == S_OK;
     });
@@ -137,25 +122,6 @@ bool FolderWindow::updateExplorerIconSpacing() {
     if (changed && current() && !positions.empty()) {
         if (checkHR(restoreIconGridPositions(view, positions, previous, current)) && current())
             viewStateDirty(FolderState::Icons);
-    }
-    if (changed && list && current() && ListView_GetItemCount(list) == count) {
-        if (allSelected) {
-            if (ListView_GetSelectedCount(list) != static_cast<UINT>(count))
-                ListView_SetItemState(list, -1, LVIS_SELECTED, LVIS_SELECTED);
-        } else {
-            for (int i = ListView_GetNextItem(list, -1, LVNI_SELECTED); i >= 0 && current();
-                    i = ListView_GetNextItem(list, i, LVNI_SELECTED)) {
-                if (!std::binary_search(selectedIndexes.begin(), selectedIndexes.end(), i))
-                    ListView_SetItemState(list, i, 0, LVIS_SELECTED);
-            }
-            for (const int i : selectedIndexes) {
-                if (!current()) break;
-                if (!ListView_GetItemState(list, i, LVIS_SELECTED))
-                    ListView_SetItemState(list, i, LVIS_SELECTED, LVIS_SELECTED);
-            }
-        }
-        if (current() && focused >= 0 && !ListView_GetItemState(list, focused, LVIS_FOCUSED))
-            ListView_SetItemState(list, focused, LVIS_FOCUSED, LVIS_FOCUSED);
     }
     if (sameSource()) {
         restoringState = false;
