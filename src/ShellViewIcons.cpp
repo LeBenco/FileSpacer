@@ -401,11 +401,12 @@ HRESULT applyIconPositions(IFolderView *view, PreparedIconPositions &prepared,
         if (!current()) return E_ABORT;
         if (!folder) return E_NOINTERFACE;
         for (size_t i = 0; i < prepared.items.size(); ++i) {
+            // A saved position can name an item absent from the view: it has no
+            // selection to preserve, and the per-item recovery below reports it.
             DWORD state = 0;
-            result = folder->GetSelectionState(prepared.items[i], &state);
+            const HRESULT read = folder->GetSelectionState(prepared.items[i], &state);
             if (!current()) return E_ABORT;
-            if (FAILED(result)) return result;
-            auto &batch = state & SVSI_SELECT ? selected : unselected;
+            auto &batch = SUCCEEDED(read) && (state & SVSI_SELECT) ? selected : unselected;
             batch.items.push_back(prepared.items[i]);
             batch.points.push_back(prepared.points[i]);
         }
