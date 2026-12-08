@@ -1,8 +1,8 @@
 #pragma once
 #include "dialog.h"
 
-#define FILESPACER_VERSION        1,7,0,0
-#define FILESPACER_VERSION_STRING "1.7.0\0"
+#define FILESPACER_VERSION        1,7,1,0
+#define FILESPACER_VERSION_STRING "1.7.1\0"
 
 #define IDR_RT_MANIFEST1 1 // must be 1 for an exe
 
@@ -35,7 +35,6 @@
 #define MDL2_CHEVRON_LEFT_MED       L"\uE973"
 #define MDL2_REFRESH                L"\uE72C"
 #define MDL2_MORE                   L"\uE712"
-#define MDL2_SETTINGS               L"\uE713"
 #define ICON_QUICK_ACCESS           L"\uE734"
 #define ICON_UP_DIR      			L"\uE74A"
 #define ICON_VIEW_MODE   			L"\uE71D"
