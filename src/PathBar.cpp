@@ -341,7 +341,8 @@ void PathBar::submit(bool control) {
     const std::wstring input(text.data());
     auto finish = [this, request, lifetime, input](FolderOpenResult opened, HRESULT error) {
         if (!*lifetime || request->load() || error == HRESULT_FROM_WIN32(ERROR_CANCELLED)) return;
-        if (opened != FolderOpenResult::Failed && opened != FolderOpenResult::Pending) {
+        // Pending: the same folder is already being opened by this thread.
+        if (opened != FolderOpenResult::Failed) {
             endEdit(true);
             return;
         }
