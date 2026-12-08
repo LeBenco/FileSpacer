@@ -146,7 +146,9 @@ the selection of an already-open parent.
 For changed selections of at least 128 items, a saved complete selection can
 use `IShellFolderView::Select(SFVS_SELECT_ALLITEMS)`. An exact bijection of opaque
 child PIDLs must match the current view first, and the selected identities are
-checked again after the call. Duplicate, missing or differently encoded identities,
+checked again after the call. An unchanged selection of at least 128 items that
+covers the whole view is confirmed by the same exact identity match instead of a
+per-item check. Duplicate, missing or differently encoded identities,
 unsupported interfaces and failed operations retain the per-item restoration.
 View-generation checks still apply after every external call. The qualified
 Select All binding is reused when available; otherwise the public bulk operation
@@ -170,12 +172,20 @@ the installer's elevation) or, once per process, by the application in HKCU when
 registration names neither the DLL beside the executable nor a copy of the
 same file version. `FileSpacerFolder.dll` implements `IShellFolder2` and
 `IPersistFolder2` and creates the native view through `SHCreateShellFolderView`.
-`IExplorerBrowser` remains the host. Virtual folders and archives retain their
-Windows provider. The application and DLL must be deployed together.
+`IExplorerBrowser` remains the host. Server views (`\\server`) also use the
+provider when mixed sorting is off, so that their shares can show customized
+icons; elevated processes and a disabled provider keep the native view. Other
+virtual folders and archives retain their Windows provider. The application and
+DLL must be deployed together.
 
 Only the provider root has its own junction identity. Children keep the native
 folder's relative PIDLs unchanged. Enumeration, metadata, icons, context menus,
-transfer objects and file actions delegate to the underlying folder. The
+transfer objects and file actions delegate to the underlying folder, except
+the icon of a share in a server view: it comes from the share's `desktop.ini`
+(`IconResource`, or `IconFile` and `IconIndex`) when the share is read-only or
+system and that file is hidden and system. It is read through the Shell's
+free-threaded extraction (`E_PENDING`), never on the view's thread; when it
+cannot be read, `GetIconLocation` returns the native default-icon result. The
 provider compares column values without the usual folder-first priority;
 identity comparisons remain native. Free-position mode keeps this provider
 active and preserves icon positions without imposing automatic arrangement.
@@ -506,7 +516,11 @@ This helper lives in `ShellViewSelection`, together with the native-array reader
 and its existing mixed-provider conversion. The pure folder/item adapters remain
 in `MixedFolder`. The declaration keeps its existing call form; callers without
 a lifetime/generation guard keep native access. Folder-window status, selected
-item, Peek and default-command calls supply that guard. Returned arrays own
+item, Peek and default-command calls supply that guard. In filesystem folders,
+the status size total of a selection of at least 128 items reads `PKEY_Size`
+through `IFolderView2::Items(SVGIO_SELECTION)` and `IShellFolder2::GetDetailsEx`
+without building an item array; unsupported values keep the array path, and a
+partial or stale total is never published. Returned arrays own
 their snapshots and preserve the provider's native-item conversion.
 
 This optimization uses public APIs, has no symbol-discovery dependency and keeps
