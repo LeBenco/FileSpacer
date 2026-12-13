@@ -24,7 +24,7 @@ FileSpacer legt Wert auf eine schlanke und übersichtliche Bedienung. Damit sich
 
 **Installation:**
 
-- **Manuelle Installation:** <a href="https://github.com/LeBenco/FileSpacer/releases/download/v1.7.3/FileSpacer-1.7.3-install.exe" id="last-release-url">das Installationsprogramm der neuesten Version</a> herunterladen und ausführen.
+- **Manuelle Installation:** <a href="https://github.com/LeBenco/FileSpacer/releases/download/v1.7.4/FileSpacer-1.7.4-install.exe" id="last-release-url">das Installationsprogramm der neuesten Version</a> herunterladen und ausführen.
 - **WinGet:** `winget install --id Benco.FileSpacer --exact`
 - **Chocolatey** (Terminal als Administrator): `choco install filespacer -y`
 
