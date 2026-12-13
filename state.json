@@ -6,8 +6,9 @@
   "active": [
     {
       "tag": "v1.7.4",
-      "phase": "uncertain",
-      "runId": "49169951331"
+      "phase": "submitted",
+      "runId": "49169951331",
+      "pr": 505662
     }
   ],
   "pending": null
