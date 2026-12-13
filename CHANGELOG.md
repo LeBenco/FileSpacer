@@ -2,6 +2,12 @@
 
 # Changelog
 
+<a id="172"></a>
+
+## 1.7.2
+
+- Cancel a slow folder load when its window is closed, including with Ctrl+W.
+
 <a id="171"></a>
 
 ## 1.7.1
