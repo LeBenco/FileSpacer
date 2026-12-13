@@ -446,6 +446,7 @@ private:
     bool initialNavigationPending = false;
     unsigned navigationDepth = 0;
     UINT deferredCloseMessage = 0;
+    CComPtr<IShellTaskScheduler> viewTasks;
     HRESULT browseToItem();
     HRESULT refreshView();
     HRESULT refreshEnumeration();
