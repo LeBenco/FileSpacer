@@ -47,6 +47,8 @@ Die WinGet-Pakete warten auf die Freigabe im Katalog.
 
 ## Integration
 
+FileSpacer enthält keine KI. [Externe Werkzeuge](user-guide.md#automation) können über Windows die Auswahl abfragen oder Dateien finden und auswählen, ohne den Bildschirm auszuwerten.
+
 FileSpacer lässt sich bei der Installation oder später in den Einstellungen zum Standard-Dateimanager machen. Dateien öffnen sich in ihrer üblichen Windows-Anwendung. Netzwerkordner verwenden das gewohnte Windows-Verhalten. [Windows-Integration](user-guide.md#windows-integration).
 
 Mit **Everything** lassen sich erweiterte Suchanfragen aus FileSpacers Suchfeld starten: im aktuellen Ordner samt Unterordnern oder in allen indizierten Dateien. Die Ergebnisse erscheinen in Everything. [Integration und Verwendung](user-guide.md#everything).

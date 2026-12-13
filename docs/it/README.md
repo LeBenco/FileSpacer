@@ -47,6 +47,8 @@ I pacchetti WinGet sono in attesa di approvazione nel catalogo.
 
 ## Integrazione
 
+FileSpacer non integra funzioni di IA. Gli [strumenti esterni](user-guide.md#automation) possono usare Windows per leggere la selezione o trovare e selezionare file senza analizzare lo schermo.
+
 FileSpacer può essere impostato come gestore di file predefinito durante l’installazione o in seguito nelle impostazioni. I file si aprono con la consueta applicazione Windows. Le cartelle di rete seguono il normale funzionamento di Windows. [Integrazione con Windows](user-guide.md#windows-integration).
 
 Con **Everything** si possono avviare ricerche avanzate dal campo di FileSpacer, nella cartella corrente e nelle sottocartelle oppure in tutti i file indicizzati. I risultati si aprono in Everything. [Integrazione e utilizzo](user-guide.md#everything).

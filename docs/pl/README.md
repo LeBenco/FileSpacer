@@ -46,6 +46,8 @@ Pakiety WinGet oczekują na zatwierdzenie w katalogu.
 
 ## Integracja
 
+FileSpacer nie ma wbudowanej sztucznej inteligencji. [Zewnętrzne narzędzia](user-guide.md#automation) mogą za pośrednictwem systemu Windows odczytać zaznaczenie lub znaleźć i zaznaczyć pliki bez analizowania obrazu na ekranie.
+
 FileSpacer można ustawić jako domyślny menedżer plików podczas instalacji lub później w ustawieniach. Pliki otwierają się w zwykłych aplikacjach Windows. Foldery sieciowe korzystają z obsługi Windows. [Integracja z Windows](user-guide.md#windows-integration).
 
 **Everything** umożliwia zaawansowane wyszukiwanie z pola FileSpacer w bieżącym folderze i podfolderach lub we wszystkich indeksowanych plikach. Wyniki otwierają się w Everything. [Integracja i użycie](user-guide.md#everything).

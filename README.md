@@ -46,6 +46,8 @@ WinGet packages are awaiting catalog approval.
 
 ## Integration
 
+FileSpacer has no built-in AI. [External tools](docs/en/user-guide.md#automation) can use Windows to read your selection or find and select files without analyzing the screen.
+
 FileSpacer can be set as the default file manager during installation or later in Settings. Files open with their usual Windows applications. Network folders use Windows' usual handling. [Windows integration](docs/en/user-guide.md#windows-integration).
 
 With **Everything**, advanced searches can be launched from FileSpacer's search field, in the current folder and its subfolders or across all indexed files. Results open in Everything. [Integration and usage](docs/en/user-guide.md#everything).
