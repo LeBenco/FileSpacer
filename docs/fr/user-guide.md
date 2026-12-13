@@ -148,6 +148,16 @@ Si des fichiers sont sélectionnés, la sélection est conservée. Échap annule
 
 ### Intégration
 
+<div id="automation"></div>
+
+**Automatisation et outils externes**
+
+FileSpacer n’intègre aucune IA et ne transmet rien de lui-même à un service d’IA. Un outil externe peut partager des noms, des chemins ou le contenu de fichiers. Vérifiez ses réglages de confidentialité avant de lui donner accès.
+
+Un script Windows peut retrouver deux factures et les sélectionner pour vous. Un assistant compatible peut ensuite les comparer. Quelques notions de PowerShell suffisent pour essayer l’exemple. Créer sa propre intégration demande de savoir programmer.
+
+[Guide technique](automation.md) · [Exemple PowerShell](../../examples/automation/README.fr.md)
+
 <div id="recherche-et-historique"></div>
 <div id="search-and-history"></div>
 <div id="everything"></div>
@@ -211,6 +221,8 @@ La réinitialisation des préférences et le dépannage avancé sont décrits da
 ## Confidentialité
 
 FileSpacer ne contient ni télémétrie, ni suivi d’usage, ni publicité. Aucun rapport de plantage n’est envoyé automatiquement. Leur partage est facultatif et peut révéler des chemins de fichiers ou des portions de mémoire.
+
+Vérifiez comment les [outils d’automatisation externes](#automation) traitent les fichiers sélectionnés.
 
 Les mises à jour contactent GitHub, qui reçoit l’adresse IP et la version de l’application, mais aucun chemin de fichier ni état de dossier.
 

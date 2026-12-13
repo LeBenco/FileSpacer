@@ -147,6 +147,16 @@ Sind Dateien ausgewählt, bleibt die Auswahl erhalten. Esc bricht die Aktion ab.
 
 ### Integration
 
+<div id="automation"></div>
+
+**Automatisierung und externe Werkzeuge**
+
+FileSpacer enthält keine KI und sendet von sich aus keine Daten an KI-Dienste. Externe Werkzeuge können Dateinamen, Pfade oder Inhalte weitergeben. Prüfen Sie vor der Freigabe die Datenschutzeinstellungen des jeweiligen Werkzeugs.
+
+Ein Windows-Skript kann zwei Rechnungen finden und auswählen. Ein kompatibler Assistent kann sie anschließend vergleichen. Für das Beispiel genügen PowerShell-Grundkenntnisse. Eine eigene Integration erfordert Programmierkenntnisse.
+
+[Technische Anleitung (Englisch)](../en/automation.md) · [PowerShell-Beispiel (Englisch)](../../examples/automation/README.md)
+
 <div id="suche-und-verlauf"></div>
 <div id="search-and-history"></div>
 <div id="everything"></div>
@@ -210,6 +220,8 @@ Das Zurücksetzen der Einstellungen und die erweiterte Fehlerbehebung beschreibt
 ## Datenschutz
 
 FileSpacer enthält weder Telemetrie noch Nutzungsverfolgung oder Werbung. Absturzberichte werden nie automatisch versendet. Ihre Weitergabe ist freiwillig und kann Dateipfade oder Speicherinhalte offenlegen.
+
+Prüfen Sie, wie [externe Automatisierungswerkzeuge](#automation) mit den ausgewählten Dateien umgehen.
 
 Updates kontaktieren GitHub. Dabei werden IP-Adresse und Anwendungsversion übermittelt, aber keine Dateipfade oder Ordnerzustände.
 

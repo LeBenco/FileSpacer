@@ -148,6 +148,16 @@ Se ci sono file selezionati, la selezione viene mantenuta. Esc annulla l’azion
 
 ### Integrazione
 
+<div id="automation"></div>
+
+**Automazione e strumenti esterni**
+
+FileSpacer non integra funzioni di IA e non invia autonomamente dati ai servizi di IA. Uno strumento esterno può condividere nomi, percorsi o contenuti dei file. Prima di concedere l’accesso, verifica le sue impostazioni di privacy.
+
+Uno script di Windows può trovare e selezionare due fatture da controllare. Un assistente compatibile può quindi confrontarle. Per provare l’esempio bastano conoscenze di base di PowerShell. Per creare un’integrazione personalizzata occorre saper programmare.
+
+[Guida tecnica (in inglese)](../en/automation.md) · [Esempio PowerShell (in inglese)](../../examples/automation/README.md)
+
 <div id="ricerca-e-cronologia"></div>
 <div id="search-and-history"></div>
 <div id="everything"></div>
@@ -211,6 +221,8 @@ Il ripristino delle preferenze e la risoluzione avanzata dei problemi sono descr
 ## Privacy
 
 FileSpacer non include telemetria, monitoraggio dell’uso o pubblicità. Nessuna segnalazione di arresto anomalo viene inviata automaticamente. La condivisione è facoltativa e può rivelare percorsi di file o porzioni di memoria.
+
+Verifica come gli [strumenti di automazione esterni](#automation) trattano i file selezionati.
 
 Gli aggiornamenti contattano GitHub, che riceve l’indirizzo IP e la versione dell’applicazione, ma nessun percorso di file o stato delle cartelle.
 
