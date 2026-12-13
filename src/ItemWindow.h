@@ -123,7 +123,13 @@ protected:
 
     // A COM reference keeps this object alive, not its native window or view.
     // External COM/Win32 calls may reenter and change this state before returning.
-    bool isWindowOperational() const { return hwnd != nullptr && !closing; }
+    bool isWindowOperational() const { return hwnd != nullptr && !closing && !closePending; }
+    void hideWhileClosing() {
+        closePending = true;
+        RemovePropW(hwnd, identityProperty.c_str());
+        ShowWindow(hwnd, SW_HIDE);
+    }
+    bool closePending = false;
 
     bool stateLocked = false;
     bool updateStateLock();
