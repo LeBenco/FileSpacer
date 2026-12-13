@@ -3057,8 +3057,10 @@ void ItemWindow::openCaptionMenu(POINT pos) {
             getString(stateLocked ? IDS_UNLOCK_WINDOW_STATE : IDS_LOCK_WINDOW_STATE), nullptr, true);
     }
     append(IDM_CAPTION_PROPERTIES, getString(IDS_CAPTION_PROPERTIES), MDL2_PROPERTIES, true);
-    if (isFolder()) {
-        const auto parentProperties = getParentWindowProperties();
+    if (isFolder() && compositionIndex(TITLE_CLOSE_PARENTS) >= 0) {
+        // Without another window the command is disabled regardless of the Shell ancestry.
+        const auto parentProperties = entries.empty()
+            ? std::vector<std::wstring>{} : getParentWindowProperties();
         if (!isWindowOperational())
             return;
         bool canCloseParents = false;
