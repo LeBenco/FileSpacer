@@ -187,3 +187,50 @@ assertions. The first copy had lost its UTF-8 BOM, preventing Windows
 PowerShell from recognizing the French lock label. The successful copy
 used the original encoding. No regression case or performance threshold
 was added. These were targeted checks only.
+
+## Follow-up on demand-driven menu work
+
+[Arke's deferred Windows submenus](https://github.com/Koimsurai/Arke/blob/v0.13.0-rc.2/crates/app/src/explorer/menu/lazy.rs)
+suggested checking what FileSpacer prepares for commands that cannot be
+used. FileSpacer already forwards native submenu initialization. Its own
+title menu, however, resolved every Shell ancestor even when Close Parents
+was excluded from the composition or had no other window to close.
+
+The follow-up skips that walk in both cases. The default item remains
+disabled when the folder is alone. When the command can apply, the menu
+still checks the actual window properties and execution resolves the
+current ancestors again. No cached identity, new notification or delay
+is involved.
+
+The reference for this experiment includes the WM_GETICON change above
+(`831fdb32`). The Release candidate (`61f995af`) executable had SHA-256
+`AFF8319984807BB566B2F88C89B31064E450E74B3228A7CB7BEA7CF63CCF99A3`.
+The guest checked the executable hash and the same menu IDs and enabled
+states on each pass. The local fixture had 50 nested directories between
+a parent and a leaf. Each block used two warm-ups and 16 measured clicks
+and dismissals. A1, B1, B2, A2 ran in that order. Each cell gives total
+FileSpacer process CPU in ms and millions of process cycles.
+
+| Case | A1 | B1 | B2 | A2 |
+| --- | ---: | ---: | ---: | ---: |
+| Default, leaf alone | 234.375 / 1165 | 125 / 561 | 125 / 617 | 312.5 / 1071 |
+| Command hidden, ancestor open | 187.5 / 1089 | 78.125 / 578 | 140.625 / 565 | 250 / 1033 |
+| Command enabled, ancestor open | 296.875 / 1182 | 265.625 / 1220 | 328.125 / 1125 | 312.5 / 1230 |
+
+For 32 measured openings per build and case, the first two cases saved
+54% and 50% CPU and 47% and 46% cycles. In the enabled control the two
+totals changed by less than 3%. After each control block the driver sent
+the actual command and verified that the ancestor closed and the leaf
+remained open. Per-block median click-to-popup readings stayed around
+80 ms, including input and polling. No visible speedup is established by
+this test. The deep fixture amplifies the cost of the walk.
+
+The final Debug build passed the deep-folder probe in both Windows 10
+and 11 guests. Both permanent title-menu cases also passed on Windows
+11. The Windows 10 run covered the deep-folder probe only. No new /W4,
+clang-tidy or Cppcheck diagnostics were found in the changed unit.
+
+The newer [network transfers](https://github.com/Koimsurai/Arke/releases/tag/v0.13.0-rc.2),
+cloud thumbnails and permanent deletion paths still concern operations
+handled by the Shell here. FileSpacer has no corresponding application-owned
+swap chain to resize, recursive folder-size scan or resident file index.
