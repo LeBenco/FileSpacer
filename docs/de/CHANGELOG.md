@@ -2,6 +2,13 @@
 
 # Versionsverlauf
 
+<a id="172"></a>
+
+## 1.7.2
+
+- Wenn ein Ordner nur langsam lädt, wird der Ladevorgang beim Schließen des Fensters abgebrochen, auch mit Strg+W.
+- Das Titelleistenmenü öffnet sich schneller, wenn mehrere andere FileSpacer-Fenster nur langsam reagieren.
+
 <a id="171"></a>
 
 ## 1.7.1

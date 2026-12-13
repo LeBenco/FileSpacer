@@ -2,6 +2,13 @@
 
 # Historique des versions
 
+<a id="172"></a>
+
+## 1.7.2
+
+- Lorsqu’un dossier met du temps à s’ouvrir, fermer sa fenêtre annule le chargement, y compris avec Ctrl+W.
+- Le menu de la barre de titre s’ouvre plus vite lorsque plusieurs autres fenêtres de FileSpacer tardent à répondre.
+
 <a id="171"></a>
 
 ## 1.7.1

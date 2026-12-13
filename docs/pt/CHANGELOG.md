@@ -2,6 +2,13 @@
 
 # Histórico de versões
 
+<a id="172"></a>
+
+## 1.7.2
+
+- Se uma pasta demorar a carregar, fechar a janela cancela o carregamento, mesmo com Ctrl+W.
+- O menu da barra de título abre mais depressa quando várias outras janelas do FileSpacer demoram a responder.
+
 <a id="171"></a>
 
 ## 1.7.1
