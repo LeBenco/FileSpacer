@@ -40,6 +40,7 @@ struct CMINVOKECOMMANDINFOEX {
 };
 constexpr HRESULT S_OK = 0, E_FAIL = -1;
 constexpr unsigned FVO_DEFAULT = 0;
+constexpr UINT WM_CLOSE = 0x0010;
 UINT shellViewOperationsReadyMessage() { return 0xc001; }
 constexpr UINT CMF_CANRENAME = 1, CMF_EXTENDEDVERBS = 2, CMF_ITEMMENU = 4,
     CMF_NODEFAULT = 8, CMF_OPTIMIZEFORINVOKE = 16;
@@ -90,6 +91,7 @@ struct Observation {
     ItemWindow *source = nullptr;
     Stage closeAt = Stage::None;
     bool fired = false, closed = false, destroyed = false, cleared = false;
+    bool closePostFailed = false;
     int menus = 0, objects = 0, invoked = 0, saves = 0, sites = 0, detaches = 0;
     int profileRequests = 0, selectionReadyPosts = 0, openingSaves = 0;
     int columnSuspends = 0, columnResumes = 0, thumbnailToggles = 0, columnToggles = 0;
@@ -419,9 +421,20 @@ struct FolderWindow : ItemWindow {
 };
 thread_local FolderWindow::ViewMenuPreview *FolderWindow::ViewMenuPreview::active = nullptr;
 bool PostMessageW(HWND window, UINT message, WPARAM, LPARAM) {
+    if (message == WM_CLOSE) {
+        assert(window == observation.source->hwnd && !observation.closed && !observation.closePostFailed);
+        observation.closePostFailed = true;
+        return false;
+    }
     assert(window && !observation.closed && message == shellViewOperationsReadyMessage());
     ++observation.selectionReadyPosts;
     return true;
+}
+LRESULT SendMessageW(HWND window, UINT message, WPARAM, LPARAM) {
+    assert(observation.closePostFailed && message == WM_CLOSE && window == observation.source->hwnd);
+    observation.source->closeNow();
+    assert(!observation.destroyed);
+    return 0;
 }
 HMENU findViewMenu(IContextMenu *, HMENU menu) { return menu; } // Borrowed submenu stand-in.
 void boundary(Stage stage) {
@@ -509,7 +522,11 @@ int main() {
     source->navigationDepth = 1;
     source->resumeDeferredClose();
     assert(!source->selectionBindingPending && observation.selectionReadyPosts == 1);
-    source->closeNow();
+    // A failed post must still close the window and keep it alive through the synchronous call.
+    source->navigationDepth = 1;
+    source->deferredCloseMessage = WM_CLOSE;
+    source->resumeDeferredClose();
+    assert(observation.closePostFailed && observation.closed && observation.destroyed);
     assert(observation.objects == 0 && observation.menus == 0);
     std::cout << "PASS: menu closure boundaries, immediate reconstructed menu without storage flush and selection capability wakeup; references released.\n";
 }
