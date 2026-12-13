@@ -2,12 +2,24 @@
 
 # Historique des versions
 
+<a id="174"></a>
+
+## 1.7.4
+
+- L’aide intégrée précise désormais que la version 1.7.2 n’a pas été publiée.
+
 <a id="173"></a>
 
 ## 1.7.3
 
 - Lorsqu’un dossier met du temps à s’ouvrir, fermer sa fenêtre annule le chargement, y compris avec Ctrl+W.
 - Le menu de la barre de titre s’ouvre plus vite lorsque plusieurs autres fenêtres de FileSpacer tardent à répondre.
+
+<a id="172"></a>
+
+## 1.7.2
+
+- Cette version n’a pas été publiée. Ses nouveautés sont disponibles dans la [version 1.7.3](#173).
 
 <a id="171"></a>
 

@@ -2,12 +2,24 @@
 
 # Historial de versiones
 
+<a id="174"></a>
+
+## 1.7.4
+
+- La ayuda integrada ahora aclara que la versión 1.7.2 no se publicó.
+
 <a id="173"></a>
 
 ## 1.7.3
 
 - Si una carpeta tarda en cargarse, la carga se cancela al cerrar la ventana, incluso con Ctrl+W.
 - El menú de la barra de título se abre más rápido cuando otras ventanas de FileSpacer tardan en responder.
+
+<a id="172"></a>
+
+## 1.7.2
+
+- Esta versión no se publicó. Sus novedades se incluyen en la [versión 1.7.3](#173).
 
 <a id="171"></a>
 

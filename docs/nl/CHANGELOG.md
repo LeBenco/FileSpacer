@@ -2,12 +2,24 @@
 
 # Wijzigingsgeschiedenis
 
+<a id="174"></a>
+
+## 1.7.4
+
+- De ingebouwde hulp vermeldt nu dat versie 1.7.2 niet is uitgebracht.
+
 <a id="173"></a>
 
 ## 1.7.3
 
 - Als het laden van een map lang duurt, wordt het laden geannuleerd zodra het venster wordt gesloten, ook met Ctrl+W.
 - Het titelbalkmenu opent sneller als meerdere andere FileSpacer-vensters traag reageren.
+
+<a id="172"></a>
+
+## 1.7.2
+
+- Deze versie is niet uitgebracht. De wijzigingen zijn opgenomen in [versie 1.7.3](#173).
 
 <a id="171"></a>
 

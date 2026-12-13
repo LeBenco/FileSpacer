@@ -2,12 +2,24 @@
 
 # Changelog
 
+<a id="174"></a>
+
+## 1.7.4
+
+- The built-in help now explains that version 1.7.2 was not released.
+
 <a id="173"></a>
 
 ## 1.7.3
 
 - Cancel a slow folder load when its window is closed, including with Ctrl+W.
 - The title bar menu opens faster when several other FileSpacer windows are slow to respond.
+
+<a id="172"></a>
+
+## 1.7.2
+
+- This version was not released. Its changes are included in [version 1.7.3](#173).
 
 <a id="171"></a>
 

@@ -2,12 +2,24 @@
 
 # Cronologia delle versioni
 
+<a id="174"></a>
+
+## 1.7.4
+
+- La guida integrata ora specifica che la versione 1.7.2 non è stata pubblicata.
+
 <a id="173"></a>
 
 ## 1.7.3
 
 - Se una cartella tarda ad aprirsi, la chiusura della finestra interrompe il caricamento, anche con Ctrl+W.
 - Il menu della barra del titolo si apre più velocemente quando diverse altre finestre di FileSpacer tardano a rispondere.
+
+<a id="172"></a>
+
+## 1.7.2
+
+- Questa versione non è stata pubblicata. Le novità sono incluse nella [versione 1.7.3](#173).
 
 <a id="171"></a>
 

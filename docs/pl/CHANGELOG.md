@@ -2,12 +2,24 @@
 
 # Historia zmian
 
+<a id="174"></a>
+
+## 1.7.4
+
+- Wbudowana pomoc zawiera teraz informację, że wersja 1.7.2 nie została wydana.
+
 <a id="173"></a>
 
 ## 1.7.3
 
 - Jeśli wczytywanie folderu trwa długo, można je przerwać, zamykając okno, także skrótem Ctrl+W.
 - Menu paska tytułu otwiera się szybciej, gdy kilka innych okien programu FileSpacer reaguje z opóźnieniem.
+
+<a id="172"></a>
+
+## 1.7.2
+
+- Ta wersja nie została wydana. Wprowadzone w niej zmiany są dostępne w [wersji 1.7.3](#173).
 
 <a id="171"></a>
 

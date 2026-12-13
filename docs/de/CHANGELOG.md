@@ -2,12 +2,24 @@
 
 # Versionsverlauf
 
+<a id="174"></a>
+
+## 1.7.4
+
+- Die integrierte Hilfe weist nun darauf hin, dass Version 1.7.2 nicht veröffentlicht wurde.
+
 <a id="173"></a>
 
 ## 1.7.3
 
 - Wenn ein Ordner nur langsam lädt, wird der Ladevorgang beim Schließen des Fensters abgebrochen, auch mit Strg+W.
 - Das Titelleistenmenü öffnet sich schneller, wenn mehrere andere FileSpacer-Fenster nur langsam reagieren.
+
+<a id="172"></a>
+
+## 1.7.2
+
+- Diese Version wurde nicht veröffentlicht. Die Änderungen sind in [Version 1.7.3](#173) enthalten.
 
 <a id="171"></a>
 
