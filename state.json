@@ -8,7 +8,8 @@
       "tag": "v1.7.3",
       "phase": "submitted",
       "runId": "49157977485",
-      "pr": 505607
+      "pr": 505607,
+      "status": "pending"
     }
   ],
   "pending": "v1.7.4"
