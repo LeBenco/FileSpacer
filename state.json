@@ -7,7 +7,8 @@
     {
       "tag": "v1.7.3",
       "phase": "submitted",
-      "runId": "49157977485"
+      "runId": "49157977485",
+      "status": "pending"
     }
   ],
   "pending": "v1.7.4"
