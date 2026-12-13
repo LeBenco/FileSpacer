@@ -372,6 +372,7 @@ void FolderWindow::onDestroy() {
     viewReady = false;
     ItemWindow::onDestroy();
     viewHost.destroy();
+    viewTasks.Release();
     nameFilter.Release();
 }
 
@@ -784,19 +785,75 @@ void FolderWindow::scheduleUpdateSelection() {
     checkLE(SetTimer(hwnd, TIMER_UPDATE_SELECTION, SELECTION_UPDATE_DELAY_MS, nullptr));
 }
 
+namespace {
+
+// The Shell's nested message loop does not translate FileSpacer's accelerators.
+// Translate Ctrl+W for folders loading on this thread even in that loop.
+class LoadCloseShortcut {
+public:
+    explicit LoadCloseShortcut(HWND target) : window(target), previous(active) {
+        if (!previous)
+            hook.reset(checkLE(SetWindowsHookExW(WH_GETMESSAGE, translate, nullptr, GetCurrentThreadId())));
+        active = this;
+    }
+
+    ~LoadCloseShortcut() { active = previous; }
+
+private:
+    static void unhook(HHOOK handle) { checkLE(UnhookWindowsHookEx(handle)); }
+
+    static LRESULT CALLBACK translate(int code, WPARAM removed, LPARAM data) {
+        if (code == HC_ACTION && removed == PM_REMOVE) {
+            auto message = reinterpret_cast<MSG *>(data);
+            if (message->message == WM_KEYDOWN && message->wParam == L'W'
+                    && GetKeyState(VK_CONTROL) < 0 && GetKeyState(VK_SHIFT) >= 0
+                    && GetKeyState(VK_MENU) >= 0) {
+                const HWND target = GetAncestor(message->hwnd, GA_ROOT);
+                if (target && GetForegroundWindow() == target) {
+                    for (auto load = active; load; load = load->previous) {
+                        if (load->window != target) continue;
+                        message->hwnd = target;
+                        message->message = WM_CLOSE;
+                        message->wParam = message->lParam = 0;
+                        break;
+                    }
+                }
+            }
+        }
+        return CallNextHookEx(nullptr, code, removed, data);
+    }
+
+    static thread_local LoadCloseShortcut *active;
+    const HWND window;
+    LoadCloseShortcut *const previous;
+    std::unique_ptr<std::remove_pointer_t<HHOOK>, decltype(&unhook)> hook{nullptr, unhook};
+};
+
+thread_local LoadCloseShortcut *LoadCloseShortcut::active = nullptr;
+
+// CLSID_ShellTaskScheduler, the Windows Background Task Scheduler.
+constexpr CLSID shellTaskSchedulerClass = {0x603d3800, 0xbd81, 0x11d0,
+    {0xa3, 0xa5, 0x00, 0xc0, 0x4f, 0xd7, 0x06, 0xec}};
+
+} // namespace
+
 // BrowseToObject and IShellView::Refresh dispatch window messages before they
-// return. A close handled inside them destroys the view the Shell is still
-// using; keep the request until the call returns, then post it.
+// return. Let a close cancel the load immediately and defer destruction of
+// the view used by the Shell until the outermost call returns.
 HRESULT FolderWindow::browseToItem() {
     CComPtr<ItemWindow> keepAlive(this);
     CComPtr<IShellItem> currentItem = item;
     if (!isWindowOperational() || !viewHost) return E_ABORT;
+    LoadCloseShortcut shortcut(hwnd);
     ++navigationDepth;
+    beginLoading();
     debugPrintf(L"NATIVE HWND=%p BrowseToObject begin\n", hwnd);
     bool isolated = false;
     isolated = settings::testMode;
-    const HRESULT result = viewHost.navigate(currentItem, settings::getMixedFolderSorting(), isolated);
+    const HRESULT result = isWindowOperational()
+        ? viewHost.navigate(currentItem, settings::getMixedFolderSorting(), isolated) : E_ABORT;
     debugPrintf(L"NATIVE HWND=%p BrowseToObject returned: HRESULT=0x%08lX\n", hwnd, static_cast<unsigned long>(result));
+    if (FAILED(result) && isWindowOperational()) endLoading(false);
     resumeDeferredClose();
     return result;
 }
@@ -805,6 +862,7 @@ HRESULT FolderWindow::refreshView() {
     CComPtr<ItemWindow> keepAlive(this);
     CComPtr<IShellView> view = shellView;
     if (!isWindowOperational() || !view) return E_ABORT;
+    LoadCloseShortcut shortcut(hwnd);
     ++navigationDepth;
     const HRESULT result = view->Refresh();
     resumeDeferredClose();
@@ -882,19 +940,21 @@ HRESULT FolderWindow::refreshEnumeration() {
 
 void FolderWindow::resumeDeferredClose() {
     --navigationDepth;
-    if (navigationDepth || !isWindowOperational()) return;
-    const UINT closeMessage = deferredCloseMessage;
-    deferredCloseMessage = 0;
-    if (closeMessage)
-        checkLE(PostMessageW(hwnd, closeMessage, 0, 0));
-    else {
-        if (selectionBindingPending) {
-            selectionBindingPending = false;
-            checkLE(PostMessageW(hwnd, shellViewOperationsReadyMessage(), 0, 0));
+    if (navigationDepth || !hwnd) return;
+    if (const UINT closeMessage = std::exchange(deferredCloseMessage, 0u)) {
+        if (!checkLE(PostMessageW(hwnd, closeMessage, 0, 0))) {
+            CComPtr<ItemWindow> keepAlive(this);
+            SendMessageW(hwnd, closeMessage, 0, 0);
         }
-        if (viewProfilePending) requestViewProfile();
-        replayProviderSync(); // Refused while this navigation was in progress.
+        return;
     }
+    if (!isWindowOperational()) return;
+    if (selectionBindingPending) {
+        selectionBindingPending = false;
+        checkLE(PostMessageW(hwnd, shellViewOperationsReadyMessage(), 0, 0));
+    }
+    if (viewProfilePending) requestViewProfile();
+    replayProviderSync(); // Refused while this navigation was in progress.
 }
 
 // Verbs of the view's own menus (Refresh, New) reload the view and dispatch
@@ -910,6 +970,25 @@ HRESULT FolderWindow::invokeViewCommand(IContextMenu *menu, CMINVOKECOMMANDINFO 
 
 LRESULT FolderWindow::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
     CComPtr<ItemWindow> messageKeepAlive(this);
+    if (message == WM_CLOSE || message == MSG_CLOSE_AUTOMATIC) {
+        const bool loading = loadingSince && !loadingFinishing && isWindowOperational();
+        if (navigationDepth || loading) {
+            if (!deferredCloseMessage || message == WM_CLOSE)
+                deferredCloseMessage = message;
+            const bool insideShellCall = navigationDepth != 0;
+            if (!insideShellCall) ++navigationDepth;
+            if (loading) {
+                hideWhileClosing();
+                CComPtr<IShellTaskScheduler> tasks = viewTasks;
+                if (tasks && SUCCEEDED(tasks->Status(ITSSFLAG_KILL_ON_DESTROY, ITSS_THREAD_TIMEOUT_NO_CHANGE)))
+                    checkHR(tasks->RemoveTasks(TOID_NULL, ITSAT_DEFAULT_LPARAM, FALSE));
+                clearLoading();
+            }
+            if (!insideShellCall) resumeDeferredClose();
+            return 0;
+        }
+        closePending = false; // ItemWindow performs the regular close and saves state.
+    }
     if (message == MSG_ICON_SNAP) return handleIconSnap(wParam, lParam);
     if (message == MSG_EXPLORER_ICON_SPACING) {
         explorerIconSpacingQueued = false;
@@ -996,13 +1075,6 @@ LRESULT FolderWindow::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) 
         cancelAltGesture();
     }
     if (message == WM_MOVE) searchBox.hideDropdown();
-    // The synchronous Shell call can dispatch another window message. Closing
-    // the host also destroys its child view, so defer the entire close request.
-    if (navigationDepth && (message == WM_CLOSE || message == MSG_CLOSE_AUTOMATIC)) {
-        if (!deferredCloseMessage || message == WM_CLOSE)
-            deferredCloseMessage = message;
-        return 0;
-    }
     if (message == WM_GETISHELLBROWSER_COMPAT) {
         return reinterpret_cast<LRESULT>(
             static_cast<IShellBrowser *>(this));
@@ -1170,8 +1242,9 @@ LRESULT FolderWindow::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) 
                 RDW_INVALIDATE | RDW_FRAME | RDW_UPDATENOW | RDW_ALLCHILDREN));
             if (!isWindowOperational()) return 0;
             // will call IExplorerBrowserEvents callbacks
-            HRESULT hr;
-            if (!checkHR(hr = browseToItem()) && isWindowOperational()) {
+            const HRESULT hr = browseToItem();
+            if (!isWindowOperational()) return 0;
+            if (!checkHR(hr)) {
                 recordFolderAccess(hr);
                 if (hasStatusText())
                     setStatusText(getErrorMessage(hr).get());
@@ -1465,6 +1538,7 @@ void FolderWindow::refresh() {
     if (shellView) {
         restoreIconsPending = searchText.empty();
         HRESULT hr = refreshEnumeration();
+        if (!isWindowOperational()) return;
         checkHR(hr);
         recordFolderAccess(hr);
     } // TODO: invoke context menu verb instead?
@@ -1626,6 +1700,16 @@ STDMETHODIMP FolderWindow::QueryService(
     if (!ppv) return E_POINTER;
     *ppv = nullptr;
 
+    if (guidService == SID_ShellTaskScheduler) {
+        // The native view queues its enumeration here. Give it a scheduler
+        // owned by this folder so closing it cancels only this view's tasks.
+        if (!viewTasks) {
+            if (!isWindowOperational()) return E_NOINTERFACE;
+            const HRESULT result = viewTasks.CoCreateInstance(shellTaskSchedulerClass, nullptr, CLSCTX_INPROC_SERVER);
+            if (FAILED(result)) return result;
+        }
+        return viewTasks->QueryInterface(riid, ppv);
+    }
     if (guidService == SID_SExplorerBrowserFrame) {
         return QueryInterface(riid, ppv);
 
@@ -1802,6 +1886,7 @@ STDMETHODIMP FolderWindow::Notify(IShellView *, DWORD) {
 // OR: OnNavigationPending, OnNavigationFailed
 STDMETHODIMP FolderWindow::OnNavigationPending(PCIDLIST_ABSOLUTE) {
     CComPtr<ItemWindow> keepAlive(this);
+    if (deferredCloseMessage || !isWindowOperational()) return E_ABORT;
     iconSnap.reset();
     iconRealignPending = false;
     viewMenuPreview.reset();
@@ -1829,12 +1914,13 @@ STDMETHODIMP FolderWindow::OnNavigationPending(PCIDLIST_ABSOLUTE) {
     enumerationComplete = false;
     beginLoading();
     provisionalRestoreOptionsApplied = false;
-    return S_OK;
+    return isWindowOperational() ? S_OK : E_ABORT;
 }
 
 STDMETHODIMP FolderWindow::OnNavigationComplete(PCIDLIST_ABSOLUTE) {
     CComPtr<ItemWindow> keepAlive(this);
     debugPrintf(L"NATIVE HWND=%p OnNavigationComplete\n", hwnd);
+    if (!isWindowOperational()) return S_OK;
     recordFolderAccess(S_OK);
     if (shellView && !viewProfileChanging && GetActiveWindow() == hwnd) {
         CComPtr<IShellView> view = shellView;
@@ -1852,7 +1938,7 @@ STDMETHODIMP FolderWindow::OnNavigationFailed(PCIDLIST_ABSOLUTE) {
     checkHR(viewHost.stopObserving());
     endLoading(false);
     viewReady = false;
-    setStatusText(getString(IDS_FOLDER_ERROR));
+    if (isWindowOperational()) setStatusText(getString(IDS_FOLDER_ERROR));
     if (reopeningWindow.sequence) {
         auto store = folderStateStore();
         if (!store || !store->returnClosedWindow(reopeningWindow)) stateStorageError();
@@ -1864,6 +1950,7 @@ STDMETHODIMP FolderWindow::OnNavigationFailed(PCIDLIST_ABSOLUTE) {
 
 STDMETHODIMP FolderWindow::OnViewCreated(IShellView *const view) {
     CComPtr<ItemWindow> keepAlive(this);
+    if (!isWindowOperational()) return S_OK;
     iconSnap.reset();
     if (columnLayout) columnLayout->stop();
     columnLayout.reset();
