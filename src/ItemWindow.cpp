@@ -2887,11 +2887,18 @@ static HBITMAP applicationMenuBitmap(int size) {
     return bitmap;
 }
 
-static HBITMAP captionWindowBitmap(IWICImagingFactory *factory, HWND window, int size) {
+static HBITMAP captionWindowBitmap(IWICImagingFactory *factory, HWND window, int size,
+        std::vector<DWORD> &timedOutThreads) {
     DWORD_PTR value = 0;
-    // A different FileSpacer process can be busy; do not let it block this menu.
-    SendMessageTimeout(window, WM_GETICON, ICON_SMALL2, systemDPI,
-        SMTO_ABORTIFHUNG | SMTO_BLOCK | SMTO_ERRORONEXIT, 100, &value);
+    // Several windows may share a busy UI thread. Wait only once for it per popup.
+    const DWORD thread = GetWindowThreadProcessId(window, nullptr);
+    if (thread && std::find(timedOutThreads.begin(), timedOutThreads.end(), thread) == timedOutThreads.end()) {
+        SetLastError(ERROR_SUCCESS);
+        if (!SendMessageTimeout(window, WM_GETICON, ICON_SMALL2, systemDPI,
+                SMTO_ABORTIFHUNG | SMTO_BLOCK | SMTO_ERRORONEXIT, 100, &value)
+                && GetLastError() == ERROR_TIMEOUT)
+            timedOutThreads.push_back(thread);
+    }
     HICON icon = value ? CopyIcon(reinterpret_cast<HICON>(value)) : nullptr;
     if (!icon) {
         SHSTOCKICONINFO stock = {sizeof(stock)};
@@ -3097,6 +3104,7 @@ void ItemWindow::openCaptionMenu(POINT pos) {
         factory.CoCreateInstance(CLSID_WICImagingFactory);
         if (!isWindowOperational())
             return;
+        std::vector<DWORD> timedOutThreads;
         for (size_t index = 0; index < entries.size() && isWindowOperational(); ++index) {
             std::wstring label;
             for (wchar_t character : entries[index].title) {
@@ -3104,8 +3112,8 @@ void ItemWindow::openCaptionMenu(POINT pos) {
                 if (character == L'&')
                     label += L'&';
             }
-            const HBITMAP bitmap = factory ? captionWindowBitmap(factory, entries[index].window, iconSize)
-                : nullptr;
+            const HBITMAP bitmap = factory
+                ? captionWindowBitmap(factory, entries[index].window, iconSize, timedOutThreads) : nullptr;
             append((UINT)index + TITLE_WINDOW_COMMAND_FIRST, label.c_str(), MDL2_FOLDER, true, bitmap);
         }
     }
