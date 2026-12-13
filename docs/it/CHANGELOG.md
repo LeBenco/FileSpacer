@@ -2,9 +2,9 @@
 
 # Cronologia delle versioni
 
-<a id="172"></a>
+<a id="173"></a>
 
-## 1.7.2
+## 1.7.3
 
 - Se una cartella tarda ad aprirsi, la chiusura della finestra interrompe il caricamento, anche con Ctrl+W.
 - Il menu della barra del titolo si apre più velocemente quando diverse altre finestre di FileSpacer tardano a rispondere.

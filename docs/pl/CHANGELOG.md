@@ -2,9 +2,9 @@
 
 # Historia zmian
 
-<a id="172"></a>
+<a id="173"></a>
 
-## 1.7.2
+## 1.7.3
 
 - Jeśli wczytywanie folderu trwa długo, można je przerwać, zamykając okno, także skrótem Ctrl+W.
 - Menu paska tytułu otwiera się szybciej, gdy kilka innych okien programu FileSpacer reaguje z opóźnieniem.

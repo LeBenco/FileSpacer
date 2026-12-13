@@ -2,9 +2,9 @@
 
 # Changelog
 
-<a id="172"></a>
+<a id="173"></a>
 
-## 1.7.2
+## 1.7.3
 
 - Cancel a slow folder load when its window is closed, including with Ctrl+W.
 - The title bar menu opens faster when several other FileSpacer windows are slow to respond.

@@ -2,9 +2,9 @@
 
 # Wijzigingsgeschiedenis
 
-<a id="172"></a>
+<a id="173"></a>
 
-## 1.7.2
+## 1.7.3
 
 - Als het laden van een map lang duurt, wordt het laden geannuleerd zodra het venster wordt gesloten, ook met Ctrl+W.
 - Het titelbalkmenu opent sneller als meerdere andere FileSpacer-vensters traag reageren.
