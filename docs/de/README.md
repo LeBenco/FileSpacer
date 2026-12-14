@@ -18,7 +18,7 @@ FileSpacer ist ein Dateimanager für Windows nach dem [räumlichen Prinzip](http
 
 FileSpacer legt Wert auf eine schlanke und übersichtliche Bedienung. Damit sich nicht zu viele Fenster ansammeln – ein bekannter Nachteil dieses Prinzips –, schließt FileSpacer beim Öffnen eines Ordners standardmäßig das Ausgangsfenster. Halten Sie beim Öffnen Strg gedrückt, um es geöffnet zu lassen, wenn Sie mit mehreren Ordnern gleichzeitig arbeiten möchten. FileSpacer hält seine Oberfläche bewusst zurückhaltend, während manche überladenen Oberflächen zwischen all den Schaltflächen gerade noch einen Blick auf eine Datei erlauben. Dank der [Windows-Funktionen für Barrierefreiheit](user-guide.md#accessibility) können Sie Ihre Dateien auch mit NVDA oder der Sprachausgabe durchsuchen.
 
-FileSpacer lässt sich mit Ihren Automatisierungswerkzeugen nutzen und enthält keine KI. Wenn Sie [einen KI-Agenten verwenden](#file-automation) möchten, wählen Sie selbst einen kompatiblen Agenten aus und richten ihn ein.
+FileSpacer lässt sich mit Ihren Automatisierungswerkzeugen nutzen und enthält keine KI. Wenn Sie [einen KI-Agenten verwenden](#file-automation) möchten, wählen Sie selbst einen kompatiblen Agenten aus und richten ihn ein. [FileSpacer-Skill herunterladen (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip).
 
 <a id="system--languages"></a>**System und Sprachen:** Windows 10 oder neuer, x64. In zehn Sprachen verfügbar: Englisch, Französisch, Deutsch, Italienisch, Spanisch, Portugiesisch (Portugal), Griechisch, Polnisch, Niederländisch und Ukrainisch.
 

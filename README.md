@@ -17,7 +17,7 @@ FileSpacer is a file manager for Windows built around the [spatial paradigm](htt
 
 FileSpacer prioritizes a lightweight and uncluttered experience. To address the accumulation of windows, a recognized drawback of the spatial paradigm, FileSpacer closes the source window by default when a folder is opened. Hold Ctrl while opening a folder to keep the source window open when you want to work with several folders at once. FileSpacer also keeps its interface deliberately understated, unlike some cluttered interfaces that leave just enough room between the buttons to glimpse a file. You can also use NVDA or Narrator to browse your files thanks to [Windows accessibility features](docs/en/user-guide.md#accessibility).
 
-FileSpacer can work with your automation tools and has no built-in AI. If you want to [use a compatible AI agent](#file-automation), you choose and configure it yourself.
+FileSpacer can work with your automation tools and has no built-in AI. If you want to [use a compatible AI agent](#file-automation), you choose and configure it yourself. [Download the FileSpacer skill (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip).
 
 <a id="system--languages"></a>**System & Languages:** Windows 10 or later, x64. Available in ten languages: English, French, German, Italian, Spanish, Portuguese (Portugal), Greek, Polish, Dutch and Ukrainian.
 

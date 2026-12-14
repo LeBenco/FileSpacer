@@ -18,7 +18,7 @@ FileSpacer è un gestore di file per Windows basato sul [paradigma spaziale](htt
 
 FileSpacer privilegia un’esperienza leggera e ordinata. Per limitare l’accumulo di finestre, un noto inconveniente del paradigma spaziale, FileSpacer chiude per impostazione predefinita la finestra di origine quando apri una cartella. Tieni premuto Ctrl durante l’apertura per mantenerla aperta quando vuoi lavorare con più cartelle contemporaneamente. FileSpacer mantiene un’interfaccia volutamente sobria, a differenza di certe interfacce sovraccariche che lasciano appena lo spazio tra i pulsanti per intravedere un file. Grazie alle [funzioni di accessibilità di Windows](user-guide.md#accessibility), puoi anche esplorare i tuoi file con NVDA o l’Assistente vocale.
 
-FileSpacer può funzionare con i tuoi strumenti di automazione e non integra funzioni di IA. Se vuoi [usare un agente di IA](#file-automation), scegli e configuri tu stesso un agente compatibile.
+FileSpacer può funzionare con i tuoi strumenti di automazione e non integra funzioni di IA. Se vuoi [usare un agente di IA](#file-automation), scegli e configuri tu stesso un agente compatibile. [Scarica la skill di FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip).
 
 <a id="system--languages"></a>**Sistema e lingue:** Windows 10 o versioni successive, x64. Disponibile in dieci lingue: inglese, francese, tedesco, italiano, spagnolo, portoghese (Portogallo), greco, polacco, neerlandese e ucraino.
 
