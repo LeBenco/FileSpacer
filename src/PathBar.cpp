@@ -339,7 +339,7 @@ void PathBar::submit(bool control) {
             options.relativeTo = std::shared_ptr<ITEMIDLIST>(id.Detach(), &CoTaskMemFree);
     }
     const std::wstring input(text.data());
-    auto finish = [this, request, lifetime, input](FolderOpenResult opened, HRESULT error) {
+    auto finish = [this, request, lifetime, input](FolderOpenResult opened, HRESULT error, const std::wstring &detail) {
         if (!*lifetime || request->load() || error == HRESULT_FROM_WIN32(ERROR_CANCELLED)) return;
         // Pending: the same folder is already being opened by this thread.
         if (opened != FolderOpenResult::Failed) {
@@ -347,7 +347,9 @@ void PathBar::submit(bool control) {
             return;
         }
         const UINT errorString = error == HRESULT_FROM_WIN32(ERROR_DIRECTORY) ? IDS_ADDRESS_NOT_FOLDER : IDS_CANT_FIND_ITEM;
-        if (error == HRESULT_FROM_WIN32(ERROR_BUSY))
+        if (!detail.empty())
+            MessageBoxW(owner, detail.c_str(), getString(IDS_ERROR_CAPTION), MB_OK | MB_ICONERROR);
+        else if (error == HRESULT_FROM_WIN32(ERROR_BUSY))
             MessageBoxW(owner, getErrorMessage(ERROR_BUSY).get(), getString(IDS_ERROR_CAPTION), MB_OK | MB_ICONERROR);
         else
             MessageBoxW(owner, formatString(errorString, input.c_str()).get(), getString(IDS_ERROR_CAPTION), MB_OK | MB_ICONERROR);
@@ -356,7 +358,7 @@ void PathBar::submit(bool control) {
         SetWindowTextW(edit, input.c_str());
         SendMessageW(edit, EM_SETSEL, 0, -1);
     };
-    if (!length || length > capacity) finish(FolderOpenResult::Failed, HRESULT_FROM_WIN32(ERROR_PATH_NOT_FOUND));
+    if (!length || length > capacity) finish(FolderOpenResult::Failed, HRESULT_FROM_WIN32(ERROR_PATH_NOT_FOUND), {});
     else requestFolderOpen(nullptr, name, options, std::move(finish));
 }
 
