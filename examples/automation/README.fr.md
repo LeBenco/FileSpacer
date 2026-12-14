@@ -11,7 +11,7 @@ Avec ce script local, vous pouvez sélectionner deux factures dans FileSpacer sa
 ## Essai dans un dossier de démonstration
 
 1. Ouvrez un dossier local dans FileSpacer avec deux fichiers d’essai nommés `Invoice 01.pdf` et `Invoice 02.pdf`, ainsi qu’un fichier `Notes.txt`. Effacez tout filtre.
-2. Placez [SpacerDemo.ps1](SpacerDemo.ps1) et [SpacerDemo.cs](SpacerDemo.cs) ensemble. Ouvrez **Windows PowerShell 5.1 (64 bits)** dans leur répertoire. Le script charge le code C# à la première utilisation. Vérifiez les deux fichiers avant de les exécuter. Votre poste doit autoriser les scripts locaux non signés et le chargement du code C#.
+2. Placez [SpacerDemo.ps1](SpacerDemo.ps1) et [SpacerDemo.cs](SpacerDemo.cs) ensemble. Ouvrez **Windows PowerShell 5.1 (64 bits)** dans leur répertoire. Le script charge le code C# à la première utilisation. Vérifiez les deux fichiers avant de les exécuter. Respectez les règles de votre poste pour le chargement du code C# et la [signature du script](../../docs/fr/automation.md#example-signing).
 3. Remplacez le chemin ci-dessous par celui du dossier ouvert. Exécutez les blocs dans l’ordre, dans la même session.
 
 **Commencez par lire le dossier.** Vérifiez le chemin et les trois éléments avant de modifier la sélection.

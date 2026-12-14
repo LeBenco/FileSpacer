@@ -11,7 +11,7 @@ You can run this local script to select two invoices in FileSpacer without openi
 ## Try it in a test folder
 
 1. Open a local folder in FileSpacer. Use two sample files named `Invoice 01.pdf` and `Invoice 02.pdf` and a third file named `Notes.txt`. Clear any filter.
-2. Save [SpacerDemo.ps1](SpacerDemo.ps1) and [SpacerDemo.cs](SpacerDemo.cs) together. Open **Windows PowerShell 5.1 (64-bit)** in their directory. The script loads the C# helper on first use. Review both files before running them. Your computer must allow unsigned local scripts and loading C# code.
+2. Save [SpacerDemo.ps1](SpacerDemo.ps1) and [SpacerDemo.cs](SpacerDemo.cs) together. Open **Windows PowerShell 5.1 (64-bit)** in their directory. The script loads the C# helper on first use. Review both files before running them. Follow your computer’s rules for loading C# code and [signing the script](../../docs/en/automation.md#example-signing).
 3. Replace the path below with the full path of the open folder. Run the blocks in order in the same session.
 
 **Read the folder first.** Check the path and the three items before changing the selection.
