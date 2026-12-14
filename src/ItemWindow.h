@@ -141,6 +141,7 @@ protected:
     virtual uint32_t captureViewState(uint32_t mask);
     void stateStorageError();
     void recordFolderAccess(HRESULT result);
+    void recheckNetworkRoot();
     void viewStateDirty(uint32_t mask);
     void viewStateClean(uint32_t mask);
 
@@ -239,7 +240,7 @@ private:
     // thread (and a moved target searched for there), one check in flight per
     // window, and the result reaches handleMessage with a process-wide token
     // (an HWND can be reused). A change of item drops the check in flight.
-    void validateItem();
+    void validateItem(bool refreshAfter = false);
     static VOID CALLBACK validateItemPath(PTP_CALLBACK_INSTANCE instance, void *context);
     bool validationPending = false;
     UINT validationToken = 0;
@@ -279,6 +280,7 @@ private:
     uint32_t dirtyViewState = 0; // FolderState::Part flags
 
     std::wstring identityProperty;
+    std::wstring networkRoot;
     bool ntfsIdentity = false;
     RECT lastNormalRect = {};
     bool geometryKnown = false;
