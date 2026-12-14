@@ -2,9 +2,9 @@
 
 # Changelog
 
-<a id="175"></a>
+<a id="18"></a>
 
-## 1.7.5
+## 1.8
 
 - Fixed delays when opening network drives. FileSpacer now checks access in the background and reports unavailable or reassigned drives. Quick Access also reports window creation failures.
 
