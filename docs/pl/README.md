@@ -46,7 +46,7 @@ Pakiety WinGet oczekują na zatwierdzenie w katalogu.
 
 ## Integracja
 
-FileSpacer nie ma wbudowanej sztucznej inteligencji. [Zewnętrzne narzędzia](user-guide.md#automation) mogą za pośrednictwem systemu Windows odczytać zaznaczenie lub znaleźć i zaznaczyć pliki bez analizowania obrazu na ekranie.
+FileSpacer nie ma wbudowanej sztucznej inteligencji. Dzięki współpracy z [narzędziami do automatyzacji w systemie Windows](user-guide.md#automation) możesz uzyskać listę zaznaczonych plików lub znaleźć i zaznaczyć pliki bez konieczności analizowania obrazu na ekranie przez narzędzie.
 
 FileSpacer można ustawić jako domyślny menedżer plików podczas instalacji lub później w ustawieniach. Pliki otwierają się w zwykłych aplikacjach Windows. Foldery sieciowe korzystają z obsługi Windows. [Integracja z Windows](user-guide.md#windows-integration).
 

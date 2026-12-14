@@ -46,7 +46,7 @@ De WinGet-pakketten wachten op goedkeuring in de catalogus.
 
 ## Integratie
 
-FileSpacer heeft geen ingebouwde AI. [Externe hulpmiddelen](user-guide.md#automation) kunnen via Windows de selectie uitlezen of bestanden zoeken en selecteren zonder het scherm te analyseren.
+FileSpacer heeft geen ingebouwde AI. Dankzij de samenwerking met [automatiseringshulpmiddelen van Windows](user-guide.md#automation) kunt u de geselecteerde bestanden opvragen of bestanden zoeken en selecteren zonder dat het hulpmiddel het scherm hoeft te analyseren.
 
 FileSpacer kan tijdens installatie of later in Instellingen als standaardbestandsbeheerder worden ingesteld. Bestanden openen in hun gebruikelijke Windows-toepassingen. Netwerkmappen gebruiken de Windows-afhandeling. [Windows-integratie](user-guide.md#windows-integration).
 
