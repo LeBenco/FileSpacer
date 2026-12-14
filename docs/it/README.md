@@ -26,7 +26,7 @@ FileSpacer può funzionare con i tuoi strumenti di automazione e non integra fun
 
 **Installazione:**
 
-- **Installazione manuale:** scaricare ed eseguire <a href="https://github.com/LeBenco/FileSpacer/releases/download/v1.7.4/FileSpacer-1.7.4-install.exe" id="last-release-url">il programma di installazione dell’ultima versione</a>.
+- **Installazione manuale:** scaricare ed eseguire <a href="https://github.com/LeBenco/FileSpacer/releases/download/v1.8.0/FileSpacer-1.8.0-install.exe" id="last-release-url">il programma di installazione dell’ultima versione</a>.
 - **WinGet:** `winget install --id Benco.FileSpacer --exact`
 - **Chocolatey** (terminale come amministratore): `choco install filespacer -y`
 
