@@ -169,7 +169,7 @@ FileSpacer поширює стандартне налаштування пікт
 
 Ви можете налаштувати сумісного ШІ-агента так, щоб він на ваше прохання запускав сценарій Windows, наприклад для пошуку й виділення двох рахунків у FileSpacer. Потім ви можете попросити агента порівняти їх. Щоб випробувати сценарій без агента, достатньо базових знань PowerShell. Для власної інтеграції потрібні навички програмування.
 
-[Технічний посібник (англійською)](../en/automation.md) · [Приклад PowerShell (англійською)](../../examples/automation/README.md)
+[Технічний посібник (англійською)](../en/automation.md) · [Приклад PowerShell (англійською)](../../examples/automation/README.md) · [Завантажити навичку FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
 
 <div id="пошук-і-журнал"></div>
 <div id="search-and-history"></div>

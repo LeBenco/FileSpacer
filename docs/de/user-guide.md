@@ -168,7 +168,7 @@ Sind Dateien ausgewählt, bleibt die Auswahl erhalten. Esc bricht die Aktion ab.
 
 Sie können einen kompatiblen KI-Agenten so einrichten, dass er auf Ihren Wunsch ein Windows-Skript ausführt, etwa um zwei Rechnungen in FileSpacer zu suchen und auszuwählen. Anschließend können Sie den Agenten bitten, die Rechnungen zu vergleichen. Um das Skript ohne Agenten auszuprobieren, genügen PowerShell-Grundkenntnisse. Eine eigene Integration erfordert Programmierkenntnisse.
 
-[Technische Anleitung (Englisch)](../en/automation.md) · [PowerShell-Beispiel (Englisch)](../../examples/automation/README.md)
+[Technische Anleitung (Englisch)](../en/automation.md) · [PowerShell-Beispiel (Englisch)](../../examples/automation/README.md) · [FileSpacer-Skill herunterladen (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
 
 <div id="suche-und-verlauf"></div>
 <div id="search-and-history"></div>

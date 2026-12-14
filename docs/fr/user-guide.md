@@ -169,7 +169,7 @@ Si des fichiers sont sélectionnés, la sélection est conservée. Échap annule
 
 Vous pouvez configurer un agent d’IA compatible pour qu’il lance un script Windows à votre demande, par exemple pour retrouver et sélectionner deux factures dans FileSpacer. Vous pouvez ensuite lui demander de les comparer. Quelques notions de PowerShell suffisent pour essayer le script sans agent. Créer votre propre intégration demande de savoir programmer.
 
-[Guide technique](automation.md) · [Exemple PowerShell](../../examples/automation/README.fr.md)
+[Guide technique](automation.md) · [Exemple PowerShell](../../examples/automation/README.fr.md) · [Télécharger le skill FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
 
 <div id="recherche-et-historique"></div>
 <div id="search-and-history"></div>

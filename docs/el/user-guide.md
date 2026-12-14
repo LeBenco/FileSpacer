@@ -169,7 +169,7 @@
 
 Μπορείτε να ρυθμίσετε έναν συμβατό πράκτορα τεχνητής νοημοσύνης ώστε να εκτελεί μια δέσμη ενεργειών των Windows όταν του το ζητάτε, για παράδειγμα για να βρει και να επιλέξει δύο τιμολόγια στο FileSpacer. Έπειτα μπορείτε να του ζητήσετε να τα συγκρίνει. Για να δοκιμάσετε τη δέσμη ενεργειών χωρίς πράκτορα αρκούν βασικές γνώσεις PowerShell. Για τη δημιουργία δικής σας διασύνδεσης χρειάζονται γνώσεις προγραμματισμού.
 
-[Τεχνικός οδηγός (στα αγγλικά)](../en/automation.md) · [Παράδειγμα PowerShell (στα αγγλικά)](../../examples/automation/README.md)
+[Τεχνικός οδηγός (στα αγγλικά)](../en/automation.md) · [Παράδειγμα PowerShell (στα αγγλικά)](../../examples/automation/README.md) · [Λήψη του skill του FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
 
 <div id="αναζήτηση-και-ιστορικό"></div>
 <div id="search-and-history"></div>

@@ -169,7 +169,7 @@ Si hay archivos seleccionados, se mantiene la selección. Esc cancela la acción
 
 Puede configurar un agente de IA compatible para que ejecute un script de Windows cuando se lo pida, por ejemplo para buscar y seleccionar dos facturas en FileSpacer. Después puede pedirle que las compare. Para probar el script sin un agente bastan conocimientos básicos de PowerShell. Crear su propia integración requiere saber programar.
 
-[Guía técnica (en inglés)](../en/automation.md) · [Ejemplo de PowerShell (en inglés)](../../examples/automation/README.md)
+[Guía técnica (en inglés)](../en/automation.md) · [Ejemplo de PowerShell (en inglés)](../../examples/automation/README.md) · [Descargar el skill de FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
 
 <div id="búsqueda-e-historial"></div>
 <div id="search-and-history"></div>
