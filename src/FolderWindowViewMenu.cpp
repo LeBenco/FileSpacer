@@ -142,6 +142,13 @@ static void toggleGlobalThumbnails() {
     SHGetSetSettings(&state, SSF_ICONSONLY, TRUE);
 }
 
+static void toggleGlobalHiddenFiles() {
+    SHELLSTATE state = {};
+    SHGetSetSettings(&state, SSF_SHOWALLOBJECTS, FALSE);
+    state.fShowAllObjects = !state.fShowAllObjects;
+    SHGetSetSettings(&state, SSF_SHOWALLOBJECTS, TRUE);
+}
+
 HRESULT FolderWindow::ViewMenuPreview::preparePositionChunks() {
         positionChunks.clear();
         nextPositionChunk = 0;
@@ -472,6 +479,10 @@ bool FolderWindow::ViewMenuPreview::invokePending() {
             toggleGlobalThumbnails();
             return true;
         }
+        if (command == IDM_TOGGLE_HIDDEN_FILES) {
+            toggleGlobalHiddenFiles();
+            return true;
+        }
         if (command == IDM_FILL_COLUMNS) {
             owner.toggleFillColumns();
             return true;
@@ -757,13 +768,13 @@ void FolderWindow::openBackgroundSubMenu(IContextMenu *const contextMenu, HMENU 
         if (checkLE(InsertMenuItemW(subMenu, thumbnailPosition, TRUE, &separator)))
             ++thumbnailPosition;
     }
-    SHELLSTATE thumbnailState = {};
-    SHGetSetSettings(&thumbnailState, SSF_ICONSONLY, FALSE);
+    SHELLSTATE shellState = {};
+    SHGetSetSettings(&shellState, SSF_ICONSONLY | SSF_SHOWALLOBJECTS, FALSE);
     MENUITEMINFO thumbnailItem = {sizeof(thumbnailItem)};
     thumbnailItem.fMask = MIIM_ID | MIIM_STRING | MIIM_STATE;
     thumbnailItem.wID = IDM_TOGGLE_THUMBNAILS;
     thumbnailItem.dwTypeData = const_cast<wchar_t *>(getString(IDS_GLOBAL_THUMBNAILS));
-    thumbnailItem.fState = thumbnailState.fIconsOnly ? MFS_UNCHECKED : MFS_CHECKED;
+    thumbnailItem.fState = shellState.fIconsOnly ? MFS_UNCHECKED : MFS_CHECKED;
     checkLE(InsertMenuItemW(subMenu, thumbnailPosition, TRUE, &thumbnailItem));
     const bool spacingMenus = appendSpacingMenus(subMenu, spacingAvailable,
         getSavedFolderState().view.iconSpacing.ratios, !contextMenu);
@@ -776,19 +787,25 @@ void FolderWindow::openBackgroundSubMenu(IContextMenu *const contextMenu, HMENU 
         ? MFS_ENABLED : MFS_DISABLED;
     if (!isWindowOperational()) return;
     checkLE(InsertMenuItemW(subMenu, GetMenuItemCount(subMenu), TRUE, &realignItem));
+    MENUITEMINFOW hiddenItem = {sizeof(hiddenItem)};
+    hiddenItem.fMask = MIIM_ID | MIIM_STRING | MIIM_STATE;
+    hiddenItem.wID = IDM_TOGGLE_HIDDEN_FILES;
+    hiddenItem.dwTypeData = const_cast<wchar_t *>(getString(IDS_GLOBAL_HIDDEN_FILES));
+    hiddenItem.fState = shellState.fShowAllObjects ? MFS_CHECKED : MFS_UNCHECKED;
+    const int position = GetMenuItemCount(subMenu);
+    if (checkLE(InsertMenuItemW(subMenu, position, TRUE, &hiddenItem))) {
+        MENUITEMINFOW separator = {sizeof(separator)};
+        separator.fMask = MIIM_FTYPE;
+        separator.fType = MFT_SEPARATOR;
+        checkLE(InsertMenuItemW(subMenu, position, TRUE, &separator));
+    }
     if (settings::getDetailsColumnsEnabled()) {
         MENUITEMINFOW columnsItem = {sizeof(columnsItem)};
         columnsItem.fMask = MIIM_ID | MIIM_STRING | MIIM_STATE;
         columnsItem.wID = IDM_FILL_COLUMNS;
         columnsItem.dwTypeData = const_cast<wchar_t *>(getString(IDS_FILL_COLUMNS));
         columnsItem.fState = fillColumns ? MFS_CHECKED : MFS_UNCHECKED;
-        const int position = GetMenuItemCount(subMenu);
-        if (checkLE(InsertMenuItemW(subMenu, position, TRUE, &columnsItem))) {
-            MENUITEMINFOW separator = {sizeof(separator)};
-            separator.fMask = MIIM_FTYPE;
-            separator.fType = MFT_SEPARATOR;
-            checkLE(InsertMenuItemW(subMenu, position, TRUE, &separator));
-        }
+        checkLE(InsertMenuItemW(subMenu, GetMenuItemCount(subMenu), TRUE, &columnsItem));
     }
     std::shared_ptr<ViewMenuPreview> preview;
     if (folderView && viewReady && initialStateApplied && enumerationComplete && !restoringState) {
@@ -828,10 +845,13 @@ void FolderWindow::openBackgroundSubMenu(IContextMenu *const contextMenu, HMENU 
     if (preview && viewMenuPreview == preview) {
         preview->finish((cmd >= IDM_SHELL_FIRST && cmd <= IDM_SHELL_LAST) || isViewMenuMode(cmd)
             || isPlacementCommand(static_cast<UINT>(cmd))
-            || cmd == IDM_TOGGLE_THUMBNAILS || cmd == IDM_FILL_COLUMNS || cmd == IDM_REALIGN_ICONS
+            || cmd == IDM_TOGGLE_THUMBNAILS || cmd == IDM_TOGGLE_HIDDEN_FILES
+            || cmd == IDM_FILL_COLUMNS || cmd == IDM_REALIGN_ICONS
             ? static_cast<UINT>(cmd) : 0);
     } else if (isWindowOperational() && cmd == IDM_REALIGN_ICONS) {
         realignIcons();
+    } else if (isWindowOperational() && cmd == IDM_TOGGLE_HIDDEN_FILES) {
+        toggleGlobalHiddenFiles();
     } else if (isWindowOperational() && cmd == IDM_FILL_COLUMNS) {
         toggleFillColumns();
     } else if (isWindowOperational() && cmd == IDM_TOGGLE_THUMBNAILS) {
