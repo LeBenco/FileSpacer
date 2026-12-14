@@ -18,7 +18,7 @@ FileSpacer est un gestionnaire de fichiers pour Windows fondé sur le [paradigme
 
 FileSpacer privilégie une expérience légère et épurée. Pour limiter l’accumulation des fenêtres, un inconvénient connu du paradigme spatial, FileSpacer ferme par défaut la fenêtre source à l’ouverture d’un dossier. Maintenir Ctrl pendant l’ouverture permet de la conserver pour travailler avec plusieurs dossiers à la fois. FileSpacer conserve une interface délibérément sobre, contrairement à certaines interfaces surchargées qui laissent juste assez de place entre les boutons pour entrevoir un fichier.
 
-FileSpacer s’appuie sur les fonctions d’accessibilité de Windows et n’intègre aucune IA. Pour [automatiser certaines tâches](#integration), vous pouvez choisir et configurer vous-même un agent d’IA compatible.
+FileSpacer peut fonctionner avec vos outils d’automatisation. Il s’appuie sur les fonctions d’accessibilité de Windows et n’intègre aucune IA. Si vous souhaitez [utiliser un agent d’IA compatible](#integration), vous le choisissez et le configurez vous-même.
 
 <a id="system--languages"></a>**Système et langues :** Windows 10 ou version ultérieure, x64. Disponible en dix langues : anglais, français, allemand, italien, espagnol, portugais (Portugal), grec, polonais, néerlandais et ukrainien.
 
@@ -49,7 +49,13 @@ Les paquets WinGet sont en attente d’approbation dans leur catalogue.
 
 ## Intégration
 
-Grâce à son interopérabilité avec Windows, vous pouvez utiliser un outil d’accessibilité pour lire le texte du champ de recherche lorsqu’il est affiché. Vous pouvez aussi [automatiser la sélection de fichiers](user-guide.md#automation) avec un script ou configurer un agent d’IA compatible pour qu’il retrouve et sélectionne des fichiers à votre demande, sans analyser l’écran.
+Grâce aux interfaces standard de Windows, vous pouvez [piloter FileSpacer](user-guide.md#automation) avec un script ou un agent d’IA que vous avez configuré, sans analyse de l’écran.
+
+- Retrouver un dossier ouvert et lister les fichiers et sous-dossiers affichés.
+- Consulter la sélection ou sélectionner des fichiers par leur chemin.
+- Lire le texte du champ de recherche et filtrer le dossier par nom lorsque la barre d’outils est visible.
+- Ouvrir un dossier ou restaurer sa fenêtre si elle est réduite.
+- Demander à Windows de placer la fenêtre au premier plan.
 
 FileSpacer peut être défini comme gestionnaire de fichiers par défaut à l’installation ou ensuite dans les paramètres. Les fichiers s’ouvrent avec leur application Windows habituelle. Les dossiers réseau suivent le fonctionnement de Windows. [Intégration Windows](user-guide.md#windows-integration).
 

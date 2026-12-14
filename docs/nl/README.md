@@ -17,7 +17,7 @@ FileSpacer is een bestandsbeheerder voor Windows volgens het [ruimtelijke model]
 
 FileSpacer kiest voor een lichte, overzichtelijke ervaring. Om de opeenstapeling van vensters, een bekend nadeel van het ruimtelijke model, te beperken, sluit FileSpacer standaard het bronvenster wanneer een map wordt geopend. Houd Ctrl ingedrukt om het open te houden wanneer u met meerdere mappen wilt werken. De interface blijft bewust bescheiden, anders dan sommige volle interfaces waar tussen de knoppen nog net een bestand te zien is.
 
-FileSpacer gebruikt de toegankelijkheidsfuncties van Windows en heeft geen ingebouwde AI. Om [taken te automatiseren](#integration), kunt u zelf een compatibele AI-agent kiezen en instellen.
+FileSpacer kan samenwerken met uw automatiseringshulpmiddelen. Het gebruikt de toegankelijkheidsfuncties van Windows en heeft geen ingebouwde AI. Als u [een AI-agent wilt gebruiken](#integration), kiest u zelf een compatibele agent en stelt u die in.
 
 <a id="system--languages"></a>**Systeem en talen:** Windows 10 of nieuwer, x64. Tien talen: Engels, Frans, Duits, Italiaans, Spaans, Portugees (Portugal), Grieks, Pools, Nederlands en Oekraïens.
 
@@ -48,7 +48,13 @@ De WinGet-pakketten wachten op goedkeuring in de catalogus.
 
 ## Integratie
 
-Dankzij de integratie met Windows kunt u met een toegankelijkheidshulpmiddel de inhoud van het zoekvak uitlezen wanneer dit zichtbaar is. U kunt ook de [bestandsselectie automatiseren](user-guide.md#automation) met een script of een compatibele AI-agent zo instellen dat deze op uw verzoek bestanden zoekt en selecteert zonder het scherm te analyseren.
+Via de standaardinterfaces van Windows kunt u [FileSpacer bedienen](user-guide.md#automation) met een script of een AI-agent die u zelf hebt ingesteld, zonder het scherm te analyseren.
+
+- Een geopende map vinden en de weergegeven bestanden en submappen opvragen.
+- De huidige selectie opvragen of bestanden op basis van hun pad selecteren.
+- De tekst in het zoekvak uitlezen en de map op naam filteren als de werkbalk zichtbaar is.
+- Een map openen of het geminimaliseerde venster ervan herstellen.
+- Windows vragen het venster naar de voorgrond te brengen.
 
 FileSpacer kan tijdens installatie of later in Instellingen als standaardbestandsbeheerder worden ingesteld. Bestanden openen in hun gebruikelijke Windows-toepassingen. Netwerkmappen gebruiken de Windows-afhandeling. [Windows-integratie](user-guide.md#windows-integration).
 
