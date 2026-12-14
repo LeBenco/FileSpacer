@@ -73,12 +73,13 @@ FolderOpenResult reopenLastWindow(HWND owner) {
     options.restore = options.foldersOnly = true;
     options.reopening = window;
     return requestFolderOpen(nullptr, path.c_str(), options,
-        [store, window, owner, path](FolderOpenResult opened, HRESULT error) {
+        [store, window, owner, path](FolderOpenResult opened, HRESULT error, const std::wstring &detail) {
             if (opened != FolderOpenResult::Failed && opened != FolderOpenResult::Pending) return;
             if (!store->returnClosedWindow(window)) reportFolderStateError(IsWindow(owner) ? owner : nullptr);
             refreshReopenJumpLists();
             if (opened == FolderOpenResult::Failed && error != HRESULT_FROM_WIN32(ERROR_CANCELLED))
-                MessageBoxW(IsWindow(owner) ? owner : nullptr, formatString(IDS_REOPEN_FAILED, path.c_str()).get(),
+                MessageBoxW(IsWindow(owner) ? owner : nullptr,
+                    detail.empty() ? formatString(IDS_REOPEN_FAILED, path.c_str()).get() : detail.c_str(),
                     getString(IDS_APP_NAME), MB_OK | MB_ICONERROR);
         });
 }
