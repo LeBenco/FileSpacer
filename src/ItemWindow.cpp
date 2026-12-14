@@ -1382,8 +1382,13 @@ void ItemWindow::onCreate() {
     iconThread.Attach(new IconThread(item, this));
     iconThread->start();
 
+    // SetIDList can wait for the server on the window thread. A mapped
+    // drive root needs access checks, but cannot move within its drive.
+    CComHeapPtr<wchar_t> path;
+    const bool mappedRoot = !ntfsIdentity && SUCCEEDED(item->GetDisplayName(SIGDN_FILESYSPATH, &path))
+        && PathGetDriveNumberW(path) >= 0 && PathIsRootW(path) && GetDriveTypeW(path) == DRIVE_REMOTE;
     CComHeapPtr<ITEMIDLIST> idList;
-    if (checkHR(SHGetIDListFromObject(item, &idList))) {
+    if (!mappedRoot && checkHR(SHGetIDListFromObject(item, &idList))) {
         if (checkHR(link.CoCreateInstance(__uuidof(ShellLink)))) {
             checkHR(link->SetIDList(idList));
         }
