@@ -1,0 +1,4 @@
+interface:
+  display_name: "FileSpacer"
+  short_description: "Inspect and control FileSpacer folders on Windows"
+  default_prompt: "Use $filespacer to list the selected file names in the FileSpacer folder I specify."
