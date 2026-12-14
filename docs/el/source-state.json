@@ -2,7 +2,7 @@
   "version": 1,
   "sources": {
     "README.md": {
-      "sourceHash": "966497530b00926a589e5df82e7e2752df26e241162ca6e872e32bf69dc5f539",
+      "sourceHash": "20e8ddb2b2a8948680af377bf738800c3d8e8e31f93dd75338cda5aad1d0e9ad",
       "headings": [
         [
           "filespacer",
@@ -39,7 +39,7 @@
       ]
     },
     "docs/user-guide.md": {
-      "sourceHash": "c67e0b52ce95cfaf3450cf24bf47d2d83cb90f08026b037ef26b6277456469aa",
+      "sourceHash": "05f5073aaa6ac19c312b387e7ed8b98959699908a2ca3d7a689d470035da76b9",
       "headings": [
         [
           "using-filespacer",
@@ -51,6 +51,10 @@
         ],
         [
           "folder-contents-and-display",
+          3
+        ],
+        [
+          "accessibility",
           3
         ],
         [
