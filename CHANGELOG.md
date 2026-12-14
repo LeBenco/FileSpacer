@@ -7,6 +7,7 @@
 ## 1.8
 
 - Fixed delays when opening network drives. FileSpacer now checks access in the background and reports unavailable or reassigned drives. Quick Access also reports window creation failures.
+- Use **View > Show hidden files** to show or hide hidden files and folders in both FileSpacer and Windows File Explorer. The setting for protected system files stays unchanged.
 - Windows accessibility features let NVDA and Windows Narrator announce selected file names in FileSpacer. A new PowerShell script uses these features and the Windows Shell to find and select files.
 - The optional FileSpacer skill uses this script to let a compatible AI agent control FileSpacer on request. Download the skill from **Settings > Integration** and configure the agent of your choice. No coding is required.
 
