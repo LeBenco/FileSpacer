@@ -152,9 +152,9 @@ Jeśli zaznaczono pliki, zaznaczenie zostaje zachowane. Esc anuluje działanie. 
 
 **Automatyzacja i narzędzia zewnętrzne**
 
-FileSpacer nie ma wbudowanej AI i sam nie wysyła danych do usług AI. Zewnętrzne narzędzie może udostępniać nazwy, ścieżki lub zawartość plików. Przed przyznaniem dostępu sprawdź jego ustawienia prywatności.
+FileSpacer nie ma wbudowanej sztucznej inteligencji i nie wysyła danych do usług AI. Jeśli zdecydujesz się korzystać z zewnętrznego narzędzia, sprawdź, jakie dane wysyła i do kogo.
 
-Skrypt systemu Windows może znaleźć i zaznaczyć dwie faktury do sprawdzenia. Zgodny asystent może je następnie porównać. Aby wypróbować przykład, wystarczy podstawowa znajomość programu PowerShell. Tworzenie własnej integracji wymaga umiejętności programowania.
+Możesz uruchomić skrypt systemu Windows, aby znaleźć i zaznaczyć dwie faktury w programie FileSpacer. Jeśli chcesz je porównać, możesz następnie poprosić o to zgodnego asystenta. Aby wypróbować przykład, wystarczy podstawowa znajomość programu PowerShell. Tworzenie własnej integracji wymaga umiejętności programowania.
 
 [Przewodnik techniczny (po angielsku)](../en/automation.md) · [Przykład w PowerShell (po angielsku)](../../examples/automation/README.md)
 
@@ -222,7 +222,7 @@ Resetowanie ustawień i zaawansowane rozwiązywanie problemów opisano w [notatc
 
 FileSpacer nie zawiera telemetrii, śledzenia użycia ani reklam. Raporty awarii nigdy nie są wysyłane automatycznie. Ich udostępnienie jest dobrowolne i może ujawnić ścieżki plików lub fragmenty pamięci.
 
-Sprawdź, jak [zewnętrzne narzędzia do automatyzacji](#automation) przetwarzają zaznaczone pliki.
+Przed użyciem [zewnętrznego narzędzia do automatyzacji](#automation) sprawdź, czy udostępnia innym podmiotom nazwy plików, ścieżki lub zawartość plików.
 
 Aktualizacje łączą się z GitHubem, który otrzymuje adres IP i wersję aplikacji, ale nie ścieżki plików ani stan folderów.
 

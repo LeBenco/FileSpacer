@@ -152,9 +152,9 @@ Se houver ficheiros selecionados, a seleção é mantida. Esc cancela a ação. 
 
 **Automatização e ferramentas externas**
 
-O FileSpacer não inclui IA nem envia dados por iniciativa própria para serviços de IA. Uma ferramenta externa pode partilhar nomes, caminhos ou conteúdos de ficheiros. Verifique as definições de privacidade da ferramenta antes de lhe conceder acesso.
+O FileSpacer não inclui IA nem envia dados para serviços de IA. Se optar por utilizar uma ferramenta externa, verifique que dados envia e a quem.
 
-Um script do Windows pode localizar e selecionar duas faturas para revisão. Um assistente compatível pode depois compará-las. Para experimentar o exemplo bastam conhecimentos básicos de PowerShell. Criar uma integração própria exige saber programar.
+Pode executar um script do Windows para localizar e selecionar duas faturas no FileSpacer. Se quiser compará-las, pode depois pedi-lo a um assistente compatível. Para experimentar o exemplo bastam conhecimentos básicos de PowerShell. Criar uma integração própria exige saber programar.
 
 [Guia técnico (em inglês)](../en/automation.md) · [Exemplo de PowerShell (em inglês)](../../examples/automation/README.md)
 
@@ -222,7 +222,7 @@ A reposição das preferências e a resolução avançada de problemas estão de
 
 O FileSpacer não inclui telemetria, acompanhamento da utilização nem publicidade. Nenhum relatório de falha é enviado automaticamente. A partilha é facultativa e pode revelar caminhos de ficheiros ou partes da memória.
 
-Verifique como as [ferramentas de automatização externas](#automation) tratam os ficheiros selecionados.
+Antes de utilizar uma [ferramenta de automatização externa](#automation), verifique se partilha com terceiros os nomes, os caminhos ou o conteúdo dos seus ficheiros.
 
 As atualizações contactam o GitHub, que recebe o endereço IP e a versão da aplicação, mas nenhum caminho de ficheiro ou estado de pasta.
 

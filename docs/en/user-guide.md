@@ -138,9 +138,9 @@ If files are selected, the selection is preserved. Escape cancels the action. Cu
 
 **Automation and external tools**
 
-FileSpacer has no built-in AI and sends nothing to an AI service on its own. An external tool may share file names, paths or contents. Check its privacy settings before granting access.
+FileSpacer has no built-in AI and sends no data to AI services. If you choose to use an external tool, check what data it sends and to whom.
 
-A Windows script can find two invoices and select them for you to review. A compatible assistant could then compare them. Trying the example takes basic PowerShell skills. Building your own integration requires programming.
+You can run a Windows script to find and select two invoices in FileSpacer. You can then ask a compatible assistant to compare them if you wish. Trying the example takes basic PowerShell skills. Building your own integration requires programming.
 
 [Technical guide](automation.md) · [PowerShell example](../../examples/automation/README.md)
 
@@ -205,7 +205,7 @@ Preference resets and advanced troubleshooting are covered in the [technical not
 
 FileSpacer has no telemetry, usage tracking or advertising. Crash reports are never sent automatically. Sharing them is optional and may reveal file paths or portions of memory.
 
-Check how [external automation tools](#automation) handle the files you select.
+Before using an [external automation tool](#automation), check whether it shares file names, paths or contents with third parties.
 
 Updates contact GitHub, which receives the IP address and application version, but no file paths or folder state.
 

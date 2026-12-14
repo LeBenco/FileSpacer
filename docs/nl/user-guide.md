@@ -152,9 +152,9 @@ Als er bestanden zijn geselecteerd, blijft de selectie behouden. Escape annuleer
 
 **Automatisering en externe hulpmiddelen**
 
-FileSpacer heeft geen ingebouwde AI en stuurt niet uit zichzelf gegevens naar AI-diensten. Een extern hulpmiddel kan bestandsnamen, paden of de inhoud van bestanden delen. Controleer de privacyinstellingen voordat u toegang verleent.
+FileSpacer heeft geen ingebouwde AI en stuurt geen gegevens naar AI-diensten. Als u een extern hulpmiddel wilt gebruiken, controleer dan welke gegevens het verstuurt en naar wie.
 
-Een Windows-script kan twee facturen opzoeken en selecteren. Een geschikte assistent kan ze vervolgens vergelijken. Basiskennis van PowerShell volstaat om het voorbeeld uit te proberen. Voor een eigen integratie hebt u programmeerkennis nodig.
+U kunt een Windows-script uitvoeren om in FileSpacer twee facturen te zoeken en te selecteren. Als u ze wilt vergelijken, kunt u dat vervolgens aan een geschikte assistent vragen. Basiskennis van PowerShell volstaat om het voorbeeld uit te proberen. Voor een eigen integratie hebt u programmeerkennis nodig.
 
 [Technische handleiding (Engels)](../en/automation.md) · [PowerShell-voorbeeld (Engels)](../../examples/automation/README.md)
 
@@ -222,7 +222,7 @@ Het herstellen van voorkeuren en geavanceerde probleemoplossing staan in de [tec
 
 FileSpacer bevat geen telemetrie, gebruiksregistratie of advertenties. Crashrapporten worden nooit automatisch verstuurd. Delen is vrijwillig en kan bestandspaden of delen van het geheugen onthullen.
 
-Controleer hoe [externe automatiseringshulpmiddelen](#automation) omgaan met de geselecteerde bestanden.
+Controleer voordat u een [extern automatiseringshulpmiddel](#automation) gebruikt of het bestandsnamen, paden of de inhoud van bestanden met derden deelt.
 
 Updates maken verbinding met GitHub, dat het IP-adres en de toepassingsversie ontvangt, maar geen bestandspaden of mapstatus.
 
