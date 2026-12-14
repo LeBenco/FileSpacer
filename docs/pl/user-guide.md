@@ -154,7 +154,7 @@ Jeśli zaznaczono pliki, zaznaczenie zostaje zachowane. Esc anuluje działanie. 
 
 FileSpacer nie ma wbudowanej sztucznej inteligencji i nie wysyła danych do usług AI. Jeśli zdecydujesz się korzystać z zewnętrznego narzędzia, sprawdź, jakie dane wysyła i do kogo.
 
-Możesz uruchomić skrypt systemu Windows, aby znaleźć i zaznaczyć dwie faktury w programie FileSpacer. Jeśli chcesz je porównać, możesz następnie poprosić o to zgodnego asystenta. Aby wypróbować przykład, wystarczy podstawowa znajomość programu PowerShell. Tworzenie własnej integracji wymaga umiejętności programowania.
+Możesz skonfigurować zgodnego agenta AI tak, aby na Twoje polecenie uruchamiał skrypt systemu Windows, na przykład w celu znalezienia i zaznaczenia dwóch faktur w programie FileSpacer. Potem możesz poprosić agenta o ich porównanie. Aby wypróbować skrypt bez agenta, wystarczy podstawowa znajomość programu PowerShell. Tworzenie własnej integracji wymaga umiejętności programowania.
 
 [Przewodnik techniczny (po angielsku)](../en/automation.md) · [Przykład w PowerShell (po angielsku)](../../examples/automation/README.md)
 

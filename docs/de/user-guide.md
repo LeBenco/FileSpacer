@@ -153,7 +153,7 @@ Sind Dateien ausgewählt, bleibt die Auswahl erhalten. Esc bricht die Aktion ab.
 
 FileSpacer enthält keine KI und sendet keine Daten an KI-Dienste. Wenn Sie ein externes Tool verwenden möchten, prüfen Sie, welche Daten es an wen übermittelt.
 
-Sie können mit einem Windows-Skript zwei Rechnungen in FileSpacer suchen und auswählen. Wenn Sie möchten, können Sie anschließend einen kompatiblen Assistenten bitten, die Rechnungen zu vergleichen. Für das Beispiel genügen PowerShell-Grundkenntnisse. Eine eigene Integration erfordert Programmierkenntnisse.
+Sie können einen kompatiblen KI-Agenten so einrichten, dass er auf Ihren Wunsch ein Windows-Skript ausführt, etwa um zwei Rechnungen in FileSpacer zu suchen und auszuwählen. Anschließend können Sie den Agenten bitten, die Rechnungen zu vergleichen. Um das Skript ohne Agenten auszuprobieren, genügen PowerShell-Grundkenntnisse. Eine eigene Integration erfordert Programmierkenntnisse.
 
 [Technische Anleitung (Englisch)](../en/automation.md) · [PowerShell-Beispiel (Englisch)](../../examples/automation/README.md)
 

@@ -154,7 +154,7 @@ Se ci sono file selezionati, la selezione viene mantenuta. Esc annulla l’azion
 
 FileSpacer non integra funzioni di IA e non invia dati a servizi di IA. Se scegli di usare uno strumento esterno, verifica quali dati invia e a chi.
 
-Puoi eseguire uno script di Windows per trovare e selezionare due fatture in FileSpacer. Se vuoi confrontarle, puoi poi chiederlo a un assistente compatibile. Per provare l’esempio bastano conoscenze di base di PowerShell. Per creare una tua integrazione occorre saper programmare.
+Puoi configurare un agente di IA compatibile perché esegua uno script di Windows su tua richiesta, ad esempio per trovare e selezionare due fatture in FileSpacer. Puoi poi chiedergli di confrontarle. Per provare lo script senza un agente bastano conoscenze di base di PowerShell. Per creare una tua integrazione occorre saper programmare.
 
 [Guida tecnica (in inglese)](../en/automation.md) · [Esempio PowerShell (in inglese)](../../examples/automation/README.md)
 

@@ -154,7 +154,7 @@ Se houver ficheiros selecionados, a seleção é mantida. Esc cancela a ação. 
 
 O FileSpacer não inclui IA nem envia dados para serviços de IA. Se optar por utilizar uma ferramenta externa, verifique que dados envia e a quem.
 
-Pode executar um script do Windows para localizar e selecionar duas faturas no FileSpacer. Se quiser compará-las, pode depois pedi-lo a um assistente compatível. Para experimentar o exemplo bastam conhecimentos básicos de PowerShell. Criar uma integração própria exige saber programar.
+Pode configurar um agente de IA compatível para executar um script do Windows a seu pedido, por exemplo para localizar e selecionar duas faturas no FileSpacer. Pode depois pedir ao agente que as compare. Para experimentar o script sem um agente bastam conhecimentos básicos de PowerShell. Criar uma integração própria exige saber programar.
 
 [Guia técnico (em inglês)](../en/automation.md) · [Exemplo de PowerShell (em inglês)](../../examples/automation/README.md)
 
