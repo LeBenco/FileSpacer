@@ -103,26 +103,35 @@ FolderOpenResult restoreUpdateWindows(const wchar_t *filename) {
         MoveFileW(consumed.c_str(), filename); // Preserve the session for a later retry.
         return FolderOpenResult::Failed;
     }
+    struct Restore {
+        size_t remaining = 0;
+        unsigned failed = 0;
+        std::wstring details;
+    };
+    auto restore = std::make_shared<Restore>();
+    restore->remaining = paths.size();
+    auto finish = [restore](FolderOpenResult opened, HRESULT error, const std::wstring &detail) {
+        if (opened == FolderOpenResult::Failed && error != HRESULT_FROM_WIN32(ERROR_CANCELLED)) {
+            ++restore->failed;
+            if (!detail.empty()) restore->details += L"\n\n" + detail;
+        }
+        if (!--restore->remaining && restore->failed && error != HRESULT_FROM_WIN32(ERROR_CANCELLED)) {
+            std::wstring message = formatString(IDS_UPDATE_RESTORE_FAILED, restore->failed).get();
+            MessageBoxW(nullptr, (message + restore->details).c_str(), getString(IDS_APP_NAME), MB_OK | MB_ICONWARNING);
+        }
+    };
+    FolderOpenOptions options;
+    options.foldersOnly = true;
     FolderOpenResult result = FolderOpenResult::Failed;
-    unsigned failed = 0;
     for (const auto &path : paths) {
         ClosedWindow info;
         info.parsingName = path;
         const std::wstring name = closedWindowPath(info);
-        CComPtr<IShellItem> item;
-        SFGAOF attributes = 0;
-        if (name.empty() || FAILED(SHCreateItemFromParsingName(name.c_str(), nullptr, IID_PPV_ARGS(&item)))
-                || FAILED(item->GetAttributes(SFGAO_FOLDER, &attributes)) || !(attributes & SFGAO_FOLDER)) {
-            ++failed; continue;
-        }
-        const FolderOpenResult opened = openFolderWindow(item, nullptr, SW_SHOWNORMAL);
-        if (opened == FolderOpenResult::Created) result = opened;
-        else if (opened == FolderOpenResult::Failed) ++failed;
-        else if (result != FolderOpenResult::Created) result = FolderOpenResult::Activated;
+        if (name.empty()) finish(FolderOpenResult::Failed, E_INVALIDARG, {});
+        else if (requestFolderOpen(nullptr, name.c_str(), options, finish) == FolderOpenResult::Pending)
+            result = FolderOpenResult::Pending;
     }
     DeleteFileW(consumed.c_str());
-    if (failed) MessageBoxW(nullptr, formatString(IDS_UPDATE_RESTORE_FAILED, failed).get(),
-        getString(IDS_APP_NAME), MB_OK | MB_ICONWARNING);
     return result;
 }
 
