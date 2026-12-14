@@ -4,6 +4,7 @@
 #include "ShellViewSelection.h"
 #include "ShellViewOperations.h"
 #include "CreateItemWindow.h"
+#include "FolderIdentity.h"
 #include "ClosedWindows.h"
 #include "Settings.h"
 #include "CrashRecovery.h"
@@ -632,6 +633,12 @@ LaunchType parseStartingFolder(int argc, wchar_t **argv, wstr_ptr *folder) {
 }
 
 LaunchType createStartingWindow(wchar_t *path, int showCommand) {
+    if (isDriveRoot(path) || PathIsUNCW(path) || !lstrcmpiW(PathFindExtensionW(path), L".lnk")) {
+        FolderOpenOptions options;
+        options.showCmd = showCommand;
+        options.retryPath = true;
+        return requestFolderOpen(nullptr, path, options) == FolderOpenResult::Pending ? LAUNCH_AUTO : LAUNCH_FAIL;
+    }
     CComPtr<IShellItem> startItem = itemFromPath(path);
     if (!startItem)
         return LAUNCH_FAIL;
