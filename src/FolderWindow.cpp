@@ -10,6 +10,7 @@
 #include "ShellViewLabels.h"
 #include "ShellViewColumns.h"
 #include "CreateItemWindow.h"
+#include "FolderIdentity.h"
 #include "ClosedWindows.h"
 #include "ShellMenuIcons.h"
 #include "GeomUtils.h"
@@ -1246,6 +1247,7 @@ LRESULT FolderWindow::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) 
             if (!isWindowOperational()) return 0;
             if (!checkHR(hr)) {
                 recordFolderAccess(hr);
+                if (isFolderAccessFailure(hr)) recheckNetworkRoot();
                 if (hasStatusText())
                     setStatusText(getErrorMessage(hr).get());
             }
@@ -1541,6 +1543,7 @@ void FolderWindow::refresh() {
         if (!isWindowOperational()) return;
         checkHR(hr);
         recordFolderAccess(hr);
+        if (isFolderAccessFailure(hr)) recheckNetworkRoot();
     } // TODO: invoke context menu verb instead?
 }
 
@@ -1803,13 +1806,19 @@ STDMETHODIMP FolderWindow::OnDefaultCommand(IShellView *const view) {
             CComPtr<IShellItem> selectedItem;
 
             if (checkHR(selection->GetItemAt(0, &selectedItem))) {
-                // Resolve shortcuts before deciding whether this is a folder.
-                CComPtr<IShellItem> resolved = resolveLink(selectedItem);
-
-                SFGAOF attributes = 0;
-                HRESULT access = resolved ? resolved->GetAttributes(SFGAO_FOLDER, &attributes) : E_FAIL;
-                if (resolved && FAILED(access)) recordFolderItemFailure(resolved, access);
-                if (resolved && checkHR(access) && (attributes & SFGAO_FOLDER)) {
+                // Let the open worker check drives, including disconnected ones.
+                bool folder = !driveRootPath(selectedItem).empty();
+                if (!folder) {
+                    CComPtr<IShellItem> resolved = resolveLink(selectedItem);
+                    folder = !driveRootPath(resolved).empty();
+                    if (resolved && !folder) {
+                        SFGAOF attributes = 0;
+                        HRESULT access = resolved->GetAttributes(SFGAO_FOLDER, &attributes);
+                        if (FAILED(access)) recordFolderItemFailure(resolved, access);
+                        folder = checkHR(access) && (attributes & SFGAO_FOLDER);
+                    }
+                }
+                if (folder) {
 
                     // Folder activation is handled by our spatial window logic.
                     RECT origin = {};
@@ -1939,6 +1948,7 @@ STDMETHODIMP FolderWindow::OnNavigationFailed(PCIDLIST_ABSOLUTE) {
     endLoading(false);
     viewReady = false;
     if (isWindowOperational()) setStatusText(getString(IDS_FOLDER_ERROR));
+    recheckNetworkRoot();
     if (reopeningWindow.sequence) {
         auto store = folderStateStore();
         if (!store || !store->returnClosedWindow(reopeningWindow)) stateStorageError();
