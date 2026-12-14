@@ -4,7 +4,7 @@
 
 [Français](README.fr.md) · [Technical guide](../../docs/en/automation.md)
 
-This local example reads paths and control values. It sends nothing to an AI service and does not open the documents. The JSON can contain sensitive names and search terms. Review it before sharing it.
+You can run this local script to select two invoices in FileSpacer without opening them. The script does not compare the invoices or send anything to an AI service. Before sharing the JSON output, review the names, paths and search terms it contains.
 
 <a id="try-it"></a>
 

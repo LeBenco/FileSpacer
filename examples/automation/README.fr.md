@@ -4,7 +4,7 @@
 
 [English](README.md) · [Guide technique](../../docs/fr/automation.md)
 
-Cet exemple local lit des chemins et des valeurs de contrôles. Il n’ouvre pas les documents et n’envoie rien à un service d’IA. Le JSON peut révéler des noms et des recherches sensibles. Vérifiez-le avant de le partager.
+Avec ce script local, vous pouvez sélectionner deux factures dans FileSpacer sans les ouvrir. Le script ne les compare pas et n’envoie rien à un service d’IA. Avant de partager le résultat JSON, vérifiez les noms, les chemins et les termes de recherche qu’il contient.
 
 <a id="try-it"></a>
 
