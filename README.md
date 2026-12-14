@@ -46,7 +46,7 @@ WinGet packages are awaiting catalog approval.
 
 ## Integration
 
-FileSpacer has no built-in AI. It works with [Windows automation tools](docs/en/user-guide.md#automation) so you can list selected files or find and select files without the tool having to analyze the screen.
+FileSpacer has no built-in AI. It works with [Windows automation tools](docs/en/user-guide.md#automation) so you can configure a compatible AI agent to list the selected files or find and select the files you want without analyzing the screen.
 
 FileSpacer can be set as the default file manager during installation or later in Settings. Files open with their usual Windows applications. Network folders use Windows' usual handling. [Windows integration](docs/en/user-guide.md#windows-integration).
 

@@ -47,7 +47,7 @@ I pacchetti WinGet sono in attesa di approvazione nel catalogo.
 
 ## Integrazione
 
-FileSpacer non integra funzioni di IA. Grazie all’interoperabilità con gli [strumenti di automazione di Windows](user-guide.md#automation), puoi ottenere l’elenco dei file selezionati oppure trovare e selezionare file senza che lo strumento debba analizzare lo schermo.
+FileSpacer non integra funzioni di IA. Grazie all’interoperabilità con gli [strumenti di automazione di Windows](user-guide.md#automation), puoi configurare un agente di IA compatibile affinché elenchi i file selezionati oppure trovi e selezioni quelli che cerchi senza analizzare lo schermo.
 
 FileSpacer può essere impostato come gestore di file predefinito durante l’installazione o in seguito nelle impostazioni. I file si aprono con la consueta applicazione Windows. Le cartelle di rete seguono il normale funzionamento di Windows. [Integrazione con Windows](user-guide.md#windows-integration).
 
