@@ -47,6 +47,7 @@ constexpr UINT CMF_CANRENAME = 1, CMF_EXTENDEDVERBS = 2, CMF_ITEMMENU = 4,
 constexpr UINT TPM_RIGHTBUTTON = 2, TPM_RETURNCMD = 256, MM_ADDSEPARATOR = 1;
 constexpr int SVGIO_SELECTION = 1, SVGIO_BACKGROUND = 0, VK_SHIFT = 16,
     CP_ACP = 0, SIGDN_DESKTOPABSOLUTEPARSING = 1;
+constexpr WORD IDM_TOGGLE_HIDDEN_FILES = 24, IDS_GLOBAL_HIDDEN_FILES = 5;
 constexpr WORD IDM_SETTINGS = 20, IDM_TOGGLE_THUMBNAILS = 21, IDM_FILL_COLUMNS = 22;
 constexpr int IDM_ICON_GAP_HORIZONTAL = 1146, IDM_ICON_GAP_VERTICAL = 1147,
     IDM_RESET_HORIZONTAL_GAP = 1148, IDM_RESET_BOTH_GAPS = 1150;
@@ -94,7 +95,7 @@ struct Observation {
     bool closePostFailed = false;
     int menus = 0, objects = 0, invoked = 0, saves = 0, sites = 0, detaches = 0;
     int profileRequests = 0, selectionReadyPosts = 0, openingSaves = 0;
-    int columnSuspends = 0, columnResumes = 0, thumbnailToggles = 0, columnToggles = 0;
+    int columnSuspends = 0, columnResumes = 0, thumbnailToggles = 0, hiddenToggles = 0, columnToggles = 0;
     int command = IDM_SHELL_FIRST;
     bool failSelection = false, failQuery = false, failView = false, failSite = false;
 } observation;
@@ -143,12 +144,12 @@ using MENUITEMINFOW = MENUITEMINFO;
 constexpr int SM_CXSMICON=49;
 constexpr unsigned MIIM_BITMAP=128;
 constexpr unsigned MIIM_FTYPE=256, MFT_SEPARATOR=2048;
-constexpr unsigned MIIM_ID=2, MIIM_STRING=64, MIIM_STATE=1, MFS_UNCHECKED=0, MFS_CHECKED=8, SSF_ICONSONLY=1;
+constexpr unsigned MIIM_ID=2, MIIM_STRING=64, MIIM_STATE=1, MFS_UNCHECKED=0, MFS_CHECKED=8, SSF_ICONSONLY=1, SSF_SHOWALLOBJECTS=2;
 constexpr unsigned GCS_VERBW=4;
 constexpr bool TRUE=true;
 constexpr bool FALSE=false;
-struct SHELLSTATE { bool fIconsOnly = false; };
-void SHGetSetSettings(SHELLSTATE *, unsigned flags, bool set) { assert(flags == SSF_ICONSONLY && !set); }
+struct SHELLSTATE { bool fIconsOnly = false, fShowAllObjects = false; };
+void SHGetSetSettings(SHELLSTATE *, unsigned flags, bool set) { assert(flags == (SSF_ICONSONLY | SSF_SHOWALLOBJECTS) && !set); }
 const wchar_t *getString(int) { return L"fixture label"; }
 int lstrcmpiW(const wchar_t *first, const wchar_t *second) { return std::wcscmp(first, second); }
 int GetSystemMetrics(int) { return 16; }
@@ -169,7 +170,7 @@ bool GetMenuItemInfoW(HMENU menu, UINT index, bool byPosition, MENUITEMINFO *inf
     return true;
 }
 bool InsertMenuItemW(HMENU menu, UINT index, bool byPosition, const MENUITEMINFO *info) {
-    assert(menu && byPosition && info && ((info->fType & MFT_SEPARATOR) || info->wID == IDM_TOGGLE_THUMBNAILS || info->wID == IDM_FILL_COLUMNS || info->wID == IDM_REALIGN_ICONS || info->wID == IDM_VIEW_MODE_FIRST));
+    assert(menu && byPosition && info && ((info->fType & MFT_SEPARATOR) || info->wID == IDM_TOGGLE_THUMBNAILS || info->wID == IDM_TOGGLE_HIDDEN_FILES || info->wID == IDM_FILL_COLUMNS || info->wID == IDM_REALIGN_ICONS || info->wID == IDM_VIEW_MODE_FIRST));
     if (index > menu->items.size()) return false;
     menu->items.insert(menu->items.begin() + index, *info);
     return true;
@@ -368,6 +369,7 @@ struct FolderWindow : ItemWindow {
     std::shared_ptr<ViewMenuPreview> viewMenuPreview, viewMenuRestore;
     std::shared_ptr<ShellViewColumns> columnLayout = std::make_shared<ShellViewColumns>();
     bool fillColumns = true;
+    void toggleGlobalHiddenFiles() { assert(isWindowOperational()); ++observation.hiddenToggles; }
     void toggleGlobalThumbnails() { assert(isWindowOperational()); ++observation.thumbnailToggles; }
     void toggleFillColumns() { assert(isWindowOperational()); ++observation.columnToggles; }
     bool viewReady = true, initialStateApplied = true, enumerationComplete = true, restoringState = false;
@@ -482,6 +484,8 @@ void run(Operation op, Stage stage, int command = IDM_SHELL_FIRST,
 int main() {
     run(Operation::View, Stage::None, IDM_TOGGLE_THUMBNAILS);
     assert(observation.thumbnailToggles == 1 && observation.invoked == 0);
+    run(Operation::View, Stage::None, IDM_TOGGLE_HIDDEN_FILES);
+    assert(observation.hiddenToggles == 1 && observation.invoked == 0);
     run(Operation::View, Stage::None, IDM_FILL_COLUMNS);
     assert(observation.columnToggles == 1 && observation.invoked == 0);
     run(Operation::Context, Stage::None);
