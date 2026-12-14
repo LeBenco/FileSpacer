@@ -2,6 +2,12 @@
 
 # Changelog
 
+<a id="175"></a>
+
+## 1.7.5
+
+- Fixed long delays before mapped network drives opened from Quick Access. Quick Access now reports window creation failures.
+
 <a id="174"></a>
 
 ## 1.7.4
