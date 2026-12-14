@@ -162,7 +162,10 @@ Se ci sono file selezionati, la selezione viene mantenuta. Esc annulla l’azion
 
 **Automazione e strumenti esterni**
 
-FileSpacer non integra funzioni di IA e non invia dati a servizi di IA. Se scegli di usare uno strumento esterno, verifica quali dati invia e a chi.
+<div class="fs-warning" role="note">
+<strong>Avvertenza</strong>
+<p>FileSpacer non integra funzioni di IA e non invia dati a servizi di IA. Se scegli di usare uno strumento esterno, verifica quali dati invia e a chi.</p>
+</div>
 
 Puoi configurare un agente di IA compatibile perché esegua uno script di Windows su tua richiesta, ad esempio per trovare e selezionare due fatture in FileSpacer. Puoi poi chiedergli di confrontarle. Per provare lo script senza un agente bastano conoscenze di base di PowerShell. Per creare una tua integrazione occorre saper programmare.
 

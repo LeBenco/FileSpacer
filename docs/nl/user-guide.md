@@ -162,7 +162,10 @@ Als er bestanden zijn geselecteerd, blijft de selectie behouden. Escape annuleer
 
 **Automatisering en externe hulpmiddelen**
 
-FileSpacer heeft geen ingebouwde AI en stuurt geen gegevens naar AI-diensten. Als u een extern hulpmiddel wilt gebruiken, controleer dan welke gegevens het verstuurt en naar wie.
+<div class="fs-warning" role="note">
+<strong>Waarschuwing</strong>
+<p>FileSpacer heeft geen ingebouwde AI en stuurt geen gegevens naar AI-diensten. Als u een extern hulpmiddel wilt gebruiken, controleer dan welke gegevens het verstuurt en naar wie.</p>
+</div>
 
 U kunt een compatibele AI-agent zo instellen dat deze op uw verzoek een Windows-script uitvoert, bijvoorbeeld om twee facturen in FileSpacer te zoeken en te selecteren. Daarna kunt u de agent vragen ze te vergelijken. Basiskennis van PowerShell volstaat om het script zonder agent uit te proberen. Voor een eigen integratie hebt u programmeerkennis nodig.
 

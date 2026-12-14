@@ -162,7 +162,10 @@ Si des fichiers sont sélectionnés, la sélection est conservée. Échap annule
 
 **Automatisation et outils externes**
 
-FileSpacer n’intègre aucune IA et n’envoie aucune donnée à un service d’IA. Si vous choisissez d’utiliser un outil externe, vérifiez s’il transmet des données et, si oui, à qui.
+<div class="fs-warning" role="note">
+<strong>Avertissement</strong>
+<p>FileSpacer n’intègre aucune IA et n’envoie aucune donnée à un service d’IA. Si vous choisissez d’utiliser un outil externe, vérifiez s’il transmet des données et, si oui, à qui.</p>
+</div>
 
 Vous pouvez configurer un agent d’IA compatible pour qu’il lance un script Windows à votre demande, par exemple pour retrouver et sélectionner deux factures dans FileSpacer. Vous pouvez ensuite lui demander de les comparer. Quelques notions de PowerShell suffisent pour essayer le script sans agent. Créer votre propre intégration demande de savoir programmer.
 
