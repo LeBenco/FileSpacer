@@ -12,6 +12,7 @@ struct FolderOpenPreparation {
     std::shared_ptr<ITEMIDLIST> item;
     std::wstring identity;
     std::wstring failurePath;
+    std::wstring driveRoot;
     HRESULT accessResult = S_OK;
     SFGAOF attributes = 0;
     bool controlPanel = false;
@@ -32,7 +33,9 @@ struct FolderOpenOptions {
     RECT origin = {};
     ClosedWindow reopening;
 };
-using FolderOpenCompletion = std::function<void(FolderOpenResult, HRESULT)>;
+std::wstring driveErrorMessage(const std::wstring &root, HRESULT result);
+// The last argument contains a localized drive failure, or is empty for other results.
+using FolderOpenCompletion = std::function<void(FolderOpenResult, HRESULT, const std::wstring &)>;
 // Main STA only. The completion and its captures always run/release on that STA.
 FolderOpenResult requestFolderOpen(IShellItem *item, const wchar_t *path,
     const FolderOpenOptions &options = {}, FolderOpenCompletion completion = {});
