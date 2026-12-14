@@ -167,7 +167,7 @@ Als er bestanden zijn geselecteerd, blijft de selectie behouden. Escape annuleer
 <p>FileSpacer heeft geen ingebouwde AI en stuurt geen gegevens naar AI-diensten. Als u een extern hulpmiddel wilt gebruiken, controleer dan welke gegevens het verstuurt en naar wie.</p>
 </div>
 
-U kunt een compatibele AI-agent zo instellen dat deze FileSpacer op uw verzoek bedient. **De FileSpacer-skill geeft de agent de instructies en het Windows-script die nodig zijn om met de toepassing te werken.** U hoeft niet te kunnen programmeren om de skill te gebruiken. De instructies staan in het gedeelte [installatie, ondertekening en machtigingen](../en/automation.md#skill-setup). U kunt de agent bijvoorbeeld vragen twee facturen te zoeken, te selecteren en vervolgens te vergelijken.
+U kunt een compatibele AI-agent zo instellen dat deze FileSpacer op uw verzoek bedient. **De FileSpacer-skill legt de agent uit hoe deze de toepassing kan bedienen via de toegankelijkheidsfuncties van Windows. Hiervoor is geen PowerShell-script nodig.** U hoeft niet te kunnen programmeren om de skill te gebruiken. De instructies staan in het gedeelte [installatie en machtigingen](../en/automation.md#skill-setup). U kunt de agent bijvoorbeeld vragen twee facturen te zoeken, te selecteren en vervolgens te vergelijken.
 
 Met enige programmeerkennis kunt u ook uw eigen automatiseringsscripts schrijven, bijvoorbeeld met PowerShell. [Bekijk het voorbeeldscript](../../examples/automation/SpacerDemo.ps1).
 

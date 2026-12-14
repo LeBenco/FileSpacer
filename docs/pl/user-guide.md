@@ -167,7 +167,7 @@ Jeśli zaznaczono pliki, zaznaczenie zostaje zachowane. Esc anuluje działanie. 
 <p>FileSpacer nie ma wbudowanej sztucznej inteligencji i nie wysyła danych do usług AI. Jeśli zdecydujesz się korzystać z zewnętrznego narzędzia, sprawdź, jakie dane wysyła i do kogo.</p>
 </div>
 
-Możesz skonfigurować zgodnego agenta AI tak, aby na Twoje polecenie sterował programem FileSpacer. **Skill FileSpacer dostarcza agentowi instrukcje i skrypt systemu Windows potrzebne do obsługi aplikacji.** Aby korzystać ze skilla, nie musisz umieć programować. Instrukcje znajdziesz w sekcji [Instalacja, podpisywanie i uprawnienia](../en/automation.md#skill-setup). Możesz na przykład poprosić agenta o znalezienie i zaznaczenie dwóch faktur, a następnie o ich porównanie.
+Możesz skonfigurować zgodnego agenta AI tak, aby na Twoje polecenie sterował programem FileSpacer. **Skill FileSpacer wyjaśnia agentowi, jak sterować aplikacją za pomocą funkcji ułatwień dostępu systemu Windows. Nie wymaga skryptu PowerShell.** Aby korzystać ze skilla, nie musisz umieć programować. Instrukcje znajdziesz w sekcji [Instalacja i uprawnienia](../en/automation.md#skill-setup). Możesz na przykład poprosić agenta o znalezienie i zaznaczenie dwóch faktur, a następnie o ich porównanie.
 
 Jeśli znasz podstawy programowania, możesz też tworzyć własne skrypty automatyzujące zadania, na przykład w PowerShell. [Zobacz przykładowy skrypt](../../examples/automation/SpacerDemo.ps1).
 
