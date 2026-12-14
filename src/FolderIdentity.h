@@ -6,6 +6,12 @@
 
 namespace filespacer {
 
+// Drive letters and UNC share roots only. No filesystem access.
+bool isDriveRoot(const wchar_t *path);
+std::wstring driveRootPath(IShellItem *item);
+// Worker only. Check directory access and the spatial key of a network root.
+DWORD validateNetworkRoot(const wchar_t *path, const std::wstring &expectedProperty);
+
 // NTFS: volume + file ID. UNC/mapped drives and known non-NTFS volumes: path. Shell folders: parsing name.
 std::wstring getFolderIdentity(IShellItem *item);
 // A known UNC target or local non-NTFS volume allows a key before folder parsing.

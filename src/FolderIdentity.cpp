@@ -1,11 +1,13 @@
 #include "FolderIdentity.h"
 #include <shlobj.h>
+#include <atlbase.h>
 #include <shlwapi.h>
 #include <winnetwk.h>
 #include <bcrypt.h>
 #include <vector>
 #include <cwchar>
 #include <utility>
+#include <memory>
 
 #pragma comment(lib, "Bcrypt.lib")
 #pragma comment(lib, "Mpr.lib")
@@ -50,6 +52,25 @@ static std::wstring normalizedPath(std::wstring path) {
         }
     }
     return path;
+}
+
+bool isDriveRoot(const wchar_t *path) {
+    if (!path || !*path) return false;
+    if (PathGetDriveNumberW(path) >= 0)
+        return path[2] == L'\\' && !path[3];
+    if (!PathIsUNCW(path) || path[2] == L'?' || path[2] == L'.') return false;
+    const wchar_t *server = path + 2;
+    const wchar_t *share = wcschr(server, L'\\');
+    if (!share || share == server || !share[1]) return false;
+    const wchar_t *end = wcschr(share + 1, L'\\');
+    return !end || (end > share + 1 && !end[1]);
+}
+
+std::wstring driveRootPath(IShellItem *item) {
+    CComHeapPtr<wchar_t> path;
+    if (item && SUCCEEDED(item->GetDisplayName(SIGDN_FILESYSPATH, &path)) && isDriveRoot(path))
+        return std::wstring(path);
+    return {};
 }
 
 // Resolve mappings from Windows connection metadata, without probing the remote folder.
@@ -118,6 +139,30 @@ std::wstring getPathFolderIdentity(const wchar_t *path) {
             filesystem, ARRAYSIZE(filesystem))) return {};
     if (lstrcmpiW(filesystem, L"NTFS") == 0) return {};
     return L"path:" + normalizedPath(path);
+}
+
+DWORD validateNetworkRoot(const wchar_t *path, const std::wstring &expectedProperty) {
+    // A drive can have been reassigned to an accessible, unrelated share.
+    // Remembered connection metadata alone does not establish access.
+    const auto checkMapping = [&]() -> DWORD {
+        bool remote = false;
+        const auto unc = networkPath(path, &remote);
+        if (!remote) return ERROR_NOT_SAME_DEVICE;
+        if (unc.empty()) return ERROR_NOT_CONNECTED;
+        const auto property = folderWindowProperty(L"path:" + normalizedPath(unc));
+        if (property.empty()) return ERROR_GEN_FAILURE;
+        return property == expectedProperty ? ERROR_SUCCESS : ERROR_NOT_SAME_DEVICE;
+    };
+    const DWORD status = checkMapping();
+    if (status != ERROR_SUCCESS) return status;
+    // GetFileAttributes cannot validate a UNC share root. Open the directory
+    // with list access, without enumerating it or retaining a network handle.
+    HANDLE directory = CreateFileW(path, FILE_LIST_DIRECTORY,
+        FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr,
+        OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, nullptr);
+    if (directory == INVALID_HANDLE_VALUE) return GetLastError();
+    const std::unique_ptr<void, decltype(&CloseHandle)> handle(directory, &CloseHandle);
+    return PathIsUNCW(path) ? ERROR_SUCCESS : checkMapping();
 }
 
 std::wstring getFolderIdentity(IShellItem *item) {
