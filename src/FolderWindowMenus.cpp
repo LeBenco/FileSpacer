@@ -260,8 +260,14 @@ void FolderWindow::onShellItemMenuClosed(const ShellItemMenu &request) {
     }
     const bool closeSource = settings::getKeepSourceWindowOpen() == request.controlDown;
     auto options = childOpenOptions(closeSource, IsRectEmpty(&origin) ? nullptr : &origin);
-    requestFolderOpen(nullptr, request.entries[request.destination].path.c_str(), options,
-        [keepAlive, unavailable](FolderOpenResult, HRESULT error) {
+    const auto &entry = request.entries[request.destination];
+    // Parsing a mapped drive again can wait for the server before showing
+    // even an existing window. The menu already owns its absolute PIDL.
+    if (entry.path.size() == 3 && entry.path[2] == L'\\' && PathGetDriveNumberW(entry.path.c_str()) >= 0)
+        options.item = entry.item;
+    requestFolderOpen(nullptr, entry.path.c_str(), options,
+        [keepAlive, unavailable](FolderOpenResult opened, HRESULT error) {
+            if (opened == FolderOpenResult::Failed && SUCCEEDED(error)) error = E_FAIL;
             if (FAILED(error) && error != HRESULT_FROM_WIN32(ERROR_CANCELLED)) unavailable(IDS_QUICK_ACCESS_TARGET, error);
         });
 }
