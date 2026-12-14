@@ -103,12 +103,11 @@ bool isFolderAccessFailure(HRESULT result) {
         && result != E_INVALIDARG && result != E_NOINTERFACE && result != E_NOTIMPL
         && result != HRESULT_FROM_WIN32(ERROR_CANCELLED)
         && result != HRESULT_FROM_WIN32(ERROR_OPERATION_ABORTED)
+        && result != HRESULT_FROM_WIN32(ERROR_NOT_SAME_DEVICE)
         && result != COPYENGINE_E_USER_CANCELLED;
 }
 
-void recordFolderPathFailure(const wchar_t *path, HRESULT result) {
-    if (!path || !*path || !isFolderAccessFailure(result)) return;
-    const std::wstring property = folderWindowProperty(getPathFolderIdentity(path));
+static void recordFolderPropertyFailure(const std::wstring &property) {
     if (property.empty()) return; // No heuristic lookup of an unavailable local identity.
     const std::string key = folderStateKey(property);
     auto store = folderStateStore();
@@ -122,6 +121,19 @@ void recordFolderPathFailure(const wchar_t *path, HRESULT result) {
         EnumWindows(findFolderWindow, reinterpret_cast<LPARAM>(&search));
         if (search.window) ItemWindow::expireFolderState(search.window);
     }
+}
+
+void recordFolderPathFailure(const wchar_t *path, HRESULT result) {
+    if (path && *path && isFolderAccessFailure(result))
+        recordFolderPropertyFailure(folderWindowProperty(getPathFolderIdentity(path)));
+}
+
+std::wstring driveErrorMessage(const std::wstring &root, HRESULT result) {
+    if (root.empty() || SUCCEEDED(result) || result == HRESULT_FROM_WIN32(ERROR_CANCELLED)) return {};
+    if (result == HRESULT_FROM_WIN32(ERROR_NOT_SAME_DEVICE))
+        return formatString(IDS_DRIVE_CHANGED, root.c_str()).get();
+    const DWORD code = HRESULT_FACILITY(result) == FACILITY_WIN32 ? HRESULT_CODE(result) : static_cast<DWORD>(result);
+    return formatString(IDS_DRIVE_UNAVAILABLE, root.c_str(), code, getErrorMessage(code).get()).get();
 }
 
 void recordFolderItemFailure(IShellItem *item, HRESULT result) {
@@ -159,17 +171,22 @@ static bool isControlPanelFolder(IShellItem *item) {
 HRESULT prepareFolderOpen(IShellItem *item, FolderOpenPreparation *prepared, const std::atomic_bool *cancel) {
     const auto cancelled = [cancel] { return cancel && cancel->load(); };
     if (cancelled()) return E_ABORT;
+    prepared->driveRoot = driveRootPath(item);
     // Binding a drive to IShellLink can contact the server. Skip that bind
     // for filesystem folders the Shell explicitly identifies as non-links.
     const SFGAOF folder = SFGAO_FILESYSTEM | SFGAO_FOLDER;
     SFGAOF attributes = 0;
-    const bool plainFolder = SUCCEEDED(item->GetAttributes(folder | SFGAO_LINK, &attributes))
-        && (attributes & (folder | SFGAO_LINK)) == folder;
+    const bool plainFolder = !prepared->driveRoot.empty()
+        || (SUCCEEDED(item->GetAttributes(folder | SFGAO_LINK, &attributes))
+            && (attributes & (folder | SFGAO_LINK)) == folder);
     if (cancelled()) return E_ABORT;
     CComPtr<IShellItem> resolved = plainFolder ? CComPtr<IShellItem>(item) : resolveLink(item);
     if (!resolved) return E_FAIL;
     if (cancelled()) return E_ABORT;
+    if (resolved != item) prepared->driveRoot = driveRootPath(resolved);
     HRESULT result = resolved->GetAttributes(SFGAO_FOLDER, &prepared->attributes);
+    if (SUCCEEDED(result) && !prepared->driveRoot.empty() && !(prepared->attributes & SFGAO_FOLDER))
+        result = HRESULT_FROM_WIN32(ERROR_INVALID_DRIVE);
     prepared->accessResult = result;
     if (FAILED(result)) {
         CComHeapPtr<wchar_t> path;
@@ -182,7 +199,11 @@ HRESULT prepareFolderOpen(IShellItem *item, FolderOpenPreparation *prepared, con
         if (cancelled()) return E_ABORT;
         if (!prepared->controlPanel) {
             prepared->identity = getFolderIdentity(resolved);
-            if (prepared->identity.empty()) return E_FAIL;
+            if (prepared->identity.empty()) {
+                if (prepared->driveRoot.empty()) return E_FAIL;
+                prepared->accessResult = HRESULT_FROM_WIN32(ERROR_INVALID_DRIVE);
+                return prepared->accessResult;
+            }
         }
     }
     if (cancelled()) return E_ABORT;
@@ -206,7 +227,7 @@ struct OpenWork {
     UINT token = 0;
     std::shared_ptr<std::atomic_bool> cancelled;
     std::atomic_bool ready{false};
-    std::wstring path, failurePath;
+    std::wstring path, failureProperty, reopeningProperty;
     std::shared_ptr<ITEMIDLIST> original;
     std::shared_ptr<ITEMIDLIST> relativeTo;
     bool relativePath = false;
@@ -273,7 +294,24 @@ DWORD WINAPI prepareFolderOpenJob(void *parameter) {
                     if (SUCCEEDED(work->result)) work->original = std::shared_ptr<ITEMIDLIST>(id.Detach(), &CoTaskMemFree);
                 }
                 if (SUCCEEDED(work->result)) work->result = prepareFolderOpen(item, &work->prepared, work->cancelled.get());
-                work->failurePath = work->prepared.failurePath;
+                auto &prepared = work->prepared;
+                if (SUCCEEDED(work->result) && !prepared.driveRoot.empty() && !work->cancelled->load()) {
+                    const auto property = folderWindowProperty(prepared.identity);
+                    if (!work->reopeningProperty.empty() && property != work->reopeningProperty)
+                        work->result = HRESULT_FROM_WIN32(ERROR_NOT_SAME_DEVICE);
+                    else if (prepared.identity.compare(0, 7, L"path:\\\\") == 0) {
+                        const DWORD error = validateNetworkRoot(prepared.driveRoot.c_str(), property);
+                        work->result = prepared.accessResult = HRESULT_FROM_WIN32(error);
+                    }
+                }
+            }
+            // Mapping lookup can itself wait on a provider. The UI only records the key.
+            if (!work->cancelled->load() && isFolderAccessFailure(work->result)
+                    && (work->parseFailed || FAILED(work->prepared.accessResult))) {
+                const auto &prepared = work->prepared;
+                const auto &path = prepared.failurePath.empty() ? work->path : prepared.failurePath;
+                work->failureProperty = !prepared.identity.empty() ? folderWindowProperty(prepared.identity)
+                    : folderWindowProperty(getPathFolderIdentity(path.c_str()));
             }
         }
     } catch (const std::bad_alloc &) { work->result = E_OUTOFMEMORY; }
@@ -330,14 +368,16 @@ LRESULT CALLBACK folderOpenProc(HWND window, UINT message, WPARAM wParam, LPARAM
     const bool ownerValid = current();
     FolderOpenResult opened = FolderOpenResult::Failed;
     HRESULT result = ownerValid && !isProcessQuitRequested() ? work->result : HRESULT_FROM_WIN32(ERROR_CANCELLED);
+    const auto &root = work->prepared.driveRoot.empty() && isDriveRoot(work->path.c_str())
+        ? work->path : work->prepared.driveRoot;
     if (FAILED(result)) {
-        if (work->parseFailed || FAILED(work->prepared.accessResult))
-            recordFolderPathFailure(work->failurePath.empty() ? work->path.c_str() : work->failurePath.c_str(), result);
-        if (work->parseFailed && options.retryPath && ownerValid && !isProcessQuitRequested()) {
+        if (!work->failureProperty.empty() && isFolderAccessFailure(result))
+            recordFolderPropertyFailure(work->failureProperty);
+        if (work->parseFailed && options.retryPath && root.empty() && ownerValid && !isProcessQuitRequested()) {
             const int choice = MessageBoxW(options.owner, formatString(IDS_CANT_FIND_ITEM, work->path.c_str()).get(),
                 getString(IDS_ERROR_CAPTION), MB_CANCELTRYCONTINUE | MB_ICONERROR);
             if (!current() || isProcessQuitRequested()) {
-                if (pending->completion) pending->completion(FolderOpenResult::Failed, HRESULT_FROM_WIN32(ERROR_CANCELLED));
+                if (pending->completion) pending->completion(FolderOpenResult::Failed, HRESULT_FROM_WIN32(ERROR_CANCELLED), {});
                 return 0;
             }
             if (choice == IDTRYAGAIN) {
@@ -379,7 +419,12 @@ LRESULT CALLBACK folderOpenProc(HWND window, UINT message, WPARAM wParam, LPARAM
             }
         }
     }
-    if (pending->completion) pending->completion(opened, result);
+    if (!current() || isProcessQuitRequested()) result = HRESULT_FROM_WIN32(ERROR_CANCELLED);
+    if (opened == FolderOpenResult::Failed && SUCCEEDED(result)) result = E_FAIL;
+    const auto detail = driveErrorMessage(root, result);
+    if (pending->completion) pending->completion(opened, result, detail);
+    else if (!detail.empty())
+        MessageBoxW(options.owner, detail.c_str(), getString(IDS_ERROR_CAPTION), MB_OK | MB_ICONERROR);
     if (options.closeSource && (opened == FolderOpenResult::Created || opened == FolderOpenResult::Activated)
             && (!options.navigation || GetPropW(options.owner, OPEN_REQUEST_PROPERTY) == work.get())
             && IsWindow(options.owner) && GetWindowLongPtrW(options.owner, GWLP_USERDATA) == pending->ownerIdentity) {
@@ -427,7 +472,7 @@ FolderOpenResult requestFolderOpen(IShellItem *item, const wchar_t *path,
     else if (folderOpens.size() >= 256) result = HRESULT_FROM_WIN32(ERROR_BUSY);
     else if (!ensureOpenCompletionWindow()) result = HRESULT_FROM_WIN32(GetLastError());
     if (FAILED(result)) {
-        if (completion) completion(FolderOpenResult::Failed, result);
+        if (completion) completion(FolderOpenResult::Failed, result, {});
         else if (options.owner && result == HRESULT_FROM_WIN32(ERROR_BUSY))
             MessageBoxW(options.owner, getErrorMessage(ERROR_BUSY).get(), getString(IDS_ERROR_CAPTION), MB_OK | MB_ICONERROR);
         return FolderOpenResult::Failed;
@@ -443,11 +488,13 @@ FolderOpenResult requestFolderOpen(IShellItem *item, const wchar_t *path,
     work->relativeTo = options.relativeTo;
     work->relativePath = options.relativePath;
     work->original = options.item;
+    if (options.restore)
+        work->reopeningProperty.assign(options.reopening.key.begin(), options.reopening.key.end());
     work->parent = options.parent;
     pending->work = work;
     if (options.navigation && !SetPropW(options.owner, OPEN_REQUEST_PROPERTY, work.get())) {
         result = HRESULT_FROM_WIN32(GetLastError());
-        if (pending->completion) pending->completion(FolderOpenResult::Failed, result);
+        if (pending->completion) pending->completion(FolderOpenResult::Failed, result, {});
         return FolderOpenResult::Failed;
     }
     if (path) work->path = path;
@@ -455,7 +502,7 @@ FolderOpenResult requestFolderOpen(IShellItem *item, const wchar_t *path,
         CComHeapPtr<ITEMIDLIST> id;
         result = SHGetIDListFromObject(item, &id);
         if (FAILED(result)) {
-            if (pending->completion) pending->completion(FolderOpenResult::Failed, result);
+            if (pending->completion) pending->completion(FolderOpenResult::Failed, result, {});
             return FolderOpenResult::Failed;
         }
         work->original = std::shared_ptr<ITEMIDLIST>(id.Detach(), &CoTaskMemFree);
@@ -463,7 +510,7 @@ FolderOpenResult requestFolderOpen(IShellItem *item, const wchar_t *path,
     if (isProcessQuitRequested() || (options.owner && (!IsWindow(options.owner)
             || GetWindowLongPtrW(options.owner, GWLP_USERDATA) != pending->ownerIdentity))
             || (options.navigation && GetPropW(options.owner, OPEN_REQUEST_PROPERTY) != work.get())) {
-        if (pending->completion) pending->completion(FolderOpenResult::Failed, HRESULT_FROM_WIN32(ERROR_CANCELLED));
+        if (pending->completion) pending->completion(FolderOpenResult::Failed, HRESULT_FROM_WIN32(ERROR_CANCELLED), {});
         return FolderOpenResult::Failed;
     }
     pending->work = std::move(work);
@@ -488,7 +535,7 @@ static bool cancelOpens(HWND owner, bool all, bool navigationOnly) {
     folderOpens.erase(std::remove_if(folderOpens.begin(), folderOpens.end(), [](const std::unique_ptr<PendingOpen> &pending) {
         return !pending->started && pending->work->cancelled->load();
     }), folderOpens.end());
-    for (auto &callback : callbacks) if (callback) callback(FolderOpenResult::Failed, HRESULT_FROM_WIN32(ERROR_CANCELLED));
+    for (auto &callback : callbacks) if (callback) callback(FolderOpenResult::Failed, HRESULT_FROM_WIN32(ERROR_CANCELLED), {});
     return cancelled;
 }
 bool cancelFolderOpens(HWND owner) {
@@ -605,6 +652,13 @@ CComPtr<IShellItem> resolveLink(IShellItem *const linkItem) {
     // https://stackoverflow.com/a/46064112
     CComPtr<IShellLink> link;
     if (SUCCEEDED(linkItem->BindToHandler(nullptr, BHID_SFUIObject, IID_PPV_ARGS(&link)))) {
+        // Resolving a shortcut to a drive can wait for the network. Its saved
+        // PIDL is enough to dispatch the drive to the open worker.
+        CComHeapPtr<ITEMIDLIST> stored;
+        CComPtr<IShellItem> drive;
+        if (SUCCEEDED(link->GetIDList(&stored)) && stored
+                && SUCCEEDED(SHCreateItemFromIDList(stored, IID_PPV_ARGS(&drive)))
+                && !driveRootPath(drive).empty()) return drive;
         if (checkHR(link->Resolve(nullptr, SLR_NO_UI | SLR_UPDATE))) {
             CComHeapPtr<ITEMIDLIST> targetPIDL;
             if (checkHR(link->GetIDList(&targetPIDL))) {
