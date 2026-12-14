@@ -7,8 +7,8 @@
 ## 1.8
 
 - Fixed delays when opening network drives. FileSpacer now checks access in the background and reports unavailable or reassigned drives. Quick Access also reports window creation failures.
-- Download the optional FileSpacer skill from **Settings > Integration** to let a compatible AI agent find and select files on request. You choose and configure the agent. No coding is required.
-- The user guide now covers keyboard navigation, screen readers and automation. A PowerShell example shows how to select files without opening them.
+- Windows accessibility features let NVDA and Windows Narrator announce selected file names in FileSpacer. A new PowerShell script uses these features and the Windows Shell to find and select files.
+- The optional FileSpacer skill uses this script to let a compatible AI agent control FileSpacer on request. Download the skill from **Settings > Integration** and configure the agent of your choice. No coding is required.
 
 <a id="174"></a>
 
