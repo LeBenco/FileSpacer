@@ -153,7 +153,7 @@ If files are selected, the selection is preserved. Escape cancels the action. Cu
 <p>FileSpacer has no built-in AI and sends no data to AI services. If you choose to use an external tool, check what data it sends and to whom.</p>
 </div>
 
-You can configure a compatible AI agent to run a Windows script on request, for example to find and select two invoices in FileSpacer. You can then ask the agent to compare them. Basic PowerShell skills are enough to try the script without an agent. Building your own integration requires programming.
+You can configure a compatible AI agent to control FileSpacer on request. **The FileSpacer skill gives the agent the instructions and Windows script it needs to interact with the app.** For example, you can ask the agent to find and select two invoices, then compare them. Basic PowerShell skills are enough to try the script without an agent. Building your own integration requires programming.
 
 [Technical guide](automation.md) · [PowerShell example](../../examples/automation/README.md) · [Download the FileSpacer skill (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
 
