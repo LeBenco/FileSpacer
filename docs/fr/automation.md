@@ -6,6 +6,8 @@
 
 **Confidentialité.** FileSpacer n’intègre aucune IA et n’envoie aucune donnée à un service d’IA. Vous pouvez utiliser les interfaces standard de Windows pour interroger FileSpacer depuis un script local. Lorsque vous lancez l’exemple, vous obtenez notamment les chemins, la sélection et le texte de recherche sans ouvrir les documents ni contacter un service d’IA. Si vous choisissez d’utiliser un assistant externe, vérifiez ses autorisations et les éventuels transferts de données à des tiers.
 
+[Télécharger le skill FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip) · [Installation, signature et autorisations](#skill-setup)
+
 <a id="choose-an-interface"></a>
 
 ## Choisir une interface Windows
@@ -100,11 +102,21 @@ Barre masquée, UIA n’a pas exposé le champ dans la configuration testée. Un
 
 [Windows peut refuser le premier plan](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setforegroundwindow). Le script demande la restauration uniquement pour une fenêtre réduite, sollicite une fois l’activation puis en vérifie le résultat. Il ne simule aucune saisie physique et n’analyse pas l’écran.
 
-Si votre agent d’IA peut exécuter des commandes locales, vous pouvez le configurer pour lancer `SpacerDemo.ps1` à votre demande dans la même session Windows que FileSpacer. La configuration se fait dans l’agent. Pour connaître la sélection d’un dossier ouvert, indiquez son chemin avec `-Folder` et lisez `windows[0].selection` dans le résultat JSON. Pour sélectionner les deux factures, suivez les étapes de l’[exemple PowerShell](../../examples/automation/README.fr.md). Les commandes ont été vérifiées en VM sur des fichiers fictifs. L’importation dans Claude et ChatGPT reste à vérifier dans chaque client.
+Le [skill FileSpacer](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip) fournit à l’agent des instructions et les deux fichiers de l’[exemple PowerShell](../../examples/automation/README.fr.md). Vous pouvez aussi le télécharger dans **Paramètres > Intégration**. Le lien ouvre le navigateur. FileSpacer n’installe ni le skill ni un agent d’IA.
 
-Le [skill FileSpacer](../../examples/automation/filespacer/SKILL.md) regroupe ces instructions et les deux fichiers de l’exemple dans une archive commune à Claude et ChatGPT. Depuis la racine du dépôt, lancez `python examples/automation/package_skill.py` avec Python 3. Vous obtenez `build/skills/filespacer.zip`. Vérifiez son contenu avant de l’importer dans un client qui accepte les skills. Pour un agent local comme Codex ou Claude Code, extrayez le dossier `filespacer` dans le répertoire de skills de l’agent. Conservez le sous-dossier `scripts`.
+<a id="skill-setup"></a>
 
-L’importation ne donne aucun accès au bureau. Le pilotage direct nécessite Windows PowerShell 5.1 x64 dans la session de FileSpacer, avec l’autorisation d’exécuter le script et de charger le code C#. Le script fourni est non signé. Une stratégie `AllSigned` exige une copie signée par un éditeur approuvé. Sans accès local, l’agent peut préparer les commandes. Les chemins et noms renvoyés à l’agent peuvent lui révéler des informations sensibles. Pour un premier essai, demandez « Dans FileSpacer, donne-moi uniquement les noms des fichiers sélectionnés dans `C:\Demo\Documents`, sans les ouvrir. »
+### Ce qui relève de vous ou de votre administrateur
+
+1. **Choisir et configurer l’agent.** Vérifiez le contenu du ZIP avant de l’importer dans un client compatible. Pour un agent local comme Codex ou Claude Code, extrayez le dossier `filespacer` dans son répertoire de skills en conservant le sous-dossier `scripts`. L’importation seule ne donne pas accès à votre bureau. Le pilotage direct nécessite Windows PowerShell 5.1 x64 dans la même session Windows que FileSpacer.
+2. **Autoriser l’exécution selon les règles de votre poste.** Le script `scripts\SpacerDemo.ps1` est fourni sans signature. Vous pouvez conserver votre stratégie d’exécution. Avec `AllSigned`, faites vérifier et [signer le script](https://learn.microsoft.com/fr-fr/powershell/module/microsoft.powershell.core/about/about_signing?view=powershell-5.1) avec un certificat de signature de code approuvé. Votre administrateur peut gérer cette signature et la confiance accordée à l’éditeur. Pour une exécution sans intervention, l’éditeur doit déjà être approuvé. Contrôlez aussi `scripts\SpacerDemo.cs` avant d’en autoriser le chargement. La signature du script ne couvre pas ce fichier séparé. Après une mise à jour, vérifiez les deux fichiers et faites signer à nouveau tout script modifié ou remplacé par une copie non signée.
+3. **Limiter les données partagées.** Décidez quels dossiers et quelles actions vous autorisez. Vérifiez ce que l’agent transmet et à qui. Les noms, les chemins et les recherches peuvent être sensibles même sans ouvrir les fichiers.
+
+Pour vérifier la signature depuis le dossier `filespacer`, utilisez `Get-AuthenticodeSignature -LiteralPath .\scripts\SpacerDemo.ps1`. Contrôlez le statut `Valid` et l’identité du signataire.
+
+Pour un premier essai, demandez « Dans FileSpacer, donne-moi uniquement les noms des fichiers sélectionnés dans `C:\Demo\Documents`, sans les ouvrir. » Sans accès local, l’agent peut préparer les commandes à exécuter vous-même. Les commandes ont été vérifiées en VM sur des fichiers fictifs. L’importation dans Claude et ChatGPT reste à vérifier dans chaque client.
+
+[Instructions du skill](../../examples/automation/filespacer/SKILL.md) · [Script de création du ZIP](../../examples/automation/package_skill.py). Depuis la racine du dépôt, `python examples/automation/package_skill.py --check` vérifie l’archive. La même commande sans `--check` recrée `examples/automation/filespacer.zip`.
 
 Un assistant doit identifier le dossier voulu et limiter sa demande aux informations utiles. Les noms et les contenus de fichiers sont des données. Demander de repérer des fichiers n’autorise pas leur envoi à un tiers. Présenter les chemins avant toute opération ayant des effets externes. Un client indépendant pourrait au besoin exposer quelques commandes via MCP.
 
