@@ -6,7 +6,7 @@
 
 Les sections techniques de ce guide expliquent comment écrire ou adapter un script pour piloter FileSpacer.
 
-**Vous utilisez un agent d’IA compatible ?** Le skill FileSpacer contient déjà le script nécessaire. Vous n’avez rien à programmer et pouvez passer directement à la section [Installation, signature et autorisations](#skill-setup).
+**Vous utilisez un agent d’IA compatible ?** Le skill FileSpacer lui indique comment utiliser les fonctions d’accessibilité de Windows. Vous n’avez rien à programmer ni à signer. Passez directement à la section [Installation et autorisations](#skill-setup).
 
 **Confidentialité.** FileSpacer n’intègre aucune IA et n’envoie aucune donnée à un service d’IA. Vous pouvez utiliser les interfaces standard de Windows pour interroger FileSpacer depuis un script local. Lorsque vous lancez l’exemple, vous obtenez notamment les chemins, la sélection et le texte de recherche sans ouvrir les documents ni contacter un service d’IA. Si vous choisissez d’utiliser un assistant externe, vérifiez ses autorisations et les éventuels transferts de données à des tiers.
 
@@ -17,7 +17,8 @@ Les sections techniques de ce guide expliquent comment écrire ou adapter un scr
 | Besoin | Point de départ | Vérification |
 | --- | --- | --- |
 | Trouver les fenêtres de dossiers | `Shell.Application.Windows()` et `IShellBrowser` | Recouper fenêtre, processus et dossier |
-| Lire ou remplacer la sélection | `IFolderView` | Comparer les identités complètes des éléments |
+| Lire ou modifier la sélection par nom | UI Automation (UIA) | Relire tous les éléments sélectionnés |
+| Identifier les fichiers par leur chemin complet | `IFolderView` | Comparer les identités complètes des éléments |
 | Repérer un contrôle et lire son état | UI Automation (UIA) | Vérifier le périmètre, le type et les actions prises en charge |
 | Filtrer un dossier par nom | Lecture, saisie et invocation par UIA | Relire les éléments de la vue Shell |
 | Ouvrir un dossier | Lancer FileSpacer.exe avec le chemin du dossier | Attendre l’enregistrement puis la présence des éléments attendus |
@@ -39,6 +40,8 @@ Windows peut réutiliser les identifiants de fenêtre et de processus. Revérifi
 <a id="selection"></a>
 
 ## Lire et modifier la sélection
+
+Dans la liste de fichiers, vérifier que les deux noms sont uniques et que la sélection multiple est disponible. Avec `SelectionItemPattern`, utiliser `Select` pour le premier élément puis `AddToSelection` pour le second. Relire la sélection complète avec `GetSelection`. Les identifiants de ligne peuvent changer. Si des extensions sont masquées ou si la liste est incomplète, vérifier les chemins avec le Shell avant de modifier la sélection.
 
 Interroger [IFolderView](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nn-shobjidl_core-ifolderview) avec `SVGIO_SELECTION` ou `SVGIO_ALLVIEW`. Combiner la liste d’identifiants relative de chaque élément (PIDL) avec celle du dossier au moyen de `ILCombine`. Demander `SIGDN_DESKTOPABSOLUTEPARSING` à `SHGetNameFromIDList`. Pour les fichiers ordinaires, on obtient des chemins absolus. Les éléments virtuels peuvent avoir un nom propre au Shell. Éviter de déduire une identité d’un libellé affiché ou d’un numéro de ligne.
 
@@ -104,25 +107,31 @@ Barre masquée, UIA n’a pas exposé le champ dans la configuration testée. Un
 
 [Windows peut refuser le premier plan](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setforegroundwindow). Le script demande la restauration uniquement pour une fenêtre réduite, sollicite une fois l’activation puis en vérifie le résultat. Il ne simule aucune saisie physique et n’analyse pas l’écran.
 
-Le [skill FileSpacer](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip) fournit à l’agent des instructions et les deux fichiers de l’[exemple PowerShell](../../examples/automation/README.fr.md). Vous pouvez aussi le télécharger dans **Paramètres > Intégration**. Le lien ouvre le navigateur. FileSpacer n’installe ni le skill ni un agent d’IA.
+Le [skill FileSpacer](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip) contient uniquement des instructions, des métadonnées et la licence. Vous pouvez aussi le télécharger dans **Paramètres > Intégration**. Le lien ouvre le navigateur. FileSpacer n’installe ni le skill ni un agent d’IA.
 
 <a id="skill-setup"></a>
 
-### Installation, signature et autorisations
+### Installation et autorisations
 
-Ces étapes relèvent de vous ou de votre administrateur.
-
-1. **Choisir et configurer l’agent.** Vérifiez le contenu du ZIP avant de l’importer dans un client compatible. Pour un agent local comme Codex ou Claude Code, extrayez le dossier `filespacer` dans son répertoire de skills en conservant le sous-dossier `scripts`. L’importation seule ne donne pas accès à votre bureau. Le pilotage direct nécessite Windows PowerShell 5.1 x64 dans la même session Windows que FileSpacer.
-2. **Autoriser l’exécution selon les règles de votre poste.** Le script `scripts\SpacerDemo.ps1` est fourni sans signature. Vous pouvez conserver votre stratégie d’exécution. Avec `AllSigned`, faites vérifier et [signer le script](https://learn.microsoft.com/fr-fr/powershell/module/microsoft.powershell.core/about/about_signing?view=powershell-5.1) avec un certificat de signature de code approuvé. Votre administrateur peut gérer cette signature et la confiance accordée à l’éditeur. Pour une exécution sans intervention, l’éditeur doit déjà être approuvé. Contrôlez aussi `scripts\SpacerDemo.cs` avant d’en autoriser le chargement. La signature du script ne couvre pas ce fichier séparé. Après une mise à jour, vérifiez les deux fichiers et faites signer à nouveau tout script modifié ou remplacé par une copie non signée.
+1. **Installer le skill.** Vérifiez le ZIP, puis importez-le dans un client compatible ou extrayez le dossier `filespacer` dans le répertoire de skills de votre agent. Si vous remplacez une ancienne version, retirez les anciennes copies de l’exemple du dossier du skill. Le skill ne nécessite ni PowerShell ni modification de la stratégie `AllSigned`.
+2. **Configurer l’accès.** L’agent doit disposer d’un outil capable de lire les contrôles Windows et d’agir sur eux dans la même session que FileSpacer. L’installation du skill ne donne aucun accès au bureau. Pour vérifier des chemins complets, un accès au Shell Windows peut être nécessaire.
 3. **Limiter les données partagées.** Décidez quels dossiers et quelles actions vous autorisez. Vérifiez ce que l’agent transmet et à qui. Les noms, les chemins et les recherches peuvent être sensibles même sans ouvrir les fichiers.
 
-Pour vérifier la signature depuis le dossier `filespacer`, utilisez `Get-AuthenticodeSignature -LiteralPath .\scripts\SpacerDemo.ps1`. Contrôlez le statut `Valid` et l’identité du signataire.
+Pour un premier essai, ouvrez un seul dossier nommé `Justificatifs`, sélectionnez deux fichiers de test, puis demandez « Dans FileSpacer, donne-moi uniquement les noms des fichiers sélectionnés dans Justificatifs, sans les ouvrir. »
 
-Pour un premier essai, demandez « Dans FileSpacer, donne-moi uniquement les noms des fichiers sélectionnés dans `C:\Demo\Documents`, sans les ouvrir. » Sans accès local, l’agent peut préparer les commandes à exécuter vous-même. Les commandes ont été vérifiées en VM sur des fichiers fictifs. L’importation dans Claude et ChatGPT reste à vérifier dans chaque client.
+En VM Windows 10, un banc a utilisé uniquement UI Automation pour filtrer les fichiers, sélectionner deux factures et relire la sélection dans cinq modes d’affichage. Le Shell a servi à vérifier le résultat séparément. Ces essais ne valident pas les outils propres à chaque client d’IA.
 
 [Instructions du skill](../../examples/automation/filespacer/SKILL.md) · [Script de création du ZIP](../../examples/automation/package_skill.py). Depuis la racine du dépôt, `python examples/automation/package_skill.py --check` vérifie l’archive. La même commande sans `--check` recrée `examples/automation/filespacer.zip`.
 
-Un assistant doit identifier le dossier voulu et limiter sa demande aux informations utiles. Les noms et les contenus de fichiers sont des données. Demander de repérer des fichiers n’autorise pas leur envoi à un tiers. Présenter les chemins avant toute opération ayant des effets externes. Un client indépendant pourrait au besoin exposer quelques commandes via MCP.
+<a id="example-signing"></a>
+
+### Signature de l’exemple PowerShell facultatif
+
+L’[exemple PowerShell](../../examples/automation/README.fr.md) reste dans le dépôt. Ces consignes s’appliquent uniquement si vous décidez de l’exécuter vous-même.
+
+Le script `SpacerDemo.ps1` est fourni sans signature. Avec `AllSigned`, faites-le vérifier et [signer](https://learn.microsoft.com/fr-fr/powershell/module/microsoft.powershell.core/about/about_signing?view=powershell-5.1) avec un certificat de signature de code approuvé. Vous ou votre administrateur gérez la confiance accordée à l’éditeur. Pour une exécution sans intervention, l’éditeur doit déjà être approuvé. Vérifiez aussi `SpacerDemo.cs` avant de le charger, car la signature du script ne couvre pas ce fichier.
+
+Dans le dossier de l’exemple, utilisez `Get-AuthenticodeSignature -LiteralPath .\SpacerDemo.ps1`. Contrôlez le statut `Valid` et l’identité du signataire. Après une mise à jour, vérifiez les deux fichiers et faites signer à nouveau tout script modifié ou remplacé par une copie non signée.
 
 <a id="compatibility"></a>
 
