@@ -6,7 +6,7 @@
 
 The technical sections of this guide explain how to write or adapt a script to control FileSpacer.
 
-**Using a compatible AI agent with the FileSpacer skill?** The script is included. You don’t need to write any code and can skip straight to [installation, signing and permissions](#skill-setup).
+**Using a compatible AI agent?** The FileSpacer skill already includes the script you need. You don’t need to write any code and can skip straight to [installation, signing and permissions](#skill-setup).
 
 **Privacy first.** FileSpacer has no built-in AI and sends no data to AI services. You can use standard Windows interfaces to query FileSpacer from a local script. When you run the example, you can retrieve paths, selections and search terms without opening documents or contacting an AI service. If you choose to use an external assistant, check its permissions and what data it shares with third parties.
 

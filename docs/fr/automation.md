@@ -6,7 +6,7 @@
 
 Les sections techniques de ce guide expliquent comment écrire ou adapter un script pour piloter FileSpacer.
 
-**Vous utilisez un agent d’IA compatible avec le skill FileSpacer ?** Le script est fourni. Vous n’avez rien à programmer et pouvez passer directement à la section [Installation, signature et autorisations](#skill-setup).
+**Vous utilisez un agent d’IA compatible ?** Le skill FileSpacer contient déjà le script nécessaire. Vous n’avez rien à programmer et pouvez passer directement à la section [Installation, signature et autorisations](#skill-setup).
 
 **Confidentialité.** FileSpacer n’intègre aucune IA et n’envoie aucune donnée à un service d’IA. Vous pouvez utiliser les interfaces standard de Windows pour interroger FileSpacer depuis un script local. Lorsque vous lancez l’exemple, vous obtenez notamment les chemins, la sélection et le texte de recherche sans ouvrir les documents ni contacter un service d’IA. Si vous choisissez d’utiliser un assistant externe, vérifiez ses autorisations et les éventuels transferts de données à des tiers.
 
