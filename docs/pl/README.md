@@ -15,7 +15,9 @@ FileSpacer to menedżer plików dla Windows oparty na [paradygmacie przestrzenny
 
 <img src="images/spatial-windows.png" alt="Trzy nienakładające się okna folderów o różnych rozmiarach, widokach i wielkościach ikon, w tym ze swobodnym układem." width="560">
 
-FileSpacer stawia na lekkość i przejrzystość. Aby ograniczyć gromadzenie okien, znaną wadę modelu przestrzennego, domyślnie zamyka okno źródłowe przy otwieraniu folderu. Przytrzymaj Ctrl, aby je zachować i pracować z kilkoma folderami. Interfejs celowo pozostaje dyskretny — w odróżnieniu od tych, w których między przyciskami ledwo można dostrzec plik.
+FileSpacer stawia na lekkość i przejrzystość. Aby ograniczyć gromadzenie okien, znaną wadę modelu przestrzennego, domyślnie zamyka okno źródłowe przy otwieraniu folderu. Przytrzymaj Ctrl, aby je zachować i pracować z kilkoma folderami. Interfejs celowo pozostaje dyskretny — w odróżnieniu od tych, w których między przyciskami ledwo można dostrzec plik. Dzięki [funkcjom ułatwień dostępu systemu Windows](user-guide.md#accessibility) możesz też przeglądać pliki za pomocą NVDA lub Narratora.
+
+FileSpacer może współpracować z Twoimi narzędziami do automatyzacji i nie ma wbudowanej sztucznej inteligencji. Jeśli chcesz [korzystać z agenta AI](#file-automation), samodzielnie wybierasz i konfigurujesz zgodnego agenta. [Pobierz skill FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip).
 
 <a id="system--languages"></a>**System i języki:** Windows 10 lub nowszy, x64. Dziesięć języków: angielski, francuski, niemiecki, włoski, hiszpański, portugalski (Portugalia), grecki, polski, niderlandzki i ukraiński.
 
@@ -36,6 +38,7 @@ Pakiety WinGet oczekują na zatwierdzenie w katalogu.
 - **Jedno okno na folder**. Położenie, rozmiar, tryb widoku i pozycje ikon [są zapamiętywane](user-guide.md#window-navigation). Ikony można rozmieszczać dowolnie lub wyrównywać do [klasycznej siatki](user-guide.md#icon-layout).
 - **Rozmieszczanie okien**. Otwarcie innego folderu domyślnie zamyka okno źródłowe. Okna bez zapisanego położenia są rozmieszczane tak, aby [ograniczyć ich nakładanie się](user-guide.md#window-placement).
 - **Zarządzanie oknami**. Przenoszenie i zmiana rozmiaru okien za pomocą [gestów myszy](user-guide.md#moving-and-resizing). Zapisywanie i ponowne otwieranie [grup folderów](user-guide.md#folder-groups). [Blokowanie układu okien](user-guide.md#locking-a-saved-layout).
+- **[Ułatwienia dostępu](user-guide.md#accessibility)**. Poruszaj się za pomocą klawiatury, powiększaj ikony i czytaj długie nazwy.
 
 **Dokumentacja:**
 
@@ -48,9 +51,19 @@ Pakiety WinGet oczekują na zatwierdzenie w katalogu.
 
 FileSpacer można ustawić jako domyślny menedżer plików podczas instalacji lub później w ustawieniach. Pliki otwierają się w zwykłych aplikacjach Windows. Foldery sieciowe korzystają z obsługi Windows. [Integracja z Windows](user-guide.md#windows-integration).
 
+W widoku Szczegóły **NVDA** i **Narrator systemu Windows** odczytują nazwę zaznaczonego pliku i jego pozycję na liście. Gdy naciśniesz **F2**, aby zmienić nazwę pliku, czytnik ekranu poinformuje, która część nazwy jest zaznaczona. Jeśli pasek narzędzi jest widoczny, naciśnij **Ctrl+L**, aby usłyszeć ścieżkę folderu.
+
 **Everything** umożliwia zaawansowane wyszukiwanie z pola FileSpacer w bieżącym folderze i podfolderach lub we wszystkich indeksowanych plikach. Wyniki otwierają się w Everything. [Integracja i użycie](user-guide.md#everything).
 
 **Nilesoft Shell** nadaje menu FileSpacer motywy i własne polecenia. Zaleca się dostosowanie konfiguracji dla spójnego wyglądu. [Integracja i konfiguracja](user-guide.md#nilesoft-shell).
+
+<a id="file-automation"></a>Standardowe interfejsy systemu Windows pozwalają [sterować programem FileSpacer](user-guide.md#automation) za pomocą skryptu lub samodzielnie skonfigurowanego agenta AI bez analizowania obrazu na ekranie.
+
+- Odnaleźć otwarty folder i wyświetlić listę widocznych w nim plików i podfolderów.
+- Sprawdzić bieżące zaznaczenie lub zaznaczyć pliki na podstawie ich ścieżek.
+- Odczytać tekst w polu wyszukiwania i filtrować zawartość folderu według nazwy, gdy pasek narzędzi jest widoczny.
+- Otworzyć folder lub przywrócić jego zminimalizowane okno.
+- Poprosić system Windows o przeniesienie okna na pierwszy plan.
 
 <a id="build"></a>
 

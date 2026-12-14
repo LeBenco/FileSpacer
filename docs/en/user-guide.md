@@ -97,6 +97,16 @@ In the same settings, **Show the full name of a selected file** makes the entire
 
 By default, clicking the background of an inactive window clears its selection, as in File Explorer. **Keep the current selection when clicking an inactive window** under **Settings > Windows** activates it without losing the selection.
 
+<a id="accessibility"></a>
+
+## Accessibility
+
+When the toolbar is visible, press **Ctrl+L** to select the address or **Ctrl+F** to focus the search box.
+
+Press **Ctrl+Shift+1** for extra large icons. In Icons view you can also [show the full name of a selected file](#view-options).
+
+A compatible screen reader can announce the selected file’s name and read the folder path in the address bar.
+
 <a id="customization"></a>
 
 ## Customization
@@ -133,6 +143,19 @@ If files are selected, the selection is preserved. Escape cancels the action. Cu
 <a id="integration"></a>
 
 ### Integration
+
+<div id="automation"></div>
+
+**Automation and external tools**
+
+<div class="fs-warning" role="note">
+<strong>Warning</strong>
+<p>FileSpacer has no built-in AI and sends no data to AI services. If you choose to use an external tool, check what data it sends and to whom.</p>
+</div>
+
+You can configure a compatible AI agent to control FileSpacer on request. **The FileSpacer skill gives the agent the instructions and Windows script it needs to interact with the app.** You don’t need to write any code. In the technical guide, skip straight to [installation, signing and permissions](automation.md#skill-setup). For example, you can ask the agent to find and select two invoices, then compare them. Basic PowerShell skills are enough to try the script without an agent. Building your own integration requires programming.
+
+[Technical guide](automation.md) · [PowerShell example](../../examples/automation/README.md) · [Download the FileSpacer skill (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
 
 <div id="search-and-history"></div>
 <div id="everything"></div>
@@ -194,6 +217,8 @@ Preference resets and advanced troubleshooting are covered in the [technical not
 ## Privacy
 
 FileSpacer has no telemetry, usage tracking or advertising. Crash reports are never sent automatically. Sharing them is optional and may reveal file paths or portions of memory.
+
+Before using an [external automation tool](#automation), check whether it shares file names, paths or contents with third parties.
 
 Updates contact GitHub, which receives the IP address and application version, but no file paths or folder state.
 

@@ -109,6 +109,16 @@ Nas mesmas definições, **Mostrar o nome completo do ficheiro selecionado** per
 
 Por predefinição, clicar no fundo de uma janela inativa limpa a seleção, como no Explorador de Ficheiros. **Manter a seleção ao clicar numa janela inativa**, em **Definições > Janelas**, permite ativá-la sem perder a seleção.
 
+<a id="accessibility"></a>
+
+## Acessibilidade
+
+Quando a barra de ferramentas estiver visível, prima **Ctrl+L** para selecionar o endereço ou **Ctrl+F** para aceder à caixa de pesquisa.
+
+Prima **Ctrl+Shift+1** para ver ícones muito grandes. Na vista de ícones, também pode [mostrar o nome completo de um ficheiro selecionado](#view-options).
+
+Um leitor de ecrã compatível pode anunciar o nome do ficheiro selecionado e ler o caminho da pasta na barra de endereços.
+
 <a id="customization"></a>
 
 ## Personalização
@@ -147,6 +157,19 @@ Se houver ficheiros selecionados, a seleção é mantida. Esc cancela a ação. 
 <a id="integration"></a>
 
 ### Integração
+
+<div id="automation"></div>
+
+**Automatização e ferramentas externas**
+
+<div class="fs-warning" role="note">
+<strong>Aviso</strong>
+<p>O FileSpacer não inclui IA nem envia dados para serviços de IA. Se optar por utilizar uma ferramenta externa, verifique que dados envia e a quem.</p>
+</div>
+
+Pode configurar um agente de IA compatível para controlar o FileSpacer a seu pedido. **O skill do FileSpacer fornece ao agente as instruções e o script do Windows de que precisa para interagir com a aplicação.** Não precisa de programar. No guia técnico, avance diretamente para a secção [Instalação, assinatura e permissões](../en/automation.md#skill-setup). Pode, por exemplo, pedir-lhe que localize e selecione duas faturas e depois as compare. Para experimentar o script sem um agente bastam conhecimentos básicos de PowerShell. Criar uma integração própria exige saber programar.
+
+[Guia técnico (em inglês)](../en/automation.md) · [Exemplo de PowerShell (em inglês)](../../examples/automation/README.md) · [Transferir o skill do FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
 
 <div id="pesquisa-e-histórico"></div>
 <div id="search-and-history"></div>
@@ -211,6 +234,8 @@ A reposição das preferências e a resolução avançada de problemas estão de
 ## Privacidade
 
 O FileSpacer não inclui telemetria, acompanhamento da utilização nem publicidade. Nenhum relatório de falha é enviado automaticamente. A partilha é facultativa e pode revelar caminhos de ficheiros ou partes da memória.
+
+Antes de utilizar uma [ferramenta de automatização externa](#automation), verifique se partilha com terceiros os nomes, os caminhos ou o conteúdo dos seus ficheiros.
 
 As atualizações contactam o GitHub, que recebe o endereço IP e a versão da aplicação, mas nenhum caminho de ficheiro ou estado de pasta.
 

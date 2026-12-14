@@ -46,6 +46,8 @@ async function fixture(t) {
     const actual = source.startsWith('docs/') ? source.replace('docs/', 'docs/en/') : source;
     let content = await fs.readFile(path.join(repository, actual));
     if (source.endsWith('.md')) content = Buffer.from(content.toString('utf8').replaceAll('docs/en/tests/', 'tests/').replaceAll('docs/en/website/', 'website/').replaceAll('docs/en/', 'docs/'));
+    // The flat fixture moves the guide up one directory, closer to examples/.
+    if (source === 'docs/user-guide.md') content = content.toString('utf8').replaceAll('../../examples/', '../examples/');
     await fs.writeFile(path.join(root, source), content);
   }
   await fs.cp(path.join(repository, 'docs/en/images'), path.join(root, 'docs/images'), {recursive: true});
@@ -310,6 +312,7 @@ test('language directories use the root English README and require their own ima
   await fs.rename(path.join(root, 'docs'), path.join(root, 'english'));
   await fs.mkdir(path.join(root, 'docs'));
   await fs.rename(path.join(root, 'english'), path.join(root, 'docs/en'));
+  await fs.copyFile(path.join(repository, 'docs/en/user-guide.md'), path.join(root, 'docs/en/user-guide.md'));
   const readme = path.join(root, 'README.md');
   await fs.writeFile(readme, (await fs.readFile(readme, 'utf8')).replaceAll('docs/', 'docs/en/'));
   await fs.appendFile(readme, '\nCanonical root README.\n');
@@ -318,6 +321,10 @@ test('language directories use the root English README and require their own ima
   const output = path.join(root, 'output');
   await generate(root, output, {onWarning: () => {}});
   const english = await readDocuments(path.join(output));
+  const example = 'https://github.com/LeBenco/FileSpacer/blob/main/examples/automation/';
+  assert.ok(english.includes(example + 'README.md'));
+  const frenchGuide = await fs.readFile(path.join(output, '_locales/fr-FR/user-guide.html'), 'utf8');
+  assert.ok(frenchGuide.includes(example + 'README.fr.md'));
   assert.match(english, /Canonical root README/);
   assert.doesNotMatch(english, /Not the project overview/);
   const french = await fs.readFile(path.join(output, '_locales/fr-FR/index.html'), 'utf8');

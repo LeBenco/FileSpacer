@@ -974,6 +974,12 @@ INT_PTR CALLBACK browserProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPar
             return TRUE;
         case WM_NOTIFY: {
             NMHDR *notif = (NMHDR *)lParam;
+            if (notif->idFrom == IDC_SKILL_DOWNLOAD && (notif->code == NM_CLICK || notif->code == NM_RETURN)) {
+                ShellExecuteW(hwnd, L"open",
+                    L"https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip",
+                    nullptr, nullptr, SW_SHOWNORMAL);
+                return TRUE;
+            }
             if (notif->idFrom == IDC_PEEK_SETTINGS && (notif->code == NM_CLICK || notif->code == NM_RETURN)) {
                 const DWORD error = openPeekSettings();
                 if (error) {

@@ -15,7 +15,9 @@ FileSpacer is een bestandsbeheerder voor Windows volgens het [ruimtelijke model]
 
 <img src="images/spatial-windows.png" alt="Drie niet-overlappende mapvensters met verschillende afmetingen, weergaven en pictogramgroottes, waaronder een vrije indeling." width="560">
 
-FileSpacer kiest voor een lichte, overzichtelijke ervaring. Om de opeenstapeling van vensters, een bekend nadeel van het ruimtelijke model, te beperken, sluit FileSpacer standaard het bronvenster wanneer een map wordt geopend. Houd Ctrl ingedrukt om het open te houden wanneer u met meerdere mappen wilt werken. De interface blijft bewust bescheiden, anders dan sommige volle interfaces waar tussen de knoppen nog net een bestand te zien is.
+FileSpacer kiest voor een lichte, overzichtelijke ervaring. Om de opeenstapeling van vensters, een bekend nadeel van het ruimtelijke model, te beperken, sluit FileSpacer standaard het bronvenster wanneer een map wordt geopend. Houd Ctrl ingedrukt om het open te houden wanneer u met meerdere mappen wilt werken. De interface blijft bewust bescheiden, anders dan sommige volle interfaces waar tussen de knoppen nog net een bestand te zien is. Dankzij de [toegankelijkheidsfuncties van Windows](user-guide.md#accessibility) kunt u ook met NVDA of Verteller door uw bestanden bladeren.
+
+FileSpacer werkt samen met uw automatiseringshulpmiddelen en heeft geen ingebouwde AI. Als u [een AI-agent wilt gebruiken](#file-automation), kiest u zelf een compatibele agent en stelt u die in. [FileSpacer-skill downloaden (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip).
 
 <a id="system--languages"></a>**Systeem en talen:** Windows 10 of nieuwer, x64. Tien talen: Engels, Frans, Duits, Italiaans, Spaans, Portugees (Portugal), Grieks, Pools, Nederlands en Oekraïens.
 
@@ -36,6 +38,7 @@ De WinGet-pakketten wachten op goedkeuring in de catalogus.
 - **Eén venster per map**. Positie, afmetingen, weergavemodus en pictogramposities [worden onthouden](user-guide.md#window-navigation). Pictogrammen kunnen vrij worden geplaatst of op het [klassieke raster worden uitgelijnd](user-guide.md#icon-layout).
 - **Vensterindeling**. Bij het openen van een andere map wordt het bronvenster standaard gesloten. Vensters zonder opgeslagen positie worden zo geplaatst dat ze elkaar [zo min mogelijk overlappen](user-guide.md#window-placement).
 - **Vensters beheren**. Vensters verplaatsen of het formaat wijzigen met [muisgebaren](user-guide.md#moving-and-resizing). [Mapgroepen](user-guide.md#folder-groups) opslaan en opnieuw openen. [De vensterindeling vergrendelen](user-guide.md#locking-a-saved-layout).
+- **[Toegankelijkheid](user-guide.md#accessibility)**. Met het toetsenbord navigeren, pictogrammen vergroten en lange namen lezen.
 
 **Documentatie:**
 
@@ -48,9 +51,19 @@ De WinGet-pakketten wachten op goedkeuring in de catalogus.
 
 FileSpacer kan tijdens installatie of later in Instellingen als standaardbestandsbeheerder worden ingesteld. Bestanden openen in hun gebruikelijke Windows-toepassingen. Netwerkmappen gebruiken de Windows-afhandeling. [Windows-integratie](user-guide.md#windows-integration).
 
+In de weergave Details noemen **NVDA** en **Windows Verteller** de naam van het geselecteerde bestand en de positie ervan in de lijst. Wanneer u op **F2** drukt om het bestand een andere naam te geven, leest de schermlezer het geselecteerde deel van de naam voor. Als de werkbalk zichtbaar is, drukt u op **Ctrl+L** om het pad van de map te horen.
+
 Met **Everything** start u geavanceerde zoekopdrachten vanuit het FileSpacer-zoekveld, in de huidige map met submappen of in alle geïndexeerde bestanden. Resultaten openen in Everything. [Integratie en gebruik](user-guide.md#everything).
 
 Met **Nilesoft Shell** kunnen de menu’s thema’s en aangepaste opdrachten gebruiken. Configuratieaanpassingen worden aanbevolen voor een consistent uiterlijk. [Integratie en configuratie](user-guide.md#nilesoft-shell).
+
+<a id="file-automation"></a>Via de standaardinterfaces van Windows kunt u [FileSpacer bedienen](user-guide.md#automation) met een script of een AI-agent die u zelf hebt ingesteld, zonder het scherm te analyseren.
+
+- Een geopende map vinden en de weergegeven bestanden en submappen opvragen.
+- De huidige selectie opvragen of bestanden op basis van hun pad selecteren.
+- De tekst in het zoekvak uitlezen en de map op naam filteren als de werkbalk zichtbaar is.
+- Een map openen of het geminimaliseerde venster ervan herstellen.
+- Windows vragen het venster naar de voorgrond te brengen.
 
 <a id="build"></a>
 

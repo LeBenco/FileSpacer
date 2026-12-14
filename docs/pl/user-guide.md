@@ -109,6 +109,16 @@ W tych samych ustawieniach **Pokaż pełną nazwę zaznaczonego pliku** pozwala 
 
 Domyślnie kliknięcie tła nieaktywnego okna usuwa jego zaznaczenie, jak w Eksploratorze plików. **Zachowaj zaznaczenie po kliknięciu nieaktywnego okna** w **Ustawienia > Okna** pozwala je aktywować bez utraty zaznaczenia.
 
+<a id="accessibility"></a>
+
+## Ułatwienia dostępu
+
+Gdy pasek narzędzi jest widoczny, naciśnij **Ctrl+L**, aby zaznaczyć adres, lub **Ctrl+F**, aby przejść do pola wyszukiwania.
+
+Naciśnij **Ctrl+Shift+1**, aby wyświetlić bardzo duże ikony. W widoku ikon możesz też [wyświetlić pełną nazwę zaznaczonego pliku](#view-options).
+
+Zgodny czytnik ekranu może odczytać nazwę zaznaczonego pliku i ścieżkę folderu z paska adresu.
+
 <a id="customization"></a>
 
 ## Dostosowywanie
@@ -147,6 +157,19 @@ Jeśli zaznaczono pliki, zaznaczenie zostaje zachowane. Esc anuluje działanie. 
 <a id="integration"></a>
 
 ### Integracja
+
+<div id="automation"></div>
+
+**Automatyzacja i narzędzia zewnętrzne**
+
+<div class="fs-warning" role="note">
+<strong>Ostrzeżenie</strong>
+<p>FileSpacer nie ma wbudowanej sztucznej inteligencji i nie wysyła danych do usług AI. Jeśli zdecydujesz się korzystać z zewnętrznego narzędzia, sprawdź, jakie dane wysyła i do kogo.</p>
+</div>
+
+Możesz skonfigurować zgodnego agenta AI tak, aby na Twoje polecenie sterował programem FileSpacer. **Skill FileSpacer dostarcza agentowi instrukcje i skrypt systemu Windows potrzebne do obsługi aplikacji.** Nie musisz pisać kodu. W przewodniku technicznym przejdź od razu do sekcji [Instalacja, podpisywanie i uprawnienia](../en/automation.md#skill-setup). Możesz na przykład poprosić agenta o znalezienie i zaznaczenie dwóch faktur, a następnie o ich porównanie. Aby wypróbować skrypt bez agenta, wystarczy podstawowa znajomość programu PowerShell. Tworzenie własnej integracji wymaga umiejętności programowania.
+
+[Przewodnik techniczny (po angielsku)](../en/automation.md) · [Przykład w PowerShell (po angielsku)](../../examples/automation/README.md) · [Pobierz skill FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
 
 <div id="wyszukiwanie-i-historia"></div>
 <div id="search-and-history"></div>
@@ -211,6 +234,8 @@ Resetowanie ustawień i zaawansowane rozwiązywanie problemów opisano w [notatc
 ## Prywatność
 
 FileSpacer nie zawiera telemetrii, śledzenia użycia ani reklam. Raporty awarii nigdy nie są wysyłane automatycznie. Ich udostępnienie jest dobrowolne i może ujawnić ścieżki plików lub fragmenty pamięci.
+
+Przed użyciem [zewnętrznego narzędzia do automatyzacji](#automation) sprawdź, czy udostępnia innym podmiotom nazwy plików, ścieżki lub zawartość plików.
 
 Aktualizacje łączą się z GitHubem, który otrzymuje adres IP i wersję aplikacji, ale nie ścieżki plików ani stan folderów.
 

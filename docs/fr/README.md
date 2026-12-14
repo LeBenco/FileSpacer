@@ -16,7 +16,9 @@ FileSpacer est un gestionnaire de fichiers pour Windows fondé sur le [paradigme
 
 <img src="images/spatial-windows.png" alt="Trois fenêtres de dossiers sans chevauchement, de tailles, modes d’affichage et niveaux de zoom différents, dont une disposition libre des icônes." width="560">
 
-FileSpacer privilégie une expérience légère et épurée. Pour limiter l’accumulation des fenêtres, un inconvénient connu du paradigme spatial, FileSpacer ferme par défaut la fenêtre source à l’ouverture d’un dossier. Maintenir Ctrl pendant l’ouverture permet de la conserver pour travailler avec plusieurs dossiers à la fois. FileSpacer conserve une interface délibérément sobre, contrairement à certaines interfaces surchargées qui laissent juste assez de place entre les boutons pour entrevoir un fichier.
+FileSpacer privilégie une expérience légère et épurée. Pour limiter l’accumulation des fenêtres, un inconvénient connu du paradigme spatial, FileSpacer ferme par défaut la fenêtre source à l’ouverture d’un dossier. Maintenir Ctrl pendant l’ouverture permet de la conserver pour travailler avec plusieurs dossiers à la fois. FileSpacer conserve une interface délibérément sobre, contrairement à certaines interfaces surchargées qui laissent juste assez de place entre les boutons pour entrevoir un fichier. Grâce aux [fonctions d’accessibilité de Windows](user-guide.md#accessibility), vous pouvez aussi parcourir vos fichiers avec NVDA ou le Narrateur.
+
+FileSpacer peut fonctionner avec vos outils d’automatisation et n’intègre aucune IA. Si vous souhaitez [utiliser un agent d’IA compatible](#file-automation), vous le choisissez et le configurez vous-même. [Télécharger le skill FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip).
 
 <a id="system--languages"></a>**Système et langues :** Windows 10 ou version ultérieure, x64. Disponible en dix langues : anglais, français, allemand, italien, espagnol, portugais (Portugal), grec, polonais, néerlandais et ukrainien.
 
@@ -37,6 +39,7 @@ Les paquets WinGet sont en attente d’approbation dans leur catalogue.
 - **Une fenêtre unique par dossier**. Position, taille, mode d’affichage et emplacement des icônes [sont mémorisés](user-guide.md#window-navigation). Les icônes peuvent être disposées librement ou alignées sur la [grille de positionnement classique](user-guide.md#icon-layout).
 - **Organisation des fenêtres**. La fenêtre source se ferme par défaut à l’ouverture d’un autre dossier. Les fenêtres sans position mémorisée sont placées [en limitant le chevauchement](user-guide.md#window-placement).
 - **Gérer ses fenêtres**. Déplacer ou redimensionner les fenêtres grâce à des [raccourcis souris](user-guide.md#moving-and-resizing). Enregistrer et rouvrir des [groupes de dossiers](user-guide.md#folder-groups). [Verrouiller la disposition des fenêtres](user-guide.md#locking-a-saved-layout).
+- **[Accessibilité](user-guide.md#accessibility)**. Naviguer au clavier, agrandir les icônes et lire les noms longs.
 
 **Documentation :**
 
@@ -49,9 +52,19 @@ Les paquets WinGet sont en attente d’approbation dans leur catalogue.
 
 FileSpacer peut être défini comme gestionnaire de fichiers par défaut à l’installation ou ensuite dans les paramètres. Les fichiers s’ouvrent avec leur application Windows habituelle. Les dossiers réseau suivent le fonctionnement de Windows. [Intégration Windows](user-guide.md#windows-integration).
 
+En mode Détails, **NVDA** et le **Narrateur Windows** indiquent le nom du fichier sélectionné et sa position dans la liste. Lorsque vous appuyez sur **F2** pour le renommer, le lecteur d’écran précise quelle partie du nom est sélectionnée. Si la barre d’outils est visible, appuyez sur **Ctrl+L** pour faire lire le chemin du dossier.
+
 Avec **Everything**, on peut lancer des recherches avancées depuis le champ de FileSpacer, dans le dossier courant et ses sous-dossiers ou dans tous les fichiers indexés. Les résultats s’ouvrent dans Everything. [Intégration et utilisation](user-guide.md#everything).
 
 Avec **Nilesoft Shell**, les menus de FileSpacer peuvent reprendre ses thèmes et ses commandes personnalisées. Une adaptation de sa configuration est recommandée pour une bonne intégration visuelle. [Intégration et configuration](user-guide.md#nilesoft-shell).
+
+<a id="file-automation"></a>Grâce aux interfaces standard de Windows, vous pouvez [piloter FileSpacer](user-guide.md#automation) avec un script ou un agent d’IA que vous avez configuré, sans analyse de l’écran.
+
+- Retrouver un dossier ouvert et lister les fichiers et sous-dossiers affichés.
+- Consulter la sélection ou sélectionner des fichiers par leur chemin.
+- Lire le texte du champ de recherche et filtrer le dossier par nom lorsque la barre d’outils est visible.
+- Ouvrir un dossier ou restaurer sa fenêtre si elle est réduite.
+- Demander à Windows de placer la fenêtre au premier plan.
 
 <a id="build"></a>
 

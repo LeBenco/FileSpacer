@@ -127,22 +127,23 @@ STYLE DS_SHELLFONT|WS_CHILD|WS_CAPTION|WS_DISABLED
 CAPTION "Integração"
 FONT 8, "MS Shell Dlg", 400, 0, 0
 {
-  CONTROL "Abertura de pastas", -1, "Button", BS_GROUPBOX, 7, 7, 286, 99
+  CONTROL "Abertura de pastas", -1, "Button", BS_GROUPBOX, 7, 7, 286, 79
   CONTROL 32516, -1, "Static", SS_ICON, 14, 21, 0, 0
   CONTROL "Substituir o Explorador de Ficheiros como programa predefinido para abrir todas as pastas.", -1, "Static", WS_GROUP, 42, 22, 244, 24
-  CONTROL "&Definir como gestor de ficheiros predefinido", IDC_SET_DEFAULT_BROWSER, "Button", WS_TABSTOP, 14, 56, 272, 14
-  CONTROL "&Repor o Explorador de Ficheiros predefinido", IDC_RESET_DEFAULT_BROWSER, "Button", WS_TABSTOP, 14, 77, 272, 14
-  GROUPBOX "Everything (aplicação externa)", -1, 7, 113, 286, 97
-  CONTROL "Adicionar pesquisa do &Everything à caixa de pesquisa", IDC_EVERYTHING_ENABLED, "Button", BS_AUTOCHECKBOX|BS_MULTILINE|BS_TOP|WS_TABSTOP, 14, 125, 272, 12
-  LTEXT "Executável (vazio = deteção automática)", -1, 14, 140, 272, 9
-  EDITTEXT IDC_EVERYTHING_PATH, 14, 151, 272, 14, ES_AUTOHSCROLL|WS_TABSTOP
-  PUSHBUTTON "De&tetar", IDC_EVERYTHING_DETECT, 14, 168, 90, 14
-  PUSHBUTTON "&Procurar...", IDC_EVERYTHING_BROWSE, 111, 168, 90, 14
-  LTEXT "Âmbito da pesquisa", -1, 14, 190, 70, 9
-  COMBOBOX IDC_EVERYTHING_SCOPE, 88, 187, 198, 60, CBS_DROPDOWNLIST|WS_VSCROLL|WS_TABSTOP
-  GROUPBOX "PowerToys Peek", -1, 7, 217, 286, 51
-  CONTROL "Pré-&visualização com Espaço", IDC_PEEK_ENABLED, "Button", BS_AUTOCHECKBOX|WS_TABSTOP, 14, 229, 272, 12
-  CONTROL "(O Peek também tem de estar ativo no <a>PowerToys</a>)", IDC_PEEK_SETTINGS, "SysLink", WS_TABSTOP, 26, 245, 260, 20
+  CONTROL "&Definir como gestor de ficheiros predefinido", IDC_SET_DEFAULT_BROWSER, "Button", WS_TABSTOP, 14, 48, 272, 14
+  CONTROL "&Repor o Explorador de Ficheiros predefinido", IDC_RESET_DEFAULT_BROWSER, "Button", WS_TABSTOP, 14, 66, 272, 14
+  GROUPBOX "Everything (aplicação externa)", -1, 7, 93, 286, 97
+  CONTROL "Adicionar pesquisa do &Everything à caixa de pesquisa", IDC_EVERYTHING_ENABLED, "Button", BS_AUTOCHECKBOX|BS_MULTILINE|BS_TOP|WS_TABSTOP, 14, 105, 272, 12
+  LTEXT "Executável (vazio = deteção automática)", -1, 14, 120, 272, 9
+  EDITTEXT IDC_EVERYTHING_PATH, 14, 131, 272, 14, ES_AUTOHSCROLL|WS_TABSTOP
+  PUSHBUTTON "De&tetar", IDC_EVERYTHING_DETECT, 14, 148, 90, 14
+  PUSHBUTTON "&Procurar...", IDC_EVERYTHING_BROWSE, 111, 148, 90, 14
+  LTEXT "Âmbito da pesquisa", -1, 14, 170, 70, 9
+  COMBOBOX IDC_EVERYTHING_SCOPE, 88, 167, 198, 60, CBS_DROPDOWNLIST|WS_VSCROLL|WS_TABSTOP
+  GROUPBOX "PowerToys Peek", -1, 7, 197, 286, 51
+  CONTROL "Pré-&visualização com Espaço", IDC_PEEK_ENABLED, "Button", BS_AUTOCHECKBOX|WS_TABSTOP, 14, 209, 272, 12
+  CONTROL "(O Peek também tem de estar ativo no <a>PowerToys</a>)", IDC_PEEK_SETTINGS, "SysLink", WS_TABSTOP, 26, 225, 260, 20
+  CONTROL "<a>Transferir o skill do FileSpacer para agentes de IA (ZIP)</a>", IDC_SKILL_DOWNLOAD, "SysLink", WS_TABSTOP, 7, 255, 286, 14
 }
 
 IDD_SETTINGS_ABOUT DIALOGEX DISCARDABLE 0, 0, 300, 277

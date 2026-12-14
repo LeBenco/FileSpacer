@@ -114,6 +114,7 @@ Do not edit a live database or reset production data to prepare regression tests
 
 ## Focused notes
 
+- [Automation and accessibility](automation.md) · [PowerShell example](../../examples/automation/README.md)
 - [Search, history and Everything](search-integration.md)
 - [Window gestures](window-shortcuts.md)
 - [Title menu composition and commands](title-menu.md)

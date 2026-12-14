@@ -53,6 +53,7 @@
 #define IDC_EVERYTHING_BROWSE       1306
 #define IDC_EVERYTHING_SCOPE        1307
 #define IDC_SEARCH_HISTORY_LIMIT    1308
+#define IDC_SKILL_DOWNLOAD          1309
 
 #define IDD_SETTINGS_ABOUT          106
 #define IDC_UPDATES_LINK            1401

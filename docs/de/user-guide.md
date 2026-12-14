@@ -108,6 +108,16 @@ In denselben Einstellungen macht **Vollständigen Namen einer ausgewählten Date
 
 Ein Klick auf den Hintergrund eines inaktiven Fensters hebt dessen Auswahl standardmäßig auf, wie im Datei-Explorer. **Auswahl beim Klicken auf inaktives Fenster beibehalten** unter **Einstellungen > Fenster** aktiviert es ohne Verlust der Auswahl.
 
+<a id="accessibility"></a>
+
+## Barrierefreiheit
+
+Wenn die Symbolleiste sichtbar ist, drücken Sie **Strg+L**, um die Adresse auszuwählen, oder **Strg+F**, um zum Suchfeld zu wechseln.
+
+Mit **Strg+Umschalt+1** zeigen Sie besonders große Symbole an. In der Symbolansicht können Sie auch [den vollständigen Namen einer ausgewählten Datei anzeigen](#view-options).
+
+Ein kompatibler Screenreader kann den Namen der ausgewählten Datei ansagen und den Ordnerpfad in der Adressleiste vorlesen.
+
 <a id="customization"></a>
 
 ## Anpassung
@@ -146,6 +156,19 @@ Sind Dateien ausgewählt, bleibt die Auswahl erhalten. Esc bricht die Aktion ab.
 <a id="integration"></a>
 
 ### Integration
+
+<div id="automation"></div>
+
+**Automatisierung und externe Werkzeuge**
+
+<div class="fs-warning" role="note">
+<strong>Warnung</strong>
+<p>FileSpacer enthält keine KI und sendet keine Daten an KI-Dienste. Wenn Sie ein externes Tool verwenden möchten, prüfen Sie, welche Daten es an wen übermittelt.</p>
+</div>
+
+Sie können einen kompatiblen KI-Agenten so einrichten, dass er FileSpacer auf Ihren Wunsch steuert. **Der FileSpacer-Skill liefert dem Agenten die Anweisungen und das Windows-Skript, die er für die Interaktion mit der Anwendung benötigt.** Sie müssen nichts programmieren. In der technischen Anleitung können Sie direkt zum Abschnitt [Installation, Signatur und Berechtigungen](../en/automation.md#skill-setup) springen. Sie können ihn zum Beispiel bitten, zwei Rechnungen zu suchen, auszuwählen und anschließend zu vergleichen. Um das Skript ohne Agenten auszuprobieren, genügen PowerShell-Grundkenntnisse. Eine eigene Integration erfordert Programmierkenntnisse.
+
+[Technische Anleitung (Englisch)](../en/automation.md) · [PowerShell-Beispiel (Englisch)](../../examples/automation/README.md) · [FileSpacer-Skill herunterladen (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
 
 <div id="suche-und-verlauf"></div>
 <div id="search-and-history"></div>
@@ -210,6 +233,8 @@ Das Zurücksetzen der Einstellungen und die erweiterte Fehlerbehebung beschreibt
 ## Datenschutz
 
 FileSpacer enthält weder Telemetrie noch Nutzungsverfolgung oder Werbung. Absturzberichte werden nie automatisch versendet. Ihre Weitergabe ist freiwillig und kann Dateipfade oder Speicherinhalte offenlegen.
+
+Prüfen Sie vor der Verwendung eines [externen Automatisierungstools](#automation), ob es Dateinamen, Pfade oder Dateiinhalte an Dritte weitergibt.
 
 Updates kontaktieren GitHub. Dabei werden IP-Adresse und Anwendungsversion übermittelt, aber keine Dateipfade oder Ordnerzustände.
 
