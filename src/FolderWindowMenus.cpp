@@ -4,6 +4,7 @@
 #include "FolderWindow.h"
 #include "main.h"
 #include "CreateItemWindow.h"
+#include "FolderIdentity.h"
 #include "ClosedWindows.h"
 #include "ShellItemMenu.h"
 #include "GDIUtils.h"
@@ -263,12 +264,14 @@ void FolderWindow::onShellItemMenuClosed(const ShellItemMenu &request) {
     const auto &entry = request.entries[request.destination];
     // Parsing a mapped drive again can wait for the server before showing
     // even an existing window. The menu already owns its absolute PIDL.
-    if (entry.path.size() == 3 && entry.path[2] == L'\\' && PathGetDriveNumberW(entry.path.c_str()) >= 0)
+    if (isDriveRoot(entry.path.c_str()))
         options.item = entry.item;
     requestFolderOpen(nullptr, entry.path.c_str(), options,
-        [keepAlive, unavailable](FolderOpenResult opened, HRESULT error) {
-            if (opened == FolderOpenResult::Failed && SUCCEEDED(error)) error = E_FAIL;
-            if (FAILED(error) && error != HRESULT_FROM_WIN32(ERROR_CANCELLED)) unavailable(IDS_QUICK_ACCESS_TARGET, error);
+        [this, keepAlive, unavailable](FolderOpenResult opened, HRESULT error, const std::wstring &detail) {
+            if (opened != FolderOpenResult::Failed || error == HRESULT_FROM_WIN32(ERROR_CANCELLED)) return;
+            if (detail.empty()) unavailable(IDS_QUICK_ACCESS_TARGET, error);
+            else if (isWindowOperational())
+                MessageBoxW(hwnd, detail.c_str(), getString(IDS_QUICK_ACCESS), MB_OK | MB_ICONERROR);
         });
 }
 } // namespace filespacer
