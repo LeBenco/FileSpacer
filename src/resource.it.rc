@@ -24,6 +24,7 @@ BEGIN
   IDS_RESET_BOTH_GAPS "Ripristina entrambe le spaziature al 100%"
   IDS_ICON_PLACEMENT "D&isposizione"
   IDS_REALIGN_ICONS "Riallinea le icone"
+  IDS_GLOBAL_HIDDEN_FILES "Mostra file nascosti"
   IDS_FILL_COLUMNS "Ridimensiona colonne"
 END
 

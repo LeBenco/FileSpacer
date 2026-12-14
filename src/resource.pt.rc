@@ -24,6 +24,7 @@ BEGIN
   IDS_RESET_BOTH_GAPS "Repor ambos os espaçamentos a 100%"
   IDS_ICON_PLACEMENT "D&isposição"
   IDS_REALIGN_ICONS "Realinhar os ícones"
+  IDS_GLOBAL_HIDDEN_FILES "Mostrar ficheiros ocultos"
   IDS_FILL_COLUMNS "Redimensionar colunas"
 END
 

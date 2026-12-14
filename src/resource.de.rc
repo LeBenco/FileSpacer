@@ -24,6 +24,7 @@ BEGIN
   IDS_RESET_BOTH_GAPS "Beide Abstände auf 100 % zurücksetzen"
   IDS_ICON_PLACEMENT "&Anordnung"
   IDS_REALIGN_ICONS "Symbole neu ausrichten"
+  IDS_GLOBAL_HIDDEN_FILES "Ausgeblendete Dateien anzeigen"
   IDS_FILL_COLUMNS "Spaltenbreite anpassen"
 END
 

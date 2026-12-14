@@ -24,6 +24,7 @@ BEGIN
   IDS_RESET_BOTH_GAPS "Beide afstanden terugzetten op 100%"
   IDS_ICON_PLACEMENT "&Plaatsing"
   IDS_REALIGN_ICONS "Pictogrammen opnieuw uitlijnen"
+  IDS_GLOBAL_HIDDEN_FILES "Verborgen bestanden weergeven"
   IDS_FILL_COLUMNS "Kolommen aanpassen"
 END
 

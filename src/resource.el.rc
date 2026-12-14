@@ -24,6 +24,7 @@ BEGIN
   IDS_RESET_BOTH_GAPS "Επαναφορά και των δύο αποστάσεων στο 100 %"
   IDS_ICON_PLACEMENT "&Τοποθέτηση"
   IDS_REALIGN_ICONS "Ευθυγράμμιση εικονιδίων"
+  IDS_GLOBAL_HIDDEN_FILES "Εμφάνιση κρυφών αρχείων"
   IDS_FILL_COLUMNS "Αλλαγή μεγέθους στηλών"
 END
 

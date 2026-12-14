@@ -24,6 +24,7 @@ BEGIN
   IDS_RESET_BOTH_GAPS "Reset both axes to 100%"
   IDS_ICON_PLACEMENT "&Placement"
   IDS_REALIGN_ICONS "Realign icons"
+  IDS_GLOBAL_HIDDEN_FILES "Show hidden files"
   IDS_FILL_COLUMNS "Resize columns"
 END
 

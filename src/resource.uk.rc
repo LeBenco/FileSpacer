@@ -24,6 +24,7 @@ BEGIN
   IDS_RESET_BOTH_GAPS "Скинути обидва інтервали до 100 %"
   IDS_ICON_PLACEMENT "&Розташування"
   IDS_REALIGN_ICONS "Повторно вирівняти піктограми"
+  IDS_GLOBAL_HIDDEN_FILES "Показувати приховані файли"
   IDS_FILL_COLUMNS "Змінювати розмір стовпців"
 END
 
