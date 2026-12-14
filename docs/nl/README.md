@@ -17,6 +17,8 @@ FileSpacer is een bestandsbeheerder voor Windows volgens het [ruimtelijke model]
 
 FileSpacer kiest voor een lichte, overzichtelijke ervaring. Om de opeenstapeling van vensters, een bekend nadeel van het ruimtelijke model, te beperken, sluit FileSpacer standaard het bronvenster wanneer een map wordt geopend. Houd Ctrl ingedrukt om het open te houden wanneer u met meerdere mappen wilt werken. De interface blijft bewust bescheiden, anders dan sommige volle interfaces waar tussen de knoppen nog net een bestand te zien is.
 
+FileSpacer gebruikt de toegankelijkheidsfuncties van Windows en heeft geen ingebouwde AI. Om [taken te automatiseren](#integration), kunt u zelf een compatibele AI-agent kiezen en instellen.
+
 <a id="system--languages"></a>**Systeem en talen:** Windows 10 of nieuwer, x64. Tien talen: Engels, Frans, Duits, Italiaans, Spaans, Portugees (Portugal), Grieks, Pools, Nederlands en Oekraïens.
 
 <a id="privacy"></a>**Privacy:** **Geen telemetrie, gebruiksregistratie of reclame**. Updatecontroles maken contact met GitHub. Wekelijkse controles zijn optioneel en staan standaard uit. Downloaden en installeren vereisen bevestiging. Symboolbestanden die grote mappen sneller laten verwerken worden van Microsoft gedownload; dit is optioneel en staat standaard aan. [Privacybeleid](user-guide.md#privacy).
@@ -46,7 +48,7 @@ De WinGet-pakketten wachten op goedkeuring in de catalogus.
 
 ## Integratie
 
-FileSpacer heeft geen ingebouwde AI. Dankzij de integratie met Windows kunt u met een toegankelijkheidshulpmiddel de inhoud van het zoekvak uitlezen wanneer dit zichtbaar is. U kunt ook de [bestandsselectie automatiseren](user-guide.md#automation) met een script of een compatibele AI-agent zo instellen dat deze op uw verzoek bestanden zoekt en selecteert zonder het scherm te analyseren.
+Dankzij de integratie met Windows kunt u met een toegankelijkheidshulpmiddel de inhoud van het zoekvak uitlezen wanneer dit zichtbaar is. U kunt ook de [bestandsselectie automatiseren](user-guide.md#automation) met een script of een compatibele AI-agent zo instellen dat deze op uw verzoek bestanden zoekt en selecteert zonder het scherm te analyseren.
 
 FileSpacer kan tijdens installatie of later in Instellingen als standaardbestandsbeheerder worden ingesteld. Bestanden openen in hun gebruikelijke Windows-toepassingen. Netwerkmappen gebruiken de Windows-afhandeling. [Windows-integratie](user-guide.md#windows-integration).
 

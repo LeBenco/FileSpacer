@@ -17,6 +17,8 @@ FileSpacer is a file manager for Windows built around the [spatial paradigm](htt
 
 FileSpacer prioritizes a lightweight and uncluttered experience. To address the accumulation of windows, a recognized drawback of the spatial paradigm, FileSpacer closes the source window by default when a folder is opened. Hold Ctrl while opening a folder to keep the source window open when you want to work with several folders at once. FileSpacer also keeps its interface deliberately understated, unlike some cluttered interfaces that leave just enough room between the buttons to glimpse a file.
 
+FileSpacer uses Windows accessibility features and has no built-in AI. To [automate tasks](#integration), you can choose and configure a compatible AI agent yourself.
+
 <a id="system--languages"></a>**System & Languages:** Windows 10 or later, x64. Available in ten languages: English, French, German, Italian, Spanish, Portuguese (Portugal), Greek, Polish, Dutch and Ukrainian.
 
 <a id="privacy"></a>**Privacy:** **No telemetry, usage tracking or advertising**. Update checks contact GitHub. Weekly checks are optional and off by default. Downloading and installing require confirmation. Symbol files that speed up the handling of large folders are downloaded from Microsoft; this is optional and on by default. [Privacy policy](docs/en/user-guide.md#privacy).
@@ -46,7 +48,7 @@ WinGet packages are awaiting catalog approval.
 
 ## Integration
 
-FileSpacer has no built-in AI. Its integration with Windows lets you use an accessibility tool to read the contents of the search box when it is visible. You can also [automate file selection](docs/en/user-guide.md#automation) with a script or configure a compatible AI agent to find and select files on request without analyzing the screen.
+Its integration with Windows lets you use an accessibility tool to read the contents of the search box when it is visible. You can also [automate file selection](docs/en/user-guide.md#automation) with a script or configure a compatible AI agent to find and select files on request without analyzing the screen.
 
 FileSpacer can be set as the default file manager during installation or later in Settings. Files open with their usual Windows applications. Network folders use Windows' usual handling. [Windows integration](docs/en/user-guide.md#windows-integration).
 

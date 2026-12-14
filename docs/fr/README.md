@@ -18,6 +18,8 @@ FileSpacer est un gestionnaire de fichiers pour Windows fondé sur le [paradigme
 
 FileSpacer privilégie une expérience légère et épurée. Pour limiter l’accumulation des fenêtres, un inconvénient connu du paradigme spatial, FileSpacer ferme par défaut la fenêtre source à l’ouverture d’un dossier. Maintenir Ctrl pendant l’ouverture permet de la conserver pour travailler avec plusieurs dossiers à la fois. FileSpacer conserve une interface délibérément sobre, contrairement à certaines interfaces surchargées qui laissent juste assez de place entre les boutons pour entrevoir un fichier.
 
+FileSpacer s’appuie sur les fonctions d’accessibilité de Windows et n’intègre aucune IA. Pour [automatiser certaines tâches](#integration), vous pouvez choisir et configurer vous-même un agent d’IA compatible.
+
 <a id="system--languages"></a>**Système et langues :** Windows 10 ou version ultérieure, x64. Disponible en dix langues : anglais, français, allemand, italien, espagnol, portugais (Portugal), grec, polonais, néerlandais et ukrainien.
 
 <a id="privacy"></a>**Confidentialité :** **Aucune télémétrie, aucun suivi d’usage ni publicité.** Les vérifications de mises à jour contactent GitHub. Les vérifications hebdomadaires sont facultatives et désactivées par défaut. Téléchargement et installation demandent confirmation. Des fichiers de symboles qui accélèrent la gestion des gros dossiers sont téléchargés auprès de Microsoft ; c’est facultatif et activé par défaut. [Confidentialité](user-guide.md#privacy).
@@ -47,7 +49,7 @@ Les paquets WinGet sont en attente d’approbation dans leur catalogue.
 
 ## Intégration
 
-FileSpacer n’intègre aucune IA. Grâce à son interopérabilité avec Windows, vous pouvez utiliser un outil d’accessibilité pour lire le texte du champ de recherche lorsqu’il est affiché. Vous pouvez aussi [automatiser la sélection de fichiers](user-guide.md#automation) avec un script ou configurer un agent d’IA compatible pour qu’il retrouve et sélectionne des fichiers à votre demande, sans analyser l’écran.
+Grâce à son interopérabilité avec Windows, vous pouvez utiliser un outil d’accessibilité pour lire le texte du champ de recherche lorsqu’il est affiché. Vous pouvez aussi [automatiser la sélection de fichiers](user-guide.md#automation) avec un script ou configurer un agent d’IA compatible pour qu’il retrouve et sélectionne des fichiers à votre demande, sans analyser l’écran.
 
 FileSpacer peut être défini comme gestionnaire de fichiers par défaut à l’installation ou ensuite dans les paramètres. Les fichiers s’ouvrent avec leur application Windows habituelle. Les dossiers réseau suivent le fonctionnement de Windows. [Intégration Windows](user-guide.md#windows-integration).
 

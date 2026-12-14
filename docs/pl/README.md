@@ -17,6 +17,8 @@ FileSpacer to menedżer plików dla Windows oparty na [paradygmacie przestrzenny
 
 FileSpacer stawia na lekkość i przejrzystość. Aby ograniczyć gromadzenie okien, znaną wadę modelu przestrzennego, domyślnie zamyka okno źródłowe przy otwieraniu folderu. Przytrzymaj Ctrl, aby je zachować i pracować z kilkoma folderami. Interfejs celowo pozostaje dyskretny — w odróżnieniu od tych, w których między przyciskami ledwo można dostrzec plik.
 
+FileSpacer korzysta z funkcji ułatwień dostępu systemu Windows i nie ma wbudowanej sztucznej inteligencji. Aby [zautomatyzować niektóre zadania](#integration), możesz samodzielnie wybrać i skonfigurować zgodnego agenta AI.
+
 <a id="system--languages"></a>**System i języki:** Windows 10 lub nowszy, x64. Dziesięć języków: angielski, francuski, niemiecki, włoski, hiszpański, portugalski (Portugalia), grecki, polski, niderlandzki i ukraiński.
 
 <a id="privacy"></a>**Prywatność:** **Bez telemetrii, śledzenia użycia i reklam**. Sprawdzanie aktualizacji łączy się z GitHub. Cotygodniowe sprawdzanie jest opcjonalne i domyślnie wyłączone. Pobieranie i instalacja wymagają potwierdzenia. Pliki symboli, które przyspieszają obsługę dużych folderów, są pobierane od Microsoftu; jest to opcjonalne i domyślnie włączone. [Polityka prywatności](user-guide.md#privacy).
@@ -46,7 +48,7 @@ Pakiety WinGet oczekują na zatwierdzenie w katalogu.
 
 ## Integracja
 
-FileSpacer nie ma wbudowanej sztucznej inteligencji. Dzięki integracji z systemem Windows możesz użyć narzędzia ułatwień dostępu, aby odczytać zawartość widocznego pola wyszukiwania. Możesz też [zautomatyzować zaznaczanie plików](user-guide.md#automation) za pomocą skryptu lub skonfigurować zgodnego agenta AI tak, aby na Twoje polecenie wyszukiwał i zaznaczał pliki bez analizowania obrazu na ekranie.
+Dzięki integracji z systemem Windows możesz użyć narzędzia ułatwień dostępu, aby odczytać zawartość widocznego pola wyszukiwania. Możesz też [zautomatyzować zaznaczanie plików](user-guide.md#automation) za pomocą skryptu lub skonfigurować zgodnego agenta AI tak, aby na Twoje polecenie wyszukiwał i zaznaczał pliki bez analizowania obrazu na ekranie.
 
 FileSpacer można ustawić jako domyślny menedżer plików podczas instalacji lub później w ustawieniach. Pliki otwierają się w zwykłych aplikacjach Windows. Foldery sieciowe korzystają z obsługi Windows. [Integracja z Windows](user-guide.md#windows-integration).
 

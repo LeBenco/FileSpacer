@@ -18,6 +18,8 @@ FileSpacer ist ein Dateimanager für Windows nach dem [räumlichen Prinzip](http
 
 FileSpacer legt Wert auf eine schlanke und übersichtliche Bedienung. Damit sich nicht zu viele Fenster ansammeln – ein bekannter Nachteil dieses Prinzips –, schließt FileSpacer beim Öffnen eines Ordners standardmäßig das Ausgangsfenster. Halten Sie beim Öffnen Strg gedrückt, um es geöffnet zu lassen, wenn Sie mit mehreren Ordnern gleichzeitig arbeiten möchten. FileSpacer hält seine Oberfläche bewusst zurückhaltend, während manche überladenen Oberflächen zwischen all den Schaltflächen gerade noch einen Blick auf eine Datei erlauben.
 
+FileSpacer nutzt die Funktionen von Windows für Barrierefreiheit und enthält keine KI. Um [Aufgaben zu automatisieren](#integration), können Sie selbst einen kompatiblen KI-Agenten auswählen und einrichten.
+
 <a id="system--languages"></a>**System und Sprachen:** Windows 10 oder neuer, x64. In zehn Sprachen verfügbar: Englisch, Französisch, Deutsch, Italienisch, Spanisch, Portugiesisch (Portugal), Griechisch, Polnisch, Niederländisch und Ukrainisch.
 
 <a id="privacy"></a>**Datenschutz:** **Keine Telemetrie, Nutzungsverfolgung oder Werbung.** Update-Prüfungen verbinden sich mit GitHub. Wöchentliche Prüfungen sind optional und standardmäßig aus. Herunterladen und Installieren erfordern eine Bestätigung. Symboldateien, die den Umgang mit großen Ordnern beschleunigen, werden von Microsoft heruntergeladen; das ist optional und standardmäßig aktiviert. [Datenschutz](user-guide.md#privacy).
@@ -47,7 +49,7 @@ Die WinGet-Pakete warten auf die Freigabe im Katalog.
 
 ## Integration
 
-FileSpacer enthält keine KI. Dank der Integration in Windows können Sie mit einer Bedienungshilfe den Inhalt des sichtbaren Suchfelds auslesen. Sie können auch mit einem Skript die [Dateiauswahl automatisieren](user-guide.md#automation) oder einen kompatiblen KI-Agenten so einrichten, dass er auf Ihren Wunsch Dateien sucht und auswählt, ohne den Bildschirm auszuwerten.
+Dank der Integration in Windows können Sie mit einer Bedienungshilfe den Inhalt des sichtbaren Suchfelds auslesen. Sie können auch mit einem Skript die [Dateiauswahl automatisieren](user-guide.md#automation) oder einen kompatiblen KI-Agenten so einrichten, dass er auf Ihren Wunsch Dateien sucht und auswählt, ohne den Bildschirm auszuwerten.
 
 FileSpacer lässt sich bei der Installation oder später in den Einstellungen zum Standard-Dateimanager machen. Dateien öffnen sich in ihrer üblichen Windows-Anwendung. Netzwerkordner verwenden das gewohnte Windows-Verhalten. [Windows-Integration](user-guide.md#windows-integration).
 
