@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Build the downloadable skill or verify it against the example sources."""
+"""Build or verify the instructions-only FileSpacer skill archive."""
 
 import argparse
 from pathlib import Path
@@ -15,17 +15,12 @@ def main():
     members = {
         "SKILL.md": example / "filespacer" / "SKILL.md",
         "agents/openai.yaml": example / "filespacer" / "agents" / "openai.yaml",
-        "scripts/SpacerDemo.ps1": example / "SpacerDemo.ps1",
-        "scripts/SpacerDemo.cs": example / "SpacerDemo.cs",
         "LICENSE": example.parents[1] / "LICENSE",
     }
-    # Keep Windows helpers byte-identical across LF and CRLF checkouts.
-    contents = {}
-    for name, path in members.items():
-        text = path.read_text(encoding="utf-8")
-        if name.startswith("scripts/"):
-            text = text.replace("\n", "\r\n")
-        contents["filespacer/" + name] = text.encode("utf-8")
+    contents = {
+        "filespacer/" + name: path.read_text(encoding="utf-8").encode("utf-8")
+        for name, path in members.items()
+    }
 
     if not args.check:
         with ZipFile(output, "w") as archive:
