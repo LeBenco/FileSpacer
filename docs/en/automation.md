@@ -4,7 +4,7 @@
 
 [Français](../fr/automation.md) · [User guide](user-guide.md#automation) · [Try the PowerShell example](../../examples/automation/README.md)
 
-**Privacy first.** FileSpacer has no built-in AI. Its Windows interfaces can expose folder paths, file names, selections and queries to a local client. The example reads metadata and controls, leaves document contents untouched and makes no requests to an AI service. A separate assistant may send information elsewhere. Check its permissions and data handling before sharing anything.
+**Privacy first.** FileSpacer has no built-in AI and sends no data to AI services. You can use standard Windows interfaces to query FileSpacer from a local script. When you run the example, you can retrieve paths, selections and search terms without opening documents or contacting an AI service. If you choose to use an external assistant, check its permissions and what data it shares with third parties.
 
 <a id="choose-an-interface"></a>
 
@@ -19,7 +19,7 @@
 | Open a folder | Run FileSpacer.exe with a folder path | Wait for registration and then the expected contents |
 | Activate or restore a window | `ShowWindowAsync` and `SetForegroundWindow` | Read the foreground HWND and minimized state |
 
-The [example](../../examples/automation/README.md) runs outside FileSpacer in Windows PowerShell 5.1 x64. Its parameters belong to the script. FileSpacer supplies no built-in MCP server or dedicated JSON endpoint. A typical use is to select two invoices in FileSpacer and pass only those paths to a local comparison tool.
+The [example](../../examples/automation/README.md) runs outside FileSpacer in Windows PowerShell 5.1 x64. Its parameters belong to the script. FileSpacer supplies no built-in MCP server or dedicated JSON endpoint. For example, you can use the script to select two invoices. To compare them, you can then pass the two paths to a local tool of your choice.
 
 <a id="find-the-view"></a>
 

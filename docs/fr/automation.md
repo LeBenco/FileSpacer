@@ -4,7 +4,7 @@
 
 [English](../en/automation.md) · [Guide d’utilisation](user-guide.md#automation) · [Essayer l’exemple PowerShell](../../examples/automation/README.fr.md)
 
-**Confidentialité.** FileSpacer n’intègre aucune IA. Ses interfaces Windows permettent à un outil local de lire des chemins, des noms de fichiers, des sélections et des recherches. L’exemple lit des métadonnées et interroge les contrôles sans ouvrir les documents ni contacter un service d’IA. Un assistant externe peut transmettre des informations à un tiers. Vérifiez ses autorisations et son traitement des données avant tout partage.
+**Confidentialité.** FileSpacer n’intègre aucune IA et n’envoie aucune donnée à un service d’IA. Vous pouvez utiliser les interfaces standard de Windows pour interroger FileSpacer depuis un script local. Lorsque vous lancez l’exemple, vous obtenez notamment les chemins, la sélection et le texte de recherche sans ouvrir les documents ni contacter un service d’IA. Si vous choisissez d’utiliser un assistant externe, vérifiez ses autorisations et les éventuels transferts de données à des tiers.
 
 <a id="choose-an-interface"></a>
 
@@ -19,7 +19,7 @@
 | Ouvrir un dossier | Lancer FileSpacer.exe avec le chemin du dossier | Attendre l’enregistrement puis la présence des éléments attendus |
 | Activer ou restaurer une fenêtre | `ShowWindowAsync` et `SetForegroundWindow` | Vérifier la fenêtre au premier plan et l’état réduit |
 
-L’[exemple](../../examples/automation/README.fr.md) s’exécute dans un processus Windows PowerShell 5.1 x64 distinct de FileSpacer. Les paramètres décrits appartiennent au script. FileSpacer ne fournit ni serveur MCP intégré ni interface JSON dédiée. Un cas pratique consiste à sélectionner deux factures dans FileSpacer et à transmettre uniquement ces deux chemins à un outil local de comparaison.
+L’[exemple](../../examples/automation/README.fr.md) s’exécute dans un processus Windows PowerShell 5.1 x64 distinct de FileSpacer. Les paramètres décrits appartiennent au script. FileSpacer ne fournit ni serveur MCP intégré ni interface JSON dédiée. Vous pouvez par exemple sélectionner deux factures avec le script. Pour les comparer, vous pouvez ensuite transmettre vous-même les deux chemins à un outil local de votre choix.
 
 <a id="find-the-view"></a>
 
