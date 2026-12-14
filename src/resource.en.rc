@@ -101,6 +101,8 @@ STRINGTABLE {
 	IDS_FOLDER_STATUS,          "%1!d! items"
 	IDS_FOLDER_STATUS_SEL,      "%1!d! items    %2!d! selected"
 	IDS_FOLDER_STATUS_SEL_SIZE, "%1!d! items    %2!d! selected    %3!s!"
+    IDS_DRIVE_UNAVAILABLE,  "Cannot open drive or share %1!s!.\n\n%3!s! (error %2!lu!)"
+    IDS_DRIVE_CHANGED,      "Drive %1!s! no longer points to its original network location."
     IDS_FOLDER_ERROR,       "Couldn't open folder"
 
     IDS_SUCCESS_CAPTION,    "Success"

@@ -101,6 +101,8 @@ STRINGTABLE {
 	IDS_FOLDER_STATUS,          "%1!d! items"
 	IDS_FOLDER_STATUS_SEL,      "%1!d! items    %2!d! geselecteerd"
 	IDS_FOLDER_STATUS_SEL_SIZE, "%1!d! items    %2!d! geselecteerd    %3!s!"
+    IDS_DRIVE_UNAVAILABLE,  "Kan station of gedeelde map %1!s! niet openen.\n\n%3!s! (fout %2!lu!)"
+    IDS_DRIVE_CHANGED,      "Station %1!s! verwijst niet meer naar de oorspronkelijke netwerklocatie."
     IDS_FOLDER_ERROR,       "Kan de map niet openen"
 
     IDS_SUCCESS_CAPTION,    "Voltooid"

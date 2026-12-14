@@ -101,6 +101,8 @@ STRINGTABLE {
 	IDS_FOLDER_STATUS,          "Elementy: %1!d!"
 	IDS_FOLDER_STATUS_SEL,      "Elementy: %1!d!    zaznaczone: %2!d!"
 	IDS_FOLDER_STATUS_SEL_SIZE, "Elementy: %1!d!    zaznaczone: %2!d!    %3!s!"
+    IDS_DRIVE_UNAVAILABLE,  "Nie można otworzyć dysku lub udziału %1!s!.\n\n%3!s! (błąd %2!lu!)"
+    IDS_DRIVE_CHANGED,      "Dysk %1!s! nie wskazuje już pierwotnej lokalizacji sieciowej."
     IDS_FOLDER_ERROR,       "Nie można otworzyć folderu"
 
     IDS_SUCCESS_CAPTION,    "Powodzenie"

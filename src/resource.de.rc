@@ -101,6 +101,8 @@ STRINGTABLE {
 	IDS_FOLDER_STATUS,          "%1!d! Elemente"
 	IDS_FOLDER_STATUS_SEL,      "%1!d! Elemente    %2!d! ausgewählt"
 	IDS_FOLDER_STATUS_SEL_SIZE, "%1!d! Elemente    %2!d! ausgewählt    %3!s!"
+    IDS_DRIVE_UNAVAILABLE,  "Laufwerk oder Freigabe %1!s! kann nicht geöffnet werden.\n\n%3!s! (Fehler %2!lu!)"
+    IDS_DRIVE_CHANGED,      "Laufwerk %1!s! verweist nicht mehr auf den ursprünglichen Netzwerkpfad."
     IDS_FOLDER_ERROR,       "Ordner konnte nicht geöffnet werden"
 
     IDS_SUCCESS_CAPTION,    "Erfolgreich"

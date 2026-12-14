@@ -101,6 +101,8 @@ STRINGTABLE {
 	IDS_FOLDER_STATUS,          "%1!d! itens"
 	IDS_FOLDER_STATUS_SEL,      "%1!d! itens    %2!d! selecionados"
 	IDS_FOLDER_STATUS_SEL_SIZE, "%1!d! itens    %2!d! selecionados    %3!s!"
+    IDS_DRIVE_UNAVAILABLE,  "Não foi possível abrir a unidade ou a partilha %1!s!.\n\n%3!s! (erro %2!lu!)"
+    IDS_DRIVE_CHANGED,      "A unidade %1!s! já não aponta para a localização de rede original."
     IDS_FOLDER_ERROR,       "Não foi possível abrir a pasta"
 
     IDS_SUCCESS_CAPTION,    "Operação concluída"

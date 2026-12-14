@@ -101,6 +101,8 @@ STRINGTABLE {
 	IDS_FOLDER_STATUS,          "Елементів: %1!d!"
 	IDS_FOLDER_STATUS_SEL,      "Елементів: %1!d!    вибрано: %2!d!"
 	IDS_FOLDER_STATUS_SEL_SIZE, "Елементів: %1!d!    вибрано: %2!d!    %3!s!"
+    IDS_DRIVE_UNAVAILABLE,  "Не вдалося відкрити диск або спільний ресурс %1!s!.\n\n%3!s! (помилка %2!lu!)"
+    IDS_DRIVE_CHANGED,      "Диск %1!s! більше не вказує на початкове мережеве розташування."
     IDS_FOLDER_ERROR,       "Не вдалося відкрити папку"
 
     IDS_SUCCESS_CAPTION,    "Успіх"

@@ -101,6 +101,8 @@ STRINGTABLE {
     IDS_FOLDER_STATUS,          "%1!d! éléments"
     IDS_FOLDER_STATUS_SEL,      "%1!d! éléments    %2!d! sélectionnés"
     IDS_FOLDER_STATUS_SEL_SIZE, "%1!d! éléments    %2!d! sélectionnés    %3!s!"
+    IDS_DRIVE_UNAVAILABLE,  "Impossible d’ouvrir le lecteur ou le partage %1!s!.\n\n%3!s! (erreur %2!lu!)"
+    IDS_DRIVE_CHANGED,      "Le lecteur %1!s! ne correspond plus à son emplacement réseau d’origine."
     IDS_FOLDER_ERROR,       "Impossible d'ouvrir le dossier"
 
     IDS_SUCCESS_CAPTION,    "Opération réussie"

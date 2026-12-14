@@ -101,6 +101,8 @@ STRINGTABLE {
 	IDS_FOLDER_STATUS,          "%1!d! στοιχεία"
 	IDS_FOLDER_STATUS_SEL,      "%1!d! στοιχεία    %2!d! επιλεγμένα"
 	IDS_FOLDER_STATUS_SEL_SIZE, "%1!d! στοιχεία    %2!d! επιλεγμένα    %3!s!"
+    IDS_DRIVE_UNAVAILABLE,  "Δεν είναι δυνατό το άνοιγμα της μονάδας ή του κοινόχρηστου πόρου %1!s!.\n\n%3!s! (σφάλμα %2!lu!)"
+    IDS_DRIVE_CHANGED,      "Η μονάδα %1!s! δεν αντιστοιχεί πλέον στην αρχική θέση δικτύου."
     IDS_FOLDER_ERROR,       "Δεν ήταν δυνατό το άνοιγμα του φακέλου"
 
     IDS_SUCCESS_CAPTION,    "Επιτυχία"
