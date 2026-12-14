@@ -6,7 +6,7 @@
 
 ## 1.7.5
 
-- Fixed long delays before mapped network drives opened from Quick Access. Quick Access now reports window creation failures.
+- Fixed delays when opening network drives. FileSpacer now checks access in the background and reports unavailable or reassigned drives. Quick Access also reports window creation failures.
 
 <a id="174"></a>
 
