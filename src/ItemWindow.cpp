@@ -171,7 +171,8 @@ std::atomic<unsigned> NavigationMenuRequest::active[2] = {};
 struct ItemValidation {
     HWND window = nullptr;
     UINT token = 0;
-    std::wstring path;
+    std::wstring path, expectedProperty;
+    bool refresh = false; // UI thread only, coalesces F5 with activation.
     CComHeapPtr<ITEMIDLIST> idList; // The item, for the search of a moved target.
     std::vector<uint8_t> linkState; // Opaque IPersistStream data, never an apartment-bound interface.
     void *target = nullptr; // The ITEMIDLIST found elsewhere, exchanged atomically.
@@ -423,6 +424,7 @@ void ItemWindow::expireFolderState(HWND hwnd) {
 ItemWindow::ItemWindow(IShellItem *const item, const std::wstring &identity)
         : item(item),
           identityProperty(folderWindowProperty(identity)),
+          networkRoot(identity.compare(0, 7, L"path:\\\\") == 0 ? driveRootPath(item) : std::wstring{}),
           ntfsIdentity(identity.compare(0, 5, L"ntfs:") == 0),
           proxyIcon(this) {
     taskbarGrouped = settings::getGroupFolderWindows();
@@ -1350,7 +1352,17 @@ LRESULT ItemWindow::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
         // The worker's result stands: no second check, no search on this thread.
         if (wParam == ERROR_SUCCESS) {
             recordFolderAccess(S_OK);
+            if (result && result->refresh && isWindowOperational()) refresh();
             return 0;
+        }
+        if (result && !result->expectedProperty.empty()) {
+            const auto detail = driveErrorMessage(result->path, HRESULT_FROM_WIN32(static_cast<DWORD>(wParam)));
+            // Dismissing the dialog reactivates the window. Keep this check
+            // pending until then, and discard it if the item changed.
+            validationPending = true;
+            MessageBoxW(hwnd, detail.c_str(), getString(IDS_ERROR_CAPTION), MB_OK | MB_ICONERROR);
+            if (!isWindowOperational() || validationToken != result->token) return 0;
+            validationPending = false;
         }
         CComHeapPtr<ITEMIDLIST> target;
         if (result) target.Attach(static_cast<ITEMIDLIST *>(InterlockedExchangePointer(&result->target, nullptr)));
@@ -1382,13 +1394,9 @@ void ItemWindow::onCreate() {
     iconThread.Attach(new IconThread(item, this));
     iconThread->start();
 
-    // SetIDList can wait for the server on the window thread. A mapped
-    // drive root needs access checks, but cannot move within its drive.
-    CComHeapPtr<wchar_t> path;
-    const bool mappedRoot = !ntfsIdentity && SUCCEEDED(item->GetDisplayName(SIGDN_FILESYSPATH, &path))
-        && PathGetDriveNumberW(path) >= 0 && PathIsRootW(path) && GetDriveTypeW(path) == DRIVE_REMOTE;
+    // A network root cannot move within its drive. SetIDList can wait for the server.
     CComHeapPtr<ITEMIDLIST> idList;
-    if (!mappedRoot && checkHR(SHGetIDListFromObject(item, &idList))) {
+    if (networkRoot.empty() && checkHR(SHGetIDListFromObject(item, &idList))) {
         if (checkHR(link.CoCreateInstance(__uuidof(ShellLink)))) {
             checkHR(link->SetIDList(idList));
         }
@@ -1673,7 +1681,8 @@ bool ItemWindow::onCommand(WORD command) {
             reopenLastWindow(hwnd);
             return true;
         case IDM_REFRESH:
-            if (resolveItem())
+            if (!networkRoot.empty()) validateItem(true);
+            else if (resolveItem())
                 refresh();
             return true;
         case IDM_PROXY_MENU: {
@@ -2276,7 +2285,8 @@ void ItemWindow::registerShellNotify() {
         SHChangeNotifyEntry notifEntry = {idList, FALSE};
         shellNotifyID = SHChangeNotifyRegister(hwnd,
             SHCNRF_ShellLevel | SHCNRF_InterruptLevel | SHCNRF_NewDelivery,
-            SHCNE_DELETE | SHCNE_RENAMEITEM | (isFolder() ? (SHCNE_RMDIR | SHCNE_RENAMEFOLDER) : 0),
+            SHCNE_DELETE | SHCNE_RENAMEITEM | (isFolder() ? (SHCNE_RMDIR | SHCNE_RENAMEFOLDER) : 0)
+                | (networkRoot.empty() ? 0 : SHCNE_DRIVEREMOVED | SHCNE_DRIVEADD | SHCNE_NETUNSHARE),
             MSG_SHELL_NOTIFY, 1, &notifEntry);
     }
     // One Shell-only registration per process; filesystem interrupts stay local.
@@ -2368,6 +2378,12 @@ void ItemWindow::handleShellChange(LONG event, PCIDLIST_ABSOLUTE oldID,
     // strict ancestors. Their accepted events never overlap.
     const bool matches = ancestorNotification ? !sameItem : sameItem;
     if (matches) {
+        // A drive label change is not a folder move. A disconnected root
+        // must not transfer its identity or lose its stored window state.
+        if (!networkRoot.empty()) {
+            validateItem();
+            return;
+        }
         if (event & (SHCNE_DELETE | SHCNE_RMDIR)) {
             if (ntfsIdentity) {
                 CComPtr<IShellItem> currentItem = item;
@@ -2453,14 +2469,22 @@ bool linkTargetMoved(IShellLink *link, const ITEMIDLIST *current, ITEMIDLIST **t
 }
 } // namespace
 
-void ItemWindow::validateItem() {
-    if (closing || deleted || validationPending) return; // one check in flight
+void ItemWindow::recheckNetworkRoot() {
+    if (!networkRoot.empty() && isWindowOperational()) validateItem();
+}
+
+void ItemWindow::validateItem(bool refreshAfter) {
+    if (closing || deleted) return;
+    if (validationPending) {
+        if (refreshAfter && pendingValidation) pendingValidation->refresh = true;
+        return;
+    }
     CComPtr<ItemWindow> keepAlive(this);
     const UINT generation = validationToken; // Preparation can dispatch a change of item.
     CComPtr<IShellItem> checkedItem = item;
     CComPtr<IShellLink> checkedLink = link;
     CComHeapPtr<wchar_t> path;
-    const HRESULT named = checkedItem->GetDisplayName(SIGDN_FILESYSPATH, &path);
+    const HRESULT named = networkRoot.empty() ? checkedItem->GetDisplayName(SIGDN_FILESYSPATH, &path) : S_OK;
     if (!isWindowOperational() || generation != validationToken) return;
     if (FAILED(named)) {
         resolveItem(); // Virtual items keep the synchronous Shell validation.
@@ -2469,8 +2493,13 @@ void ItemWindow::validateItem() {
     auto pending = std::make_shared<ItemValidation>();
     pending->window = hwnd;
     pending->token = ++nextValidationToken;
-    pending->path = path.m_pData;
-    if (checkedLink) {
+    pending->refresh = refreshAfter;
+    if (networkRoot.empty()) pending->path = path.m_pData;
+    else {
+        pending->path = networkRoot;
+        pending->expectedProperty = identityProperty;
+    }
+    if (checkedLink && networkRoot.empty()) {
         if (!checkHR(SHGetIDListFromObject(checkedItem, &pending->idList))
                 || !checkHR(saveValidationLink(checkedLink, pending->linkState))) {
             // Only the search for a moved target is given up, not the validation.
@@ -2482,7 +2511,7 @@ void ItemWindow::validateItem() {
     auto *const work = new std::shared_ptr<ItemValidation>(pending); // The callback frees its reference.
     if (!checkLE(TrySubmitThreadpoolCallback(validateItemPath, work, nullptr))) {
         delete work; // Not submitted: still owned here.
-        resolveItem();
+        if (networkRoot.empty()) resolveItem();
         return;
     }
     validationToken = pending->token;
@@ -2497,7 +2526,11 @@ VOID CALLBACK ItemWindow::validateItemPath(PTP_CALLBACK_INSTANCE, void *const co
         static_cast<std::shared_ptr<ItemValidation> *>(context));
     ItemValidation &pending = **owner;
     DWORD error = ERROR_SUCCESS; // Else the Windows error the receiver records as an access failure.
-    if (GetFileAttributesW(pending.path.c_str()) == INVALID_FILE_ATTRIBUTES) {
+    if (!pending.expectedProperty.empty()) {
+        try {
+            error = validateNetworkRoot(pending.path.c_str(), pending.expectedProperty);
+        } catch (const std::bad_alloc &) { error = ERROR_OUTOFMEMORY; }
+    } else if (GetFileAttributesW(pending.path.c_str()) == INVALID_FILE_ATTRIBUTES) {
         error = GetLastError();
         if (error == ERROR_SUCCESS) error = ERROR_FILE_NOT_FOUND;
     }
@@ -2526,6 +2559,10 @@ VOID CALLBACK ItemWindow::validateItemPath(PTP_CALLBACK_INSTANCE, void *const co
 bool ItemWindow::resolveItem() {
     if (closing || deleted) // can happen when closing save prompt (window is activated)
         return true;
+    if (!networkRoot.empty()) {
+        validateItem();
+        return false;
+    }
     SFGAOF attr = 0;
     // A failed validation establishes an access failure, not a deletion.
     HRESULT validation = item->GetAttributes(SFGAO_VALIDATE, &attr);
@@ -2564,7 +2601,7 @@ void ItemWindow::itemMoved(IShellItem *const newItem) {
     item = newItem;
     link = nullptr;
     CComHeapPtr<ITEMIDLIST> idList;
-    if (checkHR(SHGetIDListFromObject(item, &idList))) {
+    if (networkRoot.empty() && checkHR(SHGetIDListFromObject(item, &idList))) {
         if (checkHR(link.CoCreateInstance(__uuidof(ShellLink)))) {
             checkHR(link->SetIDList(idList));
         }
@@ -2582,9 +2619,13 @@ void ItemWindow::onItemChanged() {
     // A check of the former item in flight no longer concerns this window.
     validationPending = false;
     pendingValidation.reset();
-    // Local NTFS identities survive rename/move; path-based identities follow the new path.
-    const auto identity = getFolderIdentity(item);
-    std::wstring property = folderWindowProperty(identity);
+    // A view provider change also gets here. Keep the network root bound
+    // to the original share and leave mapping queries to validation.
+    std::wstring identity, property;
+    if (networkRoot.empty()) {
+        identity = getFolderIdentity(item);
+        property = folderWindowProperty(identity);
+    } else recheckNetworkRoot();
     if (!property.empty() && property != identityProperty
             && SetPropW(hwnd, property.c_str(), reinterpret_cast<HANDLE>(1))) {
         const std::string newKey = folderStateKey(property);
