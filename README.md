@@ -17,7 +17,7 @@ FileSpacer is a file manager for Windows built around the [spatial paradigm](htt
 
 FileSpacer prioritizes a lightweight and uncluttered experience. To address the accumulation of windows, a recognized drawback of the spatial paradigm, FileSpacer closes the source window by default when a folder is opened. Hold Ctrl while opening a folder to keep the source window open when you want to work with several folders at once. FileSpacer also keeps its interface deliberately understated, unlike some cluttered interfaces that leave just enough room between the buttons to glimpse a file.
 
-FileSpacer can work with your automation tools. It uses Windows accessibility features and has no built-in AI. If you want to [use a compatible AI agent](#integration), you choose and configure it yourself.
+FileSpacer can work with your automation tools. It uses Windows accessibility features and has no built-in AI. If you want to [use a compatible AI agent](#file-automation), you choose and configure it yourself.
 
 <a id="system--languages"></a>**System & Languages:** Windows 10 or later, x64. Available in ten languages: English, French, German, Italian, Spanish, Portuguese (Portugal), Greek, Polish, Dutch and Ukrainian.
 
@@ -48,19 +48,19 @@ WinGet packages are awaiting catalog approval.
 
 ## Integration
 
-Standard Windows interfaces let you [control FileSpacer](docs/en/user-guide.md#automation) with a script or an AI agent you have configured, without analyzing the screen.
+FileSpacer can be set as the default file manager during installation or later in Settings. Files open with their usual Windows applications. Network folders use Windows' usual handling. [Windows integration](docs/en/user-guide.md#windows-integration).
+
+With **Everything**, advanced searches can be launched from FileSpacer's search field, in the current folder and its subfolders or across all indexed files. Results open in Everything. [Integration and usage](docs/en/user-guide.md#everything).
+
+With **Nilesoft Shell**, FileSpacer's menus can use its themes and custom commands. Configuration adjustments are recommended for a consistent appearance. [Integration and configuration](docs/en/user-guide.md#nilesoft-shell).
+
+<a id="file-automation"></a>Standard Windows interfaces let you [control FileSpacer](docs/en/user-guide.md#automation) with a script or an AI agent you have configured, without analyzing the screen.
 
 - Find an open folder and list the files and subfolders in its current view.
 - Check the current selection or select files by path.
 - Read the search box and filter the folder by name when the toolbar is visible.
 - Open a folder or restore its window if minimized.
 - Ask Windows to bring the window to the foreground.
-
-FileSpacer can be set as the default file manager during installation or later in Settings. Files open with their usual Windows applications. Network folders use Windows' usual handling. [Windows integration](docs/en/user-guide.md#windows-integration).
-
-With **Everything**, advanced searches can be launched from FileSpacer's search field, in the current folder and its subfolders or across all indexed files. Results open in Everything. [Integration and usage](docs/en/user-guide.md#everything).
-
-With **Nilesoft Shell**, FileSpacer's menus can use its themes and custom commands. Configuration adjustments are recommended for a consistent appearance. [Integration and configuration](docs/en/user-guide.md#nilesoft-shell).
 
 <a id="build"></a>
 

@@ -18,7 +18,7 @@ FileSpacer ist ein Dateimanager für Windows nach dem [räumlichen Prinzip](http
 
 FileSpacer legt Wert auf eine schlanke und übersichtliche Bedienung. Damit sich nicht zu viele Fenster ansammeln – ein bekannter Nachteil dieses Prinzips –, schließt FileSpacer beim Öffnen eines Ordners standardmäßig das Ausgangsfenster. Halten Sie beim Öffnen Strg gedrückt, um es geöffnet zu lassen, wenn Sie mit mehreren Ordnern gleichzeitig arbeiten möchten. FileSpacer hält seine Oberfläche bewusst zurückhaltend, während manche überladenen Oberflächen zwischen all den Schaltflächen gerade noch einen Blick auf eine Datei erlauben.
 
-FileSpacer lässt sich mit Ihren Automatisierungswerkzeugen nutzen. Es nutzt die Windows-Funktionen für Barrierefreiheit und enthält keine KI. Wenn Sie [einen KI-Agenten verwenden](#integration) möchten, wählen Sie selbst einen kompatiblen Agenten aus und richten ihn ein.
+FileSpacer lässt sich mit Ihren Automatisierungswerkzeugen nutzen. Es nutzt die Windows-Funktionen für Barrierefreiheit und enthält keine KI. Wenn Sie [einen KI-Agenten verwenden](#file-automation) möchten, wählen Sie selbst einen kompatiblen Agenten aus und richten ihn ein.
 
 <a id="system--languages"></a>**System und Sprachen:** Windows 10 oder neuer, x64. In zehn Sprachen verfügbar: Englisch, Französisch, Deutsch, Italienisch, Spanisch, Portugiesisch (Portugal), Griechisch, Polnisch, Niederländisch und Ukrainisch.
 
@@ -49,19 +49,19 @@ Die WinGet-Pakete warten auf die Freigabe im Katalog.
 
 ## Integration
 
-Über die Standardschnittstellen von Windows können Sie [FileSpacer steuern](user-guide.md#automation), ohne den Bildschirm auszuwerten. Dazu verwenden Sie ein Skript oder einen selbst eingerichteten KI-Agenten.
+FileSpacer lässt sich bei der Installation oder später in den Einstellungen zum Standard-Dateimanager machen. Dateien öffnen sich in ihrer üblichen Windows-Anwendung. Netzwerkordner verwenden das gewohnte Windows-Verhalten. [Windows-Integration](user-guide.md#windows-integration).
+
+Mit **Everything** lassen sich erweiterte Suchanfragen aus FileSpacers Suchfeld starten: im aktuellen Ordner samt Unterordnern oder in allen indizierten Dateien. Die Ergebnisse erscheinen in Everything. [Integration und Verwendung](user-guide.md#everything).
+
+Mit **Nilesoft Shell** können FileSpacers Menüs dessen Designs und angepasste Befehle verwenden. Für ein stimmiges Erscheinungsbild empfiehlt sich eine angepasste Konfiguration. [Integration und Konfiguration](user-guide.md#nilesoft-shell).
+
+<a id="file-automation"></a>Über die Standardschnittstellen von Windows können Sie [FileSpacer steuern](user-guide.md#automation), ohne den Bildschirm auszuwerten. Dazu verwenden Sie ein Skript oder einen selbst eingerichteten KI-Agenten.
 
 - Einen geöffneten Ordner finden und die angezeigten Dateien und Unterordner auflisten.
 - Die aktuelle Auswahl abfragen oder Dateien anhand ihrer Pfade auswählen.
 - Bei sichtbarer Symbolleiste den Inhalt des Suchfelds auslesen und den Ordner nach Namen filtern.
 - Einen Ordner öffnen oder sein minimiertes Fenster wiederherstellen.
 - Windows auffordern, das Fenster in den Vordergrund zu holen.
-
-FileSpacer lässt sich bei der Installation oder später in den Einstellungen zum Standard-Dateimanager machen. Dateien öffnen sich in ihrer üblichen Windows-Anwendung. Netzwerkordner verwenden das gewohnte Windows-Verhalten. [Windows-Integration](user-guide.md#windows-integration).
-
-Mit **Everything** lassen sich erweiterte Suchanfragen aus FileSpacers Suchfeld starten: im aktuellen Ordner samt Unterordnern oder in allen indizierten Dateien. Die Ergebnisse erscheinen in Everything. [Integration und Verwendung](user-guide.md#everything).
-
-Mit **Nilesoft Shell** können FileSpacers Menüs dessen Designs und angepasste Befehle verwenden. Für ein stimmiges Erscheinungsbild empfiehlt sich eine angepasste Konfiguration. [Integration und Konfiguration](user-guide.md#nilesoft-shell).
 
 <a id="build"></a>
 

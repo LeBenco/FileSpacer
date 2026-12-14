@@ -18,7 +18,7 @@ O FileSpacer é um gestor de ficheiros para Windows baseado no [paradigma espaci
 
 O FileSpacer privilegia uma experiência leve e descomplicada. Para limitar a acumulação de janelas, uma desvantagem conhecida do paradigma espacial, o FileSpacer fecha por predefinição a janela de origem ao abrir uma pasta. Mantenha Ctrl premido durante a abertura para a conservar quando quiser trabalhar com várias pastas ao mesmo tempo. O FileSpacer mantém uma interface deliberadamente sóbria, ao contrário de certas interfaces sobrecarregadas que mal deixam espaço entre os botões para se vislumbrar um ficheiro.
 
-O FileSpacer pode funcionar com as suas ferramentas de automatização. Utiliza as funcionalidades de acessibilidade do Windows e não inclui IA. Se quiser [utilizar um agente de IA](#integration), cabe-lhe escolher e configurar um agente compatível.
+O FileSpacer pode funcionar com as suas ferramentas de automatização. Utiliza as funcionalidades de acessibilidade do Windows e não inclui IA. Se quiser [utilizar um agente de IA](#file-automation), cabe-lhe escolher e configurar um agente compatível.
 
 <a id="system--languages"></a>**Sistema e idiomas:** Windows 10 ou posterior, x64. Disponível em dez idiomas: inglês, francês, alemão, italiano, espanhol, português (Portugal), grego, polaco, neerlandês e ucraniano.
 
@@ -49,19 +49,19 @@ Os pacotes WinGet aguardam aprovação no catálogo.
 
 ## Integração
 
-As interfaces padrão do Windows permitem-lhe [controlar o FileSpacer](user-guide.md#automation) com um script ou um agente de IA que tenha configurado, sem analisar o ecrã.
+O FileSpacer pode ser definido como gestor de ficheiros predefinido na instalação ou mais tarde nas definições. Os ficheiros abrem na aplicação habitual do Windows. As pastas de rede seguem o funcionamento normal do Windows. [Integração com o Windows](user-guide.md#windows-integration).
+
+Com o **Everything**, é possível iniciar pesquisas avançadas a partir do campo do FileSpacer, na pasta atual e nas subpastas ou em todos os ficheiros indexados. Os resultados abrem no Everything. [Integração e utilização](user-guide.md#everything).
+
+Com o **Nilesoft Shell**, os menus do FileSpacer podem usar os seus temas e comandos personalizados. Recomenda-se adaptar a configuração para uma integração visual coerente. [Integração e configuração](user-guide.md#nilesoft-shell).
+
+<a id="file-automation"></a>As interfaces padrão do Windows permitem-lhe [controlar o FileSpacer](user-guide.md#automation) com um script ou um agente de IA que tenha configurado, sem analisar o ecrã.
 
 - Localizar uma pasta aberta e listar os ficheiros e as subpastas apresentados.
 - Consultar a seleção atual ou selecionar ficheiros pelo caminho.
 - Ler o texto da caixa de pesquisa e filtrar a pasta por nome quando a barra de ferramentas está visível.
 - Abrir uma pasta ou restaurar a respetiva janela se estiver minimizada.
 - Pedir ao Windows que coloque a janela em primeiro plano.
-
-O FileSpacer pode ser definido como gestor de ficheiros predefinido na instalação ou mais tarde nas definições. Os ficheiros abrem na aplicação habitual do Windows. As pastas de rede seguem o funcionamento normal do Windows. [Integração com o Windows](user-guide.md#windows-integration).
-
-Com o **Everything**, é possível iniciar pesquisas avançadas a partir do campo do FileSpacer, na pasta atual e nas subpastas ou em todos os ficheiros indexados. Os resultados abrem no Everything. [Integração e utilização](user-guide.md#everything).
-
-Com o **Nilesoft Shell**, os menus do FileSpacer podem usar os seus temas e comandos personalizados. Recomenda-se adaptar a configuração para uma integração visual coerente. [Integração e configuração](user-guide.md#nilesoft-shell).
 
 <a id="build"></a>
 
