@@ -3,6 +3,7 @@
 #include <shlobj.h>
 #include <shlwapi.h>
 #include <atlbase.h>
+#include "FolderIdentity.h"
 #include <cstdint>
 #include <cstdio>
 #include <memory>
@@ -127,7 +128,20 @@ void checkCase(const std::wstring &root, unsigned index, bool moved, bool otherP
             require(SUCCEEDED(SHCreateItemFromIDList(target, IID_PPV_ARGS(&found)))
                 && SUCCEEDED(found->GetDisplayName(SIGDN_FILESYSPATH, &path)), "Resolved path unavailable");
             require(_wcsicmp(path, after.c_str()) == 0, "Worker resolved a different folder");
-        } else require(!target, "Accessible folder unexpectedly retargeted");
+        } else {
+            require(!target, "Accessible folder unexpectedly retargeted");
+            auto drive = std::make_shared<ItemValidation>();
+            drive->window = window.get();
+            drive->token = pending->token + 1;
+            drive->path = root.substr(0, 3);
+            require(isDriveRoot(drive->path.c_str()) && GetDriveTypeW(drive->path.c_str()) == DRIVE_FIXED,
+                "Local drive fixture unavailable");
+            drive->expectedProperty = folderWindowProperty(L"path:\\\\SERVER\\SHARE");
+            received = {};
+            runWorker(drive);
+            require(received.count == 1 && received.token == drive->token && received.error == ERROR_NOT_SAME_DEVICE,
+                "Local drive accepted as a previous network mapping");
+        }
         std::printf("PASS: production worker %s, exact target and posted token checked\n",
             !moved ? "accessible path" : otherParent ? "moved folder" : "renamed folder");
     } catch (...) {
