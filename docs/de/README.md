@@ -47,7 +47,7 @@ Die WinGet-Pakete warten auf die Freigabe im Katalog.
 
 ## Integration
 
-FileSpacer enthält keine KI. Dank der Unterstützung für [Windows-Automatisierungstools](user-guide.md#automation) können Sie einen kompatiblen KI-Agenten so einrichten, dass er die ausgewählten Dateien auflistet oder die gewünschten Dateien sucht und auswählt, ohne den Bildschirm auszuwerten.
+FileSpacer enthält keine KI. Dank der Integration in Windows können Sie mit einer Bedienungshilfe den Inhalt des sichtbaren Suchfelds auslesen. Sie können auch mit einem Skript die [Dateiauswahl automatisieren](user-guide.md#automation) oder einen kompatiblen KI-Agenten so einrichten, dass er auf Ihren Wunsch Dateien sucht und auswählt, ohne den Bildschirm auszuwerten.
 
 FileSpacer lässt sich bei der Installation oder später in den Einstellungen zum Standard-Dateimanager machen. Dateien öffnen sich in ihrer üblichen Windows-Anwendung. Netzwerkordner verwenden das gewohnte Windows-Verhalten. [Windows-Integration](user-guide.md#windows-integration).
 
