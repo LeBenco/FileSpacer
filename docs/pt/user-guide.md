@@ -109,6 +109,16 @@ Nas mesmas definições, **Mostrar o nome completo do ficheiro selecionado** per
 
 Por predefinição, clicar no fundo de uma janela inativa limpa a seleção, como no Explorador de Ficheiros. **Manter a seleção ao clicar numa janela inativa**, em **Definições > Janelas**, permite ativá-la sem perder a seleção.
 
+<a id="accessibility"></a>
+
+## Acessibilidade
+
+Quando a barra de ferramentas estiver visível, prima **Ctrl+L** para selecionar o endereço ou **Ctrl+F** para aceder à caixa de pesquisa.
+
+Prima **Ctrl+Shift+1** para ver ícones muito grandes. Na vista de ícones, também pode [mostrar o nome completo de um ficheiro selecionado](#view-options).
+
+Um leitor de ecrã compatível pode anunciar o nome do ficheiro selecionado e ler o caminho da pasta na barra de endereços.
+
 <a id="customization"></a>
 
 ## Personalização

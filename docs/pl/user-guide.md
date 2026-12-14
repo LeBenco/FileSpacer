@@ -109,6 +109,16 @@ W tych samych ustawieniach **Pokaż pełną nazwę zaznaczonego pliku** pozwala 
 
 Domyślnie kliknięcie tła nieaktywnego okna usuwa jego zaznaczenie, jak w Eksploratorze plików. **Zachowaj zaznaczenie po kliknięciu nieaktywnego okna** w **Ustawienia > Okna** pozwala je aktywować bez utraty zaznaczenia.
 
+<a id="accessibility"></a>
+
+## Ułatwienia dostępu
+
+Gdy pasek narzędzi jest widoczny, naciśnij **Ctrl+L**, aby zaznaczyć adres, lub **Ctrl+F**, aby przejść do pola wyszukiwania.
+
+Naciśnij **Ctrl+Shift+1**, aby wyświetlić bardzo duże ikony. W widoku ikon możesz też [wyświetlić pełną nazwę zaznaczonego pliku](#view-options).
+
+Zgodny czytnik ekranu może odczytać nazwę zaznaczonego pliku i ścieżkę folderu z paska adresu.
+
 <a id="customization"></a>
 
 ## Dostosowywanie

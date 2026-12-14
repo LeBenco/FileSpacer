@@ -109,6 +109,16 @@ En la misma configuración, **Mostrar el nombre completo del archivo seleccionad
 
 De forma predeterminada, hacer clic en el fondo de una ventana inactiva borra su selección, como en el Explorador de archivos. **Mantener la selección al hacer clic en una ventana inactiva**, en **Configuración > Ventanas**, permite activarla sin perder la selección.
 
+<a id="accessibility"></a>
+
+## Accesibilidad
+
+Cuando la barra de herramientas esté visible, pulse **Ctrl+L** para seleccionar la dirección o **Ctrl+F** para ir al cuadro de búsqueda.
+
+Pulse **Ctrl+Mayús+1** para mostrar iconos muy grandes. En la vista de iconos también puede [mostrar el nombre completo de un archivo seleccionado](#view-options).
+
+Un lector de pantalla compatible puede anunciar el nombre del archivo seleccionado y leer la ruta de la carpeta en la barra de direcciones.
+
 <a id="customization"></a>
 
 ## Personalización

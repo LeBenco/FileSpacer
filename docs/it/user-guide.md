@@ -109,6 +109,16 @@ Nelle stesse impostazioni, **Mostra il nome completo di un file selezionato** pe
 
 Per impostazione predefinita, un clic sullo sfondo di una finestra inattiva ne cancella la selezione, come in Esplora file. **Mantieni la selezione facendo clic su una finestra inattiva**, in **Impostazioni > Finestre**, permette di attivarla senza perdere la selezione.
 
+<a id="accessibility"></a>
+
+## Accessibilità
+
+Quando la barra degli strumenti è visibile, premi **Ctrl+L** per selezionare l’indirizzo o **Ctrl+F** per passare alla casella di ricerca.
+
+Premi **Ctrl+Maiusc+1** per visualizzare icone molto grandi. Nella visualizzazione a icone puoi anche [mostrare il nome completo di un file selezionato](#view-options).
+
+Un lettore di schermo compatibile può annunciare il nome del file selezionato e leggere il percorso della cartella nella barra degli indirizzi.
+
 <a id="customization"></a>
 
 ## Personalizzazione

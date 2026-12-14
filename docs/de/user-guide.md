@@ -108,6 +108,16 @@ In denselben Einstellungen macht **Vollständigen Namen einer ausgewählten Date
 
 Ein Klick auf den Hintergrund eines inaktiven Fensters hebt dessen Auswahl standardmäßig auf, wie im Datei-Explorer. **Auswahl beim Klicken auf inaktives Fenster beibehalten** unter **Einstellungen > Fenster** aktiviert es ohne Verlust der Auswahl.
 
+<a id="accessibility"></a>
+
+## Barrierefreiheit
+
+Wenn die Symbolleiste sichtbar ist, drücken Sie **Strg+L**, um die Adresse auszuwählen, oder **Strg+F**, um zum Suchfeld zu wechseln.
+
+Mit **Strg+Umschalt+1** zeigen Sie besonders große Symbole an. In der Symbolansicht können Sie auch [den vollständigen Namen einer ausgewählten Datei anzeigen](#view-options).
+
+Ein kompatibler Screenreader kann den Namen der ausgewählten Datei ansagen und den Ordnerpfad in der Adressleiste vorlesen.
+
 <a id="customization"></a>
 
 ## Anpassung

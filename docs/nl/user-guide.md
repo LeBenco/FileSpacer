@@ -109,6 +109,16 @@ In dezelfde instellingen maakt **Volledige naam van geselecteerd bestand tonen**
 
 Klikken op de achtergrond van een inactief venster wist standaard de selectie, zoals in Bestandenverkenner. **Selectie behouden bij klikken op een inactief venster** onder **Instellingen > Vensters** activeert het venster zonder de selectie te verliezen.
 
+<a id="accessibility"></a>
+
+## Toegankelijkheid
+
+Als de werkbalk zichtbaar is, drukt u op **Ctrl+L** om het adres te selecteren of op **Ctrl+F** om naar het zoekvak te gaan.
+
+Druk op **Ctrl+Shift+1** voor extra grote pictogrammen. In de pictogramweergave kunt u ook [de volledige naam van een geselecteerd bestand weergeven](#view-options).
+
+Een compatibele schermlezer kan de naam van het geselecteerde bestand en het pad van de map in de adresbalk voorlezen.
+
 <a id="customization"></a>
 
 ## Aanpassen

@@ -109,6 +109,16 @@ Dans les mêmes paramètres, **Afficher le nom complet d’un fichier sélection
 
 Par défaut, cliquer sur l’arrière-plan d’une fenêtre inactive efface sa sélection, comme dans l’Explorateur de fichiers. **Conserver la sélection lors d’un clic sur une fenêtre inactive**, dans **Paramètres > Fenêtres**, permet de l’activer sans perdre la sélection.
 
+<a id="accessibility"></a>
+
+## Accessibilité
+
+Lorsque la barre d’outils est visible, appuyez sur **Ctrl+L** pour sélectionner l’adresse ou sur **Ctrl+F** pour accéder à la recherche.
+
+Pour afficher de très grandes icônes, appuyez sur **Ctrl+Maj+1**. Vous pouvez aussi [afficher le nom complet d’un fichier sélectionné](#view-options) en mode Icônes.
+
+Un lecteur d’écran compatible peut annoncer le nom du fichier sélectionné et lire le chemin du dossier dans la barre d’adresse.
+
 <a id="customization"></a>
 
 ## Personnalisation

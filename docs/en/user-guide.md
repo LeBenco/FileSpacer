@@ -97,6 +97,16 @@ In the same settings, **Show the full name of a selected file** makes the entire
 
 By default, clicking the background of an inactive window clears its selection, as in File Explorer. **Keep the current selection when clicking an inactive window** under **Settings > Windows** activates it without losing the selection.
 
+<a id="accessibility"></a>
+
+## Accessibility
+
+When the toolbar is visible, press **Ctrl+L** to select the address or **Ctrl+F** to focus the search box.
+
+Press **Ctrl+Shift+1** for extra large icons. In Icons view you can also [show the full name of a selected file](#view-options).
+
+A compatible screen reader can announce the selected file’s name and read the folder path in the address bar.
+
 <a id="customization"></a>
 
 ## Customization
