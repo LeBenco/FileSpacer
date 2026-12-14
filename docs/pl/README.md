@@ -15,9 +15,9 @@ FileSpacer to menedżer plików dla Windows oparty na [paradygmacie przestrzenny
 
 <img src="images/spatial-windows.png" alt="Trzy nienakładające się okna folderów o różnych rozmiarach, widokach i wielkościach ikon, w tym ze swobodnym układem." width="560">
 
-FileSpacer stawia na lekkość i przejrzystość. Aby ograniczyć gromadzenie okien, znaną wadę modelu przestrzennego, domyślnie zamyka okno źródłowe przy otwieraniu folderu. Przytrzymaj Ctrl, aby je zachować i pracować z kilkoma folderami. Interfejs celowo pozostaje dyskretny — w odróżnieniu od tych, w których między przyciskami ledwo można dostrzec plik.
+FileSpacer stawia na lekkość i przejrzystość. Aby ograniczyć gromadzenie okien, znaną wadę modelu przestrzennego, domyślnie zamyka okno źródłowe przy otwieraniu folderu. Przytrzymaj Ctrl, aby je zachować i pracować z kilkoma folderami. Interfejs celowo pozostaje dyskretny — w odróżnieniu od tych, w których między przyciskami ledwo można dostrzec plik. FileSpacer korzysta też z [funkcji ułatwień dostępu systemu Windows](user-guide.md#accessibility).
 
-FileSpacer może współpracować z Twoimi narzędziami do automatyzacji. Korzysta z funkcji ułatwień dostępu systemu Windows i nie ma wbudowanej sztucznej inteligencji. Jeśli chcesz [korzystać z agenta AI](#file-automation), samodzielnie wybierasz i konfigurujesz zgodnego agenta.
+FileSpacer może współpracować z Twoimi narzędziami do automatyzacji i nie ma wbudowanej sztucznej inteligencji. Jeśli chcesz [korzystać z agenta AI](#file-automation), samodzielnie wybierasz i konfigurujesz zgodnego agenta.
 
 <a id="system--languages"></a>**System i języki:** Windows 10 lub nowszy, x64. Dziesięć języków: angielski, francuski, niemiecki, włoski, hiszpański, portugalski (Portugalia), grecki, polski, niderlandzki i ukraiński.
 
@@ -38,6 +38,7 @@ Pakiety WinGet oczekują na zatwierdzenie w katalogu.
 - **Jedno okno na folder**. Położenie, rozmiar, tryb widoku i pozycje ikon [są zapamiętywane](user-guide.md#window-navigation). Ikony można rozmieszczać dowolnie lub wyrównywać do [klasycznej siatki](user-guide.md#icon-layout).
 - **Rozmieszczanie okien**. Otwarcie innego folderu domyślnie zamyka okno źródłowe. Okna bez zapisanego położenia są rozmieszczane tak, aby [ograniczyć ich nakładanie się](user-guide.md#window-placement).
 - **Zarządzanie oknami**. Przenoszenie i zmiana rozmiaru okien za pomocą [gestów myszy](user-guide.md#moving-and-resizing). Zapisywanie i ponowne otwieranie [grup folderów](user-guide.md#folder-groups). [Blokowanie układu okien](user-guide.md#locking-a-saved-layout).
+- **[Ułatwienia dostępu](user-guide.md#accessibility)**. Poruszaj się za pomocą klawiatury, powiększaj ikony i czytaj długie nazwy.
 
 **Dokumentacja:**
 

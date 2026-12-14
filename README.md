@@ -15,9 +15,9 @@ FileSpacer is a file manager for Windows built around the [spatial paradigm](htt
 
 <img src="docs/en/images/spatial-windows.png" alt="Three non-overlapping folder windows with different sizes, view modes and icon scales, including a free icon layout." width="560">
 
-FileSpacer prioritizes a lightweight and uncluttered experience. To address the accumulation of windows, a recognized drawback of the spatial paradigm, FileSpacer closes the source window by default when a folder is opened. Hold Ctrl while opening a folder to keep the source window open when you want to work with several folders at once. FileSpacer also keeps its interface deliberately understated, unlike some cluttered interfaces that leave just enough room between the buttons to glimpse a file.
+FileSpacer prioritizes a lightweight and uncluttered experience. To address the accumulation of windows, a recognized drawback of the spatial paradigm, FileSpacer closes the source window by default when a folder is opened. Hold Ctrl while opening a folder to keep the source window open when you want to work with several folders at once. FileSpacer also keeps its interface deliberately understated, unlike some cluttered interfaces that leave just enough room between the buttons to glimpse a file. FileSpacer also uses [Windows accessibility features](docs/en/user-guide.md#accessibility).
 
-FileSpacer can work with your automation tools. It uses Windows accessibility features and has no built-in AI. If you want to [use a compatible AI agent](#file-automation), you choose and configure it yourself.
+FileSpacer can work with your automation tools and has no built-in AI. If you want to [use a compatible AI agent](#file-automation), you choose and configure it yourself.
 
 <a id="system--languages"></a>**System & Languages:** Windows 10 or later, x64. Available in ten languages: English, French, German, Italian, Spanish, Portuguese (Portugal), Greek, Polish, Dutch and Ukrainian.
 
@@ -38,6 +38,7 @@ WinGet packages are awaiting catalog approval.
 - **One window per folder**. Its position, size, view mode and icon positions [are remembered](docs/en/user-guide.md#window-navigation). Icons can be arranged freely or aligned to the [standard positioning grid](docs/en/user-guide.md#icon-layout).
 - **Window organization**. Opening another folder closes the source window by default. Windows without a saved position are placed to [limit overlap](docs/en/user-guide.md#window-placement).
 - **Manage windows**. Move or resize windows using [mouse shortcuts](docs/en/user-guide.md#moving-and-resizing). Save and reopen [groups of folders](docs/en/user-guide.md#folder-groups). [Lock window layouts](docs/en/user-guide.md#locking-a-saved-layout).
+- **[Accessibility](docs/en/user-guide.md#accessibility)**. Navigate with the keyboard, enlarge icons and read long names.
 
 **Documentation:**
 

@@ -16,9 +16,9 @@ FileSpacer è un gestore di file per Windows basato sul [paradigma spaziale](htt
 
 <img src="images/spatial-windows.png" alt="Tre finestre di cartelle non sovrapposte, con dimensioni, modalità di visualizzazione e ingrandimenti diversi, inclusa una disposizione libera delle icone." width="560">
 
-FileSpacer privilegia un’esperienza leggera e ordinata. Per limitare l’accumulo di finestre, un noto inconveniente del paradigma spaziale, FileSpacer chiude per impostazione predefinita la finestra di origine quando apri una cartella. Tieni premuto Ctrl durante l’apertura per mantenerla aperta quando vuoi lavorare con più cartelle contemporaneamente. FileSpacer mantiene un’interfaccia volutamente sobria, a differenza di certe interfacce sovraccariche che lasciano appena lo spazio tra i pulsanti per intravedere un file.
+FileSpacer privilegia un’esperienza leggera e ordinata. Per limitare l’accumulo di finestre, un noto inconveniente del paradigma spaziale, FileSpacer chiude per impostazione predefinita la finestra di origine quando apri una cartella. Tieni premuto Ctrl durante l’apertura per mantenerla aperta quando vuoi lavorare con più cartelle contemporaneamente. FileSpacer mantiene un’interfaccia volutamente sobria, a differenza di certe interfacce sovraccariche che lasciano appena lo spazio tra i pulsanti per intravedere un file. FileSpacer utilizza anche le [funzioni di accessibilità di Windows](user-guide.md#accessibility).
 
-FileSpacer può funzionare con i tuoi strumenti di automazione. Utilizza le funzioni di accessibilità di Windows e non integra funzioni di IA. Se vuoi [usare un agente di IA](#file-automation), scegli e configuri tu stesso un agente compatibile.
+FileSpacer può funzionare con i tuoi strumenti di automazione e non integra funzioni di IA. Se vuoi [usare un agente di IA](#file-automation), scegli e configuri tu stesso un agente compatibile.
 
 <a id="system--languages"></a>**Sistema e lingue:** Windows 10 o versioni successive, x64. Disponibile in dieci lingue: inglese, francese, tedesco, italiano, spagnolo, portoghese (Portogallo), greco, polacco, neerlandese e ucraino.
 
@@ -39,6 +39,7 @@ I pacchetti WinGet sono in attesa di approvazione nel catalogo.
 - **Una finestra per ogni cartella**. Posizione, dimensioni, modalità di visualizzazione e posizioni delle icone [vengono memorizzate](user-guide.md#window-navigation). Le icone si possono disporre liberamente o allineare alla [griglia classica](user-guide.md#icon-layout).
 - **Organizzazione delle finestre**. L’apertura di un’altra cartella chiude per impostazione predefinita la finestra di origine. Le finestre senza una posizione salvata vengono collocate [limitando la sovrapposizione](user-guide.md#window-placement).
 - **Gestire le finestre**. Spostare o ridimensionare le finestre con [gesti del mouse](user-guide.md#moving-and-resizing). Salvare e riaprire [gruppi di cartelle](user-guide.md#folder-groups). [Bloccare la disposizione delle finestre](user-guide.md#locking-a-saved-layout).
+- **[Accessibilità](user-guide.md#accessibility)**. Navigare con la tastiera, ingrandire le icone e leggere i nomi lunghi.
 
 **Documentazione:**
 

@@ -15,9 +15,9 @@ FileSpacer is een bestandsbeheerder voor Windows volgens het [ruimtelijke model]
 
 <img src="images/spatial-windows.png" alt="Drie niet-overlappende mapvensters met verschillende afmetingen, weergaven en pictogramgroottes, waaronder een vrije indeling." width="560">
 
-FileSpacer kiest voor een lichte, overzichtelijke ervaring. Om de opeenstapeling van vensters, een bekend nadeel van het ruimtelijke model, te beperken, sluit FileSpacer standaard het bronvenster wanneer een map wordt geopend. Houd Ctrl ingedrukt om het open te houden wanneer u met meerdere mappen wilt werken. De interface blijft bewust bescheiden, anders dan sommige volle interfaces waar tussen de knoppen nog net een bestand te zien is.
+FileSpacer kiest voor een lichte, overzichtelijke ervaring. Om de opeenstapeling van vensters, een bekend nadeel van het ruimtelijke model, te beperken, sluit FileSpacer standaard het bronvenster wanneer een map wordt geopend. Houd Ctrl ingedrukt om het open te houden wanneer u met meerdere mappen wilt werken. De interface blijft bewust bescheiden, anders dan sommige volle interfaces waar tussen de knoppen nog net een bestand te zien is. FileSpacer maakt ook gebruik van de [toegankelijkheidsfuncties van Windows](user-guide.md#accessibility).
 
-FileSpacer kan samenwerken met uw automatiseringshulpmiddelen. Het gebruikt de toegankelijkheidsfuncties van Windows en heeft geen ingebouwde AI. Als u [een AI-agent wilt gebruiken](#file-automation), kiest u zelf een compatibele agent en stelt u die in.
+FileSpacer werkt samen met uw automatiseringshulpmiddelen en heeft geen ingebouwde AI. Als u [een AI-agent wilt gebruiken](#file-automation), kiest u zelf een compatibele agent en stelt u die in.
 
 <a id="system--languages"></a>**Systeem en talen:** Windows 10 of nieuwer, x64. Tien talen: Engels, Frans, Duits, Italiaans, Spaans, Portugees (Portugal), Grieks, Pools, Nederlands en Oekraïens.
 
@@ -38,6 +38,7 @@ De WinGet-pakketten wachten op goedkeuring in de catalogus.
 - **Eén venster per map**. Positie, afmetingen, weergavemodus en pictogramposities [worden onthouden](user-guide.md#window-navigation). Pictogrammen kunnen vrij worden geplaatst of op het [klassieke raster worden uitgelijnd](user-guide.md#icon-layout).
 - **Vensterindeling**. Bij het openen van een andere map wordt het bronvenster standaard gesloten. Vensters zonder opgeslagen positie worden zo geplaatst dat ze elkaar [zo min mogelijk overlappen](user-guide.md#window-placement).
 - **Vensters beheren**. Vensters verplaatsen of het formaat wijzigen met [muisgebaren](user-guide.md#moving-and-resizing). [Mapgroepen](user-guide.md#folder-groups) opslaan en opnieuw openen. [De vensterindeling vergrendelen](user-guide.md#locking-a-saved-layout).
+- **[Toegankelijkheid](user-guide.md#accessibility)**. Met het toetsenbord navigeren, pictogrammen vergroten en lange namen lezen.
 
 **Documentatie:**
 

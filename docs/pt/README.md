@@ -16,9 +16,9 @@ O FileSpacer é um gestor de ficheiros para Windows baseado no [paradigma espaci
 
 <img src="images/spatial-windows.png" alt="Três janelas de pastas sem sobreposição, com tamanhos, modos de apresentação e níveis de zoom diferentes, incluindo uma disposição livre de ícones." width="560">
 
-O FileSpacer privilegia uma experiência leve e descomplicada. Para limitar a acumulação de janelas, uma desvantagem conhecida do paradigma espacial, o FileSpacer fecha por predefinição a janela de origem ao abrir uma pasta. Mantenha Ctrl premido durante a abertura para a conservar quando quiser trabalhar com várias pastas ao mesmo tempo. O FileSpacer mantém uma interface deliberadamente sóbria, ao contrário de certas interfaces sobrecarregadas que mal deixam espaço entre os botões para se vislumbrar um ficheiro.
+O FileSpacer privilegia uma experiência leve e descomplicada. Para limitar a acumulação de janelas, uma desvantagem conhecida do paradigma espacial, o FileSpacer fecha por predefinição a janela de origem ao abrir uma pasta. Mantenha Ctrl premido durante a abertura para a conservar quando quiser trabalhar com várias pastas ao mesmo tempo. O FileSpacer mantém uma interface deliberadamente sóbria, ao contrário de certas interfaces sobrecarregadas que mal deixam espaço entre os botões para se vislumbrar um ficheiro. O FileSpacer também utiliza as [funcionalidades de acessibilidade do Windows](user-guide.md#accessibility).
 
-O FileSpacer pode funcionar com as suas ferramentas de automatização. Utiliza as funcionalidades de acessibilidade do Windows e não inclui IA. Se quiser [utilizar um agente de IA](#file-automation), cabe-lhe escolher e configurar um agente compatível.
+O FileSpacer pode funcionar com as suas ferramentas de automatização e não inclui IA. Se quiser [utilizar um agente de IA](#file-automation), cabe-lhe escolher e configurar um agente compatível.
 
 <a id="system--languages"></a>**Sistema e idiomas:** Windows 10 ou posterior, x64. Disponível em dez idiomas: inglês, francês, alemão, italiano, espanhol, português (Portugal), grego, polaco, neerlandês e ucraniano.
 
@@ -39,6 +39,7 @@ Os pacotes WinGet aguardam aprovação no catálogo.
 - **Uma janela por pasta**. A posição, o tamanho, o modo de apresentação e as posições dos ícones [são memorizados](user-guide.md#window-navigation). Os ícones podem ser dispostos livremente ou alinhados pela [grelha clássica](user-guide.md#icon-layout).
 - **Organização das janelas**. Ao abrir outra pasta, a janela de origem é fechada por predefinição. As janelas sem posição guardada são colocadas de forma a [limitar a sobreposição](user-guide.md#window-placement).
 - **Gerir as janelas**. Mover ou redimensionar as janelas com [gestos do rato](user-guide.md#moving-and-resizing). Guardar e reabrir [grupos de pastas](user-guide.md#folder-groups). [Bloquear a disposição das janelas](user-guide.md#locking-a-saved-layout).
+- **[Acessibilidade](user-guide.md#accessibility)**. Navegar com o teclado, ampliar os ícones e ler nomes longos.
 
 **Documentação:**
 

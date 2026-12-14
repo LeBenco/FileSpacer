@@ -16,9 +16,9 @@ FileSpacer ist ein Dateimanager für Windows nach dem [räumlichen Prinzip](http
 
 <img src="images/spatial-windows.png" alt="Drei nicht überlappende Ordnerfenster mit unterschiedlicher Größe, Ansicht und Symbolskalierung, darunter eine freie Symbolanordnung." width="560">
 
-FileSpacer legt Wert auf eine schlanke und übersichtliche Bedienung. Damit sich nicht zu viele Fenster ansammeln – ein bekannter Nachteil dieses Prinzips –, schließt FileSpacer beim Öffnen eines Ordners standardmäßig das Ausgangsfenster. Halten Sie beim Öffnen Strg gedrückt, um es geöffnet zu lassen, wenn Sie mit mehreren Ordnern gleichzeitig arbeiten möchten. FileSpacer hält seine Oberfläche bewusst zurückhaltend, während manche überladenen Oberflächen zwischen all den Schaltflächen gerade noch einen Blick auf eine Datei erlauben.
+FileSpacer legt Wert auf eine schlanke und übersichtliche Bedienung. Damit sich nicht zu viele Fenster ansammeln – ein bekannter Nachteil dieses Prinzips –, schließt FileSpacer beim Öffnen eines Ordners standardmäßig das Ausgangsfenster. Halten Sie beim Öffnen Strg gedrückt, um es geöffnet zu lassen, wenn Sie mit mehreren Ordnern gleichzeitig arbeiten möchten. FileSpacer hält seine Oberfläche bewusst zurückhaltend, während manche überladenen Oberflächen zwischen all den Schaltflächen gerade noch einen Blick auf eine Datei erlauben. FileSpacer nutzt auch die [Windows-Funktionen für Barrierefreiheit](user-guide.md#accessibility).
 
-FileSpacer lässt sich mit Ihren Automatisierungswerkzeugen nutzen. Es nutzt die Windows-Funktionen für Barrierefreiheit und enthält keine KI. Wenn Sie [einen KI-Agenten verwenden](#file-automation) möchten, wählen Sie selbst einen kompatiblen Agenten aus und richten ihn ein.
+FileSpacer lässt sich mit Ihren Automatisierungswerkzeugen nutzen und enthält keine KI. Wenn Sie [einen KI-Agenten verwenden](#file-automation) möchten, wählen Sie selbst einen kompatiblen Agenten aus und richten ihn ein.
 
 <a id="system--languages"></a>**System und Sprachen:** Windows 10 oder neuer, x64. In zehn Sprachen verfügbar: Englisch, Französisch, Deutsch, Italienisch, Spanisch, Portugiesisch (Portugal), Griechisch, Polnisch, Niederländisch und Ukrainisch.
 
@@ -39,6 +39,7 @@ Die WinGet-Pakete warten auf die Freigabe im Katalog.
 - **Ein Fenster pro Ordner**. Position, Größe, Ansichtsmodus und Symbolpositionen [werden gespeichert](user-guide.md#window-navigation). Symbole lassen sich frei anordnen oder am [klassischen Raster ausrichten](user-guide.md#icon-layout).
 - **Fensteranordnung**. Beim Öffnen eines anderen Ordners wird das Ausgangsfenster standardmäßig geschlossen. Fenster ohne gespeicherte Position werden so platziert, dass sie sich [möglichst wenig überlappen](user-guide.md#window-placement).
 - **Fenster verwalten**. Fenster mit [Mausgesten](user-guide.md#moving-and-resizing) verschieben oder ihre Größe ändern. [Ordnergruppen](user-guide.md#folder-groups) speichern und erneut öffnen. [Die Fensteranordnung sperren](user-guide.md#locking-a-saved-layout).
+- **[Barrierefreiheit](user-guide.md#accessibility)**. Mit der Tastatur navigieren, Symbole vergrößern und lange Namen lesen.
 
 **Dokumentation:**
 
