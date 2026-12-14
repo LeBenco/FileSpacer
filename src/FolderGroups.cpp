@@ -142,6 +142,7 @@ void openFolderGroupsDialog(HWND owner) {
     struct Recall {
         size_t remaining = 0;
         bool failed = false, cancelled = false;
+        std::wstring details;
     };
     auto recall = std::make_shared<Recall>();
     recall->remaining = state.groups[0].paths.size();
@@ -149,11 +150,12 @@ void openFolderGroupsDialog(HWND owner) {
     options.owner = owner;
     options.foldersOnly = true;
     for (const auto &path : state.groups[0].paths) {
-        requestFolderOpen(nullptr, path.c_str(), options, [recall, owner](FolderOpenResult opened, HRESULT error) {
+        requestFolderOpen(nullptr, path.c_str(), options, [recall, owner](FolderOpenResult opened, HRESULT error, const std::wstring &detail) {
             if (error == HRESULT_FROM_WIN32(ERROR_CANCELLED)) recall->cancelled = true;
             if (opened == FolderOpenResult::Failed && error != HRESULT_FROM_WIN32(ERROR_CANCELLED)) recall->failed = true;
+            if (!detail.empty()) recall->details += L"\n\n" + detail;
             if (!--recall->remaining && recall->failed && !recall->cancelled && IsWindow(owner))
-                MessageBoxW(owner, getString(IDS_GROUPS_OPEN_ERROR), getString(IDS_ERROR_CAPTION), MB_OK | MB_ICONERROR);
+                MessageBoxW(owner, (getString(IDS_GROUPS_OPEN_ERROR) + recall->details).c_str(), getString(IDS_ERROR_CAPTION), MB_OK | MB_ICONERROR);
         });
     }
 }
