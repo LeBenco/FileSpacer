@@ -2,11 +2,13 @@
 
 # Automatisation et accessibilité
 
-[English](../en/automation.md) · [Guide d’utilisation](user-guide.md#automation) · [Essayer l’exemple PowerShell](../../examples/automation/README.fr.md)
+[English](../en/automation.md) · [Guide d’utilisation](user-guide.md#automation) · [Essayer l’exemple PowerShell](../../examples/automation/README.fr.md) · [Télécharger le skill FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
+
+Les sections techniques de ce guide expliquent comment écrire ou adapter un script pour piloter FileSpacer.
+
+**Vous utilisez un agent d’IA compatible avec le skill FileSpacer ?** Le script est fourni. Vous n’avez rien à programmer et pouvez passer directement à la section [Installation, signature et autorisations](#skill-setup).
 
 **Confidentialité.** FileSpacer n’intègre aucune IA et n’envoie aucune donnée à un service d’IA. Vous pouvez utiliser les interfaces standard de Windows pour interroger FileSpacer depuis un script local. Lorsque vous lancez l’exemple, vous obtenez notamment les chemins, la sélection et le texte de recherche sans ouvrir les documents ni contacter un service d’IA. Si vous choisissez d’utiliser un assistant externe, vérifiez ses autorisations et les éventuels transferts de données à des tiers.
-
-[Télécharger le skill FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip) · [Installation, signature et autorisations](#skill-setup)
 
 <a id="choose-an-interface"></a>
 
@@ -106,7 +108,9 @@ Le [skill FileSpacer](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/
 
 <a id="skill-setup"></a>
 
-### Ce qui relève de vous ou de votre administrateur
+### Installation, signature et autorisations
+
+Ces étapes relèvent de vous ou de votre administrateur.
 
 1. **Choisir et configurer l’agent.** Vérifiez le contenu du ZIP avant de l’importer dans un client compatible. Pour un agent local comme Codex ou Claude Code, extrayez le dossier `filespacer` dans son répertoire de skills en conservant le sous-dossier `scripts`. L’importation seule ne donne pas accès à votre bureau. Le pilotage direct nécessite Windows PowerShell 5.1 x64 dans la même session Windows que FileSpacer.
 2. **Autoriser l’exécution selon les règles de votre poste.** Le script `scripts\SpacerDemo.ps1` est fourni sans signature. Vous pouvez conserver votre stratégie d’exécution. Avec `AllSigned`, faites vérifier et [signer le script](https://learn.microsoft.com/fr-fr/powershell/module/microsoft.powershell.core/about/about_signing?view=powershell-5.1) avec un certificat de signature de code approuvé. Votre administrateur peut gérer cette signature et la confiance accordée à l’éditeur. Pour une exécution sans intervention, l’éditeur doit déjà être approuvé. Contrôlez aussi `scripts\SpacerDemo.cs` avant d’en autoriser le chargement. La signature du script ne couvre pas ce fichier séparé. Après une mise à jour, vérifiez les deux fichiers et faites signer à nouveau tout script modifié ou remplacé par une copie non signée.

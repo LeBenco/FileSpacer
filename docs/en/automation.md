@@ -2,11 +2,13 @@
 
 # Automation and accessibility
 
-[Français](../fr/automation.md) · [User guide](user-guide.md#automation) · [Try the PowerShell example](../../examples/automation/README.md)
+[Français](../fr/automation.md) · [User guide](user-guide.md#automation) · [Try the PowerShell example](../../examples/automation/README.md) · [Download the FileSpacer skill (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
+
+The technical sections of this guide explain how to write or adapt a script to control FileSpacer.
+
+**Using a compatible AI agent with the FileSpacer skill?** The script is included. You don’t need to write any code and can skip straight to [installation, signing and permissions](#skill-setup).
 
 **Privacy first.** FileSpacer has no built-in AI and sends no data to AI services. You can use standard Windows interfaces to query FileSpacer from a local script. When you run the example, you can retrieve paths, selections and search terms without opening documents or contacting an AI service. If you choose to use an external assistant, check its permissions and what data it shares with third parties.
-
-[Download the FileSpacer skill (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip) · [Installation, signing and permissions](#skill-setup)
 
 <a id="choose-an-interface"></a>
 
@@ -106,7 +108,9 @@ The [FileSpacer skill](https://raw.githubusercontent.com/LeBenco/FileSpacer/main
 
 <a id="skill-setup"></a>
 
-### What you or your administrator manage
+### Installation, signing and permissions
+
+You or your administrator are responsible for these steps.
 
 1. **Choose and configure the agent.** Inspect the ZIP before importing it into a compatible client. For a local agent such as Codex or Claude Code, extract the `filespacer` folder into its skills directory, keeping the `scripts` subfolder. Importing the skill alone grants no desktop access. Direct control requires Windows PowerShell 5.1 x64 in the same Windows session as FileSpacer.
 2. **Follow your computer’s execution policy.** The bundled `scripts\SpacerDemo.ps1` is unsigned. You can keep your execution policy. Under `AllSigned`, have the script reviewed and [signed](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_signing?view=powershell-5.1) with a trusted code signing certificate. Your administrator can manage signing and publisher trust. Unattended execution requires prior approval of the publisher. Also review `scripts\SpacerDemo.cs` before allowing the script to load it. The script’s signature does not cover this separate file. After each update, check both files and have the script signed again if it changed or was replaced by an unsigned copy.
