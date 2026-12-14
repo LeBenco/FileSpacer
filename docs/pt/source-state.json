@@ -80,11 +80,15 @@
       ]
     },
     "CHANGELOG.md": {
-      "sourceHash": "42fbf090335e919cf127c27222740302a5c96cab84c295fbb4020053d87124de",
+      "sourceHash": "9560e8614bdaffdcdd21a63ed4663c4ebb48dfac444cda7406fd07193e2ec18e",
       "headings": [
         [
           "changelog",
           2
+        ],
+        [
+          "180",
+          3
         ],
         [
           "174",
