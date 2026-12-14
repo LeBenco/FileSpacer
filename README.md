@@ -15,7 +15,7 @@ FileSpacer is a file manager for Windows built around the [spatial paradigm](htt
 
 <img src="docs/en/images/spatial-windows.png" alt="Three non-overlapping folder windows with different sizes, view modes and icon scales, including a free icon layout." width="560">
 
-FileSpacer prioritizes a lightweight and uncluttered experience. To address the accumulation of windows, a recognized drawback of the spatial paradigm, FileSpacer closes the source window by default when a folder is opened. Hold Ctrl while opening a folder to keep the source window open when you want to work with several folders at once. FileSpacer also keeps its interface deliberately understated, unlike some cluttered interfaces that leave just enough room between the buttons to glimpse a file. FileSpacer also uses [Windows accessibility features](docs/en/user-guide.md#accessibility).
+FileSpacer prioritizes a lightweight and uncluttered experience. To address the accumulation of windows, a recognized drawback of the spatial paradigm, FileSpacer closes the source window by default when a folder is opened. Hold Ctrl while opening a folder to keep the source window open when you want to work with several folders at once. FileSpacer also keeps its interface deliberately understated, unlike some cluttered interfaces that leave just enough room between the buttons to glimpse a file. You can also use NVDA or Narrator to browse your files thanks to [Windows accessibility features](docs/en/user-guide.md#accessibility).
 
 FileSpacer can work with your automation tools and has no built-in AI. If you want to [use a compatible AI agent](#file-automation), you choose and configure it yourself.
 
@@ -50,6 +50,8 @@ WinGet packages are awaiting catalog approval.
 ## Integration
 
 FileSpacer can be set as the default file manager during installation or later in Settings. Files open with their usual Windows applications. Network folders use Windows' usual handling. [Windows integration](docs/en/user-guide.md#windows-integration).
+
+In Details view, **NVDA** and **Windows Narrator** announce the selected file’s name and its position in the list. When you press **F2** to rename the file, the screen reader tells you which part of the name is selected. If the toolbar is visible, press **Ctrl+L** to hear the folder path.
 
 With **Everything**, advanced searches can be launched from FileSpacer's search field, in the current folder and its subfolders or across all indexed files. Results open in Everything. [Integration and usage](docs/en/user-guide.md#everything).
 

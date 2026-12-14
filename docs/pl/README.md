@@ -15,7 +15,7 @@ FileSpacer to menedżer plików dla Windows oparty na [paradygmacie przestrzenny
 
 <img src="images/spatial-windows.png" alt="Trzy nienakładające się okna folderów o różnych rozmiarach, widokach i wielkościach ikon, w tym ze swobodnym układem." width="560">
 
-FileSpacer stawia na lekkość i przejrzystość. Aby ograniczyć gromadzenie okien, znaną wadę modelu przestrzennego, domyślnie zamyka okno źródłowe przy otwieraniu folderu. Przytrzymaj Ctrl, aby je zachować i pracować z kilkoma folderami. Interfejs celowo pozostaje dyskretny — w odróżnieniu od tych, w których między przyciskami ledwo można dostrzec plik. FileSpacer korzysta też z [funkcji ułatwień dostępu systemu Windows](user-guide.md#accessibility).
+FileSpacer stawia na lekkość i przejrzystość. Aby ograniczyć gromadzenie okien, znaną wadę modelu przestrzennego, domyślnie zamyka okno źródłowe przy otwieraniu folderu. Przytrzymaj Ctrl, aby je zachować i pracować z kilkoma folderami. Interfejs celowo pozostaje dyskretny — w odróżnieniu od tych, w których między przyciskami ledwo można dostrzec plik. Dzięki [funkcjom ułatwień dostępu systemu Windows](user-guide.md#accessibility) możesz też przeglądać pliki za pomocą NVDA lub Narratora.
 
 FileSpacer może współpracować z Twoimi narzędziami do automatyzacji i nie ma wbudowanej sztucznej inteligencji. Jeśli chcesz [korzystać z agenta AI](#file-automation), samodzielnie wybierasz i konfigurujesz zgodnego agenta.
 
@@ -50,6 +50,8 @@ Pakiety WinGet oczekują na zatwierdzenie w katalogu.
 ## Integracja
 
 FileSpacer można ustawić jako domyślny menedżer plików podczas instalacji lub później w ustawieniach. Pliki otwierają się w zwykłych aplikacjach Windows. Foldery sieciowe korzystają z obsługi Windows. [Integracja z Windows](user-guide.md#windows-integration).
+
+W widoku Szczegóły **NVDA** i **Narrator systemu Windows** odczytują nazwę zaznaczonego pliku i jego pozycję na liście. Gdy naciśniesz **F2**, aby zmienić nazwę pliku, czytnik ekranu poinformuje, która część nazwy jest zaznaczona. Jeśli pasek narzędzi jest widoczny, naciśnij **Ctrl+L**, aby usłyszeć ścieżkę folderu.
 
 **Everything** umożliwia zaawansowane wyszukiwanie z pola FileSpacer w bieżącym folderze i podfolderach lub we wszystkich indeksowanych plikach. Wyniki otwierają się w Everything. [Integracja i użycie](user-guide.md#everything).
 

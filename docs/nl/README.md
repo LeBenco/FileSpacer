@@ -15,7 +15,7 @@ FileSpacer is een bestandsbeheerder voor Windows volgens het [ruimtelijke model]
 
 <img src="images/spatial-windows.png" alt="Drie niet-overlappende mapvensters met verschillende afmetingen, weergaven en pictogramgroottes, waaronder een vrije indeling." width="560">
 
-FileSpacer kiest voor een lichte, overzichtelijke ervaring. Om de opeenstapeling van vensters, een bekend nadeel van het ruimtelijke model, te beperken, sluit FileSpacer standaard het bronvenster wanneer een map wordt geopend. Houd Ctrl ingedrukt om het open te houden wanneer u met meerdere mappen wilt werken. De interface blijft bewust bescheiden, anders dan sommige volle interfaces waar tussen de knoppen nog net een bestand te zien is. FileSpacer maakt ook gebruik van de [toegankelijkheidsfuncties van Windows](user-guide.md#accessibility).
+FileSpacer kiest voor een lichte, overzichtelijke ervaring. Om de opeenstapeling van vensters, een bekend nadeel van het ruimtelijke model, te beperken, sluit FileSpacer standaard het bronvenster wanneer een map wordt geopend. Houd Ctrl ingedrukt om het open te houden wanneer u met meerdere mappen wilt werken. De interface blijft bewust bescheiden, anders dan sommige volle interfaces waar tussen de knoppen nog net een bestand te zien is. Dankzij de [toegankelijkheidsfuncties van Windows](user-guide.md#accessibility) kunt u ook met NVDA of Verteller door uw bestanden bladeren.
 
 FileSpacer werkt samen met uw automatiseringshulpmiddelen en heeft geen ingebouwde AI. Als u [een AI-agent wilt gebruiken](#file-automation), kiest u zelf een compatibele agent en stelt u die in.
 
@@ -50,6 +50,8 @@ De WinGet-pakketten wachten op goedkeuring in de catalogus.
 ## Integratie
 
 FileSpacer kan tijdens installatie of later in Instellingen als standaardbestandsbeheerder worden ingesteld. Bestanden openen in hun gebruikelijke Windows-toepassingen. Netwerkmappen gebruiken de Windows-afhandeling. [Windows-integratie](user-guide.md#windows-integration).
+
+In de weergave Details noemen **NVDA** en **Windows Verteller** de naam van het geselecteerde bestand en de positie ervan in de lijst. Wanneer u op **F2** drukt om het bestand een andere naam te geven, leest de schermlezer het geselecteerde deel van de naam voor. Als de werkbalk zichtbaar is, drukt u op **Ctrl+L** om het pad van de map te horen.
 
 Met **Everything** start u geavanceerde zoekopdrachten vanuit het FileSpacer-zoekveld, in de huidige map met submappen of in alle geïndexeerde bestanden. Resultaten openen in Everything. [Integratie en gebruik](user-guide.md#everything).
 

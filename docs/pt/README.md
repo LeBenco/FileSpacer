@@ -16,7 +16,7 @@ O FileSpacer é um gestor de ficheiros para Windows baseado no [paradigma espaci
 
 <img src="images/spatial-windows.png" alt="Três janelas de pastas sem sobreposição, com tamanhos, modos de apresentação e níveis de zoom diferentes, incluindo uma disposição livre de ícones." width="560">
 
-O FileSpacer privilegia uma experiência leve e descomplicada. Para limitar a acumulação de janelas, uma desvantagem conhecida do paradigma espacial, o FileSpacer fecha por predefinição a janela de origem ao abrir uma pasta. Mantenha Ctrl premido durante a abertura para a conservar quando quiser trabalhar com várias pastas ao mesmo tempo. O FileSpacer mantém uma interface deliberadamente sóbria, ao contrário de certas interfaces sobrecarregadas que mal deixam espaço entre os botões para se vislumbrar um ficheiro. O FileSpacer também utiliza as [funcionalidades de acessibilidade do Windows](user-guide.md#accessibility).
+O FileSpacer privilegia uma experiência leve e descomplicada. Para limitar a acumulação de janelas, uma desvantagem conhecida do paradigma espacial, o FileSpacer fecha por predefinição a janela de origem ao abrir uma pasta. Mantenha Ctrl premido durante a abertura para a conservar quando quiser trabalhar com várias pastas ao mesmo tempo. O FileSpacer mantém uma interface deliberadamente sóbria, ao contrário de certas interfaces sobrecarregadas que mal deixam espaço entre os botões para se vislumbrar um ficheiro. Graças às [funcionalidades de acessibilidade do Windows](user-guide.md#accessibility), também pode navegar pelos seus ficheiros com o NVDA ou o Narrador.
 
 O FileSpacer pode funcionar com as suas ferramentas de automatização e não inclui IA. Se quiser [utilizar um agente de IA](#file-automation), cabe-lhe escolher e configurar um agente compatível.
 
@@ -51,6 +51,8 @@ Os pacotes WinGet aguardam aprovação no catálogo.
 ## Integração
 
 O FileSpacer pode ser definido como gestor de ficheiros predefinido na instalação ou mais tarde nas definições. Os ficheiros abrem na aplicação habitual do Windows. As pastas de rede seguem o funcionamento normal do Windows. [Integração com o Windows](user-guide.md#windows-integration).
+
+Na vista Detalhes, o **NVDA** e o **Narrador do Windows** indicam o nome do ficheiro selecionado e a sua posição na lista. Quando prime **F2** para mudar o nome do ficheiro, o leitor de ecrã indica que parte do nome está selecionada. Se a barra de ferramentas estiver visível, prima **Ctrl+L** para ouvir o caminho da pasta.
 
 Com o **Everything**, é possível iniciar pesquisas avançadas a partir do campo do FileSpacer, na pasta atual e nas subpastas ou em todos os ficheiros indexados. Os resultados abrem no Everything. [Integração e utilização](user-guide.md#everything).
 

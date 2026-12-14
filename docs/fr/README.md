@@ -16,7 +16,7 @@ FileSpacer est un gestionnaire de fichiers pour Windows fondé sur le [paradigme
 
 <img src="images/spatial-windows.png" alt="Trois fenêtres de dossiers sans chevauchement, de tailles, modes d’affichage et niveaux de zoom différents, dont une disposition libre des icônes." width="560">
 
-FileSpacer privilégie une expérience légère et épurée. Pour limiter l’accumulation des fenêtres, un inconvénient connu du paradigme spatial, FileSpacer ferme par défaut la fenêtre source à l’ouverture d’un dossier. Maintenir Ctrl pendant l’ouverture permet de la conserver pour travailler avec plusieurs dossiers à la fois. FileSpacer conserve une interface délibérément sobre, contrairement à certaines interfaces surchargées qui laissent juste assez de place entre les boutons pour entrevoir un fichier. FileSpacer s’appuie aussi sur les [fonctions d’accessibilité de Windows](user-guide.md#accessibility).
+FileSpacer privilégie une expérience légère et épurée. Pour limiter l’accumulation des fenêtres, un inconvénient connu du paradigme spatial, FileSpacer ferme par défaut la fenêtre source à l’ouverture d’un dossier. Maintenir Ctrl pendant l’ouverture permet de la conserver pour travailler avec plusieurs dossiers à la fois. FileSpacer conserve une interface délibérément sobre, contrairement à certaines interfaces surchargées qui laissent juste assez de place entre les boutons pour entrevoir un fichier. Grâce aux [fonctions d’accessibilité de Windows](user-guide.md#accessibility), vous pouvez aussi parcourir vos fichiers avec NVDA ou le Narrateur.
 
 FileSpacer peut fonctionner avec vos outils d’automatisation et n’intègre aucune IA. Si vous souhaitez [utiliser un agent d’IA compatible](#file-automation), vous le choisissez et le configurez vous-même.
 
@@ -51,6 +51,8 @@ Les paquets WinGet sont en attente d’approbation dans leur catalogue.
 ## Intégration
 
 FileSpacer peut être défini comme gestionnaire de fichiers par défaut à l’installation ou ensuite dans les paramètres. Les fichiers s’ouvrent avec leur application Windows habituelle. Les dossiers réseau suivent le fonctionnement de Windows. [Intégration Windows](user-guide.md#windows-integration).
+
+En mode Détails, **NVDA** et le **Narrateur Windows** indiquent le nom du fichier sélectionné et sa position dans la liste. Lorsque vous appuyez sur **F2** pour le renommer, le lecteur d’écran précise quelle partie du nom est sélectionnée. Si la barre d’outils est visible, appuyez sur **Ctrl+L** pour faire lire le chemin du dossier.
 
 Avec **Everything**, on peut lancer des recherches avancées depuis le champ de FileSpacer, dans le dossier courant et ses sous-dossiers ou dans tous les fichiers indexés. Les résultats s’ouvrent dans Everything. [Intégration et utilisation](user-guide.md#everything).
 

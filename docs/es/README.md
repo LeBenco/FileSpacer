@@ -16,7 +16,7 @@ FileSpacer es un gestor de archivos para Windows basado en el [paradigma espacia
 
 <img src="images/spatial-windows.png" alt="Tres ventanas de carpetas sin superponerse, con distintos tamaños, modos de vista y niveles de zoom, incluida una disposición libre de iconos." width="560">
 
-FileSpacer da prioridad a una experiencia ligera y despejada. Para limitar la acumulación de ventanas, un inconveniente conocido del paradigma espacial, FileSpacer cierra de forma predeterminada la ventana de origen al abrir una carpeta. Mantén pulsada Ctrl al abrirla para conservar la ventana de origen cuando quieras trabajar con varias carpetas a la vez. FileSpacer mantiene una interfaz deliberadamente sobria, a diferencia de ciertas interfaces recargadas que dejan justo el espacio entre botones para entrever un archivo. FileSpacer también utiliza las [funciones de accesibilidad de Windows](user-guide.md#accessibility).
+FileSpacer da prioridad a una experiencia ligera y despejada. Para limitar la acumulación de ventanas, un inconveniente conocido del paradigma espacial, FileSpacer cierra de forma predeterminada la ventana de origen al abrir una carpeta. Mantén pulsada Ctrl al abrirla para conservar la ventana de origen cuando quieras trabajar con varias carpetas a la vez. FileSpacer mantiene una interfaz deliberadamente sobria, a diferencia de ciertas interfaces recargadas que dejan justo el espacio entre botones para entrever un archivo. Gracias a las [funciones de accesibilidad de Windows](user-guide.md#accessibility), también puede explorar sus archivos con NVDA o el Narrador.
 
 FileSpacer puede funcionar con sus herramientas de automatización y no incorpora IA. Si desea [usar un agente de IA](#file-automation), usted elige y configura un agente compatible.
 
@@ -51,6 +51,8 @@ Los paquetes de WinGet están pendientes de aprobación en el catálogo.
 ## Integración
 
 FileSpacer se puede establecer como gestor de archivos predeterminado durante la instalación o después, en la configuración. Los archivos se abren con su aplicación habitual de Windows. Las carpetas de red siguen el funcionamiento de Windows. [Integración con Windows](user-guide.md#windows-integration).
+
+En la vista Detalles, **NVDA** y el **Narrador de Windows** indican el nombre del archivo seleccionado y su posición en la lista. Al pulsar **F2** para cambiarle el nombre, el lector de pantalla indica qué parte del nombre está seleccionada. Si la barra de herramientas está visible, pulse **Ctrl+L** para escuchar la ruta de la carpeta.
 
 Con **Everything** se pueden lanzar búsquedas avanzadas desde el campo de FileSpacer, en la carpeta actual y sus subcarpetas o en todos los archivos indexados. Los resultados se abren en Everything. [Integración y uso](user-guide.md#everything).
 

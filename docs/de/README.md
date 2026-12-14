@@ -16,7 +16,7 @@ FileSpacer ist ein Dateimanager für Windows nach dem [räumlichen Prinzip](http
 
 <img src="images/spatial-windows.png" alt="Drei nicht überlappende Ordnerfenster mit unterschiedlicher Größe, Ansicht und Symbolskalierung, darunter eine freie Symbolanordnung." width="560">
 
-FileSpacer legt Wert auf eine schlanke und übersichtliche Bedienung. Damit sich nicht zu viele Fenster ansammeln – ein bekannter Nachteil dieses Prinzips –, schließt FileSpacer beim Öffnen eines Ordners standardmäßig das Ausgangsfenster. Halten Sie beim Öffnen Strg gedrückt, um es geöffnet zu lassen, wenn Sie mit mehreren Ordnern gleichzeitig arbeiten möchten. FileSpacer hält seine Oberfläche bewusst zurückhaltend, während manche überladenen Oberflächen zwischen all den Schaltflächen gerade noch einen Blick auf eine Datei erlauben. FileSpacer nutzt auch die [Windows-Funktionen für Barrierefreiheit](user-guide.md#accessibility).
+FileSpacer legt Wert auf eine schlanke und übersichtliche Bedienung. Damit sich nicht zu viele Fenster ansammeln – ein bekannter Nachteil dieses Prinzips –, schließt FileSpacer beim Öffnen eines Ordners standardmäßig das Ausgangsfenster. Halten Sie beim Öffnen Strg gedrückt, um es geöffnet zu lassen, wenn Sie mit mehreren Ordnern gleichzeitig arbeiten möchten. FileSpacer hält seine Oberfläche bewusst zurückhaltend, während manche überladenen Oberflächen zwischen all den Schaltflächen gerade noch einen Blick auf eine Datei erlauben. Dank der [Windows-Funktionen für Barrierefreiheit](user-guide.md#accessibility) können Sie Ihre Dateien auch mit NVDA oder der Sprachausgabe durchsuchen.
 
 FileSpacer lässt sich mit Ihren Automatisierungswerkzeugen nutzen und enthält keine KI. Wenn Sie [einen KI-Agenten verwenden](#file-automation) möchten, wählen Sie selbst einen kompatiblen Agenten aus und richten ihn ein.
 
@@ -51,6 +51,8 @@ Die WinGet-Pakete warten auf die Freigabe im Katalog.
 ## Integration
 
 FileSpacer lässt sich bei der Installation oder später in den Einstellungen zum Standard-Dateimanager machen. Dateien öffnen sich in ihrer üblichen Windows-Anwendung. Netzwerkordner verwenden das gewohnte Windows-Verhalten. [Windows-Integration](user-guide.md#windows-integration).
+
+In der Detailansicht geben **NVDA** und die **Windows-Sprachausgabe** den Namen der ausgewählten Datei und ihre Position in der Liste an. Wenn Sie zum Umbenennen **F2** drücken, liest der Screenreader den markierten Teil des Namens vor. Bei sichtbarer Symbolleiste können Sie sich mit **Strg+L** den Ordnerpfad vorlesen lassen.
 
 Mit **Everything** lassen sich erweiterte Suchanfragen aus FileSpacers Suchfeld starten: im aktuellen Ordner samt Unterordnern oder in allen indizierten Dateien. Die Ergebnisse erscheinen in Everything. [Integration und Verwendung](user-guide.md#everything).
 
