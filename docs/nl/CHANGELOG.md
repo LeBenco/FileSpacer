@@ -2,6 +2,15 @@
 
 # Wijzigingsgeschiedenis
 
+<a id="180"></a>
+
+## 1.8.0
+
+- Vertragingen bij het openen van netwerkstations zijn verholpen, ook via Snelle toegang.
+- Gebruik **Beeld > Verborgen bestanden weergeven** om verborgen bestanden en mappen in FileSpacer en Windows Verkenner te tonen of te verbergen. De instelling voor beveiligde systeembestanden blijft ongewijzigd.
+- Dankzij de toegankelijkheidsfuncties van Windows kunnen NVDA en Windows Verteller de namen van geselecteerde bestanden in FileSpacer voorlezen. U kunt ook scripts gebruiken om taken zoals het zoeken en selecteren van bestanden te automatiseren.
+- Met de optionele FileSpacer-skill kan een compatibele AI-agent op uw verzoek FileSpacer bedienen via de toegankelijkheidsfuncties van Windows. Download de skill via **Instellingen > Integratie** en configureer de agent van uw keuze. U hoeft niet te kunnen programmeren.
+
 <a id="174"></a>
 
 ## 1.7.4

@@ -2,6 +2,15 @@
 
 # Historique des versions
 
+<a id="180"></a>
+
+## 1.8.0
+
+- Correction des lenteurs à l’ouverture des lecteurs réseau, y compris depuis l’Accès rapide.
+- Utilisez **Affichage > Afficher les fichiers cachés** pour afficher ou masquer les fichiers et dossiers cachés dans FileSpacer et l’Explorateur de fichiers Windows. Le réglage des fichiers système protégés reste inchangé.
+- Grâce aux fonctions d’accessibilité de Windows, NVDA et le Narrateur Windows peuvent annoncer les noms des fichiers sélectionnés dans FileSpacer. Vous pouvez aussi utiliser des scripts pour automatiser la recherche et la sélection de fichiers.
+- Le skill facultatif FileSpacer permet à un agent d’IA compatible de piloter FileSpacer à votre demande grâce aux fonctions d’accessibilité de Windows. Téléchargez le skill depuis **Paramètres > Intégration** et configurez l’agent de votre choix. Vous n’avez rien à programmer.
+
 <a id="174"></a>
 
 ## 1.7.4

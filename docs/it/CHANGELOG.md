@@ -2,6 +2,15 @@
 
 # Cronologia delle versioni
 
+<a id="180"></a>
+
+## 1.8.0
+
+- Risolti i rallentamenti durante l’apertura delle unità di rete, anche da Accesso rapido.
+- Usa **Visualizza > Mostra file nascosti** per mostrare o nascondere file e cartelle nascosti in FileSpacer e in Esplora file di Windows. L’impostazione dei file protetti di sistema rimane invariata.
+- Grazie alle funzioni di accessibilità di Windows, NVDA e l’Assistente vocale di Windows possono leggere i nomi dei file selezionati in FileSpacer. Puoi anche usare degli script per automatizzare operazioni come la ricerca e la selezione dei file.
+- La skill facoltativa di FileSpacer consente a un agente di IA compatibile di controllare FileSpacer su tua richiesta tramite le funzioni di accessibilità di Windows. Scarica la skill da **Impostazioni > Integrazione** e configura l’agente che preferisci. Non devi saper programmare.
+
 <a id="174"></a>
 
 ## 1.7.4

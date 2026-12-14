@@ -2,6 +2,15 @@
 
 # Histórico de versões
 
+<a id="180"></a>
+
+## 1.8.0
+
+- Foram corrigidos os atrasos ao abrir unidades de rede, incluindo a partir do Acesso rápido.
+- Utilize **Ver > Mostrar ficheiros ocultos** para mostrar ou ocultar ficheiros e pastas ocultos no FileSpacer e no Explorador de Ficheiros do Windows. A definição dos ficheiros protegidos do sistema mantém-se inalterada.
+- As funcionalidades de acessibilidade do Windows permitem que o NVDA e o Narrador do Windows anunciem os nomes dos ficheiros selecionados no FileSpacer. Também pode utilizar scripts para automatizar tarefas como procurar e selecionar ficheiros.
+- O skill opcional do FileSpacer permite que um agente de IA compatível controle o FileSpacer a seu pedido através das funcionalidades de acessibilidade do Windows. Transfira o skill em **Definições > Integração** e configure o agente que preferir. Não precisa de saber programar.
+
 <a id="174"></a>
 
 ## 1.7.4

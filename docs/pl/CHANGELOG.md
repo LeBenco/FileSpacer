@@ -2,6 +2,15 @@
 
 # Historia zmian
 
+<a id="180"></a>
+
+## 1.8.0
+
+- Usunięto opóźnienia przy otwieraniu dysków sieciowych, także z poziomu Szybkiego dostępu.
+- Wybierz **Widok > Pokaż ukryte pliki**, aby wyświetlić lub ukryć ukryte pliki i foldery w programie FileSpacer i Eksploratorze plików systemu Windows. Ustawienie chronionych plików systemowych pozostaje bez zmian.
+- Dzięki funkcjom ułatwień dostępu systemu Windows NVDA i Narrator systemu Windows mogą odczytywać nazwy plików zaznaczonych w programie FileSpacer. Za pomocą skryptów można też automatyzować takie zadania jak wyszukiwanie i zaznaczanie plików.
+- Opcjonalny skill FileSpacer pozwala zgodnemu agentowi AI sterować programem FileSpacer na Twoje polecenie za pomocą funkcji ułatwień dostępu systemu Windows. Pobierz skill z sekcji **Ustawienia > Integracja** i skonfiguruj wybranego agenta. Nie musisz umieć programować.
+
 <a id="174"></a>
 
 ## 1.7.4

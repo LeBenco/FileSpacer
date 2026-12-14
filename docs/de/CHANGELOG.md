@@ -2,6 +2,15 @@
 
 # Versionsverlauf
 
+<a id="180"></a>
+
+## 1.8.0
+
+- Verzögerungen beim Öffnen von Netzlaufwerken wurden behoben, auch im Schnellzugriff.
+- Mit **Ansicht > Ausgeblendete Dateien anzeigen** können Sie ausgeblendete Dateien und Ordner in FileSpacer und im Windows-Explorer ein- oder ausblenden. Die Einstellung für geschützte Systemdateien bleibt unverändert.
+- Dank der Windows-Barrierefreiheitsfunktionen können NVDA und die Windows-Sprachausgabe die Namen der in FileSpacer ausgewählten Dateien vorlesen. Mit Skripten können Sie auch Aufgaben wie das Suchen und Auswählen von Dateien automatisieren.
+- Mit dem optionalen FileSpacer-Skill kann ein kompatibler KI-Agent FileSpacer auf Ihren Wunsch über die Windows-Barrierefreiheitsfunktionen steuern. Laden Sie den Skill unter **Einstellungen > Integration** herunter und richten Sie den Agenten Ihrer Wahl ein. Programmierkenntnisse sind nicht erforderlich.
+
 <a id="174"></a>
 
 ## 1.7.4
