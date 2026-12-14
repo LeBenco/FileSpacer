@@ -2,9 +2,9 @@
 
 # Changelog
 
-<a id="18"></a>
+<a id="180"></a>
 
-## 1.8
+## 1.8.0
 
 - Fixed delays when opening network drives, including in Quick Access.
 - Use **View > Show hidden files** to show or hide hidden files and folders in both FileSpacer and Windows File Explorer. The setting for protected system files stays unchanged.
