@@ -5,11 +5,14 @@ param([string]$ProjectRoot=(Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')
 function Assert-ColumnMenu([IntPtr]$Window,[bool]$Present,[bool]$Checked=$false) {
     [void](Open-PreviewMenu $Window)
     $popup=[FileSpacerViewMenuTests.MenuUi]::Active($Window,$true)
+    $hidden=@($popup.Entries | Where-Object { $_.Command -eq (Get-UiId 'IDM_TOGGLE_HIDDEN_FILES') })
+    Assert-Ui ($hidden.Count -eq 1 -and $hidden[0].SeparatorBefore) 'Hidden files must start a separate group even when column resizing is disabled.'
     $entriesFound=@($popup.Entries | Where-Object { $_.Command -eq (Get-UiId 'IDM_FILL_COLUMNS') })
     Assert-Ui (($entriesFound.Count -eq 1) -eq $Present) 'Column command visibility does not match the global preference.'
     if($Present) {
         Assert-Ui ((($entriesFound[0].State -band 8) -ne 0) -eq $Checked) 'Column command has the wrong saved check state.'
-        Assert-Ui $entriesFound[0].SeparatorBefore 'Column command is separated from the preceding entries.'
+        $index=[Array]::IndexOf($popup.Entries,$entriesFound[0])
+        Assert-Ui ($index -gt 0 -and $popup.Entries[$index-1] -eq $hidden[0] -and !$entriesFound[0].SeparatorBefore) 'Resize columns must immediately follow Show hidden files.'
     }
     [FileSpacerViewMenuTests.MenuUi]::Escape($Window)
     Wait-PreviewMenuClosed $Window
