@@ -159,7 +159,14 @@ static bool isControlPanelFolder(IShellItem *item) {
 HRESULT prepareFolderOpen(IShellItem *item, FolderOpenPreparation *prepared, const std::atomic_bool *cancel) {
     const auto cancelled = [cancel] { return cancel && cancel->load(); };
     if (cancelled()) return E_ABORT;
-    CComPtr<IShellItem> resolved = resolveLink(item);
+    // Binding a drive to IShellLink can contact the server. Skip that bind
+    // for filesystem folders the Shell explicitly identifies as non-links.
+    const SFGAOF folder = SFGAO_FILESYSTEM | SFGAO_FOLDER;
+    SFGAOF attributes = 0;
+    const bool plainFolder = SUCCEEDED(item->GetAttributes(folder | SFGAO_LINK, &attributes))
+        && (attributes & (folder | SFGAO_LINK)) == folder;
+    if (cancelled()) return E_ABORT;
+    CComPtr<IShellItem> resolved = plainFolder ? CComPtr<IShellItem>(item) : resolveLink(item);
     if (!resolved) return E_FAIL;
     if (cancelled()) return E_ABORT;
     HRESULT result = resolved->GetAttributes(SFGAO_FOLDER, &prepared->attributes);
