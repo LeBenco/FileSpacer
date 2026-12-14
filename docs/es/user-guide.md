@@ -167,7 +167,7 @@ Si hay archivos seleccionados, se mantiene la selección. Esc cancela la acción
 <p>FileSpacer no incorpora IA ni envía datos a servicios de IA. Si decide utilizar una herramienta externa, compruebe qué datos envía y a quién.</p>
 </div>
 
-Puede configurar un agente de IA compatible para que controle FileSpacer cuando se lo pida. **El skill de FileSpacer proporciona al agente las instrucciones y el script de Windows que necesita para interactuar con la aplicación.** Por ejemplo, puede pedirle que busque y seleccione dos facturas y luego las compare. Para probar el script sin un agente bastan conocimientos básicos de PowerShell. Crear su propia integración requiere saber programar.
+Puede configurar un agente de IA compatible para que controle FileSpacer cuando se lo pida. **El skill de FileSpacer proporciona al agente las instrucciones y el script de Windows que necesita para interactuar con la aplicación.** No necesita programar. En la guía técnica, vaya directamente a la sección [Instalación, firma y permisos](../en/automation.md#skill-setup). Por ejemplo, puede pedirle que busque y seleccione dos facturas y luego las compare. Para probar el script sin un agente bastan conocimientos básicos de PowerShell. Crear su propia integración requiere saber programar.
 
 [Guía técnica (en inglés)](../en/automation.md) · [Ejemplo de PowerShell (en inglés)](../../examples/automation/README.md) · [Descargar el skill de FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
 

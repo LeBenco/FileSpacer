@@ -166,7 +166,7 @@ Sind Dateien ausgewählt, bleibt die Auswahl erhalten. Esc bricht die Aktion ab.
 <p>FileSpacer enthält keine KI und sendet keine Daten an KI-Dienste. Wenn Sie ein externes Tool verwenden möchten, prüfen Sie, welche Daten es an wen übermittelt.</p>
 </div>
 
-Sie können einen kompatiblen KI-Agenten so einrichten, dass er FileSpacer auf Ihren Wunsch steuert. **Der FileSpacer-Skill liefert dem Agenten die Anweisungen und das Windows-Skript, die er für die Interaktion mit der Anwendung benötigt.** Sie können ihn zum Beispiel bitten, zwei Rechnungen zu suchen, auszuwählen und anschließend zu vergleichen. Um das Skript ohne Agenten auszuprobieren, genügen PowerShell-Grundkenntnisse. Eine eigene Integration erfordert Programmierkenntnisse.
+Sie können einen kompatiblen KI-Agenten so einrichten, dass er FileSpacer auf Ihren Wunsch steuert. **Der FileSpacer-Skill liefert dem Agenten die Anweisungen und das Windows-Skript, die er für die Interaktion mit der Anwendung benötigt.** Sie müssen nichts programmieren. In der technischen Anleitung können Sie direkt zum Abschnitt [Installation, Signatur und Berechtigungen](../en/automation.md#skill-setup) springen. Sie können ihn zum Beispiel bitten, zwei Rechnungen zu suchen, auszuwählen und anschließend zu vergleichen. Um das Skript ohne Agenten auszuprobieren, genügen PowerShell-Grundkenntnisse. Eine eigene Integration erfordert Programmierkenntnisse.
 
 [Technische Anleitung (Englisch)](../en/automation.md) · [PowerShell-Beispiel (Englisch)](../../examples/automation/README.md) · [FileSpacer-Skill herunterladen (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
 
