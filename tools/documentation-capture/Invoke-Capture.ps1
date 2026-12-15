@@ -1,7 +1,7 @@
 ﻿# SPDX-License-Identifier: GPL-3.0-only; Copyright (C) 2026 Benco
 param([Parameter(Mandatory=$true)][string]$ProjectRoot,
       [string[]]$Languages=@(),
-      [ValidateSet('customize-title-menu','move-window','resize-window','locked-title','details-columns','static-views')][string[]]$Scenes=@('move-window','resize-window','customize-title-menu','locked-title'),
+      [ValidateSet('customize-title-menu','move-window','resize-window','locked-title','details-columns','static-views','drag-and-browse')][string[]]$Scenes=@('move-window','resize-window','customize-title-menu','locked-title'),
       [string]$VMName='AgentWin10',[int]$TimeoutSeconds=2400)
 $ErrorActionPreference='Stop'
 Import-Module (Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psd1') -ErrorAction Stop
