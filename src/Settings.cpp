@@ -212,6 +212,18 @@ SETTINGS_BOOL_VALUE(PeekEnabled, L"PeekEnabled", false)
 SETTINGS_BOOL_VALUE(SelectionSymbolsDownload, L"SelectionSymbolsDownload", true)
 SETTINGS_STRING_VALUE(EverythingPath, REG_SZ, L"EverythingPath", L"")
 
+DWORD getDragBrowseDelay() {
+    DWORD value = 0;
+    if (getSettingsValue(L"DragBrowseDelay", RRF_RT_DWORD, &value, sizeof(value)) == ERROR_SUCCESS)
+        for (DWORD delay : DRAG_BROWSE_DELAYS)
+            if (value == delay) return value;
+    return DEFAULT_DRAG_BROWSE_DELAY;
+}
+
+void setDragBrowseDelay(DWORD value) {
+    setSettingsValue(L"DragBrowseDelay", REG_DWORD, &value, sizeof(value));
+}
+
 DWORD getOpeningAnimationDuration() {
     DWORD value = DEFAULT_OPENING_ANIMATION_DURATION;
     getSettingsValue(L"OpeningAnimationDuration", RRF_RT_DWORD, &value, sizeof(value));
