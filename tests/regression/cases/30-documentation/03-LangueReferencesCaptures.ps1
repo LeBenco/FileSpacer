@@ -2,6 +2,7 @@
 # Test-Scope: Tools
 param([string]$ProjectRoot=(Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path)
 $ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot '..\..\common\Process.ps1')
 Add-Type -Path (Join-Path $ProjectRoot 'tools\documentation-capture\CaptureDesktop.cs') -ReferencedAssemblies System.Drawing,System.Windows.Forms
 $executable=Get-TestBuildPath $ProjectRoot
 $header=Get-Content -LiteralPath (Join-Path $ProjectRoot 'src\resource.h') -Raw
