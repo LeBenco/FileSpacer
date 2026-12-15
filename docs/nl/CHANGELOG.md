@@ -6,6 +6,7 @@
 
 ## 1.8.1
 
+- Houd een item tijdens het slepen twee seconden boven een map om deze te openen. Zet het item neer op een mappictogram of op de achtergrond van het venster. In de vensterinstellingen kunt u kiezen of de doelmap openblijft.
 - Een fout in de voorbeeldweergave die het aanpassen van het titelbalkmenu met Nilesoft Shell 1.9.15 verhinderde, is verholpen.
 - ‘Laatst gesloten venster opnieuw openen’ opent nu de map die tijdens het navigeren werd gesloten in plaats van een eerder gesloten venster.
 

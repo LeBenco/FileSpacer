@@ -6,6 +6,7 @@
 
 ## 1.8.1
 
+- Al arrastrar un elemento, manténgalo sobre una carpeta durante dos segundos para abrirla. Suéltelo sobre el icono de una carpeta o en el fondo de la ventana. En la configuración de ventanas puede elegir si la carpeta de destino permanece abierta.
 - Se ha corregido un error de la vista previa que impedía personalizar el menú de la barra de título con Nilesoft Shell 1.9.15.
 - «Volver a abrir la última ventana cerrada» ahora abre la carpeta que se cerró al navegar en lugar de una ventana anterior.
 

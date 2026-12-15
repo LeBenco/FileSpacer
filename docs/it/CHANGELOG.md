@@ -6,6 +6,7 @@
 
 ## 1.8.1
 
+- Durante il trascinamento, tieni un elemento sopra una cartella per due secondi per aprirla. Rilascialo sull’icona di una cartella o sullo sfondo della finestra. Nelle impostazioni delle finestre puoi scegliere se lasciare aperta la cartella di destinazione.
 - Corretto un errore nell’anteprima che impediva di personalizzare il menu della barra del titolo con Nilesoft Shell 1.9.15.
 - «Riapri l’ultima finestra chiusa» ora riapre la cartella chiusa durante la navigazione anziché una finestra precedente.
 

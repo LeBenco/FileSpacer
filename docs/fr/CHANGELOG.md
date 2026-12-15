@@ -6,6 +6,7 @@
 
 ## 1.8.1
 
+- Avec le **glisser-parcourir**, survoler un dossier pendant deux secondes l’ouvre sans interrompre le glisser-déposer. Le dépôt se fait sur une icône de dossier ou sur le fond de la fenêtre. Une option dans **Paramètres > Fenêtres** permet de garder le dossier d’arrivée ouvert.
 - Correction d’une erreur d’aperçu qui empêchait de modifier le menu de la barre de titre avec Nilesoft Shell 1.9.15.
 - « Rouvrir la dernière fenêtre fermée » restaure désormais le dossier fermé lors de la navigation au lieu d’une fenêtre plus ancienne.
 

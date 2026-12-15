@@ -6,6 +6,7 @@
 
 ## 1.8.1
 
+- Wenn Sie ein Objekt zwei Sekunden lang über einen Ordner ziehen und dort halten, öffnet sich der Ordner. Legen Sie das Objekt auf einem Ordnersymbol oder auf dem Fensterhintergrund ab. In den Fenstereinstellungen können Sie festlegen, ob der Zielordner geöffnet bleibt.
 - Ein Vorschaufehler, der das Anpassen des Titelleistenmenüs mit Nilesoft Shell 1.9.15 verhinderte, wurde behoben.
 - „Zuletzt geschlossenes Fenster erneut öffnen“ öffnet jetzt den beim Navigieren geschlossenen Ordner statt eines älteren Fensters.
 
