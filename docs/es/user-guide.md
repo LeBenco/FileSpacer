@@ -54,7 +54,7 @@ En los campos de dirección, búsqueda y cambio de nombre, Retroceso y Ctrl+Retr
 
 **Recorrer carpetas al arrastrar.** Al arrastrar desde una ventana de FileSpacer con el botón izquierdo, detener el puntero sobre una carpeta la abre temporalmente sin cerrar la ventana de origen. Se puede continuar por sus subcarpetas o volver a una ventana anterior y soltar en el fondo o sobre el icono de una carpeta. Para soltar sobre un icono no hace falta esperar a que se abra la carpeta. **Ctrl** copia y **Mayús** mueve los archivos. **Esc** cancela.
 
-Las ventanas que ya estaban abiertas permanecen abiertas. De las abiertas durante el gesto, solo queda la de destino de forma predeterminada. Si se entra en una subcarpeta y luego se vuelve para soltar en su carpeta superior, esta queda abierta y la subcarpeta se cierra. **Configuración > Ventanas** permite elegir la espera de apertura (un segundo de forma predeterminada), o desactivar **Mantener abierta la carpeta de destino al soltar** para cerrar todas las ventanas abiertas durante el gesto.
+Las ventanas que ya estaban abiertas permanecen abiertas. De las abiertas durante el gesto, solo queda la de destino de forma predeterminada. **Configuración > Ventanas** permite elegir la espera de apertura (un segundo de forma predeterminada), o desactivar **Mantener abierta la carpeta de destino al soltar** para cerrar todas las ventanas abiertas durante el gesto.
 
 ![Mover un archivo a una carpeta dos niveles más abajo mediante la navegación al arrastrar.](images/drag-and-browse.gif)
 

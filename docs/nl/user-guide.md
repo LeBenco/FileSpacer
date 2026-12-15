@@ -54,7 +54,7 @@ In de velden voor adres, zoeken en bestandsnamen behouden Backspace en Ctrl+Back
 
 **Bladeren tijdens het slepen.** Tijdens het slepen vanuit een FileSpacer-venster met de linkermuisknop een map even aanwijzen om deze tijdelijk te openen, zonder het bronvenster te sluiten. Zo zijn submappen te doorlopen of eerdere vensters weer te bereiken. Daarna neerzetten op de achtergrond of op een mappictogram. Neerzetten op een pictogram kan zonder te wachten tot de map opent. **Ctrl** dwingt kopiëren af, **Shift** verplaatsen. **Esc** annuleert.
 
-Vensters die al open waren, blijven open. Van de tijdens het slepen geopende vensters blijft standaard alleen de bestemming open. Na het openen van een submap teruggaan en in de bovenliggende map neerzetten houdt die map open en sluit de submap. Onder **Instellingen > Vensters** is de wachttijd in te stellen (standaard één seconde). **Doelmap openhouden na het neerzetten** uitschakelen sluit alle vensters die tijdens het slepen zijn geopend.
+Vensters die al open waren, blijven open. Van de tijdens het slepen geopende vensters blijft standaard alleen de bestemming open. Onder **Instellingen > Vensters** is de wachttijd in te stellen (standaard één seconde). **Doelmap openhouden na het neerzetten** uitschakelen sluit alle vensters die tijdens het slepen zijn geopend.
 
 ![Een bestand verplaatsen naar een map twee niveaus lager door ernaartoe te slepen.](images/drag-and-browse.gif)
 

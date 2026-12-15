@@ -48,7 +48,7 @@ In the address, search and file rename fields, Backspace and Ctrl+Backspace reta
 
 **Drag-and-browse (spring-loaded folders).** When dragging from a FileSpacer window with the left mouse button, pause over a folder to open it temporarily without closing the source window. Continue into subfolders or return to an earlier window, then drop on the background or a folder icon. Dropping on an icon does not require waiting for the folder to open. **Ctrl** copies, **Shift** moves and **Esc** cancels.
 
-Windows that were already open stay open. Of those opened during the drag, only the destination stays by default. Entering a subfolder, then returning to drop in its parent, keeps the parent and closes the subfolder. Under **Settings > Windows**, choose the hover delay (one second by default), or turn off **Keep the destination folder open after dropping** to close all windows opened during the drag.
+Windows that were already open stay open. Of those opened during the drag, only the destination stays by default. Under **Settings > Windows**, choose the hover delay (one second by default), or turn off **Keep the destination folder open after dropping** to close all windows opened during the drag.
 
 ![Moving a file into a folder two levels down with drag-and-browse.](images/drag-and-browse.gif)
 

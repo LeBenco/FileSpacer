@@ -54,7 +54,7 @@ Nei campi dell’indirizzo, della ricerca e di ridenominazione, Backspace e Ctrl
 
 **Esplorare le cartelle durante il trascinamento.** Durante un trascinamento da una finestra di FileSpacer con il pulsante sinistro, fermarsi su una cartella la apre temporaneamente senza chiudere la finestra di origine. Si può proseguire nelle sottocartelle o tornare a una finestra precedente, quindi rilasciare sullo sfondo o sull’icona di una cartella. Per rilasciare su un’icona non occorre attendere l’apertura della cartella. **Ctrl** forza la copia, **Maiusc** lo spostamento. **Esc** annulla.
 
-Le finestre già aperte rimangono aperte. Tra quelle aperte durante il gesto, per impostazione predefinita rimane solo la destinazione. Entrando in una sottocartella e tornando poi a rilasciare nella cartella superiore, quest’ultima rimane aperta e la sottocartella si chiude. In **Impostazioni > Finestre** si sceglie il ritardo di apertura (un secondo per impostazione predefinita), oppure si disattiva **Lascia aperta la cartella di destinazione dopo il rilascio** per chiudere tutte le finestre aperte durante il gesto.
+Le finestre già aperte rimangono aperte. Tra quelle aperte durante il gesto, per impostazione predefinita rimane solo la destinazione. In **Impostazioni > Finestre** si sceglie il ritardo di apertura (un secondo per impostazione predefinita), oppure si disattiva **Lascia aperta la cartella di destinazione dopo il rilascio** per chiudere tutte le finestre aperte durante il gesto.
 
 ![Spostamento di un file in una cartella due livelli più in basso durante il trascinamento.](images/drag-and-browse.gif)
 

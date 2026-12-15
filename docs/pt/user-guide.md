@@ -54,7 +54,7 @@ Nos campos de endereço, pesquisa e mudança de nome, Retrocesso e Ctrl+Retroces
 
 **Percorrer pastas ao arrastar.** Ao arrastar a partir de uma janela do FileSpacer com o botão esquerdo, parar sobre uma pasta abre-a temporariamente sem fechar a janela de origem. É possível continuar pelas subpastas ou regressar a uma janela anterior e largar no fundo ou sobre o ícone de uma pasta. Para largar sobre um ícone, não é preciso esperar que a pasta abra. **Ctrl** copia e **Shift** move os ficheiros. **Esc** cancela.
 
-As janelas que já estavam abertas mantêm-se abertas. Das abertas durante o gesto, por predefinição só fica a de destino. Entrar numa subpasta e depois voltar para largar na pasta superior mantém esta aberta e fecha a subpasta. Em **Definições > Janelas**, pode escolher-se o tempo de espera (um segundo por predefinição) ou desativar **Manter a pasta de destino aberta ao soltar** para fechar todas as janelas abertas durante o gesto.
+As janelas que já estavam abertas mantêm-se abertas. Das abertas durante o gesto, por predefinição só fica a de destino. Em **Definições > Janelas**, pode escolher-se o tempo de espera (um segundo por predefinição) ou desativar **Manter a pasta de destino aberta ao soltar** para fechar todas as janelas abertas durante o gesto.
 
 ![Mover um ficheiro para uma pasta dois níveis abaixo durante o arrastamento.](images/drag-and-browse.gif)
 

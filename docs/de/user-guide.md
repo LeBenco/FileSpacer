@@ -54,7 +54,7 @@ In Adress-, Such- und Dateiumbenennungsfeldern behalten Rücktaste und Strg+Rüc
 
 **Ordner beim Ziehen öffnen.** Beim Ziehen aus einem FileSpacer-Fenster mit der linken Maustaste kurz über einem Ordner verweilen, um ihn vorübergehend zu öffnen, ohne das Ausgangsfenster zu schließen. So lassen sich Unterordner durchlaufen oder vorherige Fenster wieder aufsuchen. Anschließend auf dem Hintergrund oder einem Ordnersymbol ablegen. Zum Ablegen auf einem Symbol muss der Ordner nicht erst geöffnet werden. **Strg** erzwingt Kopieren, **Umschalt** Verschieben. **Esc** bricht ab.
 
-Bereits geöffnete Fenster bleiben offen. Von den während des Ziehens geöffneten Fenstern bleibt standardmäßig nur das Ziel offen. Wird erst ein Unterordner geöffnet und danach in dessen übergeordnetem Ordner abgelegt, bleibt dieser offen und der Unterordner schließt sich. Unter **Einstellungen > Fenster** lässt sich die Wartezeit einstellen (standardmäßig eine Sekunde). Wird **Zielordner nach dem Ablegen geöffnet lassen** ausgeschaltet, schließen sich alle während des Ziehens geöffneten Fenster.
+Bereits geöffnete Fenster bleiben offen. Von den während des Ziehens geöffneten Fenstern bleibt standardmäßig nur das Ziel offen. Unter **Einstellungen > Fenster** lässt sich die Wartezeit einstellen (standardmäßig eine Sekunde). Wird **Zielordner nach dem Ablegen geöffnet lassen** ausgeschaltet, schließen sich alle während des Ziehens geöffneten Fenster.
 
 ![Eine Datei beim Ziehen in einen zwei Ebenen tiefer liegenden Ordner verschieben.](images/drag-and-browse.gif)
 
