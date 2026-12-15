@@ -76,9 +76,13 @@ test('real documents keep guide nesting, local anchors, images and GitHub refere
   assert.match(html, /https:\/\/github\.com\/LeBenco\/FileSpacer\/blob\/main\/docs\/en\/build\.md/);
   assert.match(html, /https:\/\/github\.com\/LeBenco\/FileSpacer\/blob\/main\/docs\/en\/tests\/regression\/README\.md/);
   assert.doesNotMatch(html, /data-source="(?:docs\/(?:build|native-shell-view)|tests\/)/);
-  assert.match(nav, /href="#user-guide--customization"/);
-  assert.doesNotMatch(nav, /href="#(?:user-guide--(?:integration|windows-integration|everything|nilesoft-shell)|overview--copyright-and-license)"/);
-  assert.match(html, /<div id="user-guide--everything"><\/div>/);
+  assert.match(nav, /href="#user-guide--integration"/);
+  assert.doesNotMatch(nav, /href="#(?:user-guide--(?:customization|windows-integration|changing-the-interface|automation|powertoys|everything|nilesoft-shell)|overview--copyright-and-license)"/);
+  assert.match(guide, /<div id="user-guide--customization"><\/div>/);
+  const integration = guide.match(/<h2 id="user-guide--integration">[^]*?(?=<h2 |<\/section>)/)?.[0];
+  assert.ok(integration, 'Integration is a main section of the user guide');
+  assert.deepEqual([...integration.matchAll(/<h3 id="user-guide--([^"]+)">/g)].map(match => match[1]),
+    ['windows-integration', 'changing-the-interface', 'automation', 'powertoys', 'everything', 'nilesoft-shell']);
   const windows = html.match(/<h2 id="user-guide--window-navigation-and-layout">[^]*?(?=<h2 |<\/section>)/)?.[0];
   assert.ok(windows, 'The user guide groups window navigation and locking');
   assert.match(windows, /<div id="user-guide--locking-a-saved-layout"><\/div>/);
@@ -322,9 +326,11 @@ test('language directories use the root English README and require their own ima
   await generate(root, output, {onWarning: () => {}});
   const english = await readDocuments(path.join(output));
   const example = 'https://github.com/LeBenco/FileSpacer/blob/main/examples/automation/';
-  assert.ok(english.includes(example + 'README.md'));
+  assert.ok(english.includes(example + 'SpacerDemo.ps1'));
+  assert.ok(english.includes('blob/main/docs/en/automation.md"'));
   const frenchGuide = await fs.readFile(path.join(output, '_locales/fr-FR/user-guide.html'), 'utf8');
-  assert.ok(frenchGuide.includes(example + 'README.fr.md'));
+  assert.ok(frenchGuide.includes(example + 'SpacerDemo.ps1'));
+  assert.ok(frenchGuide.includes('blob/main/docs/fr/automation.md"'));
   assert.match(english, /Canonical root README/);
   assert.doesNotMatch(english, /Not the project overview/);
   const french = await fs.readFile(path.join(output, '_locales/fr-FR/index.html'), 'utf8');
