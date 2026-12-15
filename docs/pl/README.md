@@ -17,7 +17,7 @@ FileSpacer to menedżer plików dla Windows oparty na [paradygmacie przestrzenny
 
 FileSpacer stawia na lekkość i przejrzystość. Aby ograniczyć gromadzenie okien, znaną wadę modelu przestrzennego, domyślnie zamyka okno źródłowe przy otwieraniu folderu. Przytrzymaj Ctrl, aby je zachować i pracować z kilkoma folderami. Interfejs celowo pozostaje dyskretny — w odróżnieniu od tych, w których między przyciskami ledwo można dostrzec plik. Dzięki [funkcjom ułatwień dostępu systemu Windows](user-guide.md#accessibility) możesz też przeglądać pliki za pomocą NVDA lub Narratora.
 
-FileSpacer może współpracować z Twoimi narzędziami do automatyzacji i nie ma wbudowanej sztucznej inteligencji. Jeśli chcesz [korzystać z agenta AI](#file-automation), samodzielnie wybierasz i konfigurujesz zgodnego agenta. [Pobierz skill FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip).
+Narzędzia do automatyzacji mogą sterować programem FileSpacer przez standardowe interfejsy systemu Windows. Jeśli korzystasz ze zgodnego asystenta AI, możesz wskazać mu pliki do pracy i poprosić o pokazanie wyników bezpośrednio w oknach folderów. W tym celu zainstaluj [skill FileSpacer](user-guide.md#automation), który wyjaśnia asystentowi, jak obsługiwać aplikację. FileSpacer nie ma wbudowanej sztucznej inteligencji i **nie przyznaje asystentowi żadnych dodatkowych uprawnień**.
 
 <a id="system--languages"></a>**System i języki:** Windows 10 lub nowszy, x64. Dziesięć języków: angielski, francuski, niemiecki, włoski, hiszpański, portugalski (Portugalia), grecki, polski, niderlandzki i ukraiński.
 

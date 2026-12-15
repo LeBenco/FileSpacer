@@ -17,7 +17,7 @@ FileSpacer is een bestandsbeheerder voor Windows volgens het [ruimtelijke model]
 
 FileSpacer kiest voor een lichte, overzichtelijke ervaring. Om de opeenstapeling van vensters, een bekend nadeel van het ruimtelijke model, te beperken, sluit FileSpacer standaard het bronvenster wanneer een map wordt geopend. Houd Ctrl ingedrukt om het open te houden wanneer u met meerdere mappen wilt werken. De interface blijft bewust bescheiden, anders dan sommige volle interfaces waar tussen de knoppen nog net een bestand te zien is. Dankzij de [toegankelijkheidsfuncties van Windows](user-guide.md#accessibility) kunt u ook met NVDA of Verteller door uw bestanden bladeren.
 
-FileSpacer werkt samen met uw automatiseringshulpmiddelen en heeft geen ingebouwde AI. Als u [een AI-agent wilt gebruiken](#file-automation), kiest u zelf een compatibele agent en stelt u die in. [FileSpacer-skill downloaden (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip).
+Uw automatiseringshulpmiddelen kunnen FileSpacer bedienen via de standaardinterfaces van Windows. Gebruikt u een compatibele AI-assistent, dan kunt u aangeven met welke bestanden de assistent aan de slag moet en vragen om de resultaten direct in de mapvensters te tonen. Installeer hiervoor de [FileSpacer-skill](user-guide.md#automation). Die legt de assistent uit hoe FileSpacer werkt. FileSpacer heeft geen ingebouwde AI en **geeft uw assistent geen extra machtigingen**.
 
 <a id="system--languages"></a>**Systeem en talen:** Windows 10 of nieuwer, x64. Tien talen: Engels, Frans, Duits, Italiaans, Spaans, Portugees (Portugal), Grieks, Pools, Nederlands en Oekraïens.
 
