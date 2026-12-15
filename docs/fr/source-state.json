@@ -39,7 +39,7 @@
       ]
     },
     "docs/user-guide.md": {
-      "sourceHash": "26d97e5f62b194c6b8c0784e51b9f34bebef6a5ee1ce8f6cb513c3df92eb7c45",
+      "sourceHash": "389c4f9434d9ed13b4592f4dfcf37cebb7b0699273811f9a2625aee58dbc1c8c",
       "headings": [
         [
           "using-filespacer",
@@ -58,15 +58,31 @@
           3
         ],
         [
-          "customization",
+          "integration",
           3
+        ],
+        [
+          "windows-integration",
+          4
         ],
         [
           "changing-the-interface",
           4
         ],
         [
-          "integration",
+          "automation",
+          4
+        ],
+        [
+          "powertoys",
+          4
+        ],
+        [
+          "everything",
+          4
+        ],
+        [
+          "nilesoft-shell",
           4
         ],
         [
