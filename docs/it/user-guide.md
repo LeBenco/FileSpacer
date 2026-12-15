@@ -124,7 +124,7 @@ Un lettore di schermo compatibile può annunciare il nome del file selezionato e
 
 ### Integrazione di FileSpacer con Windows
 
-FileSpacer si può impostare come gestore di file predefinito durante l’installazione oppure in **Impostazioni > Integrazione**, con **Imposta come gestore di file predefinito**. Il menu contestuale delle cartelle propone **Apri in FileSpacer**, oppure **Apri in Esplora file di Windows** quando FileSpacer è il gestore predefinito.
+FileSpacer si può impostare come gestore di file predefinito durante l’installazione oppure in **Impostazioni > Integrazione**, con **Imposta come gestore di file predefinito**. Quando FileSpacer è il gestore di file predefinito, il suo menu contestuale delle cartelle propone **Apri in Esplora file di Windows**. Se Esplora file di Windows rimane il gestore predefinito, il suo menu propone **Apri in FileSpacer**.
 
 <div id="customization"></div>
 

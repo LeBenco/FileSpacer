@@ -124,7 +124,7 @@ Een compatibele schermlezer kan de naam van het geselecteerde bestand en het pad
 
 ### Integratie met Windows
 
-FileSpacer kan tijdens de installatie of onder **Instellingen > Integratie** met **Instellen als standaardbestandsbeheerder** als standaardbestandsbeheerder worden ingesteld. Het contextmenu van mappen biedt **Openen in FileSpacer**, of **Openen in Windows Bestandenverkenner** als FileSpacer de standaard is.
+FileSpacer kan tijdens de installatie of onder **Instellingen > Integratie** met **Instellen als standaardbestandsbeheerder** als standaardbestandsbeheerder worden ingesteld. Als FileSpacer de standaardbestandsbeheerder is, biedt het contextmenu voor mappen in FileSpacer de optie **Openen in Windows Bestandenverkenner**. Blijft Windows Bestandenverkenner de standaardbestandsbeheerder, dan biedt het contextmenu van Bestandenverkenner de optie **Openen in FileSpacer**.
 
 <div id="customization"></div>
 

@@ -124,7 +124,7 @@ Um leitor de ecrã compatível pode anunciar o nome do ficheiro selecionado e le
 
 ### Integração do FileSpacer com o Windows
 
-O FileSpacer pode ser definido como gestor de ficheiros predefinido durante a instalação ou em **Definições > Integração**, com **Definir como gestor de ficheiros predefinido**. O menu de contexto das pastas apresenta **Abrir no FileSpacer**, ou **Abrir no Explorador de Ficheiros do Windows** quando o FileSpacer é o gestor predefinido.
+O FileSpacer pode ser definido como gestor de ficheiros predefinido durante a instalação ou em **Definições > Integração**, com **Definir como gestor de ficheiros predefinido**. Quando o FileSpacer é o gestor de ficheiros predefinido, o respetivo menu de contexto das pastas apresenta a opção **Abrir no Explorador de Ficheiros do Windows**. Se o Explorador de Ficheiros do Windows continuar a ser o gestor predefinido, o seu menu apresenta a opção **Abrir no FileSpacer**.
 
 <div id="customization"></div>
 

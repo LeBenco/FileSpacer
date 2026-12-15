@@ -111,7 +111,7 @@ A compatible screen reader can announce the selected file’s name and read the 
 
 ### Windows integration
 
-FileSpacer can be set as the default file manager during installation, or under **Settings > Integration** with **Set as default browser**. Folder context menus offer **Open in FileSpacer**, or **Open in Windows File Explorer** when FileSpacer is the default.
+FileSpacer can be set as the default file manager during installation, or under **Settings > Integration** with **Set as default browser**. When FileSpacer is the default file manager, its folder context menu offers **Open in Windows File Explorer**. If File Explorer remains the default, its folder context menu offers **Open in FileSpacer**.
 
 <div id="customization"></div>
 

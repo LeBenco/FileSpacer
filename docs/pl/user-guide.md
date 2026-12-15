@@ -124,7 +124,7 @@ Zgodny czytnik ekranu może odczytać nazwę zaznaczonego pliku i ścieżkę fol
 
 ### Integracja z systemem Windows
 
-FileSpacer można ustawić jako domyślny menedżer plików podczas instalacji lub w **Ustawienia > Integracja**, wybierając **Ustaw jako domyślny menedżer**. Menu kontekstowe folderów zawiera **Otwórz w FileSpacer**, a gdy FileSpacer jest domyślny, **Otwórz w Eksploratorze plików Windows**.
+FileSpacer można ustawić jako domyślny menedżer plików podczas instalacji lub w **Ustawienia > Integracja**, wybierając **Ustaw jako domyślny menedżer**. Gdy FileSpacer jest domyślnym menedżerem plików, w jego menu kontekstowym folderów dostępne jest polecenie **Otwórz w Eksploratorze plików Windows**. Jeśli domyślnym menedżerem pozostaje Eksplorator plików Windows, jego menu zawiera polecenie **Otwórz w FileSpacer**.
 
 <div id="customization"></div>
 

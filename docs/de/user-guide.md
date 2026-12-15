@@ -122,7 +122,7 @@ Ein kompatibler Screenreader kann den Namen der ausgewählten Datei ansagen und 
 
 ### Integration in Windows
 
-FileSpacer lässt sich bei der Installation oder unter **Einstellungen > Integration** mit **Als Standard-Dateibrowser festlegen** als Standard-Dateimanager festlegen. Das Kontextmenü von Ordnern bietet **In FileSpacer öffnen** bzw. **Im Windows-Datei-Explorer öffnen**, wenn FileSpacer als Standard festgelegt ist.
+FileSpacer lässt sich bei der Installation oder unter **Einstellungen > Integration** mit **Als Standard-Dateibrowser festlegen** als Standard-Dateimanager festlegen. Wenn FileSpacer der Standard-Dateimanager ist, bietet sein Kontextmenü für Ordner den Befehl **Im Windows-Datei-Explorer öffnen** an. Bleibt der Datei-Explorer der Standard-Dateimanager, bietet sein Kontextmenü **In FileSpacer öffnen** an.
 
 <div id="customization"></div>
 
