@@ -260,10 +260,10 @@ static void layoutSpinner(HWND page, int labelId, int valueId, int spinId, int u
     const RECT valueBounds = controlRect(valueId);
     const RECT spinBounds = controlRect(spinId);
     // A long translation must not push the field out of the page: the
-    // label is cut short instead, with the margin it has on the left.
+    // duration shares a row with a checkbox, so reserve only a gap on its right.
     RECT client = {};
     GetClientRect(page, &client);
-    int reserved = (std::max)(valueBounds.right, spinBounds.right) + labelBounds.left;
+    int reserved = (std::max)(valueBounds.right, spinBounds.right) + (unitId ? gap.right : labelBounds.left);
     if (unitId) {
         const RECT unitBounds = controlRect(unitId);
         reserved += gap.right + unitBounds.right - unitBounds.left;
@@ -484,6 +484,8 @@ INT_PTR CALLBACK generalProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPar
                 settings::getGroupFolderWindows() ? BST_CHECKED : BST_UNCHECKED);
             CheckDlgButton(hwnd, IDC_KEEP_SOURCE_WINDOW_OPEN,
                 settings::getKeepSourceWindowOpen() ? BST_CHECKED : BST_UNCHECKED);
+            CheckDlgButton(hwnd, IDC_KEEP_DROP_DESTINATION_OPEN,
+                settings::getKeepDropDestinationOpen() ? BST_CHECKED : BST_UNCHECKED);
             CheckDlgButton(hwnd, IDC_OPENING_ANIMATION_ENABLED,
                 settings::getOpeningAnimationEnabled() ? BST_CHECKED : BST_UNCHECKED);
             SendDlgItemMessageW(hwnd, IDC_OPENING_ANIMATION_DURATION, EM_SETLIMITTEXT, 3, 0);
@@ -594,6 +596,7 @@ INT_PTR CALLBACK generalProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPar
                 settings::setOpeningAnimationDuration(duration);
                 settings::setGroupFolderWindows(groupFolderWindows);
                 settings::setKeepSourceWindowOpen(!!IsDlgButtonChecked(hwnd, IDC_KEEP_SOURCE_WINDOW_OPEN));
+                settings::setKeepDropDestinationOpen(!!IsDlgButtonChecked(hwnd, IDC_KEEP_DROP_DESTINATION_OPEN));
                 settings::setSmartWindowPlacement(smartPlacement);
                 settings::setKeepSelectionOnActivate(
                     !!IsDlgButtonChecked(hwnd, IDC_KEEP_SELECTION_ON_ACTIVATE));
@@ -626,6 +629,7 @@ INT_PTR CALLBACK generalProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPar
                     || LOWORD(wParam) == IDC_START_FOLDER_PATH && pathCBChanged(wParam, lParam)
                     || LOWORD(wParam) == IDC_GROUP_FOLDER_WINDOWS && HIWORD(wParam) == BN_CLICKED
                     || LOWORD(wParam) == IDC_KEEP_SOURCE_WINDOW_OPEN && HIWORD(wParam) == BN_CLICKED
+                    || LOWORD(wParam) == IDC_KEEP_DROP_DESTINATION_OPEN && HIWORD(wParam) == BN_CLICKED
                     || LOWORD(wParam) == IDC_OPENING_ANIMATION_ENABLED && HIWORD(wParam) == BN_CLICKED
                     || LOWORD(wParam) == IDC_SMART_WINDOW_PLACEMENT && HIWORD(wParam) == BN_CLICKED
                     || LOWORD(wParam) == IDC_WINDOW_STATE_LOCK_ENABLED && HIWORD(wParam) == BN_CLICKED
