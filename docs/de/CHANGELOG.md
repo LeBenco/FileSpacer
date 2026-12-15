@@ -2,9 +2,9 @@
 
 # Versionsverlauf
 
-<a id="181"></a>
+<a id="190"></a>
 
-## 1.8.1
+## 1.9.0
 
 - Halten Sie beim Ziehen ein Element über einen Ordner, um ihn zu öffnen. Legen Sie es auf einem Ordnersymbol oder auf dem Fensterhintergrund ab. In den Fenstereinstellungen können Sie die Verzögerung (standardmäßig eine Sekunde) einstellen und festlegen, ob der Zielordner geöffnet bleibt.
 - Ein Vorschaufehler, der das Anpassen des Titelleistenmenüs mit Nilesoft Shell 1.9.15 verhinderte, wurde behoben.

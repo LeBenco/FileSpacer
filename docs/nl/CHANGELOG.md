@@ -2,9 +2,9 @@
 
 # Wijzigingsgeschiedenis
 
-<a id="181"></a>
+<a id="190"></a>
 
-## 1.8.1
+## 1.9.0
 
 - Houd een item tijdens het slepen boven een map om deze te openen. Zet het item neer op een mappictogram of op de achtergrond van het venster. In de vensterinstellingen kunt u de wachttijd aanpassen (standaard één seconde) en kiezen of de doelmap openblijft.
 - Een fout in de voorbeeldweergave die het aanpassen van het titelbalkmenu met Nilesoft Shell 1.9.15 verhinderde, is verholpen.

@@ -2,9 +2,9 @@
 
 # Historique des versions
 
-<a id="181"></a>
+<a id="190"></a>
 
-## 1.8.1
+## 1.9.0
 
 - Avec le **glisser-parcourir**, survolez un dossier pour l’ouvrir sans interrompre le glisser-déposer. Déposez sur une icône de dossier ou sur le fond de la fenêtre. Dans **Paramètres > Fenêtres**, réglez le délai de survol (une seconde par défaut) et choisissez de garder ou non le dossier d’arrivée ouvert.
 - Correction d’une erreur d’aperçu qui empêchait de modifier le menu de la barre de titre avec Nilesoft Shell 1.9.15.

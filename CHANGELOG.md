@@ -2,9 +2,9 @@
 
 # Changelog
 
-<a id="181"></a>
+<a id="190"></a>
 
-## 1.8.1
+## 1.9.0
 
 - **Drag-and-browse** (spring-loaded folders) opens a folder when you hover over it while dragging. Drop on a folder icon or on the window background. In **Settings > Windows**, adjust the hover delay (one second by default) and choose whether to keep the destination open.
 - Fixed a preview error that prevented editing the title bar menu with Nilesoft Shell 1.9.15.

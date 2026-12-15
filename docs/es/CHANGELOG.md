@@ -2,9 +2,9 @@
 
 # Historial de versiones
 
-<a id="181"></a>
+<a id="190"></a>
 
-## 1.8.1
+## 1.9.0
 
 - Al arrastrar un elemento, manténgalo sobre una carpeta para abrirla. Suéltelo sobre el icono de una carpeta o en el fondo de la ventana. En la configuración de ventanas puede ajustar el tiempo de espera (un segundo de forma predeterminada) y elegir si la carpeta de destino permanece abierta.
 - Se ha corregido un error de la vista previa que impedía personalizar el menú de la barra de título con Nilesoft Shell 1.9.15.
