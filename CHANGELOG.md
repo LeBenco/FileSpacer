@@ -7,6 +7,7 @@
 ## 1.8.1
 
 - Fixed a preview error that prevented editing the title bar menu with Nilesoft Shell 1.9.15.
+- Reopen Last Closed Window now restores the folder closed by navigation instead of an older window.
 
 <a id="180"></a>
 
