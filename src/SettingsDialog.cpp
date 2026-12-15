@@ -486,6 +486,15 @@ INT_PTR CALLBACK generalProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPar
                 settings::getKeepSourceWindowOpen() ? BST_CHECKED : BST_UNCHECKED);
             CheckDlgButton(hwnd, IDC_KEEP_DROP_DESTINATION_OPEN,
                 settings::getKeepDropDestinationOpen() ? BST_CHECKED : BST_UNCHECKED);
+            const DWORD currentDelay = settings::getDragBrowseDelay();
+            for (DWORD delay : settings::DRAG_BROWSE_DELAYS) {
+                const auto text = std::to_wstring(delay);
+                const LRESULT index = SendDlgItemMessageW(hwnd, IDC_DRAG_BROWSE_DELAY, CB_ADDSTRING,
+                    0, reinterpret_cast<LPARAM>(text.c_str()));
+                if (index < 0) break;
+                if (delay == currentDelay)
+                    SendDlgItemMessageW(hwnd, IDC_DRAG_BROWSE_DELAY, CB_SETCURSEL, static_cast<WPARAM>(index), 0);
+            }
             CheckDlgButton(hwnd, IDC_OPENING_ANIMATION_ENABLED,
                 settings::getOpeningAnimationEnabled() ? BST_CHECKED : BST_UNCHECKED);
             SendDlgItemMessageW(hwnd, IDC_OPENING_ANIMATION_DURATION, EM_SETLIMITTEXT, 3, 0);
@@ -597,6 +606,9 @@ INT_PTR CALLBACK generalProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPar
                 settings::setGroupFolderWindows(groupFolderWindows);
                 settings::setKeepSourceWindowOpen(!!IsDlgButtonChecked(hwnd, IDC_KEEP_SOURCE_WINDOW_OPEN));
                 settings::setKeepDropDestinationOpen(!!IsDlgButtonChecked(hwnd, IDC_KEEP_DROP_DESTINATION_OPEN));
+                const LRESULT delayIndex = SendDlgItemMessageW(hwnd, IDC_DRAG_BROWSE_DELAY, CB_GETCURSEL, 0, 0);
+                if (delayIndex >= 0 && delayIndex < static_cast<LRESULT>(_countof(settings::DRAG_BROWSE_DELAYS)))
+                    settings::setDragBrowseDelay(settings::DRAG_BROWSE_DELAYS[delayIndex]);
                 settings::setSmartWindowPlacement(smartPlacement);
                 settings::setKeepSelectionOnActivate(
                     !!IsDlgButtonChecked(hwnd, IDC_KEEP_SELECTION_ON_ACTIVATE));
@@ -630,6 +642,7 @@ INT_PTR CALLBACK generalProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPar
                     || LOWORD(wParam) == IDC_GROUP_FOLDER_WINDOWS && HIWORD(wParam) == BN_CLICKED
                     || LOWORD(wParam) == IDC_KEEP_SOURCE_WINDOW_OPEN && HIWORD(wParam) == BN_CLICKED
                     || LOWORD(wParam) == IDC_KEEP_DROP_DESTINATION_OPEN && HIWORD(wParam) == BN_CLICKED
+                    || LOWORD(wParam) == IDC_DRAG_BROWSE_DELAY && HIWORD(wParam) == CBN_SELCHANGE
                     || LOWORD(wParam) == IDC_OPENING_ANIMATION_ENABLED && HIWORD(wParam) == BN_CLICKED
                     || LOWORD(wParam) == IDC_SMART_WINDOW_PLACEMENT && HIWORD(wParam) == BN_CLICKED
                     || LOWORD(wParam) == IDC_WINDOW_STATE_LOCK_ENABLED && HIWORD(wParam) == BN_CLICKED
