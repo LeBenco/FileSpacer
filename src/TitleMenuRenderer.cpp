@@ -370,11 +370,14 @@ int render(const std::wstring &directory, const std::wstring &dll, POINT origin)
         else {
             CComPtr<IClassFactory> unused;
             HMODULE nilesoftModule = nullptr;
-            if (FAILED(CoGetClassObject(clsid, CLSCTX_INPROC_SERVER, nullptr, IID_PPV_ARGS(&unused)))) renderer.error = 7;
-            // This reference keeps the module mapped until exit, as the former
-            // LoadLibrary did: NS hooks stay loaded until exit. An unavailable
-            // layer capture uses the explicit opaque fallback.
-            else if (checkLE(GetModuleHandleExW(0, registered.c_str(), &nilesoftModule))) observeLayers(nilesoftModule);
+            const HRESULT result = CoGetClassObject(clsid, CLSCTX_INPROC_SERVER, nullptr, IID_PPV_ARGS(&unused));
+            // Nilesoft Shell 1.9.15 can install its menu hooks but return E_NOTIMPL
+            // for the class factory. Accept that only if the registered DLL is loaded.
+            // Keep the module mapped until exit. Missing layers use the opaque fallback.
+            if ((SUCCEEDED(result) || result == E_NOTIMPL)
+                    && checkLE(GetModuleHandleExW(0, registered.c_str(), &nilesoftModule)))
+                observeLayers(nilesoftModule);
+            else if (FAILED(result)) renderer.error = 7;
         }
     }
     observedRenderer = &renderer;
