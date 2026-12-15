@@ -38,8 +38,12 @@ try {
         if ($route -eq 'move') {
             [void](Show-UiSettings $first)
             $page=Set-UiPage 0
+            $delay=[FileSpacerRegression.Native]::GetDlgItem($page,(Get-UiId 'IDC_DRAG_BROWSE_DELAY'))
+            Assert-Ui ([FileSpacerRegression.Native]::Text($delay) -eq '1000') 'Unexpected default hover delay.'
+            [void][FileSpacerRegression.Native]::Message($delay,0x14e,6,0) # CB_SETCURSEL, 3000 ms
             Set-UiCheck $page 'IDC_KEEP_DROP_DESTINATION_OPEN' $false
             Press-UiSettings 3
+            Assert-Ui ((Get-UiPreference 'DragBrowseDelay') -eq 3000) 'Hover delay was not saved.'
             Assert-Ui ((Get-UiPreference 'KeepDropDestinationOpen') -eq 0) 'Destination preference was not saved.'
             Use-UiView $first {param($view) $view.SetViewModeAndIconSize(1,48)}
             Wait-UiViewMode $first 1 48
@@ -57,6 +61,10 @@ try {
             }
             Move-DragPointer $from $middle
             Assert-Ui (@(Find-UiFolder $via).Count -eq 0) 'Crossing a folder opened it immediately.'
+            if ($route -eq 'move') {
+                Start-Sleep -Milliseconds 1500
+                Assert-Ui (@(Find-UiFolder $via).Count -eq 0) 'The previous hover delay is still in effect.'
+            }
             $intermediate=Track-UiFolder $via
             Assert-Ui (![FileSpacerRegression.AltDragInput]::Idle($first)) 'Opening a folder interrupted the drag.'
             if ($route -eq 'cancel') {
@@ -67,6 +75,7 @@ try {
                     $next=Get-DragPoint $intermediate 'Browse-arrival'
                     Move-DragPointer $middle $next
                     $last=Track-UiFolder $arrival
+                    Assert-Ui ((Find-UiFolder $via)[0] -eq $intermediate) 'Opening a child closed its temporary parent.'
                     Move-DragPointer $next (Get-DragPoint $last)
                     $destination=$arrival
                 } else {
