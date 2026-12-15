@@ -14,6 +14,7 @@
 #include <windowsx.h>
 #include <shlobj.h>
 #include <oleacc.h>
+#include <shlguid.h>
 #include <algorithm>
 #include <cstdlib>
 #include <memory>
@@ -99,6 +100,198 @@ LONG gestureRoleAt(POINT point, int *itemIndex) {
     return target.role;
 }
 
+// The Shell owns the OLE loop, including selection, modifiers and the drop.
+// Observe its input on this STA only. Never open or close a window in a hook.
+struct FolderWindow::DragBrowse {
+    static thread_local std::unique_ptr<DragBrowse> active;
+    static constexpr UINT delay = 2000;
+    std::unique_ptr<std::remove_pointer<HHOOK>::type, decltype(&UnhookWindowsHookEx)> hook{nullptr, UnhookWindowsHookEx};
+    CComPtr<FolderWindow> source;
+    POINT anchor, release = {};
+    ULONGLONG since = 0;
+    bool armed = false, hovered = false, released = false, cancelled = false;
+    std::shared_ptr<std::atomic_bool> pending;
+    std::vector<CComPtr<FolderWindow>> opened;
+
+    DragBrowse(FolderWindow *owner, POINT point) : source(owner), anchor(point) {
+        hook.reset(SetWindowsHookExW(WH_GETMESSAGE, messages, nullptr, GetCurrentThreadId()));
+    }
+    void disarm() {
+        if (armed && source->hwnd) KillTimer(source->hwnd, TIMER_DRAG_BROWSE);
+        armed = false;
+        if (pending) pending->store(true);
+    }
+    bool moved(POINT point) const {
+        return std::abs(point.x - anchor.x) >= GetSystemMetrics(SM_CXDRAG)
+            || std::abs(point.y - anchor.y) >= GetSystemMetrics(SM_CYDRAG);
+    }
+    static LRESULT CALLBACK messages(int code, WPARAM removed, LPARAM data) {
+        if (code == HC_ACTION && (removed & PM_REMOVE) && active && !active->released && !active->cancelled) {
+            auto &drag = *active;
+            const auto &msg = *reinterpret_cast<const MSG *>(data);
+            if (msg.message == WM_MOUSEMOVE && drag.moved(msg.pt)) {
+                drag.disarm();
+                drag.anchor = msg.pt;
+                drag.since = GetTickCount64();
+                if (drag.source->isWindowOperational() && (msg.wParam & MK_LBUTTON))
+                    drag.armed = SetTimer(drag.source->hwnd, TIMER_DRAG_BROWSE, delay, hover) != 0;
+            } else if (msg.message == WM_LBUTTONUP) {
+                drag.disarm();
+                drag.released = true;
+                drag.release = msg.pt;
+            } else if ((msg.message == WM_KEYDOWN && msg.wParam == VK_ESCAPE)
+                    || msg.message == WM_RBUTTONDOWN || msg.message == WM_MBUTTONDOWN || msg.message == WM_XBUTTONDOWN) {
+                drag.disarm();
+                drag.cancelled = true;
+            }
+        }
+        return CallNextHookEx(nullptr, code, removed, data);
+    }
+    // A folder already on screen may belong to a different FileSpacer process.
+    // Bind only the registered view whose window actually contains this point.
+    static CComPtr<IShellView> viewAt(HWND input) {
+        const HWND root = GetAncestor(input, GA_ROOT);
+        wchar_t name[64] = {};
+        if (!root || !GetClassNameW(root, name, _countof(name)) || lstrcmpW(name, L"FileSpacer Item Window")
+                || (GetPropW(root, L"FileSpacer.PlacementTest") != nullptr) != settings::testMode) return {};
+        CComPtr<IShellView> view;
+        if (GetWindowThreadProcessId(root, nullptr) == GetCurrentThreadId()) {
+            const auto *owner = static_cast<FolderWindow *>(ItemWindow::fromChildWindow(root));
+            if (owner && owner->isWindowOperational()) view = owner->shellView;
+        } else {
+            CComPtr<IShellWindows> windows;
+            long count = 0;
+            if (FAILED(windows.CoCreateInstance(CLSID_ShellWindows)) || FAILED(windows->get_Count(&count))) return {};
+            for (long i = 0; i < count; ++i) {
+                CComPtr<IDispatch> dispatch;
+                if (FAILED(windows->Item(CComVariant(i), &dispatch))) continue;
+                CComQIPtr<IWebBrowserApp> browser(dispatch);
+                SHANDLE_PTR handle = 0;
+                if (!browser || FAILED(browser->get_HWND(&handle)) || handle != reinterpret_cast<SHANDLE_PTR>(root)) continue;
+                CComQIPtr<IServiceProvider> provider(dispatch);
+                if (provider) provider->QueryService(SID_SFolderView, IID_PPV_ARGS(&view));
+                break;
+            }
+        }
+        HWND body = nullptr;
+        if (!view || FAILED(view->GetWindow(&body)) || !body || (body != input && !IsChild(body, input))) return {};
+        return view;
+    }
+    CComPtr<IShellItem> folderAt(POINT point, HWND input, HWND *background = nullptr) const {
+        const auto view = viewAt(input);
+        CComQIPtr<IFolderView2> folder(view);
+        if (!folder) return {};
+
+        int index = -1;
+        CComBSTR name;
+        // Reuse the gesture hit test for a local icon. A classic list can
+        // expose the highlighted item as a checkbox during the native drag.
+        // Never send pointer-bearing list messages to another process.
+        if (GetWindowThreadProcessId(input, nullptr) == GetCurrentThreadId()) {
+            const LONG role = gestureRoleAt(point, &index);
+            if (background && role == ROLE_SYSTEM_LIST) *background = GetAncestor(input, GA_ROOT);
+            if (role != ROLE_SYSTEM_LISTITEM) return {};
+        }
+        if (index < 0) {
+            ViewGestureTarget target;
+            viewGestureTargetAt(point, target);
+            if ((target.role != ROLE_SYSTEM_LISTITEM && target.role != ROLE_SYSTEM_CHECKBUTTON)
+                    || !target.accessible || target.accessible->get_accName(target.child, &name) != S_OK
+                    || !name.Length()) return {};
+            if (target.child.vt == VT_I4 && target.child.lVal > 0) index = target.child.lVal - 1;
+        }
+        // Without an index require a unique match in this view. The label is
+        // never a path. Stop a long search as soon as the user moves on.
+        CComPtr<IShellItem> match;
+        int count = 0;
+        if (FAILED(folder->ItemCount(SVGIO_ALLVIEW, &count)) || index >= count) return {};
+        const int end = index < 0 ? count : index + 1;
+        for (int i = (std::max)(index, 0); i < end; ++i) {
+            if (index < 0 && !background) {
+                POINT cursor = {};
+                if (!GetCursorPos(&cursor) || moved(cursor) || released || cancelled || armed) return {};
+            }
+            CComPtr<IShellItem> candidate;
+            if (FAILED(folder->GetItem(i, IID_PPV_ARGS(&candidate))) || !candidate) return {};
+            if (name) {
+                CComHeapPtr<wchar_t> text;
+                if (FAILED(candidate->GetDisplayName(SIGDN_NORMALDISPLAY, &text))) return {};
+                if (wcscmp(name, text) != 0) continue;
+            }
+            if (match) return {};
+            if (GetAncestor(input, GA_ROOT) == source->hwnd) {
+                CComHeapPtr<ITEMID_CHILD> id;
+                DWORD state = 0;
+                if (FAILED(folder->Item(i, &id)) || FAILED(folder->GetSelectionState(id, &state))
+                        || (state & static_cast<DWORD>(SVSI_SELECT))) return {};
+            }
+            if (FAILED(nativeShellItem(candidate, &match))) return {};
+        }
+        SFGAOF attributes = 0;
+        const SFGAOF required = SFGAO_FILESYSTEM | SFGAO_FOLDER;
+        if (!match || FAILED(match->GetAttributes(required | SFGAO_STREAM | SFGAO_LINK, &attributes))
+                || attributes != required) return {};
+        return match;
+    }
+    static void CALLBACK hover(HWND window, UINT, UINT_PTR, DWORD) {
+        if (!active || !active->armed || window != active->source->hwnd
+                || GetTickCount64() - active->since < delay) return;
+        auto &drag = *active;
+        drag.disarm();
+        drag.hovered = true;
+        POINT point = {};
+        if (!GetCapture() || GetKeyState(VK_LBUTTON) >= 0 || GetAsyncKeyState(L'S') < 0
+                || !GetCursorPos(&point) || drag.moved(point)) return;
+        const HWND input = WindowFromPoint(point);
+        const auto item = drag.folderAt(point, input);
+        if (!item || drag.armed || drag.cancelled || drag.released || !drag.source->isWindowOperational()
+                || !GetCapture() || !GetCursorPos(&point) || drag.moved(point) || WindowFromPoint(point) != input) return;
+        FolderOpenOptions options;
+        options.owner = window;
+        options.monitor = MonitorFromPoint(point, MONITOR_DEFAULTTONEAREST);
+        options.foldersOnly = true;
+        options.showCmd = SW_SHOWNOACTIVATE;
+        options.cancelled = drag.pending = std::make_shared<std::atomic_bool>(false);
+        options.onTemporaryWindow = [token = drag.pending](ItemWindow *created) {
+            auto folder = static_cast<FolderWindow *>(created);
+            if (!folder->isWindowOperational()) return;
+            if (!active || active->pending != token || token->load()) folder->close(false);
+            else active->opened.emplace_back(folder);
+        };
+        requestFolderOpen(item, nullptr, options, [](FolderOpenResult, HRESULT, const std::wstring &) {});
+    }
+};
+
+thread_local std::unique_ptr<FolderWindow::DragBrowse> FolderWindow::DragBrowse::active;
+
+void FolderWindow::finishDragBrowse() {
+    if (!DragBrowse::active) return;
+    if (!DragBrowse::active->released && !DragBrowse::active->cancelled && GetKeyState(VK_LBUTTON) < 0
+            && (!DragBrowse::active->hovered || GetCapture())) return;
+    auto drag = std::move(DragBrowse::active);
+    drag->hook.reset();
+    drag->disarm();
+    if (drag->opened.empty()) return;
+    HWND keep = nullptr;
+    if (drag->released && settings::getKeepDropDestinationOpen()) {
+        // A release on a folder icon belongs to that folder, never to its
+        // containing window. A direct drop does not create another window.
+        const auto target = drag->folderAt(drag->release, WindowFromPoint(drag->release), &keep);
+        if (target) {
+            for (const auto &folder : drag->opened) {
+                const CComPtr<IShellItem> item = folder->item;
+                int order = 0;
+                if (item && target->Compare(item, SICHINT_CANONICAL, &order) == S_OK && order == 0) {
+                    keep = folder->hwnd;
+                    break;
+                }
+            }
+        }
+    }
+    for (const auto &folder : drag->opened)
+        if (folder->isWindowOperational() && folder->hwnd != keep) folder->close(false);
+}
+
 bool FolderWindow::handleTopLevelMessage(MSG *msg) {
     CComPtr<ItemWindow> messageKeepAlive(this);
     if (!isWindowOperational())
@@ -132,6 +325,16 @@ bool FolderWindow::handleTopLevelMessage(MSG *msg) {
         return true;
     if (!isWindowOperational())
         return false;
+    if (msg->message == WM_LBUTTONDOWN && !GetCapture() && shellView) {
+        const auto view = shellView;
+        const auto generation = viewGeneration;
+        HWND body = nullptr;
+        const bool start = SUCCEEDED(view->GetWindow(&body)) && body
+            && (body == msg->hwnd || IsChild(body, msg->hwnd))
+            && WindowFromPoint(msg->pt) == msg->hwnd && gestureRoleAt(msg->pt) == ROLE_SYSTEM_LISTITEM;
+        if (!isWindowOperational() || view != shellView || generation != viewGeneration) return false;
+        if (start) DragBrowse::active = std::make_unique<DragBrowse>(this, msg->pt);
+    }
     watchIconDrag(msg);
     if (!isWindowOperational()) return false;
     if (activationClickPending && msg->message >= WM_MOUSEFIRST && msg->message <= WM_MOUSELAST
