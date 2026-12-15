@@ -2,6 +2,12 @@
 
 # Historial de versiones
 
+<a id="181"></a>
+
+## 1.8.1
+
+- Se ha corregido un error de la vista previa que impedía personalizar el menú de la barra de título con Nilesoft Shell 1.9.15.
+
 <a id="180"></a>
 
 ## 1.8.0

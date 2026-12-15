@@ -2,6 +2,12 @@
 
 # Historia zmian
 
+<a id="181"></a>
+
+## 1.8.1
+
+- Naprawiono błąd podglądu, który uniemożliwiał dostosowanie menu paska tytułu przy korzystaniu z Nilesoft Shell 1.9.15.
+
 <a id="180"></a>
 
 ## 1.8.0

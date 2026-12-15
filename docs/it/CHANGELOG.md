@@ -2,6 +2,12 @@
 
 # Cronologia delle versioni
 
+<a id="181"></a>
+
+## 1.8.1
+
+- Corretto un errore nell’anteprima che impediva di personalizzare il menu della barra del titolo con Nilesoft Shell 1.9.15.
+
 <a id="180"></a>
 
 ## 1.8.0

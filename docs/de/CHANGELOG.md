@@ -2,6 +2,12 @@
 
 # Versionsverlauf
 
+<a id="181"></a>
+
+## 1.8.1
+
+- Ein Vorschaufehler, der das Anpassen des Titelleistenmenüs mit Nilesoft Shell 1.9.15 verhinderte, wurde behoben.
+
 <a id="180"></a>
 
 ## 1.8.0

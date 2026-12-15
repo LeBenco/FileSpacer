@@ -2,6 +2,12 @@
 
 # Wijzigingsgeschiedenis
 
+<a id="181"></a>
+
+## 1.8.1
+
+- Een fout in de voorbeeldweergave die het aanpassen van het titelbalkmenu met Nilesoft Shell 1.9.15 verhinderde, is verholpen.
+
 <a id="180"></a>
 
 ## 1.8.0
