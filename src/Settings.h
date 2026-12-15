@@ -90,6 +90,8 @@ bool getGroupFolderWindows();
 void setGroupFolderWindows(bool value);
 bool getKeepSourceWindowOpen();
 void setKeepSourceWindowOpen(bool value);
+bool getKeepDropDestinationOpen();
+void setKeepDropDestinationOpen(bool value);
 bool getOpeningAnimationEnabled();
 void setOpeningAnimationEnabled(bool value);
 DWORD getOpeningAnimationDuration();
