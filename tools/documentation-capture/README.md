@@ -118,14 +118,14 @@ window repositioning within the recorded sequence. Preparation and export happen
 outside the recording. Moving and resizing also start with the pointer at the
 center of the folder window and preserve its actual selection.
 
-Use `-Scenes drag-and-browse` to record a native Ctrl-drag through two
-nested folders and back to the temporary parent. The source stays open, the
-parent keeps the copied file and the temporary child closes. The default
-one-second hover delay and 200 ms opening animation are enabled before starting
-the application. Seeded folder layouts keep all three complete windows and
-32 pixels of wallpaper inside the frame. The pointer starts at the source
-window's center, moves continuously throughout the drag and pauses after each
-opening. ScreenToGif records the Ctrl key, cursor and click highlights.
+Use `-Scenes drag-and-browse` to record a native move through two temporary
+folders, dropping directly into the nested destination. The source window stays
+open, the destination stays open and the intermediate window closes. The
+recording uses 24 fps and continuous pointer movement, beginning at the source
+window's centre, with pauses after each action. No modifier is needed for this
+move within one drive. Key display remains enabled in ScreenToGif. The real
+three-window layout has 32 pixels of padding, a 1000 ms hover delay and the
+standard 200 ms opening animation.
 
 The Details-columns scene starts with filling disabled for the folder and a
 normal-width Name column that reveals about 30% of the long names. It enables
