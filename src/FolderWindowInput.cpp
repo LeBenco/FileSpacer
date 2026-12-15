@@ -2,6 +2,7 @@
 // Based on ChromaFiler, Copyright (C) 2023 J. van't Hoog.
 #include <common.h>
 #include "FolderWindow.h"
+#include "FolderOpeningAnimation.h"
 #include "CreateItemWindow.h"
 #include "UIStrings.h"
 #include "FolderWindowInternal.h"
@@ -16,6 +17,7 @@
 #include <oleacc.h>
 #include <shlguid.h>
 #include <algorithm>
+#include <chrono>
 #include <cstdlib>
 #include <memory>
 #include <vector>
@@ -108,7 +110,7 @@ struct FolderWindow::DragBrowse {
     std::unique_ptr<std::remove_pointer<HHOOK>::type, decltype(&UnhookWindowsHookEx)> hook{nullptr, UnhookWindowsHookEx};
     CComPtr<FolderWindow> source;
     POINT anchor, release = {};
-    ULONGLONG since = 0;
+    std::chrono::steady_clock::time_point since;
     bool armed = false, hovered = false, released = false, cancelled = false;
     std::shared_ptr<std::atomic_bool> pending;
     std::vector<CComPtr<FolderWindow>> opened;
@@ -132,7 +134,7 @@ struct FolderWindow::DragBrowse {
             if (msg.message == WM_MOUSEMOVE && drag.moved(msg.pt)) {
                 drag.disarm();
                 drag.anchor = msg.pt;
-                drag.since = GetTickCount64();
+                drag.since = std::chrono::steady_clock::now();
                 if (drag.source->isWindowOperational() && (msg.wParam & MK_LBUTTON))
                     drag.armed = SetTimer(drag.source->hwnd, TIMER_DRAG_BROWSE, drag.delay, hover) != 0;
             } else if (msg.message == WM_LBUTTONUP) {
@@ -177,7 +179,7 @@ struct FolderWindow::DragBrowse {
         if (!view || FAILED(view->GetWindow(&body)) || !body || (body != input && !IsChild(body, input))) return {};
         return view;
     }
-    CComPtr<IShellItem> folderAt(POINT point, HWND input, HWND *background = nullptr) const {
+    CComPtr<IShellItem> folderAt(POINT point, HWND input, HWND *background, RECT *origin) const {
         const auto view = viewAt(input);
         CComQIPtr<IFolderView2> folder(view);
         if (!folder) return {};
@@ -192,8 +194,8 @@ struct FolderWindow::DragBrowse {
             if (background && role == ROLE_SYSTEM_LIST) *background = GetAncestor(input, GA_ROOT);
             if (role != ROLE_SYSTEM_LISTITEM) return {};
         }
+        ViewGestureTarget target;
         if (index < 0) {
-            ViewGestureTarget target;
             viewGestureTargetAt(point, target);
             if ((target.role != ROLE_SYSTEM_LISTITEM && target.role != ROLE_SYSTEM_CHECKBUTTON)
                     || !target.accessible || target.accessible->get_accName(target.child, &name) != S_OK
@@ -235,22 +237,40 @@ struct FolderWindow::DragBrowse {
         if (background && (attributes & (required | SFGAO_LINK)) == SFGAO_FILESYSTEM)
             *background = GetAncestor(input, GA_ROOT);
         if (attributes != required) return {};
+        if (origin && FolderOpeningAnimation::isEnabled()) {
+            // The hovered folder need not be focused or selected during an OLE drag.
+            if (!target.accessible) viewGestureTargetAt(point, target);
+            FOLDERVIEWMODE mode = FVM_AUTO;
+            int size = 0;
+            HWND body = nullptr;
+            if (target.accessible && (target.role == ROLE_SYSTEM_LISTITEM || target.role == ROLE_SYSTEM_CHECKBUTTON)
+                    && SUCCEEDED(folder->GetViewModeAndIconSize(&mode, &size)) && size > 0
+                    && SUCCEEDED(view->GetWindow(&body)) && body)
+                *origin = openingIconBounds(body, mode, size, target.accessible, target.child);
+        }
         return match;
     }
     static void CALLBACK hover(HWND window, UINT, UINT_PTR, DWORD) {
-        if (!active || !active->armed || window != active->source->hwnd
-                || GetTickCount64() - active->since < active->delay) return;
+        if (!active || !active->armed || window != active->source->hwnd) return;
         auto &drag = *active;
+        const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
+            std::chrono::steady_clock::now() - drag.since).count();
+        if (elapsed < drag.delay) {
+            // A rounded timer can fire early. Wait only for the remaining delay.
+            if (!SetTimer(window, TIMER_DRAG_BROWSE, static_cast<UINT>(drag.delay - elapsed), hover))
+                drag.disarm();
+            return;
+        }
         drag.disarm();
         drag.hovered = true;
         POINT point = {};
         if (!GetCapture() || GetKeyState(VK_LBUTTON) >= 0 || GetAsyncKeyState(L'S') < 0
                 || !GetCursorPos(&point) || drag.moved(point)) return;
         const HWND input = WindowFromPoint(point);
-        const auto item = drag.folderAt(point, input);
+        FolderOpenOptions options;
+        const auto item = drag.folderAt(point, input, nullptr, &options.origin);
         if (!item || drag.armed || drag.cancelled || drag.released || !drag.source->isWindowOperational()
                 || !GetCapture() || !GetCursorPos(&point) || drag.moved(point) || WindowFromPoint(point) != input) return;
-        FolderOpenOptions options;
         options.owner = window;
         options.monitor = MonitorFromPoint(point, MONITOR_DEFAULTTONEAREST);
         options.foldersOnly = true;
@@ -280,7 +300,7 @@ void FolderWindow::finishDragBrowse() {
     if (drag->released && settings::getKeepDropDestinationOpen()) {
         // A release on a folder icon belongs to that folder, never to its
         // containing window. A direct drop does not create another window.
-        const auto target = drag->folderAt(drag->release, WindowFromPoint(drag->release), &keep);
+        const auto target = drag->folderAt(drag->release, WindowFromPoint(drag->release), &keep, nullptr);
         if (target) {
             for (const auto &folder : drag->opened) {
                 const CComPtr<IShellItem> item = folder->item;
