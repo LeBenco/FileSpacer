@@ -48,7 +48,10 @@ Also place that language first in the Windows preferred-language list with
 `Set-WinUserLanguageList`. A display-language override alone does not change
 the language used by packaged applications such as Notepad for file-type names.
 Preserve and restore the original language list and its input-method properties
-when preparing a series of captures. The Details-column scene checks both lists
+when preparing a series of captures. If a language cmdlet stalls over PowerShell
+Direct, run it in a temporary interactive scheduled task under the signed-in capture
+account. Remove that task and its files when it finishes.
+The Details-column scene checks both lists
 and the actual text-document type before starting ScreenToGif.
 If Notepad still falls back to another language, verify that its language
 resource packages are registered for the capture account, not merely staged on
@@ -114,6 +117,15 @@ their natural positions. There are no cuts, silent settings commands or instant
 window repositioning within the recorded sequence. Preparation and export happen
 outside the recording. Moving and resizing also start with the pointer at the
 center of the folder window and preserve its actual selection.
+
+Use `-Scenes drag-and-browse` to record a native Ctrl-drag through two
+nested folders and back to the temporary parent. The source stays open, the
+parent keeps the copied file and the temporary child closes. The default
+one-second hover delay and 200 ms opening animation are enabled before starting
+the application. Seeded folder layouts keep all three complete windows and
+32 pixels of wallpaper inside the frame. The pointer starts at the source
+window's center, moves continuously throughout the drag and pauses after each
+opening. ScreenToGif records the Ctrl key, cursor and click highlights.
 
 The Details-columns scene starts with filling disabled for the folder and a
 normal-width Name column that reveals about 30% of the long names. It enables
