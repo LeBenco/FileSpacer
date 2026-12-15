@@ -96,11 +96,15 @@
       ]
     },
     "CHANGELOG.md": {
-      "sourceHash": "9560e8614bdaffdcdd21a63ed4663c4ebb48dfac444cda7406fd07193e2ec18e",
+      "sourceHash": "9601aa76f51724247aec106283ef62f10aa53b96db24baffa4c5cee1ad27b638",
       "headings": [
         [
           "changelog",
           2
+        ],
+        [
+          "181",
+          3
         ],
         [
           "180",
