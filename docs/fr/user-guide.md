@@ -162,16 +162,43 @@ Si des fichiers sont sélectionnés, la sélection est conservée. Échap annule
 
 **Automatisation et outils externes**
 
+FileSpacer vous permet d’interagir avec votre assistant IA directement à travers vos fenêtres de dossiers. Vous pouvez lui désigner les fichiers sur lesquels vous souhaitez qu’il travaille, et lui-même peut vous montrer ceux qu’il a trouvés, créés ou modifiés à votre demande.
+
+**Vous désignez les fichiers à votre assistant**
+
+Sélectionnez des fichiers dans FileSpacer, puis demandez par exemple à votre assistant de les comparer, de les résumer ou de les renommer.
+
+- « Compare les deux factures que j’ai sélectionnées. »
+- « Résume les articles sélectionnés dans mon dossier de recherche. »
+- « Renomme les fichiers sélectionnés en utilisant la date de prise de vue de chaque photo. »
+
+**Votre assistant vous désigne les fichiers**
+
+Inversement, votre assistant peut vous présenter les résultats de son travail directement dans FileSpacer.
+
+- « Retrouve le mode d’emploi de la machine à café et sélectionne-le dans FileSpacer. »
+- « Parmi les documents de ce dossier, sélectionne ceux qui traitent de la transition énergétique. »
+- « Montre-moi dans FileSpacer les fichiers que tu viens de modifier. »
+
+Vous pouvez ensuite examiner ces fichiers, modifier la sélection et poursuivre votre travail, seul ou avec votre assistant.
+
+**Quel est le rôle du skill FileSpacer ?**
+
+Les capacités de recherche, d’analyse et de modification des fichiers restent celles de votre assistant. Le skill lui explique simplement comment interagir avec FileSpacer grâce aux interfaces standard de Windows.
+
+Téléchargez le skill depuis **Paramètres > Intégration** (ou [directement depuis le site](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)) et installez-le dans l’assistant compatible de votre choix. [Installation et autorisations](automation.md#skill-setup).
+
 <div class="fs-warning" role="note">
-<strong>Avertissement</strong>
-<p>FileSpacer n’intègre aucune IA et n’envoie aucune donnée à un service d’IA. Si vous choisissez d’utiliser un outil externe, vérifiez s’il transmet des données et, si oui, à qui.</p>
+<strong>Confidentialité et autorisations</strong>
+<p>FileSpacer n’intègre aucune IA et ne transmet aucune donnée à un service d’IA. L’installation du skill n’accorde à votre assistant aucun droit supplémentaire sur votre ordinateur ou vos fichiers.</p>
+<p>Si vous utilisez un assistant externe, vérifiez quelles données il transmet et à qui. <a href="#privacy">En savoir plus sur la confidentialité</a>.</p>
 </div>
 
-Vous pouvez configurer un agent d’IA compatible pour piloter FileSpacer à votre demande. **Le skill FileSpacer explique à l’agent comment piloter l’application grâce aux fonctions d’accessibilité de Windows, sans script PowerShell.** Son utilisation ne nécessite aucune programmation et est décrite dans la section [Installation et autorisations](automation.md#skill-setup). Vous pouvez par exemple demander à l’agent de retrouver et de sélectionner deux factures, puis de les comparer.
+**Automatisation par script**
 
-Si vous avez des notions de programmation, vous pouvez également créer vos propres scripts d’automatisation, par exemple avec PowerShell. [Voir le script d’exemple](../../examples/automation/SpacerDemo.ps1).
+Vous pouvez également automatiser FileSpacer indépendamment de tout assistant IA, en écrivant vos propres scripts, par exemple avec PowerShell. Vous disposez pour cela des interfaces standard de Windows, notamment UI Automation et les interfaces COM du Shell. Le [script d’exemple](../../examples/automation/SpacerDemo.ps1) illustre l’utilisation conjointe de ces deux interfaces.
 
-[Guide technique](automation.md) · [Exemple PowerShell](../../examples/automation/README.fr.md) · [Télécharger le skill FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
+[Guide technique](automation.md) · [Exemple PowerShell](../../examples/automation/README.fr.md)
 
 <div id="recherche-et-historique"></div>
 <div id="search-and-history"></div>
@@ -237,12 +264,30 @@ La réinitialisation des préférences et le dépannage avancé sont décrits da
 
 FileSpacer ne contient ni télémétrie, ni suivi d’usage, ni publicité. Aucun rapport de plantage n’est envoyé automatiquement. Leur partage est facultatif et peut révéler des chemins de fichiers ou des portions de mémoire.
 
-Avant d’utiliser un [outil d’automatisation externe](#automation), vérifiez s’il transmet les noms, les chemins ou le contenu de vos fichiers à des tiers.
+**Intelligence artificielle et automatisation**
 
-Les mises à jour contactent GitHub, qui reçoit l’adresse IP et la version de l’application, mais aucun chemin de fichier ni état de dossier.
+FileSpacer n’intègre aucune intelligence artificielle et ne transmet aucune donnée à un service d’IA.
+
+Les [possibilités d’automatisation](#automation) de FileSpacer reposent sur les interfaces standard de Windows, notamment celles utilisées par les logiciels d’accessibilité. Elles ne nécessitent aucune connexion à un service d’IA.
+
+**L’installation de FileSpacer ou de son skill n’accorde aucun droit supplémentaire aux assistants IA présents sur votre ordinateur.** Le skill contient uniquement des instructions destinées à l’assistant, accompagnées de métadonnées et d’une licence. Il ne contient aucun programme exécutable et ne modifie aucune autorisation Windows.
+
+Un assistant doit déjà disposer des outils et des autorisations nécessaires pour interagir avec votre bureau ou accéder à vos fichiers.
+
+Si vous choisissez d’utiliser un assistant ou un autre outil externe, vérifiez quelles données il est susceptible de transmettre à des tiers. Les noms de fichiers, les chemins, les sélections et les termes de recherche peuvent eux-mêmes constituer des informations sensibles, indépendamment du contenu des documents.
+
+**Mises à jour**
+
+Les vérifications de mises à jour contactent GitHub, qui reçoit l’adresse IP et la version de l’application, mais aucun chemin de fichier ni état de dossier.
+
+**Téléchargement de symboles**
 
 Pour accélérer la gestion des gros dossiers (à partir du millier d’éléments), FileSpacer télécharge des fichiers de symboles auprès de Microsoft, qui reçoit l’adresse IP et la version des composants Windows concernés, mais aucun chemin de fichier ni état de dossier. Une notification signale chaque téléchargement, qui se désactive dans **Paramètres > Fichiers**.
 
+**Lecteurs réseau**
+
 Les identifiants d’accès aux lecteurs réseau sont gérés directement par Windows. FileSpacer ne les lit ni ne les enregistre.
+
+**Everything**
 
 Une recherche Everything transmet la requête et, lorsqu’elle est limitée au dossier, son chemin à l’application Everything locale.

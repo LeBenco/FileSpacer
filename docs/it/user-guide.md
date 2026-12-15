@@ -162,16 +162,43 @@ Se ci sono file selezionati, la selezione viene mantenuta. Esc annulla l’azion
 
 **Automazione e strumenti esterni**
 
+Con FileSpacer puoi interagire con il tuo assistente IA direttamente nelle finestre delle cartelle. Puoi indicargli i file su cui vuoi che lavori e lui può mostrarti quelli che ha trovato, creato o modificato su tua richiesta.
+
+**Indichi i file al tuo assistente**
+
+Seleziona alcuni file in FileSpacer e chiedi all’assistente, ad esempio, di confrontarli, riassumerli o rinominarli.
+
+- «Confronta le due fatture che ho selezionato.»
+- «Riassumi gli articoli selezionati nella mia cartella di ricerca.»
+- «Rinomina i file selezionati usando la data di scatto di ogni foto.»
+
+**Il tuo assistente ti mostra i file**
+
+A sua volta, l’assistente può mostrarti i risultati del suo lavoro direttamente in FileSpacer.
+
+- «Trova il manuale della macchina da caffè e selezionalo in FileSpacer.»
+- «Seleziona i documenti di questa cartella che trattano della transizione energetica.»
+- «Mostrami in FileSpacer i file che hai appena modificato.»
+
+Puoi quindi esaminare i file, modificare la selezione e proseguire il lavoro in autonomia o con l’assistente.
+
+**A cosa serve la skill di FileSpacer?**
+
+Per cercare, analizzare e modificare i file, l’assistente usa i propri strumenti. La skill si limita a spiegargli come interagire con FileSpacer tramite le interfacce standard di Windows.
+
+Scarica la skill da **Impostazioni > Integrazione** (o [direttamente dal sito](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)) e installala nell’assistente compatibile che preferisci. [Installazione e autorizzazioni](../en/automation.md#skill-setup).
+
 <div class="fs-warning" role="note">
-<strong>Avvertenza</strong>
-<p>FileSpacer non integra funzioni di IA e non invia dati a servizi di IA. Se scegli di usare uno strumento esterno, verifica quali dati invia e a chi.</p>
+<strong>Privacy e autorizzazioni</strong>
+<p>FileSpacer non integra funzioni di IA e non invia dati a servizi di IA. L’installazione della skill non concede all’assistente ulteriori autorizzazioni sul computer o sui file.</p>
+<p>Se usi un assistente esterno, verifica quali dati invia e a chi. <a href="#privacy">Scopri di più sulla privacy</a>.</p>
 </div>
 
-Puoi configurare un agente di IA compatibile per controllare FileSpacer su tua richiesta. **La skill di FileSpacer spiega all’agente come controllare l’applicazione tramite le funzioni di accessibilità di Windows, senza script PowerShell.** Per usare la skill non devi saper programmare. Trovi le istruzioni nella sezione [Installazione e autorizzazioni](../en/automation.md#skill-setup). Puoi ad esempio chiedere all’agente di trovare e selezionare due fatture e poi di confrontarle.
+**Automazione tramite script**
 
-Se hai qualche nozione di programmazione, puoi anche creare i tuoi script di automazione, ad esempio con PowerShell. [Visualizza lo script di esempio](../../examples/automation/SpacerDemo.ps1).
+Puoi automatizzare FileSpacer anche senza un assistente IA scrivendo i tuoi script, ad esempio in PowerShell. Puoi usare le interfacce standard di Windows, tra cui UI Automation e le interfacce COM della shell di Windows. Lo [script di esempio](../../examples/automation/SpacerDemo.ps1) mostra come usarle insieme.
 
-[Guida tecnica (in inglese)](../en/automation.md) · [Esempio PowerShell (in inglese)](../../examples/automation/README.md) · [Scarica la skill di FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
+[Guida tecnica (in inglese)](../en/automation.md) · [Esempio PowerShell (in inglese)](../../examples/automation/README.md)
 
 <div id="ricerca-e-cronologia"></div>
 <div id="search-and-history"></div>
@@ -237,12 +264,30 @@ Il ripristino delle preferenze e la risoluzione avanzata dei problemi sono descr
 
 FileSpacer non include telemetria, monitoraggio dell’uso o pubblicità. Nessuna segnalazione di arresto anomalo viene inviata automaticamente. La condivisione è facoltativa e può rivelare percorsi di file o porzioni di memoria.
 
-Prima di usare uno [strumento di automazione esterno](#automation), verifica se condivide con terzi i nomi, i percorsi o il contenuto dei tuoi file.
+**Intelligenza artificiale e automazione**
+
+FileSpacer non integra funzioni di IA e non invia dati a servizi di IA.
+
+Le [funzioni di automazione](#automation) di FileSpacer si basano sulle interfacce standard di Windows, comprese quelle usate dalle tecnologie assistive. Non richiedono alcuna connessione a un servizio di IA.
+
+**L’installazione di FileSpacer o della sua skill non concede ulteriori autorizzazioni agli assistenti IA presenti sul computer.** La skill contiene solo istruzioni per l’assistente, metadati e una licenza. Non contiene codice eseguibile e non modifica le autorizzazioni di Windows.
+
+Per interagire con il desktop o accedere ai file, l’assistente deve già disporre degli strumenti e delle autorizzazioni necessari.
+
+Se usi un assistente o un altro strumento esterno, verifica quali dati potrebbe condividere con terzi. I nomi dei file, i percorsi, le selezioni e i termini di ricerca possono essere sensibili a prescindere dal contenuto dei documenti.
+
+**Aggiornamenti**
 
 Gli aggiornamenti contattano GitHub, che riceve l’indirizzo IP e la versione dell’applicazione, ma nessun percorso di file o stato delle cartelle.
 
+**Download dei file di simboli**
+
 Per velocizzare la gestione delle cartelle grandi (da un migliaio di elementi), FileSpacer scarica file di simboli da Microsoft, che riceve l’indirizzo IP e la versione dei componenti di Windows interessati, ma nessun percorso di file o stato delle cartelle. Una notifica segnala ogni scaricamento, che si può disattivare in **Impostazioni > File**.
 
+**Unità di rete**
+
 Le credenziali delle unità di rete sono gestite direttamente da Windows. FileSpacer non le legge né le salva.
+
+**Everything**
 
 Una ricerca di Everything invia la query e, se limitata a una cartella, il relativo percorso all’applicazione Everything locale.

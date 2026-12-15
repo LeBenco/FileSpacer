@@ -161,16 +161,43 @@ Sind Dateien ausgewählt, bleibt die Auswahl erhalten. Esc bricht die Aktion ab.
 
 **Automatisierung und externe Werkzeuge**
 
+In den Ordnerfenstern von FileSpacer können Sie direkt mit Ihrem KI-Assistenten zusammenarbeiten. Sie zeigen ihm, mit welchen Dateien er arbeiten soll. Er kann Ihnen die Dateien zeigen, die er in Ihrem Auftrag gefunden, erstellt oder geändert hat.
+
+**Sie zeigen Ihrem Assistenten die Dateien**
+
+Wählen Sie in FileSpacer Dateien aus und bitten Sie Ihren Assistenten beispielsweise, sie zu vergleichen, zusammenzufassen oder umzubenennen.
+
+- „Vergleiche die beiden ausgewählten Rechnungen.“
+- „Fasse die ausgewählten Artikel in meinem Forschungsordner zusammen.“
+- „Benenne die ausgewählten Dateien nach dem Aufnahmedatum des jeweiligen Fotos um.“
+
+**Ihr Assistent zeigt Ihnen die Dateien**
+
+Umgekehrt kann Ihnen Ihr Assistent seine Ergebnisse direkt in FileSpacer zeigen.
+
+- „Suche die Bedienungsanleitung für die Kaffeemaschine und wähle sie in FileSpacer aus.“
+- „Wähle in diesem Ordner die Dokumente aus, die sich mit der Energiewende befassen.“
+- „Zeige mir in FileSpacer die Dateien, die du gerade geändert hast.“
+
+Anschließend können Sie die Dateien prüfen, die Auswahl ändern und allein oder mit Ihrem Assistenten weiterarbeiten.
+
+**Was macht der FileSpacer-Skill?**
+
+Zum Suchen, Analysieren und Ändern von Dateien nutzt Ihr Assistent seine eigenen Werkzeuge. Der Skill erklärt ihm lediglich, wie er FileSpacer über die Standardschnittstellen von Windows bedient.
+
+Laden Sie den Skill unter **Einstellungen > Integration** (oder [direkt von der Website](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)) herunter und installieren Sie ihn im kompatiblen Assistenten Ihrer Wahl. [Installation und Berechtigungen](../en/automation.md#skill-setup).
+
 <div class="fs-warning" role="note">
-<strong>Warnung</strong>
-<p>FileSpacer enthält keine KI und sendet keine Daten an KI-Dienste. Wenn Sie ein externes Tool verwenden möchten, prüfen Sie, welche Daten es an wen übermittelt.</p>
+<strong>Datenschutz und Berechtigungen</strong>
+<p>FileSpacer enthält keine KI und sendet keine Daten an KI-Dienste. Die Installation des Skills erteilt Ihrem Assistenten keine zusätzlichen Zugriffsrechte auf Ihren Computer oder Ihre Dateien.</p>
+<p>Wenn Sie einen externen Assistenten verwenden, prüfen Sie, welche Daten er an wen übermittelt. <a href="#privacy">Mehr zum Datenschutz</a>.</p>
 </div>
 
-Sie können einen kompatiblen KI-Agenten so einrichten, dass er FileSpacer auf Ihren Wunsch steuert. **Der FileSpacer-Skill erklärt dem Agenten, wie er die Anwendung über die Windows-Barrierefreiheitsfunktionen steuert. Dazu ist kein PowerShell-Skript erforderlich.** Für die Nutzung des Skills sind keine Programmierkenntnisse erforderlich. Die Einrichtung ist im Abschnitt [Installation und Berechtigungen](../en/automation.md#skill-setup) beschrieben. Sie können den Agenten zum Beispiel bitten, zwei Rechnungen zu suchen, auszuwählen und anschließend zu vergleichen.
+**Automatisierung mit Skripten**
 
-Mit grundlegenden Programmierkenntnissen können Sie auch eigene Automatisierungsskripte schreiben, zum Beispiel mit PowerShell. [Beispielskript ansehen](../../examples/automation/SpacerDemo.ps1).
+Sie können FileSpacer auch ohne KI-Assistenten mit eigenen Skripten automatisieren, etwa mit PowerShell. Dazu stehen Ihnen Standardschnittstellen von Windows wie UI Automation und die COM-Schnittstellen der Windows-Shell zur Verfügung. Das [Beispielskript](../../examples/automation/SpacerDemo.ps1) zeigt, wie Sie beide zusammen verwenden.
 
-[Technische Anleitung (Englisch)](../en/automation.md) · [PowerShell-Beispiel (Englisch)](../../examples/automation/README.md) · [FileSpacer-Skill herunterladen (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
+[Technische Anleitung (Englisch)](../en/automation.md) · [PowerShell-Beispiel (Englisch)](../../examples/automation/README.md)
 
 <div id="suche-und-verlauf"></div>
 <div id="search-and-history"></div>
@@ -236,12 +263,30 @@ Das Zurücksetzen der Einstellungen und die erweiterte Fehlerbehebung beschreibt
 
 FileSpacer enthält weder Telemetrie noch Nutzungsverfolgung oder Werbung. Absturzberichte werden nie automatisch versendet. Ihre Weitergabe ist freiwillig und kann Dateipfade oder Speicherinhalte offenlegen.
 
-Prüfen Sie vor der Verwendung eines [externen Automatisierungstools](#automation), ob es Dateinamen, Pfade oder Dateiinhalte an Dritte weitergibt.
+**Künstliche Intelligenz und Automatisierung**
+
+FileSpacer enthält keine KI und sendet keine Daten an KI-Dienste.
+
+Die [Automatisierungsfunktionen](#automation) von FileSpacer nutzen Standardschnittstellen von Windows, die auch von Hilfstechnologien verwendet werden. Sie benötigen keine Verbindung zu einem KI-Dienst.
+
+**Die Installation von FileSpacer oder des Skills erteilt den KI-Assistenten auf Ihrem Computer keine zusätzlichen Berechtigungen.** Der Skill enthält nur Anweisungen für den Assistenten, Metadaten und eine Lizenz. Er enthält keinen ausführbaren Code und ändert keine Windows-Berechtigungen.
+
+Ein Assistent muss bereits über die erforderlichen Werkzeuge und Berechtigungen verfügen, um Ihren Desktop zu bedienen oder auf Ihre Dateien zuzugreifen.
+
+Wenn Sie einen Assistenten oder ein anderes externes Werkzeug verwenden, prüfen Sie, welche Daten es an Dritte weitergeben kann. Auch Dateinamen, Pfade, Auswahlen und Suchbegriffe können unabhängig vom Dateiinhalt vertraulich sein.
+
+**Updates**
 
 Updates kontaktieren GitHub. Dabei werden IP-Adresse und Anwendungsversion übermittelt, aber keine Dateipfade oder Ordnerzustände.
 
+**Download von Symboldateien**
+
 Um den Umgang mit großen Ordnern (ab etwa tausend Elementen) zu beschleunigen, lädt FileSpacer Symboldateien von Microsoft herunter. Dabei werden IP-Adresse und Version der betreffenden Windows-Komponenten übermittelt, aber keine Dateipfade oder Ordnerzustände. Eine Benachrichtigung meldet jeden Download; er lässt sich unter **Einstellungen > Dateien** deaktivieren.
 
+**Netzlaufwerke**
+
 Anmeldedaten für Netzlaufwerke werden direkt von Windows verwaltet. FileSpacer liest oder speichert sie nicht.
+
+**Everything**
 
 Eine Everything-Suche übergibt die Suchanfrage und bei einer auf einen Ordner begrenzten Suche dessen Pfad an die lokale Everything-Anwendung.

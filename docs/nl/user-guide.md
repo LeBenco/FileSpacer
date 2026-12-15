@@ -162,16 +162,43 @@ Als er bestanden zijn geselecteerd, blijft de selectie behouden. Escape annuleer
 
 **Automatisering en externe hulpmiddelen**
 
+In de mapvensters van FileSpacer kunt u rechtstreeks met uw AI-assistent samenwerken. U wijst de bestanden aan waarmee de assistent aan de slag moet. De assistent kan u laten zien welke bestanden op uw verzoek zijn gevonden, gemaakt of gewijzigd.
+
+**U wijst bestanden aan voor uw assistent**
+
+Selecteer bestanden in FileSpacer en vraag uw assistent bijvoorbeeld om ze te vergelijken, samen te vatten of een andere naam te geven.
+
+- ‘Vergelijk de twee facturen die ik heb geselecteerd.’
+- ‘Vat de geselecteerde artikelen in mijn onderzoeksmap samen.’
+- ‘Geef de geselecteerde bestanden een naam op basis van de opnamedatum van elke foto.’
+
+**Uw assistent toont u de bestanden**
+
+Omgekeerd kan uw assistent de resultaten direct in FileSpacer laten zien.
+
+- ‘Zoek de handleiding van het koffiezetapparaat en selecteer die in FileSpacer.’
+- ‘Selecteer de documenten in deze map die over de energietransitie gaan.’
+- ‘Laat me in FileSpacer zien welke bestanden je net hebt gewijzigd.’
+
+Daarna kunt u de bestanden bekijken, de selectie aanpassen en zelfstandig of samen met uw assistent verder werken.
+
+**Wat doet de FileSpacer-skill?**
+
+Uw assistent gebruikt eigen hulpmiddelen om bestanden te zoeken, te analyseren en te wijzigen. De skill legt alleen uit hoe de assistent FileSpacer via de standaardinterfaces van Windows kan bedienen.
+
+Download de skill via **Instellingen > Integratie** (of [rechtstreeks van de website](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)) en installeer deze in de compatibele assistent van uw keuze. [Installatie en machtigingen](../en/automation.md#skill-setup).
+
 <div class="fs-warning" role="note">
-<strong>Waarschuwing</strong>
-<p>FileSpacer heeft geen ingebouwde AI en stuurt geen gegevens naar AI-diensten. Als u een extern hulpmiddel wilt gebruiken, controleer dan welke gegevens het verstuurt en naar wie.</p>
+<strong>Privacy en machtigingen</strong>
+<p>FileSpacer heeft geen ingebouwde AI en stuurt geen gegevens naar AI-diensten. Door de skill te installeren geeft u uw assistent geen extra toegangsrechten tot uw computer of bestanden.</p>
+<p>Gebruikt u een externe assistent, controleer dan welke gegevens deze verstuurt en naar wie. <a href="#privacy">Meer over privacy</a>.</p>
 </div>
 
-U kunt een compatibele AI-agent zo instellen dat deze FileSpacer op uw verzoek bedient. **De FileSpacer-skill legt de agent uit hoe deze de toepassing kan bedienen via de toegankelijkheidsfuncties van Windows. Hiervoor is geen PowerShell-script nodig.** U hoeft niet te kunnen programmeren om de skill te gebruiken. De instructies staan in het gedeelte [installatie en machtigingen](../en/automation.md#skill-setup). U kunt de agent bijvoorbeeld vragen twee facturen te zoeken, te selecteren en vervolgens te vergelijken.
+**Automatisering met scripts**
 
-Met enige programmeerkennis kunt u ook uw eigen automatiseringsscripts schrijven, bijvoorbeeld met PowerShell. [Bekijk het voorbeeldscript](../../examples/automation/SpacerDemo.ps1).
+U kunt FileSpacer ook zonder AI-assistent automatiseren door zelf scripts te schrijven, bijvoorbeeld in PowerShell. Hiervoor kunt u standaardinterfaces van Windows gebruiken, zoals UI Automation en de COM-interfaces van de Windows-shell. Het [voorbeeldscript](../../examples/automation/SpacerDemo.ps1) laat zien hoe u beide combineert.
 
-[Technische handleiding (Engels)](../en/automation.md) · [PowerShell-voorbeeld (Engels)](../../examples/automation/README.md) · [FileSpacer-skill downloaden (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
+[Technische handleiding (Engels)](../en/automation.md) · [PowerShell-voorbeeld (Engels)](../../examples/automation/README.md)
 
 <div id="zoeken-en-geschiedenis"></div>
 <div id="search-and-history"></div>
@@ -237,12 +264,30 @@ Het herstellen van voorkeuren en geavanceerde probleemoplossing staan in de [tec
 
 FileSpacer bevat geen telemetrie, gebruiksregistratie of advertenties. Crashrapporten worden nooit automatisch verstuurd. Delen is vrijwillig en kan bestandspaden of delen van het geheugen onthullen.
 
-Controleer voordat u een [extern automatiseringshulpmiddel](#automation) gebruikt of het bestandsnamen, paden of de inhoud van bestanden met derden deelt.
+**Kunstmatige intelligentie en automatisering**
+
+FileSpacer heeft geen ingebouwde AI en stuurt geen gegevens naar AI-diensten.
+
+De [automatiseringsfuncties](#automation) van FileSpacer maken gebruik van de standaardinterfaces van Windows, waaronder die voor toegankelijkheidssoftware. Hiervoor is geen verbinding met een AI-dienst nodig.
+
+**De installatie van FileSpacer of de bijbehorende skill geeft AI-assistenten op uw computer geen extra machtigingen.** De skill bevat alleen instructies voor de assistent, metagegevens en een licentie. De skill bevat geen uitvoerbare code en wijzigt geen Windows-machtigingen.
+
+Een assistent moet al over de juiste hulpmiddelen en machtigingen beschikken om uw bureaublad te bedienen of uw bestanden te openen.
+
+Controleer bij een assistent of ander extern hulpmiddel welke gegevens het met derden kan delen. Ook bestandsnamen, paden, selecties en zoektermen kunnen gevoelig zijn, ongeacht de inhoud van de documenten.
+
+**Updates**
 
 Updates maken verbinding met GitHub, dat het IP-adres en de toepassingsversie ontvangt, maar geen bestandspaden of mapstatus.
 
+**Symboolbestanden downloaden**
+
 Om grote mappen (vanaf ongeveer duizend items) sneller te verwerken downloadt FileSpacer symboolbestanden van Microsoft, dat het IP-adres en de versie van de betrokken Windows-onderdelen ontvangt, maar geen bestandspaden of mapstatus. Een melding meldt elke download; die kan worden uitgeschakeld onder **Instellingen > Bestanden**.
 
+**Netwerkstations**
+
 Windows beheert de aanmeldgegevens voor netwerkstations rechtstreeks. FileSpacer leest of bewaart deze niet.
+
+**Everything**
 
 Een Everything-zoekopdracht geeft de zoektekst en, bij een zoekopdracht binnen een map, het pad door aan de lokale Everything-toepassing.

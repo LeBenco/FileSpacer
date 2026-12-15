@@ -162,16 +162,43 @@ Se houver ficheiros selecionados, a seleção é mantida. Esc cancela a ação. 
 
 **Automatização e ferramentas externas**
 
+O FileSpacer permite-lhe interagir com o seu assistente de IA diretamente nas janelas das pastas. Pode indicar-lhe os ficheiros com que quer que trabalhe e o assistente pode mostrar-lhe os ficheiros que encontrou, criou ou alterou a seu pedido.
+
+**Indique os ficheiros ao assistente**
+
+Selecione ficheiros no FileSpacer e peça ao assistente, por exemplo, que os compare, os resuma ou lhes mude o nome.
+
+- «Compara as duas faturas que selecionei.»
+- «Resume os artigos selecionados na minha pasta de investigação.»
+- «Muda o nome dos ficheiros selecionados de acordo com a data em que cada fotografia foi tirada.»
+
+**O assistente mostra-lhe os ficheiros**
+
+Por sua vez, o assistente pode mostrar-lhe os resultados do seu trabalho diretamente no FileSpacer.
+
+- «Procura o manual de instruções da máquina de café e seleciona-o no FileSpacer.»
+- «Seleciona os documentos desta pasta que abordam a transição energética.»
+- «Mostra-me no FileSpacer os ficheiros que acabaste de alterar.»
+
+Pode depois rever os ficheiros, alterar a seleção e continuar a trabalhar por conta própria ou com o assistente.
+
+**Para que serve o skill do FileSpacer?**
+
+O assistente utiliza as suas próprias ferramentas para procurar, analisar e alterar ficheiros. O skill limita-se a explicar-lhe como interagir com o FileSpacer através das interfaces padrão do Windows.
+
+Transfira o skill em **Definições > Integração** (ou [diretamente do site](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)) e instale-o no assistente compatível da sua preferência. [Instalação e permissões](../en/automation.md#skill-setup).
+
 <div class="fs-warning" role="note">
-<strong>Aviso</strong>
-<p>O FileSpacer não inclui IA nem envia dados para serviços de IA. Se optar por utilizar uma ferramenta externa, verifique que dados envia e a quem.</p>
+<strong>Privacidade e permissões</strong>
+<p>O FileSpacer não inclui IA nem envia dados para serviços de IA. A instalação do skill não concede ao assistente permissões adicionais sobre o seu computador ou os seus ficheiros.</p>
+<p>Se utilizar um assistente externo, verifique que dados envia e a quem. <a href="#privacy">Saiba mais sobre a privacidade</a>.</p>
 </div>
 
-Pode configurar um agente de IA compatível para controlar o FileSpacer a seu pedido. **O skill do FileSpacer explica ao agente como controlar a aplicação através das funcionalidades de acessibilidade do Windows, sem precisar de um script do PowerShell.** Não precisa de saber programar para utilizar o skill. Consulte as instruções na secção [Instalação e permissões](../en/automation.md#skill-setup). Pode, por exemplo, pedir ao agente que localize e selecione duas faturas e depois as compare.
+**Automatização com scripts**
 
-Se tiver noções de programação, também pode criar os seus próprios scripts de automatização, por exemplo com o PowerShell. [Ver o script de exemplo](../../examples/automation/SpacerDemo.ps1).
+Também pode automatizar o FileSpacer sem um assistente de IA, escrevendo os seus próprios scripts, por exemplo em PowerShell. Para isso, dispõe das interfaces padrão do Windows, incluindo a UI Automation e as interfaces COM da Shell do Windows. O [script de exemplo](../../examples/automation/SpacerDemo.ps1) mostra como utilizá-las em conjunto.
 
-[Guia técnico (em inglês)](../en/automation.md) · [Exemplo de PowerShell (em inglês)](../../examples/automation/README.md) · [Transferir o skill do FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
+[Guia técnico (em inglês)](../en/automation.md) · [Exemplo de PowerShell (em inglês)](../../examples/automation/README.md)
 
 <div id="pesquisa-e-histórico"></div>
 <div id="search-and-history"></div>
@@ -237,12 +264,30 @@ A reposição das preferências e a resolução avançada de problemas estão de
 
 O FileSpacer não inclui telemetria, acompanhamento da utilização nem publicidade. Nenhum relatório de falha é enviado automaticamente. A partilha é facultativa e pode revelar caminhos de ficheiros ou partes da memória.
 
-Antes de utilizar uma [ferramenta de automatização externa](#automation), verifique se partilha com terceiros os nomes, os caminhos ou o conteúdo dos seus ficheiros.
+**Inteligência artificial e automatização**
+
+O FileSpacer não inclui IA nem envia dados para serviços de IA.
+
+As [funções de automatização](#automation) do FileSpacer utilizam as interfaces padrão do Windows, incluindo as utilizadas pelo software de acessibilidade. Não requerem uma ligação a um serviço de IA.
+
+**A instalação do FileSpacer ou do respetivo skill não concede permissões adicionais aos assistentes de IA instalados no seu computador.** O skill contém apenas instruções para o assistente, metadados e uma licença. Não contém código executável nem altera as permissões do Windows.
+
+O assistente já deve dispor das ferramentas e permissões necessárias para interagir com o ambiente de trabalho ou aceder aos seus ficheiros.
+
+Se utilizar um assistente ou outra ferramenta externa, verifique que dados pode partilhar com terceiros. Os nomes dos ficheiros, os caminhos, as seleções e os termos de pesquisa podem ser informações sensíveis, independentemente do conteúdo dos documentos.
+
+**Atualizações**
 
 As atualizações contactam o GitHub, que recebe o endereço IP e a versão da aplicação, mas nenhum caminho de ficheiro ou estado de pasta.
 
+**Transferência de ficheiros de símbolos**
+
 Para acelerar a gestão de pastas grandes (a partir de mil elementos), o FileSpacer transfere ficheiros de símbolos da Microsoft, que recebe o endereço IP e a versão dos componentes do Windows em causa, mas nenhum caminho de ficheiro ou estado de pasta. Uma notificação assinala cada transferência, que pode ser desativada em **Definições > Ficheiros**.
 
+**Unidades de rede**
+
 As credenciais das unidades de rede são geridas diretamente pelo Windows. O FileSpacer não as lê nem guarda.
+
+**Everything**
 
 Uma pesquisa do Everything envia a consulta e, quando limitada a uma pasta, o respetivo caminho para a aplicação Everything local.

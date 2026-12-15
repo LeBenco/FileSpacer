@@ -162,16 +162,43 @@ Jeśli zaznaczono pliki, zaznaczenie zostaje zachowane. Esc anuluje działanie. 
 
 **Automatyzacja i narzędzia zewnętrzne**
 
+W programie FileSpacer możesz współpracować z asystentem AI bezpośrednio w oknach folderów. Ty wskazujesz pliki, nad którymi ma pracować, a asystent może pokazać Ci pliki znalezione, utworzone lub zmodyfikowane na Twoją prośbę.
+
+**Wskazujesz pliki asystentowi**
+
+Zaznacz pliki w programie FileSpacer i poproś asystenta na przykład o ich porównanie, streszczenie lub zmianę nazw.
+
+- „Porównaj dwie zaznaczone przeze mnie faktury”.
+- „Streść zaznaczone artykuły w moim folderze z materiałami badawczymi”.
+- „Zmień nazwy zaznaczonych plików, używając daty wykonania każdego zdjęcia”.
+
+**Asystent pokazuje Ci pliki**
+
+Asystent może z kolei pokazać Ci wyniki swojej pracy bezpośrednio w programie FileSpacer.
+
+- „Znajdź instrukcję obsługi ekspresu do kawy i zaznacz ją w programie FileSpacer”.
+- „Zaznacz w tym folderze dokumenty dotyczące transformacji energetycznej”.
+- „Pokaż mi w programie FileSpacer pliki, które przed chwilą zostały przez Ciebie zmienione”.
+
+Możesz następnie przejrzeć pliki, zmienić zaznaczenie i kontynuować pracę samodzielnie lub z asystentem.
+
+**Do czego służy skill FileSpacer?**
+
+Do wyszukiwania, analizowania i modyfikowania plików asystent używa własnych narzędzi. Skill wyjaśnia jedynie, jak obsługiwać program FileSpacer przez standardowe interfejsy systemu Windows.
+
+Pobierz skill w sekcji **Ustawienia > Integracja** (lub [bezpośrednio z witryny](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)) i zainstaluj go w wybranym zgodnym asystencie. [Instalacja i uprawnienia](../en/automation.md#skill-setup).
+
 <div class="fs-warning" role="note">
-<strong>Ostrzeżenie</strong>
-<p>FileSpacer nie ma wbudowanej sztucznej inteligencji i nie wysyła danych do usług AI. Jeśli zdecydujesz się korzystać z zewnętrznego narzędzia, sprawdź, jakie dane wysyła i do kogo.</p>
+<strong>Prywatność i uprawnienia</strong>
+<p>FileSpacer nie ma wbudowanej sztucznej inteligencji i nie wysyła danych do usług AI. Instalacja skilla nie przyznaje asystentowi dodatkowych uprawnień dostępu do komputera ani plików.</p>
+<p>Jeśli korzystasz z zewnętrznego asystenta, sprawdź, jakie dane wysyła i do kogo. <a href="#privacy">Więcej o prywatności</a>.</p>
 </div>
 
-Możesz skonfigurować zgodnego agenta AI tak, aby na Twoje polecenie sterował programem FileSpacer. **Skill FileSpacer wyjaśnia agentowi, jak sterować aplikacją za pomocą funkcji ułatwień dostępu systemu Windows. Nie wymaga skryptu PowerShell.** Aby korzystać ze skilla, nie musisz umieć programować. Instrukcje znajdziesz w sekcji [Instalacja i uprawnienia](../en/automation.md#skill-setup). Możesz na przykład poprosić agenta o znalezienie i zaznaczenie dwóch faktur, a następnie o ich porównanie.
+**Automatyzacja za pomocą skryptów**
 
-Jeśli znasz podstawy programowania, możesz też tworzyć własne skrypty automatyzujące zadania, na przykład w PowerShell. [Zobacz przykładowy skrypt](../../examples/automation/SpacerDemo.ps1).
+Program FileSpacer możesz też automatyzować bez asystenta AI, pisząc własne skrypty, na przykład w PowerShell. Służą do tego standardowe interfejsy systemu Windows, w tym UI Automation i interfejsy COM powłoki Windows. [Przykładowy skrypt](../../examples/automation/SpacerDemo.ps1) pokazuje, jak z nich korzystać łącznie.
 
-[Przewodnik techniczny (po angielsku)](../en/automation.md) · [Przykład w PowerShell (po angielsku)](../../examples/automation/README.md) · [Pobierz skill FileSpacer (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
+[Przewodnik techniczny (po angielsku)](../en/automation.md) · [Przykład w PowerShell (po angielsku)](../../examples/automation/README.md)
 
 <div id="wyszukiwanie-i-historia"></div>
 <div id="search-and-history"></div>
@@ -237,12 +264,30 @@ Resetowanie ustawień i zaawansowane rozwiązywanie problemów opisano w [notatc
 
 FileSpacer nie zawiera telemetrii, śledzenia użycia ani reklam. Raporty awarii nigdy nie są wysyłane automatycznie. Ich udostępnienie jest dobrowolne i może ujawnić ścieżki plików lub fragmenty pamięci.
 
-Przed użyciem [zewnętrznego narzędzia do automatyzacji](#automation) sprawdź, czy udostępnia innym podmiotom nazwy plików, ścieżki lub zawartość plików.
+**Sztuczna inteligencja i automatyzacja**
+
+FileSpacer nie ma wbudowanej sztucznej inteligencji i nie wysyła danych do usług AI.
+
+[Funkcje automatyzacji](#automation) programu FileSpacer korzystają ze standardowych interfejsów systemu Windows, w tym z interfejsów używanych przez technologie pomocnicze. Nie wymagają połączenia z usługą AI.
+
+**Instalacja programu FileSpacer lub jego skilla nie przyznaje dodatkowych uprawnień asystentom AI na komputerze.** Skill zawiera wyłącznie instrukcje dla asystenta, metadane i licencję. Nie zawiera kodu wykonywalnego ani nie zmienia uprawnień w systemie Windows.
+
+Asystent musi już dysponować narzędziami i uprawnieniami potrzebnymi do obsługi pulpitu lub dostępu do plików.
+
+Jeśli korzystasz z asystenta lub innego zewnętrznego narzędzia, sprawdź, jakie dane może przekazywać innym podmiotom. Nazwy plików, ścieżki, zaznaczenia i wyszukiwane hasła mogą ujawniać poufne informacje niezależnie od treści dokumentów.
+
+**Aktualizacje**
 
 Aktualizacje łączą się z GitHubem, który otrzymuje adres IP i wersję aplikacji, ale nie ścieżki plików ani stan folderów.
 
+**Pobieranie plików symboli**
+
 Aby przyspieszyć obsługę dużych folderów (od około tysiąca elementów), FileSpacer pobiera pliki symboli od Microsoftu, który otrzymuje adres IP i wersję odpowiednich składników systemu Windows, ale nie ścieżki plików ani stan folderów. O każdym pobraniu informuje powiadomienie; pobieranie można wyłączyć w **Ustawienia > Pliki**.
 
+**Dyski sieciowe**
+
 Poświadczeniami dysków sieciowych zarządza bezpośrednio Windows. FileSpacer ich nie odczytuje ani nie zapisuje.
+
+**Everything**
 
 Wyszukiwanie Everything przekazuje zapytanie i, jeśli jest ograniczone do folderu, jego ścieżkę do lokalnej aplikacji Everything.

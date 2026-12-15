@@ -148,16 +148,43 @@ If files are selected, the selection is preserved. Escape cancels the action. Cu
 
 **Automation and external tools**
 
+You can work with your AI assistant directly in FileSpacer folder windows. You can point out the files you want it to work on, and it can show you the files it has found, created or changed at your request.
+
+**Show your assistant which files to work on**
+
+Select files in FileSpacer, then ask your assistant to compare, summarize or rename them.
+
+- “Compare the two invoices I selected.”
+- “Summarize the articles selected in my Research folder.”
+- “Rename the selected files using the date each photo was taken.”
+
+**Ask your assistant to show you files**
+
+Your assistant can also show you the results of its work directly in FileSpacer.
+
+- “Find the manual for the coffee machine and select it in FileSpacer.”
+- “Select the documents in this folder that discuss the energy transition.”
+- “Show me the files you just edited in FileSpacer.”
+
+You can then review the files, adjust the selection and continue working on your own or with your assistant.
+
+**What does the FileSpacer skill do?**
+
+Your assistant uses its own tools to find, analyze and edit files. The skill simply explains how to interact with FileSpacer through standard Windows interfaces.
+
+Download the skill from **Settings > Integration** (or [directly from the website](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)) and install it in the compatible assistant of your choice. [Installation and permissions](automation.md#skill-setup).
+
 <div class="fs-warning" role="note">
-<strong>Warning</strong>
-<p>FileSpacer has no built-in AI and sends no data to AI services. If you choose to use an external tool, check what data it sends and to whom.</p>
+<strong>Privacy and permissions</strong>
+<p>FileSpacer has no built-in AI and sends no data to AI services. Installing the skill gives your assistant no additional permissions on your computer or files.</p>
+<p>If you use an external assistant, check what data it sends and to whom. <a href="#privacy">Learn more about privacy</a>.</p>
 </div>
 
-You can configure a compatible AI agent to control FileSpacer on request. **The FileSpacer skill tells the agent how to use Windows accessibility features to interact with the app. It requires no PowerShell script.** You don’t need to write any code to use the skill. See [installation and permissions](automation.md#skill-setup) for setup instructions. For example, you can ask the agent to find and select two invoices, then compare them.
+**Automation with scripts**
 
-If you know some programming, you can also write your own automation scripts in a language such as PowerShell. [View the sample script](../../examples/automation/SpacerDemo.ps1).
+You can also automate FileSpacer without an AI assistant by writing your own scripts, for example in PowerShell. Standard Windows interfaces include UI Automation and the Windows Shell COM interfaces. The [sample script](../../examples/automation/SpacerDemo.ps1) shows how to use both together.
 
-[Technical guide](automation.md) · [PowerShell example](../../examples/automation/README.md) · [Download the FileSpacer skill (ZIP)](https://raw.githubusercontent.com/LeBenco/FileSpacer/main/examples/automation/filespacer.zip)
+[Technical guide](automation.md) · [PowerShell example](../../examples/automation/README.md)
 
 <div id="search-and-history"></div>
 <div id="everything"></div>
@@ -220,12 +247,30 @@ Preference resets and advanced troubleshooting are covered in the [technical not
 
 FileSpacer has no telemetry, usage tracking or advertising. Crash reports are never sent automatically. Sharing them is optional and may reveal file paths or portions of memory.
 
-Before using an [external automation tool](#automation), check whether it shares file names, paths or contents with third parties.
+**AI and automation**
 
-Updates contact GitHub, which receives the IP address and application version, but no file paths or folder state.
+FileSpacer has no built-in AI and sends no data to AI services.
+
+FileSpacer’s [automation features](#automation) use standard Windows interfaces, including those used by accessibility software. They require no connection to an AI service.
+
+**Installing FileSpacer or its skill grants no additional permissions to AI assistants on your computer.** The skill contains only instructions for the assistant, metadata and a license. It contains no executable code and changes no Windows permissions.
+
+An assistant must already have the tools and permissions it needs to interact with your desktop or access your files.
+
+If you use an assistant or another external tool, check what data it may share with third parties. File names, paths, selections and search terms can be sensitive even when the files remain closed.
+
+**Updates**
+
+Update checks contact GitHub, which receives the IP address and application version, but no file paths or folder state.
+
+**Symbol downloads**
 
 To speed up the handling of large folders (a thousand items or more), FileSpacer downloads symbol files from Microsoft, which receives the IP address and the version of the Windows components concerned, but no file paths or folder state. A notification reports each download, which can be turned off under **Settings > Files**.
 
+**Network drives**
+
 Network-drive credentials are handled directly by Windows. FileSpacer neither reads nor stores them.
+
+**Everything**
 
 An Everything search sends the query and, when limited to a folder, its path to the local Everything application.
