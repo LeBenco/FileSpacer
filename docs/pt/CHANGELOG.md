@@ -6,7 +6,7 @@
 
 ## 1.8.1
 
-- Ao arrastar um item, mantenha-o sobre uma pasta durante dois segundos para a abrir. Solte o item sobre o ícone de uma pasta ou no fundo da janela. Nas definições das janelas, pode escolher se a pasta de destino fica aberta.
+- Ao arrastar um item, mantenha-o sobre uma pasta para a abrir. Solte o item sobre o ícone de uma pasta ou no fundo da janela. Nas definições das janelas, pode ajustar o tempo de espera (um segundo por predefinição) e escolher se a pasta de destino fica aberta.
 - Foi corrigido um erro na pré-visualização que impedia a personalização do menu da barra de título com o Nilesoft Shell 1.9.15.
 - «Reabrir a última janela fechada» volta agora a abrir a pasta fechada durante a navegação em vez de uma janela anterior.
 

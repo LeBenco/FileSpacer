@@ -6,7 +6,7 @@
 
 ## 1.8.1
 
-- Podczas przeciągania przytrzymaj element nad folderem przez dwie sekundy, aby go otworzyć. Upuść element na ikonę folderu lub na tło okna. W ustawieniach okien możesz wybrać, czy folder docelowy ma pozostać otwarty.
+- Podczas przeciągania przytrzymaj element nad folderem, aby go otworzyć. Upuść element na ikonie folderu lub na tle okna. W ustawieniach okien możesz zmienić opóźnienie (domyślnie jedna sekunda) i wybrać, czy folder docelowy ma pozostać otwarty.
 - Naprawiono błąd podglądu, który uniemożliwiał dostosowanie menu paska tytułu przy korzystaniu z Nilesoft Shell 1.9.15.
 - Polecenie „Otwórz ostatnio zamknięte okno” otwiera teraz folder zamknięty podczas nawigacji zamiast wcześniej zamkniętego okna.
 
