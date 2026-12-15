@@ -2,6 +2,12 @@
 
 # Changelog
 
+<a id="181"></a>
+
+## 1.8.1
+
+- Fixed a preview error that prevented editing the title bar menu with Nilesoft Shell 1.9.15.
+
 <a id="180"></a>
 
 ## 1.8.0
