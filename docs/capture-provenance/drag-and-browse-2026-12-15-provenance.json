@@ -7,35 +7,37 @@
   "providerSha256": "11e1e1ec1d6d0c2ef8f01cbe59de2db3e2ec99a472258055067969f34150830f",
   "environment": "AgentWin11Pro, Windows 11 Pro; 1600x1200 desktop at 96 DPI.",
   "scope": "The ten drag-and-browse.gif recordings and their lossless WebP variants. Other documentation media keep their existing provenance.",
-  "method": "Unmodified Debug executable and provider DLL in fresh localized Windows sessions. ScreenToGif 2.43.2 records the actual desktop with continuous pointer movement, native opening animations, click highlights and the Ctrl key display. No retouching, composites, translated overlays, cuts or scaling in the delivered recordings.",
-  "storyboard": "Begin at the centre of the source window. Hold a native left drag with Ctrl, pause over a folder, enter its subfolder, then return to the parent and drop on its background. The copy retains the source file, source window and destination parent, while the temporary child closes. The hover delay is 1000 ms and the opening animation is 200 ms. Each shot starts from the same isolated preferences and localized fictional files.",
+  "method": "Unmodified Debug executable and provider DLL in fresh localized Windows sessions. ScreenToGif 2.43.2 records the actual desktop at 24 fps with continuous pointer movement, native opening animations and click highlights. Key display remains enabled; this move needs no modifier. No retouching, composites, translated overlays, cuts or scaling in the delivered recordings.",
+  "storyboard": "Begin at the centre of the source window. Hold a native left drag, pause over a folder, enter its subfolder and drop directly on its background. The move removes the source file, retains the source window and nested destination, and closes the intermediate temporary window. The hover delay is 1000 ms, the opening animation is 200 ms and the capture includes 32 pixels of padding. Each shot starts from the same isolated preferences and localized fictional files.",
   "wallpaperSha256": "8950e941ecb7805266b09cd472325fd5d849820ae34bec76f2161bfe5f76a714",
-  "validation": "Native assertions verify the copied and retained bytes and the remaining windows. Visual review covers all ten languages, complete frames, cursor continuity, key display and final window state. Every decoded WebP frame, frame duration and loop count equals its GIF. This validates documentation captures, not the full product regression suite or timing accuracy.",
+  "validation": "Native assertions verify the moved bytes, absence of the original file and actual remaining windows. Sampled visual review covers all ten languages, complete frames and final window state. Continuous pointer movement is defined by the recorded native gesture script. Every decoded WebP frame, frame duration and loop count equals its GIF. A controlled Chromium playback comparison finds no sustained slow playback in GIF or WebP. This validates documentation captures, not the full product regression suite, product timing accuracy or every browser preview.",
   "captures": [
     {
       "language": "de",
-      "runId": "vm-c3e497aead1d4287820d761c5557a730",
+      "runId": "vm-58e0fb0f5c2440b6a4eea3a103a4aa1a",
+      "durationMilliseconds": 12990,
       "capture": {
         "WindowsUiLanguage": "de-DE",
         "Captures": [
           {
-            "ParentRetained": true,
-            "ChildClosed": true,
             "SourceExecutableSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
-            "Language": "de",
-            "ContinuousPointer": true,
+            "SourceWindowRetained": true,
             "Padding": 32,
-            "SourceRetained": true,
+            "DestinationRetained": true,
+            "Modifier": "None",
+            "SourceFileRemoved": true,
+            "Language": "de",
             "OpeningAnimationMilliseconds": 200,
+            "IntermediateClosed": true,
+            "FileOperation": "Move",
+            "HoverDelayMilliseconds": 1000,
             "Scene": "DragAndBrowse",
+            "ContinuousPointer": true,
             "Route": [
-              "C:\\FileSpacerTests\\4570aec0\\input\\build\\FileSpacer-documentation-de-3f2b7971e8ae4f9da4a4a3138b5af1c5\\Studioprojekt",
-              "C:\\FileSpacerTests\\4570aec0\\input\\build\\FileSpacer-documentation-de-3f2b7971e8ae4f9da4a4a3138b5af1c5\\Studioprojekt\\Recherche",
-              "C:\\FileSpacerTests\\4570aec0\\input\\build\\FileSpacer-documentation-de-3f2b7971e8ae4f9da4a4a3138b5af1c5\\Studioprojekt\\Recherche\\Archiv",
-              "C:\\FileSpacerTests\\4570aec0\\input\\build\\FileSpacer-documentation-de-3f2b7971e8ae4f9da4a4a3138b5af1c5\\Studioprojekt\\Recherche"
-            ],
-            "CopyModifier": "Ctrl",
-            "HoverDelayMilliseconds": 1000
+              "C:\\FileSpacerTests\\09ad94b3\\input\\build\\FileSpacer-documentation-de-0dac1fb06ec94edb8a8259e7202dab56\\Studioprojekt",
+              "C:\\FileSpacerTests\\09ad94b3\\input\\build\\FileSpacer-documentation-de-0dac1fb06ec94edb8a8259e7202dab56\\Studioprojekt\\Recherche",
+              "C:\\FileSpacerTests\\09ad94b3\\input\\build\\FileSpacer-documentation-de-0dac1fb06ec94edb8a8259e7202dab56\\Studioprojekt\\Recherche\\Archiv"
+            ]
           },
           {
             "Nilesoft": false,
@@ -48,6 +50,7 @@
             "FinalPauseMilliseconds": 2000,
             "StepPauseMilliseconds": null,
             "MotionSteps": null,
+            "FrameRate": 24,
             "Recorder": "ScreenToGif 2.43.2",
             "After": {
               "Left": 160,
@@ -57,7 +60,7 @@
               "Width": 610,
               "Height": 430
             },
-            "Frames": 141,
+            "Frames": 132,
             "Before": {
               "Left": 160,
               "Top": 100,
@@ -82,55 +85,57 @@
         "SourceApplicationSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
         "WindowsUiOverride": "de-DE",
         "WallpaperSha256": "8950e941ecb7805266b09cd472325fd5d849820ae34bec76f2161bfe5f76a714",
-        "Date": "2026-12-15T18:14:01.132482Z",
+        "Date": "2026-12-15T20:00:25.3915441Z",
         "Nilesoft": false,
         "Recorder": "ScreenToGif 2.43.2",
         "CleanupErrors": []
       },
-      "files": {
-        "drag-and-browse.gif": "8f5a7dad496d2563083cf32a57476f191835e407c8910dda5072be3a2c3b1c42",
-        "drag-and-browse.webp": "af4e7051bb51e74a2f6bfb7c0ece9dc6a7436739dfa860c399fc35f098068bbf"
+      "nativeValidation": {
+        "Status": "PASS",
+        "ApplicationStateRestored": true,
+        "ProductionUnchanged": true,
+        "GuestInputRemoved": true,
+        "CleanupErrors": []
       },
       "captureScriptSha256": {
         "Capture.ps1": "139c50fea60a89e063db666db49125b826c89acfb0b0bd36841bbb91d744cbfa",
-        "Capture.Core.ps1": "f09db39eda19600a66088ed09256448f4e709c11dd4d631db30555bffce599ed",
-        "SceneActions.ps1": "8da5a6dc73d81940ba2612c2949dd5b06eadf72d2b623e9ec22e1741acf18917",
+        "Capture.Core.ps1": "d08ad91c177b73ae72ed29785f2edfc9bff3f71870cf752f25642e049fdbec26",
+        "SceneActions.ps1": "ec089fdfe32f010af4852691c3da4fb1e7ac53fb880c83369501c36a2a9e15a0",
         "CaptureDesktop.cs": "d017034167908626c4fa323c74b40f27c10bbed89a0f174355052209f85de921",
         "scenes.json": "932d3d130a16abecd473a4662534405ed2f2b441877f5a4f37c617681c233c33"
       },
       "providerSha256": "11e1e1ec1d6d0c2ef8f01cbe59de2db3e2ec99a472258055067969f34150830f",
-      "nativeValidation": {
-        "Status": "PASS",
-        "ProductionUnchanged": true,
-        "CleanupErrors": [],
-        "ApplicationStateRestored": true,
-        "GuestInputRemoved": true
+      "files": {
+        "drag-and-browse.gif": "48e10c730d2631dd0b44e84d904955a6e679f52e4a0839e5e01899c9e0bdf528",
+        "drag-and-browse.webp": "76209de869454608fe0747726d0a57aa40297d86566656badf418f5e1650d467"
       }
     },
     {
       "language": "el",
-      "runId": "vm-1216e75cc6ec48aaad9ed3104519e285",
+      "runId": "vm-93c3bec3fbaa48469d32d9424016049d",
+      "durationMilliseconds": 13350,
       "capture": {
         "WindowsUiLanguage": "el",
         "Captures": [
           {
-            "ParentRetained": true,
-            "ChildClosed": true,
             "SourceExecutableSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
-            "Language": "el",
-            "ContinuousPointer": true,
+            "SourceWindowRetained": true,
             "Padding": 32,
-            "SourceRetained": true,
+            "DestinationRetained": true,
+            "Modifier": "None",
+            "SourceFileRemoved": true,
+            "Language": "el",
             "OpeningAnimationMilliseconds": 200,
+            "IntermediateClosed": true,
+            "FileOperation": "Move",
+            "HoverDelayMilliseconds": 1000,
             "Scene": "DragAndBrowse",
+            "ContinuousPointer": true,
             "Route": [
-              "C:\\FileSpacerTests\\72e1321e\\input\\build\\FileSpacer-documentation-el-252a51bd48444c968fb4b1c92d34b703\\Έργο στούντιο",
-              "C:\\FileSpacerTests\\72e1321e\\input\\build\\FileSpacer-documentation-el-252a51bd48444c968fb4b1c92d34b703\\Έργο στούντιο\\Έρευνα",
-              "C:\\FileSpacerTests\\72e1321e\\input\\build\\FileSpacer-documentation-el-252a51bd48444c968fb4b1c92d34b703\\Έργο στούντιο\\Έρευνα\\Αρχείο",
-              "C:\\FileSpacerTests\\72e1321e\\input\\build\\FileSpacer-documentation-el-252a51bd48444c968fb4b1c92d34b703\\Έργο στούντιο\\Έρευνα"
-            ],
-            "CopyModifier": "Ctrl",
-            "HoverDelayMilliseconds": 1000
+              "C:\\FileSpacerTests\\6b9b7809\\input\\build\\FileSpacer-documentation-el-0e4e52da82984897bbe9f08e4d9ef0ff\\Έργο στούντιο",
+              "C:\\FileSpacerTests\\6b9b7809\\input\\build\\FileSpacer-documentation-el-0e4e52da82984897bbe9f08e4d9ef0ff\\Έργο στούντιο\\Έρευνα",
+              "C:\\FileSpacerTests\\6b9b7809\\input\\build\\FileSpacer-documentation-el-0e4e52da82984897bbe9f08e4d9ef0ff\\Έργο στούντιο\\Έρευνα\\Αρχείο"
+            ]
           },
           {
             "Nilesoft": false,
@@ -143,6 +148,7 @@
             "FinalPauseMilliseconds": 2000,
             "StepPauseMilliseconds": null,
             "MotionSteps": null,
+            "FrameRate": 24,
             "Recorder": "ScreenToGif 2.43.2",
             "After": {
               "Left": 160,
@@ -152,7 +158,7 @@
               "Width": 610,
               "Height": 430
             },
-            "Frames": 139,
+            "Frames": 136,
             "Before": {
               "Left": 160,
               "Top": 100,
@@ -177,22 +183,10 @@
         "SourceApplicationSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
         "WindowsUiOverride": "el",
         "WallpaperSha256": "8950e941ecb7805266b09cd472325fd5d849820ae34bec76f2161bfe5f76a714",
-        "Date": "2026-12-15T18:34:41.1397597Z",
+        "Date": "2026-12-15T20:20:45.7359567Z",
         "Nilesoft": false,
         "Recorder": "ScreenToGif 2.43.2",
         "CleanupErrors": []
-      },
-      "captureScriptSha256": {
-        "Capture.ps1": "139c50fea60a89e063db666db49125b826c89acfb0b0bd36841bbb91d744cbfa",
-        "Capture.Core.ps1": "f09db39eda19600a66088ed09256448f4e709c11dd4d631db30555bffce599ed",
-        "SceneActions.ps1": "8da5a6dc73d81940ba2612c2949dd5b06eadf72d2b623e9ec22e1741acf18917",
-        "CaptureDesktop.cs": "d017034167908626c4fa323c74b40f27c10bbed89a0f174355052209f85de921",
-        "scenes.json": "932d3d130a16abecd473a4662534405ed2f2b441877f5a4f37c617681c233c33"
-      },
-      "providerSha256": "11e1e1ec1d6d0c2ef8f01cbe59de2db3e2ec99a472258055067969f34150830f",
-      "files": {
-        "drag-and-browse.gif": "20e5ec21c92d434340108ef27dd53b98374729af0f66938c1076108720c6dc99",
-        "drag-and-browse.webp": "21e9389cf14fd8ed88d590cb76ad1302d14b21c5134891002a5a590b3decc07f"
       },
       "nativeValidation": {
         "Status": "PASS",
@@ -200,32 +194,46 @@
         "ProductionUnchanged": true,
         "GuestInputRemoved": true,
         "CleanupErrors": []
+      },
+      "captureScriptSha256": {
+        "Capture.ps1": "139c50fea60a89e063db666db49125b826c89acfb0b0bd36841bbb91d744cbfa",
+        "Capture.Core.ps1": "d08ad91c177b73ae72ed29785f2edfc9bff3f71870cf752f25642e049fdbec26",
+        "SceneActions.ps1": "ec089fdfe32f010af4852691c3da4fb1e7ac53fb880c83369501c36a2a9e15a0",
+        "CaptureDesktop.cs": "d017034167908626c4fa323c74b40f27c10bbed89a0f174355052209f85de921",
+        "scenes.json": "932d3d130a16abecd473a4662534405ed2f2b441877f5a4f37c617681c233c33"
+      },
+      "providerSha256": "11e1e1ec1d6d0c2ef8f01cbe59de2db3e2ec99a472258055067969f34150830f",
+      "files": {
+        "drag-and-browse.gif": "b3144a518699af2cfb077cc80b6788da2ddb08e3838bcd0a44c458cfe865155a",
+        "drag-and-browse.webp": "16126aa54689f3665c19f0f0d82f61e548520f1c303019e1f86915dff5a82af2"
       }
     },
     {
       "language": "en",
-      "runId": "vm-974e9746199747b18dfbdbde31903857",
+      "runId": "vm-bacc7d6a5f33433283145b7b5cbd4ba0",
+      "durationMilliseconds": 12870,
       "capture": {
         "WindowsUiLanguage": "en-GB",
         "Captures": [
           {
-            "ParentRetained": true,
-            "ChildClosed": true,
             "SourceExecutableSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
-            "Language": "en",
-            "ContinuousPointer": true,
+            "SourceWindowRetained": true,
             "Padding": 32,
-            "SourceRetained": true,
+            "DestinationRetained": true,
+            "Modifier": "None",
+            "SourceFileRemoved": true,
+            "Language": "en",
             "OpeningAnimationMilliseconds": 200,
+            "IntermediateClosed": true,
+            "FileOperation": "Move",
+            "HoverDelayMilliseconds": 1000,
             "Scene": "DragAndBrowse",
+            "ContinuousPointer": true,
             "Route": [
-              "C:\\FileSpacerTests\\c86222ae\\input\\build\\FileSpacer-documentation-en-755e7813c46c4a90bb9bb69adf48540a\\Studio project",
-              "C:\\FileSpacerTests\\c86222ae\\input\\build\\FileSpacer-documentation-en-755e7813c46c4a90bb9bb69adf48540a\\Studio project\\Research",
-              "C:\\FileSpacerTests\\c86222ae\\input\\build\\FileSpacer-documentation-en-755e7813c46c4a90bb9bb69adf48540a\\Studio project\\Research\\Archive",
-              "C:\\FileSpacerTests\\c86222ae\\input\\build\\FileSpacer-documentation-en-755e7813c46c4a90bb9bb69adf48540a\\Studio project\\Research"
-            ],
-            "CopyModifier": "Ctrl",
-            "HoverDelayMilliseconds": 1000
+              "C:\\FileSpacerTests\\bb91db96\\input\\build\\FileSpacer-documentation-en-e52ac2ac94bb4733802e48e5f0e50efb\\Studio project",
+              "C:\\FileSpacerTests\\bb91db96\\input\\build\\FileSpacer-documentation-en-e52ac2ac94bb4733802e48e5f0e50efb\\Studio project\\Research",
+              "C:\\FileSpacerTests\\bb91db96\\input\\build\\FileSpacer-documentation-en-e52ac2ac94bb4733802e48e5f0e50efb\\Studio project\\Research\\Archive"
+            ]
           },
           {
             "Nilesoft": false,
@@ -238,6 +246,7 @@
             "FinalPauseMilliseconds": 2000,
             "StepPauseMilliseconds": null,
             "MotionSteps": null,
+            "FrameRate": 24,
             "Recorder": "ScreenToGif 2.43.2",
             "After": {
               "Left": 160,
@@ -247,7 +256,7 @@
               "Width": 610,
               "Height": 430
             },
-            "Frames": 140,
+            "Frames": 131,
             "Before": {
               "Left": 160,
               "Top": 100,
@@ -272,55 +281,57 @@
         "SourceApplicationSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
         "WindowsUiOverride": "en-GB",
         "WallpaperSha256": "8950e941ecb7805266b09cd472325fd5d849820ae34bec76f2161bfe5f76a714",
-        "Date": "2026-12-15T17:51:03.8511659Z",
+        "Date": "2026-12-15T19:54:21.8504357Z",
         "Nilesoft": false,
         "Recorder": "ScreenToGif 2.43.2",
         "CleanupErrors": []
       },
-      "files": {
-        "drag-and-browse.gif": "88bb695ed02d43ed708f057cf5bacc9f22b48731179d44edef05fc8da51a3ba4",
-        "drag-and-browse.webp": "3ca386ea517a1b1715b64449f6f8290c58889333c222cbb72d15d675b16432e2"
+      "nativeValidation": {
+        "Status": "PASS",
+        "ApplicationStateRestored": true,
+        "ProductionUnchanged": true,
+        "GuestInputRemoved": true,
+        "CleanupErrors": []
       },
       "captureScriptSha256": {
         "Capture.ps1": "139c50fea60a89e063db666db49125b826c89acfb0b0bd36841bbb91d744cbfa",
-        "Capture.Core.ps1": "f09db39eda19600a66088ed09256448f4e709c11dd4d631db30555bffce599ed",
-        "SceneActions.ps1": "8da5a6dc73d81940ba2612c2949dd5b06eadf72d2b623e9ec22e1741acf18917",
+        "Capture.Core.ps1": "d08ad91c177b73ae72ed29785f2edfc9bff3f71870cf752f25642e049fdbec26",
+        "SceneActions.ps1": "ec089fdfe32f010af4852691c3da4fb1e7ac53fb880c83369501c36a2a9e15a0",
         "CaptureDesktop.cs": "d017034167908626c4fa323c74b40f27c10bbed89a0f174355052209f85de921",
         "scenes.json": "932d3d130a16abecd473a4662534405ed2f2b441877f5a4f37c617681c233c33"
       },
       "providerSha256": "11e1e1ec1d6d0c2ef8f01cbe59de2db3e2ec99a472258055067969f34150830f",
-      "nativeValidation": {
-        "Status": "PASS",
-        "ProductionUnchanged": true,
-        "CleanupErrors": [],
-        "ApplicationStateRestored": true,
-        "GuestInputRemoved": true
+      "files": {
+        "drag-and-browse.gif": "93e3bf6ee18d0e7c73515564adacca0b6de1d752ae3860f55bde1ba0c63bf950",
+        "drag-and-browse.webp": "f22f869e1922a318cd90453a5b912956b552ebfe9b820194c783795a5feb565b"
       }
     },
     {
       "language": "es",
-      "runId": "vm-627823bcb2f54348a7bc758afba9ac48",
+      "runId": "vm-d7239dda0a9b45f4ae054d4c48ba47ef",
+      "durationMilliseconds": 13860,
       "capture": {
         "WindowsUiLanguage": "es-ES",
         "Captures": [
           {
-            "ParentRetained": true,
-            "ChildClosed": true,
             "SourceExecutableSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
-            "Language": "es",
-            "ContinuousPointer": true,
+            "SourceWindowRetained": true,
             "Padding": 32,
-            "SourceRetained": true,
+            "DestinationRetained": true,
+            "Modifier": "None",
+            "SourceFileRemoved": true,
+            "Language": "es",
             "OpeningAnimationMilliseconds": 200,
+            "IntermediateClosed": true,
+            "FileOperation": "Move",
+            "HoverDelayMilliseconds": 1000,
             "Scene": "DragAndBrowse",
+            "ContinuousPointer": true,
             "Route": [
-              "C:\\FileSpacerTests\\d7d0918c\\input\\build\\FileSpacer-documentation-es-24a4b1428389400f84fb9f784a3de0fe\\Proyecto de estudio",
-              "C:\\FileSpacerTests\\d7d0918c\\input\\build\\FileSpacer-documentation-es-24a4b1428389400f84fb9f784a3de0fe\\Proyecto de estudio\\Investigación",
-              "C:\\FileSpacerTests\\d7d0918c\\input\\build\\FileSpacer-documentation-es-24a4b1428389400f84fb9f784a3de0fe\\Proyecto de estudio\\Investigación\\Archivo",
-              "C:\\FileSpacerTests\\d7d0918c\\input\\build\\FileSpacer-documentation-es-24a4b1428389400f84fb9f784a3de0fe\\Proyecto de estudio\\Investigación"
-            ],
-            "CopyModifier": "Ctrl",
-            "HoverDelayMilliseconds": 1000
+              "C:\\FileSpacerTests\\c67a7adb\\input\\build\\FileSpacer-documentation-es-7711b55e3b2b4783bdd8eea3820b8f72\\Proyecto de estudio",
+              "C:\\FileSpacerTests\\c67a7adb\\input\\build\\FileSpacer-documentation-es-7711b55e3b2b4783bdd8eea3820b8f72\\Proyecto de estudio\\Investigación",
+              "C:\\FileSpacerTests\\c67a7adb\\input\\build\\FileSpacer-documentation-es-7711b55e3b2b4783bdd8eea3820b8f72\\Proyecto de estudio\\Investigación\\Archivo"
+            ]
           },
           {
             "Nilesoft": false,
@@ -333,6 +344,7 @@
             "FinalPauseMilliseconds": 2000,
             "StepPauseMilliseconds": null,
             "MotionSteps": null,
+            "FrameRate": 24,
             "Recorder": "ScreenToGif 2.43.2",
             "After": {
               "Left": 160,
@@ -342,7 +354,7 @@
               "Width": 610,
               "Height": 430
             },
-            "Frames": 139,
+            "Frames": 131,
             "Before": {
               "Left": 160,
               "Top": 100,
@@ -367,55 +379,57 @@
         "SourceApplicationSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
         "WindowsUiOverride": "es-ES",
         "WallpaperSha256": "8950e941ecb7805266b09cd472325fd5d849820ae34bec76f2161bfe5f76a714",
-        "Date": "2026-12-15T18:25:22.712083Z",
+        "Date": "2026-12-15T20:10:42.8255421Z",
         "Nilesoft": false,
         "Recorder": "ScreenToGif 2.43.2",
         "CleanupErrors": []
       },
-      "files": {
-        "drag-and-browse.gif": "ac1d3acbcc020240cdfb8bcbbf370632342832f48c0032bea84c46019bbafc94",
-        "drag-and-browse.webp": "c5a0026194b21df2038156cce5850bc100511be9499985036df8579319497929"
+      "nativeValidation": {
+        "Status": "PASS",
+        "ApplicationStateRestored": true,
+        "ProductionUnchanged": true,
+        "GuestInputRemoved": true,
+        "CleanupErrors": []
       },
       "captureScriptSha256": {
         "Capture.ps1": "139c50fea60a89e063db666db49125b826c89acfb0b0bd36841bbb91d744cbfa",
-        "Capture.Core.ps1": "f09db39eda19600a66088ed09256448f4e709c11dd4d631db30555bffce599ed",
-        "SceneActions.ps1": "8da5a6dc73d81940ba2612c2949dd5b06eadf72d2b623e9ec22e1741acf18917",
+        "Capture.Core.ps1": "d08ad91c177b73ae72ed29785f2edfc9bff3f71870cf752f25642e049fdbec26",
+        "SceneActions.ps1": "ec089fdfe32f010af4852691c3da4fb1e7ac53fb880c83369501c36a2a9e15a0",
         "CaptureDesktop.cs": "d017034167908626c4fa323c74b40f27c10bbed89a0f174355052209f85de921",
         "scenes.json": "932d3d130a16abecd473a4662534405ed2f2b441877f5a4f37c617681c233c33"
       },
       "providerSha256": "11e1e1ec1d6d0c2ef8f01cbe59de2db3e2ec99a472258055067969f34150830f",
-      "nativeValidation": {
-        "Status": "PASS",
-        "ProductionUnchanged": true,
-        "CleanupErrors": [],
-        "ApplicationStateRestored": true,
-        "GuestInputRemoved": true
+      "files": {
+        "drag-and-browse.gif": "d0014a095af98a47a1a7256bd6385e3a0ebb27e96b4e44cfe1a44e7e93c12800",
+        "drag-and-browse.webp": "07fc4b00c79021a24481330664f166091ded2717cb7f1f1ca0e739dcb10817a1"
       }
     },
     {
       "language": "fr",
-      "runId": "vm-862f59923fc548a1828e64068540b890",
+      "runId": "vm-234d38034c1b4e3a84043fa24797e42a",
+      "durationMilliseconds": 14290,
       "capture": {
         "WindowsUiLanguage": "fr-FR",
         "Captures": [
           {
-            "ParentRetained": true,
-            "ChildClosed": true,
             "SourceExecutableSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
-            "Language": "fr",
-            "ContinuousPointer": true,
+            "SourceWindowRetained": true,
             "Padding": 32,
-            "SourceRetained": true,
+            "DestinationRetained": true,
+            "Modifier": "None",
+            "SourceFileRemoved": true,
+            "Language": "fr",
             "OpeningAnimationMilliseconds": 200,
+            "IntermediateClosed": true,
+            "FileOperation": "Move",
+            "HoverDelayMilliseconds": 1000,
             "Scene": "DragAndBrowse",
+            "ContinuousPointer": true,
             "Route": [
-              "C:\\FileSpacerTests\\99be44c7\\input\\build\\FileSpacer-documentation-fr-bb357ca2fcdf4ea2a1ac42046659a828\\Projet studio",
-              "C:\\FileSpacerTests\\99be44c7\\input\\build\\FileSpacer-documentation-fr-bb357ca2fcdf4ea2a1ac42046659a828\\Projet studio\\Recherches",
-              "C:\\FileSpacerTests\\99be44c7\\input\\build\\FileSpacer-documentation-fr-bb357ca2fcdf4ea2a1ac42046659a828\\Projet studio\\Recherches\\Archives",
-              "C:\\FileSpacerTests\\99be44c7\\input\\build\\FileSpacer-documentation-fr-bb357ca2fcdf4ea2a1ac42046659a828\\Projet studio\\Recherches"
-            ],
-            "CopyModifier": "Ctrl",
-            "HoverDelayMilliseconds": 1000
+              "C:\\FileSpacerTests\\946f7b94\\input\\build\\FileSpacer-documentation-fr-d927d4e53366472b988a8dc57281ee4e\\Projet studio",
+              "C:\\FileSpacerTests\\946f7b94\\input\\build\\FileSpacer-documentation-fr-d927d4e53366472b988a8dc57281ee4e\\Projet studio\\Recherches",
+              "C:\\FileSpacerTests\\946f7b94\\input\\build\\FileSpacer-documentation-fr-d927d4e53366472b988a8dc57281ee4e\\Projet studio\\Recherches\\Archives"
+            ]
           },
           {
             "Nilesoft": false,
@@ -428,6 +442,7 @@
             "FinalPauseMilliseconds": 2000,
             "StepPauseMilliseconds": null,
             "MotionSteps": null,
+            "FrameRate": 24,
             "Recorder": "ScreenToGif 2.43.2",
             "After": {
               "Left": 160,
@@ -437,7 +452,7 @@
               "Width": 610,
               "Height": 430
             },
-            "Frames": 138,
+            "Frames": 132,
             "Before": {
               "Left": 160,
               "Top": 100,
@@ -462,55 +477,57 @@
         "SourceApplicationSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
         "WindowsUiOverride": null,
         "WallpaperSha256": "8950e941ecb7805266b09cd472325fd5d849820ae34bec76f2161bfe5f76a714",
-        "Date": "2026-12-15T17:43:51.6459084Z",
+        "Date": "2026-12-15T19:45:19.7939081Z",
         "Nilesoft": false,
         "Recorder": "ScreenToGif 2.43.2",
         "CleanupErrors": []
       },
-      "files": {
-        "drag-and-browse.gif": "955bb403f5d6d904ef562f4c099e5ff5fc7fc417ee074153e612953a2c9fbea7",
-        "drag-and-browse.webp": "d5c021298a6e7ee1250c773c1c3bc95facde52e9db7a7c41fdb1ae585f0d020a"
+      "nativeValidation": {
+        "Status": "PASS",
+        "ApplicationStateRestored": true,
+        "ProductionUnchanged": true,
+        "GuestInputRemoved": true,
+        "CleanupErrors": []
       },
       "captureScriptSha256": {
         "Capture.ps1": "139c50fea60a89e063db666db49125b826c89acfb0b0bd36841bbb91d744cbfa",
-        "Capture.Core.ps1": "239cc6e97b8138360b442f281dbb9f94a858b8af131a5130b286aeb4aabcf753",
-        "SceneActions.ps1": "8da5a6dc73d81940ba2612c2949dd5b06eadf72d2b623e9ec22e1741acf18917",
+        "Capture.Core.ps1": "d08ad91c177b73ae72ed29785f2edfc9bff3f71870cf752f25642e049fdbec26",
+        "SceneActions.ps1": "ec089fdfe32f010af4852691c3da4fb1e7ac53fb880c83369501c36a2a9e15a0",
         "CaptureDesktop.cs": "d017034167908626c4fa323c74b40f27c10bbed89a0f174355052209f85de921",
         "scenes.json": "932d3d130a16abecd473a4662534405ed2f2b441877f5a4f37c617681c233c33"
       },
       "providerSha256": "11e1e1ec1d6d0c2ef8f01cbe59de2db3e2ec99a472258055067969f34150830f",
-      "nativeValidation": {
-        "Status": "PASS",
-        "ProductionUnchanged": true,
-        "CleanupErrors": [],
-        "ApplicationStateRestored": true,
-        "GuestInputRemoved": true
+      "files": {
+        "drag-and-browse.gif": "babb10e335ffee9db8b79a33062f8b9d59a2b4e271445825ded5a92aceb5d9d0",
+        "drag-and-browse.webp": "f83a57df3d76de2a2d3a4d29f406ce81cba4c7a30b3f8caeab598fd0c611c0e7"
       }
     },
     {
       "language": "it",
-      "runId": "vm-c1e21159d490497694bc54df7b0ebb4c",
+      "runId": "vm-c3c69b76f57544239a50fffe75f21745",
+      "durationMilliseconds": 13230,
       "capture": {
         "WindowsUiLanguage": "it-IT",
         "Captures": [
           {
-            "ParentRetained": true,
-            "ChildClosed": true,
             "SourceExecutableSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
-            "Language": "it",
-            "ContinuousPointer": true,
+            "SourceWindowRetained": true,
             "Padding": 32,
-            "SourceRetained": true,
+            "DestinationRetained": true,
+            "Modifier": "None",
+            "SourceFileRemoved": true,
+            "Language": "it",
             "OpeningAnimationMilliseconds": 200,
+            "IntermediateClosed": true,
+            "FileOperation": "Move",
+            "HoverDelayMilliseconds": 1000,
             "Scene": "DragAndBrowse",
+            "ContinuousPointer": true,
             "Route": [
-              "C:\\FileSpacerTests\\bb9a9791\\input\\build\\FileSpacer-documentation-it-7c4b6f911aa4496197f7c6058b881359\\Progetto studio",
-              "C:\\FileSpacerTests\\bb9a9791\\input\\build\\FileSpacer-documentation-it-7c4b6f911aa4496197f7c6058b881359\\Progetto studio\\Ricerca",
-              "C:\\FileSpacerTests\\bb9a9791\\input\\build\\FileSpacer-documentation-it-7c4b6f911aa4496197f7c6058b881359\\Progetto studio\\Ricerca\\Archivio",
-              "C:\\FileSpacerTests\\bb9a9791\\input\\build\\FileSpacer-documentation-it-7c4b6f911aa4496197f7c6058b881359\\Progetto studio\\Ricerca"
-            ],
-            "CopyModifier": "Ctrl",
-            "HoverDelayMilliseconds": 1000
+              "C:\\FileSpacerTests\\1590caa6\\input\\build\\FileSpacer-documentation-it-d6d29ab5d913482ab43c787bfb70d971\\Progetto studio",
+              "C:\\FileSpacerTests\\1590caa6\\input\\build\\FileSpacer-documentation-it-d6d29ab5d913482ab43c787bfb70d971\\Progetto studio\\Ricerca",
+              "C:\\FileSpacerTests\\1590caa6\\input\\build\\FileSpacer-documentation-it-d6d29ab5d913482ab43c787bfb70d971\\Progetto studio\\Ricerca\\Archivio"
+            ]
           },
           {
             "Nilesoft": false,
@@ -523,6 +540,7 @@
             "FinalPauseMilliseconds": 2000,
             "StepPauseMilliseconds": null,
             "MotionSteps": null,
+            "FrameRate": 24,
             "Recorder": "ScreenToGif 2.43.2",
             "After": {
               "Left": 160,
@@ -532,7 +550,7 @@
               "Width": 610,
               "Height": 430
             },
-            "Frames": 142,
+            "Frames": 137,
             "Before": {
               "Left": 160,
               "Top": 100,
@@ -557,55 +575,57 @@
         "SourceApplicationSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
         "WindowsUiOverride": "it-IT",
         "WallpaperSha256": "8950e941ecb7805266b09cd472325fd5d849820ae34bec76f2161bfe5f76a714",
-        "Date": "2026-12-15T18:21:11.9014736Z",
+        "Date": "2026-12-15T20:05:48.0653011Z",
         "Nilesoft": false,
         "Recorder": "ScreenToGif 2.43.2",
         "CleanupErrors": []
       },
-      "files": {
-        "drag-and-browse.gif": "c6d3b1d6212b88646da0752e4b5232aa285b64d9a0b4df0322a8690bc2818f20",
-        "drag-and-browse.webp": "b6fca008e77a168cf3517dc5e7d4241d442186705d81f0f338127a5339477487"
+      "nativeValidation": {
+        "Status": "PASS",
+        "ApplicationStateRestored": true,
+        "ProductionUnchanged": true,
+        "GuestInputRemoved": true,
+        "CleanupErrors": []
       },
       "captureScriptSha256": {
         "Capture.ps1": "139c50fea60a89e063db666db49125b826c89acfb0b0bd36841bbb91d744cbfa",
-        "Capture.Core.ps1": "f09db39eda19600a66088ed09256448f4e709c11dd4d631db30555bffce599ed",
-        "SceneActions.ps1": "8da5a6dc73d81940ba2612c2949dd5b06eadf72d2b623e9ec22e1741acf18917",
+        "Capture.Core.ps1": "d08ad91c177b73ae72ed29785f2edfc9bff3f71870cf752f25642e049fdbec26",
+        "SceneActions.ps1": "ec089fdfe32f010af4852691c3da4fb1e7ac53fb880c83369501c36a2a9e15a0",
         "CaptureDesktop.cs": "d017034167908626c4fa323c74b40f27c10bbed89a0f174355052209f85de921",
         "scenes.json": "932d3d130a16abecd473a4662534405ed2f2b441877f5a4f37c617681c233c33"
       },
       "providerSha256": "11e1e1ec1d6d0c2ef8f01cbe59de2db3e2ec99a472258055067969f34150830f",
-      "nativeValidation": {
-        "Status": "PASS",
-        "ProductionUnchanged": true,
-        "CleanupErrors": [],
-        "ApplicationStateRestored": true,
-        "GuestInputRemoved": true
+      "files": {
+        "drag-and-browse.gif": "1ab2596b8b2eb988e954954e237d315b8829c631f111c5c2314dd392a08e83f5",
+        "drag-and-browse.webp": "036437e8d10a0485dc1859f3613cacfdd8523f88c1428fa1902aa6e8a582ced6"
       }
     },
     {
       "language": "nl",
-      "runId": "vm-68149e97946c49cf87f40fb09d086b1a",
+      "runId": "vm-b807d830945742a792e35b6cdc3f2c97",
+      "durationMilliseconds": 14630,
       "capture": {
         "WindowsUiLanguage": "nl-NL",
         "Captures": [
           {
-            "ParentRetained": true,
-            "ChildClosed": true,
             "SourceExecutableSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
-            "Language": "nl",
-            "ContinuousPointer": true,
+            "SourceWindowRetained": true,
             "Padding": 32,
-            "SourceRetained": true,
+            "DestinationRetained": true,
+            "Modifier": "None",
+            "SourceFileRemoved": true,
+            "Language": "nl",
             "OpeningAnimationMilliseconds": 200,
+            "IntermediateClosed": true,
+            "FileOperation": "Move",
+            "HoverDelayMilliseconds": 1000,
             "Scene": "DragAndBrowse",
+            "ContinuousPointer": true,
             "Route": [
-              "C:\\FileSpacerTests\\a38cfed7\\input\\build\\FileSpacer-documentation-nl-bc22525eb8cc4cf5a0086e11b7367a3c\\Studioproject",
-              "C:\\FileSpacerTests\\a38cfed7\\input\\build\\FileSpacer-documentation-nl-bc22525eb8cc4cf5a0086e11b7367a3c\\Studioproject\\Onderzoek",
-              "C:\\FileSpacerTests\\a38cfed7\\input\\build\\FileSpacer-documentation-nl-bc22525eb8cc4cf5a0086e11b7367a3c\\Studioproject\\Onderzoek\\Archief",
-              "C:\\FileSpacerTests\\a38cfed7\\input\\build\\FileSpacer-documentation-nl-bc22525eb8cc4cf5a0086e11b7367a3c\\Studioproject\\Onderzoek"
-            ],
-            "CopyModifier": "Ctrl",
-            "HoverDelayMilliseconds": 1000
+              "C:\\FileSpacerTests\\6f29157e\\input\\build\\FileSpacer-documentation-nl-fa3ecd5f610c4f2d964bf613ddea46db\\Studioproject",
+              "C:\\FileSpacerTests\\6f29157e\\input\\build\\FileSpacer-documentation-nl-fa3ecd5f610c4f2d964bf613ddea46db\\Studioproject\\Onderzoek",
+              "C:\\FileSpacerTests\\6f29157e\\input\\build\\FileSpacer-documentation-nl-fa3ecd5f610c4f2d964bf613ddea46db\\Studioproject\\Onderzoek\\Archief"
+            ]
           },
           {
             "Nilesoft": false,
@@ -618,6 +638,7 @@
             "FinalPauseMilliseconds": 2000,
             "StepPauseMilliseconds": null,
             "MotionSteps": null,
+            "FrameRate": 24,
             "Recorder": "ScreenToGif 2.43.2",
             "After": {
               "Left": 160,
@@ -627,7 +648,7 @@
               "Width": 610,
               "Height": 430
             },
-            "Frames": 141,
+            "Frames": 144,
             "Before": {
               "Left": 160,
               "Top": 100,
@@ -652,7 +673,7 @@
         "SourceApplicationSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
         "WindowsUiOverride": "nl-NL",
         "WallpaperSha256": "8950e941ecb7805266b09cd472325fd5d849820ae34bec76f2161bfe5f76a714",
-        "Date": "2026-12-15T18:45:39.3013390Z",
+        "Date": "2026-12-15T20:31:33.5858812Z",
         "Nilesoft": false,
         "Recorder": "ScreenToGif 2.43.2",
         "CleanupErrors": []
@@ -666,41 +687,43 @@
       },
       "captureScriptSha256": {
         "Capture.ps1": "139c50fea60a89e063db666db49125b826c89acfb0b0bd36841bbb91d744cbfa",
-        "Capture.Core.ps1": "f09db39eda19600a66088ed09256448f4e709c11dd4d631db30555bffce599ed",
-        "SceneActions.ps1": "8da5a6dc73d81940ba2612c2949dd5b06eadf72d2b623e9ec22e1741acf18917",
+        "Capture.Core.ps1": "d08ad91c177b73ae72ed29785f2edfc9bff3f71870cf752f25642e049fdbec26",
+        "SceneActions.ps1": "ec089fdfe32f010af4852691c3da4fb1e7ac53fb880c83369501c36a2a9e15a0",
         "CaptureDesktop.cs": "d017034167908626c4fa323c74b40f27c10bbed89a0f174355052209f85de921",
         "scenes.json": "932d3d130a16abecd473a4662534405ed2f2b441877f5a4f37c617681c233c33"
       },
       "providerSha256": "11e1e1ec1d6d0c2ef8f01cbe59de2db3e2ec99a472258055067969f34150830f",
       "files": {
-        "drag-and-browse.gif": "215a014c58a8802b1b781643f80c0fd5bbffceb791a93b9f2d357ed76b75bf01",
-        "drag-and-browse.webp": "b63c440508b2c1095240f2cdc72f360ae7cc529706eb4cdba527632d5026c184"
+        "drag-and-browse.gif": "775f060117088317e3274825b74d41647adc67e165a55d66e37b0af489d4e63f",
+        "drag-and-browse.webp": "25c0f5347d57ec678d453d04b4ff43b80b2eaac16c75dcceeea1a79a932fea7d"
       }
     },
     {
       "language": "pl",
-      "runId": "vm-74c8dcc2af1e4f4b8aa0ffb47a6f32aa",
+      "runId": "vm-2b183f1cf9914f3ca709b076f3c2b7b2",
+      "durationMilliseconds": 13940,
       "capture": {
         "WindowsUiLanguage": "pl",
         "Captures": [
           {
-            "ParentRetained": true,
-            "ChildClosed": true,
             "SourceExecutableSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
-            "Language": "pl",
-            "ContinuousPointer": true,
+            "SourceWindowRetained": true,
             "Padding": 32,
-            "SourceRetained": true,
+            "DestinationRetained": true,
+            "Modifier": "None",
+            "SourceFileRemoved": true,
+            "Language": "pl",
             "OpeningAnimationMilliseconds": 200,
+            "IntermediateClosed": true,
+            "FileOperation": "Move",
+            "HoverDelayMilliseconds": 1000,
             "Scene": "DragAndBrowse",
+            "ContinuousPointer": true,
             "Route": [
-              "C:\\FileSpacerTests\\7a563bf0\\input\\build\\FileSpacer-documentation-pl-efebfa5d3dc1437aa4f7a8b41b0372fb\\Projekt studia",
-              "C:\\FileSpacerTests\\7a563bf0\\input\\build\\FileSpacer-documentation-pl-efebfa5d3dc1437aa4f7a8b41b0372fb\\Projekt studia\\Materiały",
-              "C:\\FileSpacerTests\\7a563bf0\\input\\build\\FileSpacer-documentation-pl-efebfa5d3dc1437aa4f7a8b41b0372fb\\Projekt studia\\Materiały\\Archiwum",
-              "C:\\FileSpacerTests\\7a563bf0\\input\\build\\FileSpacer-documentation-pl-efebfa5d3dc1437aa4f7a8b41b0372fb\\Projekt studia\\Materiały"
-            ],
-            "CopyModifier": "Ctrl",
-            "HoverDelayMilliseconds": 1000
+              "C:\\FileSpacerTests\\4ab2eaf8\\input\\build\\FileSpacer-documentation-pl-fa73bdef617d4844b67717b185e8fca6\\Projekt studia",
+              "C:\\FileSpacerTests\\4ab2eaf8\\input\\build\\FileSpacer-documentation-pl-fa73bdef617d4844b67717b185e8fca6\\Projekt studia\\Materiały",
+              "C:\\FileSpacerTests\\4ab2eaf8\\input\\build\\FileSpacer-documentation-pl-fa73bdef617d4844b67717b185e8fca6\\Projekt studia\\Materiały\\Archiwum"
+            ]
           },
           {
             "Nilesoft": false,
@@ -713,6 +736,7 @@
             "FinalPauseMilliseconds": 2000,
             "StepPauseMilliseconds": null,
             "MotionSteps": null,
+            "FrameRate": 24,
             "Recorder": "ScreenToGif 2.43.2",
             "After": {
               "Left": 160,
@@ -722,7 +746,7 @@
               "Width": 610,
               "Height": 430
             },
-            "Frames": 137,
+            "Frames": 135,
             "Before": {
               "Left": 160,
               "Top": 100,
@@ -747,7 +771,7 @@
         "SourceApplicationSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
         "WindowsUiOverride": "pl",
         "WallpaperSha256": "8950e941ecb7805266b09cd472325fd5d849820ae34bec76f2161bfe5f76a714",
-        "Date": "2026-12-15T18:39:59.6827055Z",
+        "Date": "2026-12-15T20:26:06.2988803Z",
         "Nilesoft": false,
         "Recorder": "ScreenToGif 2.43.2",
         "CleanupErrors": []
@@ -761,41 +785,43 @@
       },
       "captureScriptSha256": {
         "Capture.ps1": "139c50fea60a89e063db666db49125b826c89acfb0b0bd36841bbb91d744cbfa",
-        "Capture.Core.ps1": "f09db39eda19600a66088ed09256448f4e709c11dd4d631db30555bffce599ed",
-        "SceneActions.ps1": "8da5a6dc73d81940ba2612c2949dd5b06eadf72d2b623e9ec22e1741acf18917",
+        "Capture.Core.ps1": "d08ad91c177b73ae72ed29785f2edfc9bff3f71870cf752f25642e049fdbec26",
+        "SceneActions.ps1": "ec089fdfe32f010af4852691c3da4fb1e7ac53fb880c83369501c36a2a9e15a0",
         "CaptureDesktop.cs": "d017034167908626c4fa323c74b40f27c10bbed89a0f174355052209f85de921",
         "scenes.json": "932d3d130a16abecd473a4662534405ed2f2b441877f5a4f37c617681c233c33"
       },
       "providerSha256": "11e1e1ec1d6d0c2ef8f01cbe59de2db3e2ec99a472258055067969f34150830f",
       "files": {
-        "drag-and-browse.gif": "bdd1faa08521823c35f78abf373b74afdb3c67effa81d885e0640d3509ab59ca",
-        "drag-and-browse.webp": "f96a7b3aaf1c6765faac240abbecff21020a07e9caf4a30c91c0e1b9419e2bf9"
+        "drag-and-browse.gif": "f89d2c01eacfbdf1a736cf75a06d0f3326884022de44b99a590e6f8b417013cb",
+        "drag-and-browse.webp": "e6d8237c198a53152b2f3e1eebf619dfbd03ad07904ea6639841effc3ad3553a"
       }
     },
     {
       "language": "pt",
-      "runId": "vm-ffd5616977f44f1f823f008f169c905c",
+      "runId": "vm-eb8d27e7cfbe463a8d3826c9b161c593",
+      "durationMilliseconds": 13440,
       "capture": {
         "WindowsUiLanguage": "pt-PT",
         "Captures": [
           {
-            "ParentRetained": true,
-            "ChildClosed": true,
             "SourceExecutableSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
-            "Language": "pt",
-            "ContinuousPointer": true,
+            "SourceWindowRetained": true,
             "Padding": 32,
-            "SourceRetained": true,
+            "DestinationRetained": true,
+            "Modifier": "None",
+            "SourceFileRemoved": true,
+            "Language": "pt",
             "OpeningAnimationMilliseconds": 200,
+            "IntermediateClosed": true,
+            "FileOperation": "Move",
+            "HoverDelayMilliseconds": 1000,
             "Scene": "DragAndBrowse",
+            "ContinuousPointer": true,
             "Route": [
-              "C:\\FileSpacerTests\\eb2bfe28\\input\\build\\FileSpacer-documentation-pt-ac56f829b7d643c48c7db709134b96f3\\Projeto do estúdio",
-              "C:\\FileSpacerTests\\eb2bfe28\\input\\build\\FileSpacer-documentation-pt-ac56f829b7d643c48c7db709134b96f3\\Projeto do estúdio\\Pesquisa",
-              "C:\\FileSpacerTests\\eb2bfe28\\input\\build\\FileSpacer-documentation-pt-ac56f829b7d643c48c7db709134b96f3\\Projeto do estúdio\\Pesquisa\\Arquivo",
-              "C:\\FileSpacerTests\\eb2bfe28\\input\\build\\FileSpacer-documentation-pt-ac56f829b7d643c48c7db709134b96f3\\Projeto do estúdio\\Pesquisa"
-            ],
-            "CopyModifier": "Ctrl",
-            "HoverDelayMilliseconds": 1000
+              "C:\\FileSpacerTests\\c547974a\\input\\build\\FileSpacer-documentation-pt-4733a6330d644c2890293de4b833582a\\Projeto do estúdio",
+              "C:\\FileSpacerTests\\c547974a\\input\\build\\FileSpacer-documentation-pt-4733a6330d644c2890293de4b833582a\\Projeto do estúdio\\Pesquisa",
+              "C:\\FileSpacerTests\\c547974a\\input\\build\\FileSpacer-documentation-pt-4733a6330d644c2890293de4b833582a\\Projeto do estúdio\\Pesquisa\\Arquivo"
+            ]
           },
           {
             "Nilesoft": false,
@@ -808,6 +834,7 @@
             "FinalPauseMilliseconds": 2000,
             "StepPauseMilliseconds": null,
             "MotionSteps": null,
+            "FrameRate": 24,
             "Recorder": "ScreenToGif 2.43.2",
             "After": {
               "Left": 160,
@@ -817,7 +844,7 @@
               "Width": 610,
               "Height": 430
             },
-            "Frames": 138,
+            "Frames": 139,
             "Before": {
               "Left": 160,
               "Top": 100,
@@ -842,55 +869,57 @@
         "SourceApplicationSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
         "WindowsUiOverride": "pt-PT",
         "WallpaperSha256": "8950e941ecb7805266b09cd472325fd5d849820ae34bec76f2161bfe5f76a714",
-        "Date": "2026-12-15T18:30:48.943135Z",
+        "Date": "2026-12-15T20:15:41.8839603Z",
         "Nilesoft": false,
         "Recorder": "ScreenToGif 2.43.2",
         "CleanupErrors": []
       },
-      "files": {
-        "drag-and-browse.gif": "910dbff5db0fef808f6c5e15768b2a551fcdb21120b7a75cfb0314f890c6124c",
-        "drag-and-browse.webp": "5b7a42128ed6f00091caad16263f7fd8afe4251ef82fbf91247070beeb1d5e41"
+      "nativeValidation": {
+        "Status": "PASS",
+        "ApplicationStateRestored": true,
+        "ProductionUnchanged": true,
+        "GuestInputRemoved": true,
+        "CleanupErrors": []
       },
       "captureScriptSha256": {
         "Capture.ps1": "139c50fea60a89e063db666db49125b826c89acfb0b0bd36841bbb91d744cbfa",
-        "Capture.Core.ps1": "f09db39eda19600a66088ed09256448f4e709c11dd4d631db30555bffce599ed",
-        "SceneActions.ps1": "8da5a6dc73d81940ba2612c2949dd5b06eadf72d2b623e9ec22e1741acf18917",
+        "Capture.Core.ps1": "d08ad91c177b73ae72ed29785f2edfc9bff3f71870cf752f25642e049fdbec26",
+        "SceneActions.ps1": "ec089fdfe32f010af4852691c3da4fb1e7ac53fb880c83369501c36a2a9e15a0",
         "CaptureDesktop.cs": "d017034167908626c4fa323c74b40f27c10bbed89a0f174355052209f85de921",
         "scenes.json": "932d3d130a16abecd473a4662534405ed2f2b441877f5a4f37c617681c233c33"
       },
       "providerSha256": "11e1e1ec1d6d0c2ef8f01cbe59de2db3e2ec99a472258055067969f34150830f",
-      "nativeValidation": {
-        "Status": "PASS",
-        "ProductionUnchanged": true,
-        "CleanupErrors": [],
-        "ApplicationStateRestored": true,
-        "GuestInputRemoved": true
+      "files": {
+        "drag-and-browse.gif": "97b61c5f05393da7d35c6fdc8c1c04b30c082a4bdcf46f75bad6bfd45c4b333a",
+        "drag-and-browse.webp": "e939374b8978ebc1b9552c0c1e2beb4739256c82c6eeaaa40223fdf09f0b429d"
       }
     },
     {
       "language": "uk",
-      "runId": "vm-bb0b6b3b88404eee9ea84ab0c74f87ac",
+      "runId": "vm-50fd34456c54459eb99fbed55c579070",
+      "durationMilliseconds": 13610,
       "capture": {
         "WindowsUiLanguage": "uk",
         "Captures": [
           {
-            "ParentRetained": true,
-            "ChildClosed": true,
             "SourceExecutableSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
-            "Language": "uk",
-            "ContinuousPointer": true,
+            "SourceWindowRetained": true,
             "Padding": 32,
-            "SourceRetained": true,
+            "DestinationRetained": true,
+            "Modifier": "None",
+            "SourceFileRemoved": true,
+            "Language": "uk",
             "OpeningAnimationMilliseconds": 200,
+            "IntermediateClosed": true,
+            "FileOperation": "Move",
+            "HoverDelayMilliseconds": 1000,
             "Scene": "DragAndBrowse",
+            "ContinuousPointer": true,
             "Route": [
-              "C:\\FileSpacerTests\\360aa3b9\\input\\build\\FileSpacer-documentation-uk-e2466e3a272c424986d537e8b744e24a\\Проєкт студії",
-              "C:\\FileSpacerTests\\360aa3b9\\input\\build\\FileSpacer-documentation-uk-e2466e3a272c424986d537e8b744e24a\\Проєкт студії\\Матеріали",
-              "C:\\FileSpacerTests\\360aa3b9\\input\\build\\FileSpacer-documentation-uk-e2466e3a272c424986d537e8b744e24a\\Проєкт студії\\Матеріали\\Архів",
-              "C:\\FileSpacerTests\\360aa3b9\\input\\build\\FileSpacer-documentation-uk-e2466e3a272c424986d537e8b744e24a\\Проєкт студії\\Матеріали"
-            ],
-            "CopyModifier": "Ctrl",
-            "HoverDelayMilliseconds": 1000
+              "C:\\FileSpacerTests\\22528084\\input\\build\\FileSpacer-documentation-uk-2139535d878641128df08711bd5d3def\\Проєкт студії",
+              "C:\\FileSpacerTests\\22528084\\input\\build\\FileSpacer-documentation-uk-2139535d878641128df08711bd5d3def\\Проєкт студії\\Матеріали",
+              "C:\\FileSpacerTests\\22528084\\input\\build\\FileSpacer-documentation-uk-2139535d878641128df08711bd5d3def\\Проєкт студії\\Матеріали\\Архів"
+            ]
           },
           {
             "Nilesoft": false,
@@ -903,6 +932,7 @@
             "FinalPauseMilliseconds": 2000,
             "StepPauseMilliseconds": null,
             "MotionSteps": null,
+            "FrameRate": 24,
             "Recorder": "ScreenToGif 2.43.2",
             "After": {
               "Left": 160,
@@ -912,7 +942,7 @@
               "Width": 610,
               "Height": 430
             },
-            "Frames": 142,
+            "Frames": 139,
             "Before": {
               "Left": 160,
               "Top": 100,
@@ -937,7 +967,7 @@
         "SourceApplicationSha256": "A1A51DC99237B3ED83B29CAB1CCC57C95CDD440B2325BC6C5159394B6DFCBE4C",
         "WindowsUiOverride": "uk",
         "WallpaperSha256": "8950e941ecb7805266b09cd472325fd5d849820ae34bec76f2161bfe5f76a714",
-        "Date": "2026-12-15T18:50:57.2400182Z",
+        "Date": "2026-12-15T20:36:32.5958982Z",
         "Nilesoft": false,
         "Recorder": "ScreenToGif 2.43.2",
         "CleanupErrors": []
@@ -951,15 +981,15 @@
       },
       "captureScriptSha256": {
         "Capture.ps1": "139c50fea60a89e063db666db49125b826c89acfb0b0bd36841bbb91d744cbfa",
-        "Capture.Core.ps1": "f09db39eda19600a66088ed09256448f4e709c11dd4d631db30555bffce599ed",
-        "SceneActions.ps1": "8da5a6dc73d81940ba2612c2949dd5b06eadf72d2b623e9ec22e1741acf18917",
+        "Capture.Core.ps1": "d08ad91c177b73ae72ed29785f2edfc9bff3f71870cf752f25642e049fdbec26",
+        "SceneActions.ps1": "ec089fdfe32f010af4852691c3da4fb1e7ac53fb880c83369501c36a2a9e15a0",
         "CaptureDesktop.cs": "d017034167908626c4fa323c74b40f27c10bbed89a0f174355052209f85de921",
         "scenes.json": "932d3d130a16abecd473a4662534405ed2f2b441877f5a4f37c617681c233c33"
       },
       "providerSha256": "11e1e1ec1d6d0c2ef8f01cbe59de2db3e2ec99a472258055067969f34150830f",
       "files": {
-        "drag-and-browse.gif": "fc5e8a339684646cec8e0103971f0c99deab1381e5af87d1bc4dc261139fd205",
-        "drag-and-browse.webp": "ca8438c75f66087293f40eb017e051a4a3c659bcbb715341c1247c6ae3d9b6d6"
+        "drag-and-browse.gif": "30373b887dd3c376e1c408d1e859ab35c047575f2436425c22f52f430801a4c8",
+        "drag-and-browse.webp": "1834d9d602eab5f27dc28090d46434518025192fd2d0ec72a2b03a89d29c7dbb"
       }
     }
   ]
