@@ -25,7 +25,7 @@ Uw automatiseringshulpmiddelen kunnen FileSpacer bedienen via de standaardinterf
 
 **Installatie:**
 
-- **Handmatige installatie:** download <a href="https://github.com/LeBenco/FileSpacer/releases/download/v1.8.0/FileSpacer-1.8.0-install.exe" id="last-release-url">het installatieprogramma van de nieuwste versie</a> en voer het uit.
+- **Handmatige installatie:** download <a href="https://github.com/LeBenco/FileSpacer/releases/download/v1.9.0/FileSpacer-1.9.0-install.exe" id="last-release-url">het installatieprogramma van de nieuwste versie</a> en voer het uit.
 - **WinGet:** `winget install --id Benco.FileSpacer --exact`
 - **Chocolatey** (terminal als administrator): `choco install filespacer -y`
 

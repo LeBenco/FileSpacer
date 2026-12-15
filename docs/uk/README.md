@@ -25,7 +25,7 @@ FileSpacer надає перевагу легкості й простоті. Щ�
 
 **Встановлення:**
 
-- **Встановлення вручну:** завантажте й запустіть <a href="https://github.com/LeBenco/FileSpacer/releases/download/v1.8.0/FileSpacer-1.8.0-install.exe" id="last-release-url">інсталятор останньої версії</a>.
+- **Встановлення вручну:** завантажте й запустіть <a href="https://github.com/LeBenco/FileSpacer/releases/download/v1.9.0/FileSpacer-1.9.0-install.exe" id="last-release-url">інсталятор останньої версії</a>.
 - **WinGet:** `winget install --id Benco.FileSpacer --exact`
 - **Chocolatey** (термінал із правами адміністратора): `choco install filespacer -y`
 

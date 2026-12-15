@@ -25,7 +25,7 @@ You can control FileSpacer with your automation tools through standard Windows i
 
 **Install:**
 
-- **Manual installation:** download and run <a href="https://github.com/LeBenco/FileSpacer/releases/download/v1.8.0/FileSpacer-1.8.0-install.exe" id="last-release-url">the latest release installer</a>.
+- **Manual installation:** download and run <a href="https://github.com/LeBenco/FileSpacer/releases/download/v1.9.0/FileSpacer-1.9.0-install.exe" id="last-release-url">the latest release installer</a>.
 - **WinGet:** `winget install --id Benco.FileSpacer --exact`
 - **Chocolatey** (administrator terminal): `choco install filespacer -y`
 

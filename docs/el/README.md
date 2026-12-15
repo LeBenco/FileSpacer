@@ -26,7 +26,7 @@
 
 **Εγκατάσταση:**
 
-- **Χειροκίνητη εγκατάσταση:** λήψη και εκτέλεση του <a href="https://github.com/LeBenco/FileSpacer/releases/download/v1.8.0/FileSpacer-1.8.0-install.exe" id="last-release-url">προγράμματος εγκατάστασης της τελευταίας έκδοσης</a>.
+- **Χειροκίνητη εγκατάσταση:** λήψη και εκτέλεση του <a href="https://github.com/LeBenco/FileSpacer/releases/download/v1.9.0/FileSpacer-1.9.0-install.exe" id="last-release-url">προγράμματος εγκατάστασης της τελευταίας έκδοσης</a>.
 - **WinGet:** `winget install --id Benco.FileSpacer --exact`
 - **Chocolatey** (τερματικό με δικαιώματα διαχειριστή): `choco install filespacer -y`
 
