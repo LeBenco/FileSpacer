@@ -406,9 +406,12 @@ LRESULT CALLBACK folderOpenProc(HWND window, UINT message, WPARAM wParam, LPARAM
             if (work->prepared.attributes & SFGAO_FOLDER) {
                 const std::wstring property = folderWindowProperty(work->prepared.identity);
                 const bool sourceTarget = options.owner && !property.empty() && GetPropW(options.owner, property.c_str());
+                CComPtr<ItemWindow> created;
                 opened = openFolderWindow(item, options.monitor, options.showCmd,
                     options.restore ? &options.reopening : nullptr, options.closeSource ? options.owner : nullptr,
-                    IsRectEmpty(&options.origin) ? nullptr : &options.origin, &work->prepared);
+                    IsRectEmpty(&options.origin) ? nullptr : &options.origin, &work->prepared,
+                    options.onTemporaryWindow ? std::addressof(created) : nullptr);
+                if (created) options.onTemporaryWindow(created);
                 if (sourceTarget && opened == FolderOpenResult::Activated) opened = FolderOpenResult::ActivatedSource;
             } else {
                 CComPtr<IShellItem> original;
@@ -584,7 +587,7 @@ void uninitFolderOpens() {
 
 FolderOpenResult openFolderWindow(IShellItem *item, HMONITOR monitor, int showCmd,
         const ClosedWindow *reopening, HWND replacingWindow, const RECT *openingOrigin,
-        const FolderOpenPreparation *prepared) {
+        const FolderOpenPreparation *prepared, CComPtr<ItemWindow> *createdWindow) {
     // The caller keeps its C++ window object alive, but Shell calls below may
     // destroy its HWND. Do not withdraw a subsequently recycled window handle.
     const LONG_PTR replacingIdentity = replacingWindow
@@ -614,6 +617,12 @@ FolderOpenResult openFolderWindow(IShellItem *item, HMONITOR monitor, int showCm
     FolderWindowSearch search{property};
     BOOL enumerated = EnumWindows(findFolderWindow, reinterpret_cast<LPARAM>(&search));
     if (search.window) {
+        if (createdWindow) {
+            if (IsIconic(search.window)) ShowWindowAsync(search.window, SW_SHOWNOACTIVATE);
+            SetWindowPos(search.window, HWND_TOP, 0, 0, 0, 0,
+                SWP_NOACTIVATE | SWP_NOMOVE | SWP_NOSIZE | SWP_ASYNCWINDOWPOS);
+            return FolderOpenResult::Activated;
+        }
         ShowWindowAsync(search.window, IsIconic(search.window) ? SW_RESTORE : SW_SHOW);
         SetForegroundWindow(search.window);
         ItemWindow::flashWindow(search.window);
@@ -644,6 +653,7 @@ FolderOpenResult openFolderWindow(IShellItem *item, HMONITOR monitor, int showCm
     // Preserve foreground activation when a 32-bit Shell client launches this x64 server.
     if (showCmd == SW_SHOWNORMAL)
         window->setForeground();
+    if (createdWindow) *createdWindow = static_cast<ItemWindow *>(window.p);
     withdrawal.commit();
     return FolderOpenResult::Created;
 }
