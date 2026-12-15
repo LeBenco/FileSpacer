@@ -104,7 +104,7 @@ LONG gestureRoleAt(POINT point, int *itemIndex) {
 // Observe its input on this STA only. Never open or close a window in a hook.
 struct FolderWindow::DragBrowse {
     static thread_local std::unique_ptr<DragBrowse> active;
-    static constexpr UINT delay = 2000;
+    const UINT delay = settings::getDragBrowseDelay();
     std::unique_ptr<std::remove_pointer<HHOOK>::type, decltype(&UnhookWindowsHookEx)> hook{nullptr, UnhookWindowsHookEx};
     CComPtr<FolderWindow> source;
     POINT anchor, release = {};
@@ -134,7 +134,7 @@ struct FolderWindow::DragBrowse {
                 drag.anchor = msg.pt;
                 drag.since = GetTickCount64();
                 if (drag.source->isWindowOperational() && (msg.wParam & MK_LBUTTON))
-                    drag.armed = SetTimer(drag.source->hwnd, TIMER_DRAG_BROWSE, delay, hover) != 0;
+                    drag.armed = SetTimer(drag.source->hwnd, TIMER_DRAG_BROWSE, drag.delay, hover) != 0;
             } else if (msg.message == WM_LBUTTONUP) {
                 drag.disarm();
                 drag.released = true;
@@ -235,7 +235,7 @@ struct FolderWindow::DragBrowse {
     }
     static void CALLBACK hover(HWND window, UINT, UINT_PTR, DWORD) {
         if (!active || !active->armed || window != active->source->hwnd
-                || GetTickCount64() - active->since < delay) return;
+                || GetTickCount64() - active->since < active->delay) return;
         auto &drag = *active;
         drag.disarm();
         drag.hovered = true;
