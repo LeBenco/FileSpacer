@@ -7,6 +7,7 @@
 ## 1.8.1
 
 - Naprawiono błąd podglądu, który uniemożliwiał dostosowanie menu paska tytułu przy korzystaniu z Nilesoft Shell 1.9.15.
+- Polecenie „Otwórz ostatnio zamknięte okno” otwiera teraz folder zamknięty podczas nawigacji zamiast wcześniej zamkniętego okna.
 
 <a id="180"></a>
 

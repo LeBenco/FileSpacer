@@ -7,6 +7,7 @@
 ## 1.8.1
 
 - Ein Vorschaufehler, der das Anpassen des Titelleistenmenüs mit Nilesoft Shell 1.9.15 verhinderte, wurde behoben.
+- „Zuletzt geschlossenes Fenster erneut öffnen“ öffnet jetzt den beim Navigieren geschlossenen Ordner statt eines älteren Fensters.
 
 <a id="180"></a>
 

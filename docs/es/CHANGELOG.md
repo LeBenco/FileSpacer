@@ -7,6 +7,7 @@
 ## 1.8.1
 
 - Se ha corregido un error de la vista previa que impedía personalizar el menú de la barra de título con Nilesoft Shell 1.9.15.
+- «Volver a abrir la última ventana cerrada» ahora abre la carpeta que se cerró al navegar en lugar de una ventana anterior.
 
 <a id="180"></a>
 

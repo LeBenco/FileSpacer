@@ -7,6 +7,7 @@
 ## 1.8.1
 
 - Foi corrigido um erro na pré-visualização que impedia a personalização do menu da barra de título com o Nilesoft Shell 1.9.15.
+- «Reabrir a última janela fechada» volta agora a abrir a pasta fechada durante a navegação em vez de uma janela anterior.
 
 <a id="180"></a>
 

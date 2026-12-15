@@ -7,6 +7,7 @@
 ## 1.8.1
 
 - Corretto un errore nell’anteprima che impediva di personalizzare il menu della barra del titolo con Nilesoft Shell 1.9.15.
+- «Riapri l’ultima finestra chiusa» ora riapre la cartella chiusa durante la navigazione anziché una finestra precedente.
 
 <a id="180"></a>
 
