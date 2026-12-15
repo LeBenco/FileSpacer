@@ -229,8 +229,12 @@ struct FolderWindow::DragBrowse {
         }
         SFGAOF attributes = 0;
         const SFGAOF required = SFGAO_FILESYSTEM | SFGAO_FOLDER;
-        if (!match || FAILED(match->GetAttributes(required | SFGAO_STREAM | SFGAO_LINK, &attributes))
-                || attributes != required) return {};
+        if (!match || FAILED(match->GetAttributes(required | SFGAO_STREAM | SFGAO_LINK, &attributes))) return {};
+        // A drop over an ordinary file goes to its containing folder. The
+        // file under the pointer can also be the one that just arrived.
+        if (background && (attributes & (required | SFGAO_LINK)) == SFGAO_FILESYSTEM)
+            *background = GetAncestor(input, GA_ROOT);
+        if (attributes != required) return {};
         return match;
     }
     static void CALLBACK hover(HWND window, UINT, UINT_PTR, DWORD) {
