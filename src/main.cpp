@@ -533,6 +533,8 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int showCommand) {
         } else {
             DispatchMessage(&msg);
         }
+        // A Shell drag can run its own message loop for the entire gesture.
+        FolderWindow::finishDragBrowse();
 #ifdef FILESPACER_DEBUG
         ULONGLONG time = GetTickCount64() - tick;
         if (time > 100 && msg.message != WM_NCLBUTTONDOWN) {
