@@ -261,38 +261,30 @@ function DragAndBrowse([IntPtr]$Window,[string]$Folder,[string]$FileLabel) {
     $payload=DragBrowseItemPoint $Window $FileLabel
     $entry=DragBrowseItemPoint $Window $n[8]
     Record $Window 'drag-and-browse' {
-        MovePointer $payload 900
+        MovePointer $payload 700
         Start-Sleep -Milliseconds 500
         [FileSpacerRegression.AltDragInput]::Begin($Window,$payload,$false,$false)
-        $controlHeld=$false
         try {
-            [FileSpacerRegression.ShellIntegration]::Control($true);$controlHeld=$true
-            MovePointer $entry 1600
+            MovePointer $entry 900
             $openedParent=Track-UiFolder $parent
             Wait-UiViewMode $openedParent 1 48
             Start-Sleep -Milliseconds 600
             $next=DragBrowseItemPoint $openedParent $n[9]
-            MovePointer $next 2200
+            MovePointer $next 1200
             $openedChild=Track-UiFolder $child
             Wait-UiViewMode $openedChild 1 48
             Start-Sleep -Milliseconds 600
-            MovePointer (Background $openedChild) 1200
-            Start-Sleep -Milliseconds 600
-            MovePointer (Background $openedParent) 1600
+            MovePointer (Background $openedChild) 900
             Start-Sleep -Milliseconds 600
             Assert-Ui (![FileSpacerRegression.AltDragInput]::Idle($Window)) 'The complete recorded traversal must remain one native drag.'
             [FileSpacerRegression.AltDragInput]::ReleasePrimary()
-        } finally {
-            [FileSpacerRegression.AltDragInput]::End()
-            if($controlHeld){[FileSpacerRegression.ShellIntegration]::Control($false)}
-        }
-        $target=Join-Path $parent $n[3]
-        Wait-Ui {Test-Path -LiteralPath $target} 'the actual copy arrives in the temporary parent'
-        Assert-Ui ([Convert]::ToBase64String([IO.File]::ReadAllBytes($target))-ceq[Convert]::ToBase64String($expected)) 'The copied file must have exactly the original bytes.'
-        Assert-Ui ([Convert]::ToBase64String([IO.File]::ReadAllBytes($original))-ceq[Convert]::ToBase64String($expected)) 'Ctrl must retain the original file.'
-        Wait-Ui {@(Find-UiFolder $child).Count-eq0} 'the temporary child closes after backtracking'
-        Assert-Ui (@(Find-UiFolder $parent)-contains$openedParent) 'The actual parent destination must stay open.'
+        } finally {[FileSpacerRegression.AltDragInput]::End()}
+        $target=Join-Path $child $n[3]
+        Wait-Ui {(Test-Path -LiteralPath $target) -and !(Test-Path -LiteralPath $original)} 'the actual move arrives in the nested destination'
+        Assert-Ui ([Convert]::ToBase64String([IO.File]::ReadAllBytes($target))-ceq[Convert]::ToBase64String($expected)) 'The moved file must have exactly the original bytes.'
+        Wait-Ui {@(Find-UiFolder $parent).Count-eq0} 'the intermediate temporary folder closes after dropping'
+        Assert-Ui (@(Find-UiFolder $child)-contains$openedChild) 'The actual nested destination must stay open.'
         Assert-Ui ([FileSpacerRegression.Native]::IsWindow($Window)) 'The previously open source must stay open.'
-        [void]$records.Add(@{Scene='DragAndBrowse';Language=$script:language;Route=@($Folder,$parent,$child,$parent);CopyModifier='Ctrl';HoverDelayMilliseconds=1000;OpeningAnimationMilliseconds=200;ParentRetained=$true;ChildClosed=$true;SourceRetained=$true;ContinuousPointer=$true;Padding=32;SourceExecutableSha256=(Get-FileHash -LiteralPath $script:UiExecutable).Hash})
-    } $area
+        [void]$records.Add(@{Scene='DragAndBrowse';Language=$script:language;Route=@($Folder,$parent,$child);FileOperation='Move';Modifier='None';HoverDelayMilliseconds=1000;OpeningAnimationMilliseconds=200;DestinationRetained=$true;IntermediateClosed=$true;SourceWindowRetained=$true;SourceFileRemoved=$true;ContinuousPointer=$true;Padding=32;SourceExecutableSha256=(Get-FileHash -LiteralPath $script:UiExecutable).Hash})
+    } $area -FrameRate 24
 }
