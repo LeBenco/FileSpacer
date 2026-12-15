@@ -1729,8 +1729,22 @@ STDMETHODIMP FolderWindow::QueryService(
 
 /* ICommDlgBrowser */
 
-// The focused, selected item's public accessibility bounds are already scrolled
-// screen coordinates. Never discover a private Shell child control for this effect.
+// The focused or hovered item's accessibility bounds are already scrolled
+// screen coordinates, scaled for this system-DPI-aware process.
+RECT openingIconBounds(HWND body, FOLDERVIEWMODE mode, int size, IAccessible *accessible, const VARIANT &child) {
+    long x = 0, y = 0, width = 0, height = 0;
+    if (FAILED(accessible->accLocation(&x, &y, &width, &height, child)) || width <= 0 || height <= 0) return {};
+    // Icon layouts put the image above the label; rows put it to its left.
+    const bool large = mode == FVM_ICON || mode == FVM_THUMBNAIL || mode == FVM_THUMBSTRIP;
+    const LONG left = large ? x + (width - size) / 2 : x;
+    const LONG top = large ? y : y + (height - size) / 2;
+    const RECT rect = {left, top, left + size, top + size};
+    RECT client = {}, visible = {};
+    if (!GetClientRect(body, &client)) return {};
+    MapWindowPoints(body, nullptr, reinterpret_cast<POINT *>(&client), 2);
+    return IntersectRect(&visible, &rect, &client) && EqualRect(&visible, &rect) ? rect : RECT{};
+}
+
 static bool openingIconRect(IShellView *view, IFolderView2 *folder,
         const std::function<bool()> &current, RECT &rect) {
     HWND body = nullptr;
@@ -1752,22 +1766,8 @@ static bool openingIconRect(IShellView *view, IFolderView2 *folder,
             if (FAILED(accessible->get_accState(child, &state)) || !current() || state.vt != VT_I4
                     || !(state.lVal & STATE_SYSTEM_SELECTED)
                     || (state.lVal & (STATE_SYSTEM_INVISIBLE | STATE_SYSTEM_OFFSCREEN))) return false;
-            long x = 0, y = 0, width = 0, height = 0;
-            if (FAILED(accessible->accLocation(&x, &y, &width, &height, child)) || !current()
-                    || width <= 0 || height <= 0) return false;
-            // Asked from inside the process, the accessible object of the view
-            // answers in the coordinates of this system-DPI-aware process, already
-            // scaled when the display has another DPI: they are not converted again.
-            const POINT topLeft = {x, y}, bottomRight = {x + width, y + height};
-            const bool large = mode == FVM_ICON || mode == FVM_THUMBNAIL || mode == FVM_THUMBSTRIP;
-            // Icon layouts put the image above the label; rows put it to its left.
-            const LONG left = large ? topLeft.x + (bottomRight.x - topLeft.x - size) / 2 : topLeft.x;
-            const LONG top = large ? topLeft.y : topLeft.y + (bottomRight.y - topLeft.y - size) / 2;
-            rect = {left, top, left + size, top + size};
-            RECT client = {}, visible = {};
-            if (!GetClientRect(body, &client)) return false;
-            MapWindowPoints(body, nullptr, reinterpret_cast<POINT *>(&client), 2);
-            return IntersectRect(&visible, &rect, &client) && EqualRect(&visible, &rect);
+            rect = openingIconBounds(body, mode, size, accessible, child);
+            return current() && !IsRectEmpty(&rect);
         }
         CComVariant focused;
         if (accessible->get_accFocus(&focused) != S_OK || !current()) return false;

@@ -4,6 +4,8 @@
 #include <common.h>
 #include <shlobj.h>
 
+struct IAccessible;
+
 namespace filespacer {
 static constexpr int BOTTOM_STATUS_HEIGHT_DIP = 23;
 inline bool iconPlacementMode(UINT mode) {
@@ -17,5 +19,6 @@ static constexpr ViewPreset VIEW_PRESETS[] = {
 };
 
 bool gridPlacement(IFolderView *folderView);
+RECT openingIconBounds(HWND body, FOLDERVIEWMODE mode, int size, IAccessible *accessible, const VARIANT &child);
 LONG gestureRoleAt(POINT point, int *itemIndex = nullptr);
 } // namespace filespacer
