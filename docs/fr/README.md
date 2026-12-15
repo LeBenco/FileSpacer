@@ -39,6 +39,7 @@ Les paquets WinGet sont en attente d’approbation dans leur catalogue.
 - **Une fenêtre unique par dossier**. Position, taille, mode d’affichage et emplacement des icônes [sont mémorisés](user-guide.md#window-navigation). Les icônes peuvent être disposées librement ou alignées sur la [grille de positionnement classique](user-guide.md#icon-layout).
 - **Organisation des fenêtres**. La fenêtre source se ferme par défaut à l’ouverture d’un autre dossier. Les fenêtres sans position mémorisée sont placées [en limitant le chevauchement](user-guide.md#window-placement).
 - **Gérer ses fenêtres**. Déplacer ou redimensionner les fenêtres grâce à des [raccourcis souris](user-guide.md#moving-and-resizing). Enregistrer et rouvrir des [groupes de dossiers](user-guide.md#folder-groups). [Verrouiller la disposition des fenêtres](user-guide.md#locking-a-saved-layout).
+- **Glisser-parcourir**. [Parcourir les dossiers pendant un glisser-déposer](user-guide.md#drag-and-browse).
 - **[Accessibilité](user-guide.md#accessibility)**. Naviguer au clavier, agrandir les icônes et lire les noms longs.
 
 **Documentation :**

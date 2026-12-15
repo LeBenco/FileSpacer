@@ -39,6 +39,7 @@ I pacchetti WinGet sono in attesa di approvazione nel catalogo.
 - **Una finestra per ogni cartella**. Posizione, dimensioni, modalità di visualizzazione e posizioni delle icone [vengono memorizzate](user-guide.md#window-navigation). Le icone si possono disporre liberamente o allineare alla [griglia classica](user-guide.md#icon-layout).
 - **Organizzazione delle finestre**. L’apertura di un’altra cartella chiude per impostazione predefinita la finestra di origine. Le finestre senza una posizione salvata vengono collocate [limitando la sovrapposizione](user-guide.md#window-placement).
 - **Gestire le finestre**. Spostare o ridimensionare le finestre con [gesti del mouse](user-guide.md#moving-and-resizing). Salvare e riaprire [gruppi di cartelle](user-guide.md#folder-groups). [Bloccare la disposizione delle finestre](user-guide.md#locking-a-saved-layout).
+- **Esplorare le cartelle durante il trascinamento**. [Esplorare le cartelle mentre si trascinano i file](user-guide.md#drag-and-browse).
 - **[Accessibilità](user-guide.md#accessibility)**. Navigare con la tastiera, ingrandire le icone e leggere i nomi lunghi.
 
 **Documentazione:**

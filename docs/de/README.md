@@ -39,6 +39,7 @@ Die WinGet-Pakete warten auf die Freigabe im Katalog.
 - **Ein Fenster pro Ordner**. Position, Größe, Ansichtsmodus und Symbolpositionen [werden gespeichert](user-guide.md#window-navigation). Symbole lassen sich frei anordnen oder am [klassischen Raster ausrichten](user-guide.md#icon-layout).
 - **Fensteranordnung**. Beim Öffnen eines anderen Ordners wird das Ausgangsfenster standardmäßig geschlossen. Fenster ohne gespeicherte Position werden so platziert, dass sie sich [möglichst wenig überlappen](user-guide.md#window-placement).
 - **Fenster verwalten**. Fenster mit [Mausgesten](user-guide.md#moving-and-resizing) verschieben oder ihre Größe ändern. [Ordnergruppen](user-guide.md#folder-groups) speichern und erneut öffnen. [Die Fensteranordnung sperren](user-guide.md#locking-a-saved-layout).
+- **Ordner beim Ziehen öffnen**. [Ordner beim Ziehen durchlaufen](user-guide.md#drag-and-browse).
 - **[Barrierefreiheit](user-guide.md#accessibility)**. Mit der Tastatur navigieren, Symbole vergrößern und lange Namen lesen.
 
 **Dokumentation:**

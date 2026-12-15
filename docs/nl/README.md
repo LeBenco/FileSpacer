@@ -38,6 +38,7 @@ De WinGet-pakketten wachten op goedkeuring in de catalogus.
 - **Eén venster per map**. Positie, afmetingen, weergavemodus en pictogramposities [worden onthouden](user-guide.md#window-navigation). Pictogrammen kunnen vrij worden geplaatst of op het [klassieke raster worden uitgelijnd](user-guide.md#icon-layout).
 - **Vensterindeling**. Bij het openen van een andere map wordt het bronvenster standaard gesloten. Vensters zonder opgeslagen positie worden zo geplaatst dat ze elkaar [zo min mogelijk overlappen](user-guide.md#window-placement).
 - **Vensters beheren**. Vensters verplaatsen of het formaat wijzigen met [muisgebaren](user-guide.md#moving-and-resizing). [Mapgroepen](user-guide.md#folder-groups) opslaan en opnieuw openen. [De vensterindeling vergrendelen](user-guide.md#locking-a-saved-layout).
+- **Bladeren tijdens het slepen**. [Door mappen bladeren tijdens het slepen van bestanden](user-guide.md#drag-and-browse).
 - **[Toegankelijkheid](user-guide.md#accessibility)**. Met het toetsenbord navigeren, pictogrammen vergroten en lange namen lezen.
 
 **Documentatie:**

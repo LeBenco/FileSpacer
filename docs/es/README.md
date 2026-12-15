@@ -39,6 +39,7 @@ Los paquetes de WinGet están pendientes de aprobación en el catálogo.
 - **Una ventana por carpeta**. [Se guardan](user-guide.md#window-navigation) la posición, el tamaño, el modo de vista y las posiciones de los iconos. Los iconos se pueden colocar libremente o alinear con la [cuadrícula clásica](user-guide.md#icon-layout).
 - **Organización de las ventanas**. Al abrir otra carpeta, la ventana de origen se cierra de forma predeterminada. Las ventanas sin una posición guardada se colocan [limitando la superposición](user-guide.md#window-placement).
 - **Gestionar las ventanas**. Mover o cambiar el tamaño de las ventanas mediante [gestos del ratón](user-guide.md#moving-and-resizing). Guardar y volver a abrir [grupos de carpetas](user-guide.md#folder-groups). [Bloquear la disposición de las ventanas](user-guide.md#locking-a-saved-layout).
+- **Recorrer carpetas al arrastrar**. [Recorrer las carpetas mientras se arrastran archivos](user-guide.md#drag-and-browse).
 - **[Accesibilidad](user-guide.md#accessibility)**. Navegar con el teclado, ampliar los iconos y leer nombres largos.
 
 **Documentación:**

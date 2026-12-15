@@ -38,6 +38,7 @@ Pakiety WinGet oczekują na zatwierdzenie w katalogu.
 - **Jedno okno na folder**. Położenie, rozmiar, tryb widoku i pozycje ikon [są zapamiętywane](user-guide.md#window-navigation). Ikony można rozmieszczać dowolnie lub wyrównywać do [klasycznej siatki](user-guide.md#icon-layout).
 - **Rozmieszczanie okien**. Otwarcie innego folderu domyślnie zamyka okno źródłowe. Okna bez zapisanego położenia są rozmieszczane tak, aby [ograniczyć ich nakładanie się](user-guide.md#window-placement).
 - **Zarządzanie oknami**. Przenoszenie i zmiana rozmiaru okien za pomocą [gestów myszy](user-guide.md#moving-and-resizing). Zapisywanie i ponowne otwieranie [grup folderów](user-guide.md#folder-groups). [Blokowanie układu okien](user-guide.md#locking-a-saved-layout).
+- **Przeglądanie podczas przeciągania**. [Przeglądanie folderów podczas przeciągania plików](user-guide.md#drag-and-browse).
 - **[Ułatwienia dostępu](user-guide.md#accessibility)**. Poruszaj się za pomocą klawiatury, powiększaj ikony i czytaj długie nazwy.
 
 **Dokumentacja:**

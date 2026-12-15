@@ -39,6 +39,7 @@ Os pacotes WinGet aguardam aprovação no catálogo.
 - **Uma janela por pasta**. A posição, o tamanho, o modo de apresentação e as posições dos ícones [são memorizados](user-guide.md#window-navigation). Os ícones podem ser dispostos livremente ou alinhados pela [grelha clássica](user-guide.md#icon-layout).
 - **Organização das janelas**. Ao abrir outra pasta, a janela de origem é fechada por predefinição. As janelas sem posição guardada são colocadas de forma a [limitar a sobreposição](user-guide.md#window-placement).
 - **Gerir as janelas**. Mover ou redimensionar as janelas com [gestos do rato](user-guide.md#moving-and-resizing). Guardar e reabrir [grupos de pastas](user-guide.md#folder-groups). [Bloquear a disposição das janelas](user-guide.md#locking-a-saved-layout).
+- **Percorrer pastas ao arrastar**. [Percorrer as pastas enquanto se arrastam ficheiros](user-guide.md#drag-and-browse).
 - **[Acessibilidade](user-guide.md#accessibility)**. Navegar com o teclado, ampliar os ícones e ler nomes longos.
 
 **Documentação:**
