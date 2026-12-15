@@ -20,6 +20,7 @@ class FolderWindow : public ItemWindow, public IServiceProvider, public ICommDlg
         public IShellBrowser {
 public:
     static void init();
+    static void finishDragBrowse();
 
     FolderWindow(IShellItem *item, const std::wstring &identity);
     ~FolderWindow() override;
@@ -153,6 +154,7 @@ protected:
         TIMER_SAVE_STATE,
         TIMER_LOADING,
         TIMER_SPACING_REFERENCE,
+        TIMER_DRAG_BROWSE,
         TIMER_LAST
     };
     enum UserMessage {
@@ -253,6 +255,7 @@ private:
     LRESULT handleIconSnap(WPARAM wParam, LPARAM lParam);
     void deactivateIconDrag();
     bool hasPendingIconPlacement() const;
+    struct DragBrowse;
     struct IconSnap;
     std::shared_ptr<IconSnap> iconSnap;
     ULONG_PTR iconSnapSerial = 0;
