@@ -50,6 +50,14 @@ In de velden voor adres, zoeken en bestandsnamen behouden Backspace en Ctrl+Back
 
 **Mapgroep opslaan / oproepen** in het titelmenu opent meerdere mappen samen met hun opgeslagen indelingen.
 
+<div id="drag-and-browse"></div>
+
+**Bladeren tijdens het slepen.** Tijdens het slepen vanuit een FileSpacer-venster met de linkermuisknop een map even aanwijzen om deze tijdelijk te openen, zonder het bronvenster te sluiten. Zo zijn submappen te doorlopen of eerdere vensters weer te bereiken. Daarna neerzetten op de achtergrond of op een mappictogram. Neerzetten op een pictogram kan zonder te wachten tot de map opent. **Ctrl** dwingt kopiëren af, **Shift** verplaatsen. **Esc** annuleert.
+
+Vensters die al open waren, blijven open. Van de tijdens het slepen geopende vensters blijft standaard alleen de bestemming open. Na het openen van een submap teruggaan en in de bovenliggende map neerzetten houdt die map open en sluit de submap. Onder **Instellingen > Vensters** is de wachttijd in te stellen (standaard één seconde). **Doelmap openhouden na het neerzetten** uitschakelen sluit alle vensters die tijdens het slepen zijn geopend.
+
+![Tijdens het slepen een submap openen en teruggaan om het bestand in de bovenliggende map neer te zetten.](images/drag-and-browse.gif)
+
 <a id="folder-contents-and-display"></a>
 
 ## Weergave van de mapinhoud

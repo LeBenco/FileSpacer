@@ -50,6 +50,14 @@ Nei campi dell’indirizzo, della ricerca e di ridenominazione, Backspace e Ctrl
 
 **Salva / apri un gruppo di cartelle**, nel menu del titolo, permette di ritrovare più cartelle insieme con le loro disposizioni salvate.
 
+<div id="drag-and-browse"></div>
+
+**Esplorare le cartelle durante il trascinamento.** Durante un trascinamento da una finestra di FileSpacer con il pulsante sinistro, fermarsi su una cartella la apre temporaneamente senza chiudere la finestra di origine. Si può proseguire nelle sottocartelle o tornare a una finestra precedente, quindi rilasciare sullo sfondo o sull’icona di una cartella. Per rilasciare su un’icona non occorre attendere l’apertura della cartella. **Ctrl** forza la copia, **Maiusc** lo spostamento. **Esc** annulla.
+
+Le finestre già aperte rimangono aperte. Tra quelle aperte durante il gesto, per impostazione predefinita rimane solo la destinazione. Entrando in una sottocartella e tornando poi a rilasciare nella cartella superiore, quest’ultima rimane aperta e la sottocartella si chiude. In **Impostazioni > Finestre** si sceglie il ritardo di apertura (un secondo per impostazione predefinita), oppure si disattiva **Lascia aperta la cartella di destinazione dopo il rilascio** per chiudere tutte le finestre aperte durante il gesto.
+
+![Aprire una sottocartella durante il trascinamento, poi tornare alla cartella superiore per rilasciare il file.](images/drag-and-browse.gif)
+
 <a id="folder-contents-and-display"></a>
 
 ## Visualizzazione del contenuto delle cartelle

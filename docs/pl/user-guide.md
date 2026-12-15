@@ -50,6 +50,14 @@ W polach adresu, wyszukiwania i zmiany nazwy Backspace oraz Ctrl+Backspace zacho
 
 **Zapisz / przywołaj grupę folderów** w menu tytułu pozwala otworzyć kilka folderów razem z ich zapisanymi układami.
 
+<div id="drag-and-browse"></div>
+
+**Przeglądanie podczas przeciągania.** Podczas przeciągania z okna FileSpacer lewym przyciskiem myszy zatrzymanie wskaźnika nad folderem otwiera go tymczasowo, bez zamykania okna źródłowego. Można przechodzić do podfolderów lub wracać do wcześniejszych okien, a następnie upuścić plik na tle okna albo na ikonie folderu. Upuszczenie na ikonie nie wymaga czekania na otwarcie folderu. **Ctrl** wymusza kopiowanie, **Shift** przenoszenie, a **Esc** anuluje.
+
+Okna otwarte przed rozpoczęciem przeciągania pozostają otwarte. Spośród okien otwartych podczas przeciągania domyślnie pozostaje tylko okno docelowe. Wejście do podfolderu i powrót w celu upuszczenia pliku w folderze nadrzędnym pozostawia go otwartym i zamyka podfolder. W **Ustawienia > Okna** można wybrać opóźnienie (domyślnie jedna sekunda) lub wyłączyć **Po upuszczeniu pozostaw otwarty folder docelowy**, aby zamykać wszystkie okna otwarte podczas przeciągania.
+
+![Otwarcie podfolderu podczas przeciągania i powrót do folderu nadrzędnego w celu upuszczenia pliku.](images/drag-and-browse.gif)
+
 <a id="folder-contents-and-display"></a>
 
 ## Wyświetlanie zawartości folderów

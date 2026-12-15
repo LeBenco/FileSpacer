@@ -50,6 +50,14 @@ En los campos de dirección, búsqueda y cambio de nombre, Retroceso y Ctrl+Retr
 
 **Guardar / abrir un grupo de carpetas**, en el menú del título, permite recuperar varias carpetas juntas con sus disposiciones guardadas.
 
+<div id="drag-and-browse"></div>
+
+**Recorrer carpetas al arrastrar.** Al arrastrar desde una ventana de FileSpacer con el botón izquierdo, detener el puntero sobre una carpeta la abre temporalmente sin cerrar la ventana de origen. Se puede continuar por sus subcarpetas o volver a una ventana anterior y soltar en el fondo o sobre el icono de una carpeta. Para soltar sobre un icono no hace falta esperar a que se abra la carpeta. **Ctrl** copia y **Mayús** mueve los archivos. **Esc** cancela.
+
+Las ventanas que ya estaban abiertas permanecen abiertas. De las abiertas durante el gesto, solo queda la de destino de forma predeterminada. Si se entra en una subcarpeta y luego se vuelve para soltar en su carpeta superior, esta queda abierta y la subcarpeta se cierra. **Configuración > Ventanas** permite elegir la espera de apertura (un segundo de forma predeterminada), o desactivar **Mantener abierta la carpeta de destino al soltar** para cerrar todas las ventanas abiertas durante el gesto.
+
+![Recorrer una subcarpeta al arrastrar y volver a su carpeta superior para soltar el archivo.](images/drag-and-browse.gif)
+
 <a id="folder-contents-and-display"></a>
 
 ## Visualización del contenido de las carpetas

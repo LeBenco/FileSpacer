@@ -50,6 +50,14 @@ Dans l’adresse, la recherche et le renommage d’un fichier, Retour arrière e
 
 **Enregistrer / rappeler un groupe de dossiers**, dans le menu du titre, permet de retrouver ensemble plusieurs dossiers avec leurs dispositions enregistrées.
 
+<div id="drag-and-browse"></div>
+
+**Glisser-parcourir.** Pendant un glisser-déposer depuis FileSpacer avec le bouton gauche, s’arrêter sur un dossier l’ouvre temporairement sans fermer la fenêtre de départ. Continuer vers ses sous-dossiers ou revenir à une fenêtre précédente, puis relâcher sur le fond ou sur une icône de dossier. Il n’est pas nécessaire d’attendre l’ouverture pour déposer sur une icône. **Ctrl** impose la copie, **Maj** le déplacement. **Échap** annule.
+
+Les fenêtres déjà ouvertes restent ouvertes. Parmi celles ouvertes pendant le geste, seule la destination reste par défaut. Si l’on entre dans un sous-dossier puis revient déposer dans son parent, le parent reste et le sous-dossier se ferme. **Paramètres > Fenêtres** permet de choisir le délai de survol (une seconde par défaut), ou de désactiver **Garder le dossier d’arrivée ouvert après le dépôt** pour refermer toutes les fenêtres ouvertes pendant le geste.
+
+![Parcours d’un sous-dossier pendant un glisser-déposer, puis retour dans son parent pour y déposer le fichier.](images/drag-and-browse.gif)
+
 <a id="folder-contents-and-display"></a>
 
 ## Affichage du contenu des dossiers
