@@ -3,6 +3,12 @@
   "channel": "winget",
   "initialized": true,
   "accepted": null,
-  "active": [],
-  "pending": "v1.9.0"
+  "active": [
+    {
+      "tag": "v1.9.0",
+      "phase": "uncertain",
+      "runId": "49674216839"
+    }
+  ],
+  "pending": null
 }
