@@ -204,3 +204,95 @@ function DetailsColumns([IntPtr]$Window,[string]$Folder) {
         [void]$records.Add(@{Scene='DetailsColumns';Language=$script:language;Files=@($files.Long)+@($files.Medium);GlobalEnabled=1;UpdateOnRelease=1;BeforeWidths=@($initialHeaders|ForEach-Object Width);FilledWidths=@($filled|ForEach-Object Width);AfterWidths=@($after|ForEach-Object Width);LongNameTextWidths=$textWidths;CommandId=(Get-UiId 'IDM_FILL_COLUMNS');OptionHoverPauseMilliseconds=1000;ContinuousPointer=$true;SourceExecutableSha256=(Get-FileHash -LiteralPath $script:UiExecutable).Hash})
     } $area
 }
+function DragBrowseItemPoint([IntPtr]$Window,[string]$Name) {
+    $body=Use-UiView $Window {param($view)$view.Window}
+    # The classic Shell view's UIA bridge can omit its list from the pane tree.
+    $lists=@([FileSpacerRegression.Native]::Children($body,'SysListView32')|Where-Object {[FileSpacerRegression.Native]::IsWindowVisible($_)})
+    if($lists.Count-eq1){
+        $rect=[CaptureDesktop]::CatalogItem($lists[0],$Name)
+        $point=Point ([int]($rect.Left+$rect.Width/2)) ([int]($rect.Top+$rect.Height/2))
+        Assert-Ui ([CaptureDesktop]::OwnsPoint($Window,$point.X,$point.Y)) 'The native item must be exposed in its actual folder window.'
+        return $point
+    }
+    $root=[Windows.Automation.AutomationElement]::FromHandle($body)
+    $condition=New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::NameProperty,$Name)
+    $items=@($root.FindAll([Windows.Automation.TreeScope]::Descendants,$condition)|Where-Object {
+        !$_.Current.IsOffscreen -and !$_.Current.BoundingRectangle.IsEmpty -and $_.Current.ControlType-in@([Windows.Automation.ControlType]::ListItem,[Windows.Automation.ControlType]::DataItem,[Windows.Automation.ControlType]::CheckBox)
+    })
+    if($items.Count-ne1){
+        [FileSpacerRegression.AltDragInput]::DescribeView($body)|Set-Content -LiteralPath (Join-Path $env:FS_REGRESSION_RUN 'drag-browse-accessibility.txt') -Encoding UTF8
+        throw ('Expected one visible capture item '+$Name+'; found '+$items.Count)
+    }
+    $value=$items[0].GetCurrentPropertyValue([Windows.Automation.AutomationElement]::ClickablePointProperty,$true)
+    $bounds=$items[0].Current.BoundingRectangle
+    if($value-is[Windows.Point] -and $bounds.Contains($value)){return Point ([int][Math]::Round($value.X)) ([int][Math]::Round($value.Y))}
+    return Point ([int]($bounds.Left+$bounds.Width/2)) ([int]($bounds.Top+$bounds.Height/2))
+}
+function DragAndBrowse([IntPtr]$Window,[string]$Folder,[string]$FileLabel) {
+    Set-UiPreference 'KeepSourceWindowOpen' 0
+    Set-UiPreference 'KeepDropDestinationOpen' 1
+    Set-UiPreference 'DragBrowseDelay' 1000
+    Set-UiPreference 'OpeningAnimationEnabled' 1
+    Set-UiPreference 'OpeningAnimationDuration' 200
+    $parent=Join-Path $Folder $n[8]
+    $child=Join-Path $parent $n[9]
+    [void][IO.Directory]::CreateDirectory($child)
+    Place $Window 160 100 610 430
+    $parentWindow=Open-UiFolder $parent 1
+    Place $parentWindow 830 100 610 430
+    Use-UiView $parentWindow {param($view)$view.SetViewModeAndIconSize(1,48)}
+    Wait-UiViewMode $parentWindow 1 48
+    $childWindow=Open-UiFolder $child 0
+    Place $childWindow 830 650 610 430
+    Use-UiView $childWindow {param($view)$view.SetViewModeAndIconSize(1,48)}
+    Wait-UiViewMode $childWindow 1 48
+    $frames=@([CaptureDesktop]::Frame($Window),[CaptureDesktop]::Frame($parentWindow),[CaptureDesktop]::Frame($childWindow))
+    $left=[int]($frames|Measure-Object Left -Minimum).Minimum-32
+    $top=[int]($frames|Measure-Object Top -Minimum).Minimum-32
+    $right=[int]($frames|Measure-Object Right -Maximum).Maximum+32
+    $bottom=[int]($frames|Measure-Object Bottom -Maximum).Maximum+32
+    $area=[Drawing.Rectangle]::FromLTRB($left,$top,$right,$bottom)
+    Assert-Ui ([Windows.Forms.SystemInformation]::VirtualScreen.Contains($area)) 'All three complete windows and their shadows must fit the actual desktop.'
+    Close-UiFolder $childWindow
+    Close-UiFolder $parentWindow
+    $original=Join-Path $Folder $n[3]
+    $expected=[IO.File]::ReadAllBytes($original)
+    Focus-ShellFixture $Window $FileLabel
+    $payload=DragBrowseItemPoint $Window $FileLabel
+    $entry=DragBrowseItemPoint $Window $n[8]
+    Record $Window 'drag-and-browse' {
+        MovePointer $payload 900
+        Start-Sleep -Milliseconds 500
+        [FileSpacerRegression.AltDragInput]::Begin($Window,$payload,$false,$false)
+        $controlHeld=$false
+        try {
+            [FileSpacerRegression.ShellIntegration]::Control($true);$controlHeld=$true
+            MovePointer $entry 1600
+            $openedParent=Track-UiFolder $parent
+            Wait-UiViewMode $openedParent 1 48
+            Start-Sleep -Milliseconds 600
+            $next=DragBrowseItemPoint $openedParent $n[9]
+            MovePointer $next 2200
+            $openedChild=Track-UiFolder $child
+            Wait-UiViewMode $openedChild 1 48
+            Start-Sleep -Milliseconds 600
+            MovePointer (Background $openedChild) 1200
+            Start-Sleep -Milliseconds 600
+            MovePointer (Background $openedParent) 1600
+            Start-Sleep -Milliseconds 600
+            Assert-Ui (![FileSpacerRegression.AltDragInput]::Idle($Window)) 'The complete recorded traversal must remain one native drag.'
+            [FileSpacerRegression.AltDragInput]::ReleasePrimary()
+        } finally {
+            [FileSpacerRegression.AltDragInput]::End()
+            if($controlHeld){[FileSpacerRegression.ShellIntegration]::Control($false)}
+        }
+        $target=Join-Path $parent $n[3]
+        Wait-Ui {Test-Path -LiteralPath $target} 'the actual copy arrives in the temporary parent'
+        Assert-Ui ([Convert]::ToBase64String([IO.File]::ReadAllBytes($target))-ceq[Convert]::ToBase64String($expected)) 'The copied file must have exactly the original bytes.'
+        Assert-Ui ([Convert]::ToBase64String([IO.File]::ReadAllBytes($original))-ceq[Convert]::ToBase64String($expected)) 'Ctrl must retain the original file.'
+        Wait-Ui {@(Find-UiFolder $child).Count-eq0} 'the temporary child closes after backtracking'
+        Assert-Ui (@(Find-UiFolder $parent)-contains$openedParent) 'The actual parent destination must stay open.'
+        Assert-Ui ([FileSpacerRegression.Native]::IsWindow($Window)) 'The previously open source must stay open.'
+        [void]$records.Add(@{Scene='DragAndBrowse';Language=$script:language;Route=@($Folder,$parent,$child,$parent);CopyModifier='Ctrl';HoverDelayMilliseconds=1000;OpeningAnimationMilliseconds=200;ParentRetained=$true;ChildClosed=$true;SourceRetained=$true;ContinuousPointer=$true;Padding=32;SourceExecutableSha256=(Get-FileHash -LiteralPath $script:UiExecutable).Hash})
+    } $area
+}
