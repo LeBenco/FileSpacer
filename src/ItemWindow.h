@@ -48,7 +48,7 @@ struct NavigationMenuRequest {
 };
 
 class ItemWindow : public WindowImpl, public UnknownImpl {
-    friend FolderOpenResult openFolderWindow(IShellItem *, HMONITOR, int, const ClosedWindow *, HWND, const RECT *, const FolderOpenPreparation *);
+    friend FolderOpenResult openFolderWindow(IShellItem *, HMONITOR, int, const ClosedWindow *, HWND, const RECT *, const FolderOpenPreparation *, CComPtr<ItemWindow> *);
     friend ProxyIcon;
 protected:
     static HACCEL accelTable;
