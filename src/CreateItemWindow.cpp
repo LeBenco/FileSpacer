@@ -429,7 +429,7 @@ LRESULT CALLBACK folderOpenProc(HWND window, UINT message, WPARAM wParam, LPARAM
             && (!options.navigation || GetPropW(options.owner, OPEN_REQUEST_PROPERTY) == work.get())
             && IsWindow(options.owner) && GetWindowLongPtrW(options.owner, GWLP_USERDATA) == pending->ownerIdentity) {
         CComPtr<ItemWindow> source = ItemWindow::fromChildWindow(options.owner);
-        if (source) source->close(false);
+        if (source) source->close();
     }
     return 0;
 }
