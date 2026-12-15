@@ -33,8 +33,13 @@ try {
     foreach ($path in @($arrival,$direct)) { [void][IO.Directory]::CreateDirectory($path) }
     $original=Join-Path $source 'Payload'
     [IO.File]::WriteAllText($original,'spring payload')
-    $first=Open-UiFolder $source 2
-    foreach ($route in @('cancel','copy','move')) {
+    [IO.File]::WriteAllText((Join-Path $source 'ReturnPayload'),'spring payload')
+    [IO.File]::WriteAllText((Join-Path $via 'Other'),'not a drop target')
+    $first=Open-UiFolder $source 3
+    # Keep both the parent and child targets exposed for the return gesture.
+    $work=[FileSpacerRegression.Native]::WorkArea($first)
+    Assert-Ui ([FileSpacerRegression.Native]::SetWindowPos($first,[IntPtr]::Zero,($work.Left+15),($work.Top+20),430,310,0x14)) 'Cannot place the source.'
+    foreach ($route in @('return','cancel','copy','move')) {
         if ($route -eq 'move') {
             [void](Show-UiSettings $first)
             $page=Set-UiPage 0
@@ -48,8 +53,9 @@ try {
             Use-UiView $first {param($view) $view.SetViewModeAndIconSize(1,48)}
             Wait-UiViewMode $first 1 48
         }
-        Focus-ShellFixture $first 'Payload'
-        $from=Get-DragPoint $first 'Payload'
+        $name=if ($route -eq 'return') { 'ReturnPayload' } else { 'Payload' }
+        Focus-ShellFixture $first $name
+        $from=Get-DragPoint $first $name
         $middle=Get-DragPoint $first 'Browse-via'
         try {
             [FileSpacerRegression.AltDragInput]::Begin($first,$from,$false,$false)
@@ -66,38 +72,52 @@ try {
                 Assert-Ui (@(Find-UiFolder $via).Count -eq 0) 'The previous hover delay is still in effect.'
             }
             $intermediate=Track-UiFolder $via
+            Assert-Ui ([FileSpacerRegression.Native]::SetWindowPos($intermediate,[IntPtr]::Zero,($work.Left+465),($work.Top+20),430,310,0x14)) 'Cannot place the parent.'
             Assert-Ui (![FileSpacerRegression.AltDragInput]::Idle($first)) 'Opening a folder interrupted the drag.'
             if ($route -eq 'cancel') {
                 [FileSpacerRegression.AltDragInput]::EscapeHeld()
                 Wait-Ui { [FileSpacerRegression.AltDragInput]::Idle($first) } 'Escape ends the native drag'
             } else {
-                if ($route -eq 'copy') {
+                if ($route -in @('copy','return')) {
                     $next=Get-DragPoint $intermediate 'Browse-arrival'
                     Move-DragPointer $middle $next
                     $last=Track-UiFolder $arrival
+                    Assert-Ui ([FileSpacerRegression.Native]::SetWindowPos($last,[IntPtr]::Zero,($work.Left+15),($work.Top+360),430,310,0x14)) 'Cannot place the child.'
                     Assert-Ui ((Find-UiFolder $via)[0] -eq $intermediate) 'Opening a child closed its temporary parent.'
-                    Move-DragPointer $next (Get-DragPoint $last)
+                    $childPoint=Get-DragPoint $last
+                    Move-DragPointer $next $childPoint
                     $destination=$arrival
+                    if ($route -eq 'return') {
+                        # The Shell treats a plain file as part of the folder background.
+                        Move-DragPointer $childPoint (Get-DragPoint $intermediate 'Other')
+                        $destination=$via
+                    }
                 } else {
                     Move-DragPointer $middle (Get-DragPoint $intermediate 'Browse-direct')
                     $destination=$direct
                 }
                 Start-Sleep -Milliseconds 200
                 [FileSpacerRegression.AltDragInput]::ReleasePrimary()
-                $target=Join-Path $destination 'Payload'
+                $target=Join-Path $destination $name
                 Wait-Ui { try { [IO.File]::ReadAllText($target) -ceq 'spring payload' } catch [IO.IOException] { $false } } "exact bytes after $route"
             }
-            if ($route -eq 'move') {
-                Wait-Ui { !(Test-Path -LiteralPath $original) } 'move removes the source'
+            if ($route -in @('move','return')) {
+                Wait-Ui { !(Test-Path -LiteralPath (Join-Path $source $name)) } 'move removes the source'
             } else {
                 Assert-Ui ([IO.File]::ReadAllText($original) -ceq 'spring payload') 'The original file changed.'
             }
-            Wait-Ui { @(Find-UiFolder $via).Count -eq 0 } "temporary parent closes after $route"
             Assert-Ui ((Find-UiFolder $source)[0] -eq $first) 'The original window was lost.'
+            if ($route -eq 'return') {
+                Wait-Ui { @(Find-UiFolder $arrival).Count -eq 0 } 'temporary child closes after backtracking'
+                Assert-Ui (@(Find-UiFolder $via) -contains $intermediate) 'Returning to the parent closed the actual destination.'
+                Close-UiFolder $intermediate
+            } else {
+                Wait-Ui { @(Find-UiFolder $via).Count -eq 0 } "temporary parent closes after $route"
+            }
             if ($route -eq 'cancel') {
                 Assert-SearchNames $first @('Browse-via','Payload')
                 Assert-Ui (!(Test-Path -LiteralPath (Join-Path $via 'Payload'))) 'Escape transferred a file.'
-            } else {
+            } elseif ($route -ne 'return') {
                 Assert-Ui ((Find-UiFolder $arrival)[0] -eq $last) 'The destination or a previously open window was closed.'
                 Assert-Ui (@(Find-UiFolder $direct).Count -eq 0) 'A direct drop opened the closed target.'
             }
