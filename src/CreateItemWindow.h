@@ -26,6 +26,8 @@ struct FolderOpenOptions {
     int showCmd = SW_SHOWNORMAL;
     bool closeSource = false, retryPath = false, restore = false, foldersOnly = false;
     bool navigation = false, parent = false;
+    // Hover requests own only windows they actually created on the UI thread.
+    std::function<void(ItemWindow *)> onTemporaryWindow;
     std::shared_ptr<ITEMIDLIST> item;
     std::shared_ptr<ITEMIDLIST> relativeTo;
     bool relativePath = false;
@@ -48,7 +50,8 @@ bool takeFolderOpenCompletion(MSG &message);
 // Other items must have SFGAO_FOLDER and use the spatial window creation path.
 FolderOpenResult openFolderWindow(IShellItem *item, HMONITOR monitor, int showCmd,
     const ClosedWindow *reopening = nullptr, HWND replacingWindow = nullptr,
-    const RECT *openingOrigin = nullptr, const FolderOpenPreparation *prepared = nullptr);
+    const RECT *openingOrigin = nullptr, const FolderOpenPreparation *prepared = nullptr,
+    CComPtr<ItemWindow> *createdWindow = nullptr);
 // Only offer the latest history entry when its folder has no live window.
 bool canReopenClosedWindow(const ClosedWindow &window);
 CComPtr<IShellItem> resolveLink(IShellItem *linkItem);
