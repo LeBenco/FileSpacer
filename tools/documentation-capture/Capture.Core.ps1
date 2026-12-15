@@ -135,7 +135,7 @@ function StopRecording([IntPtr]$Window,[Diagnostics.Process]$Recorder) {
     Assert-Ui ($foregroundId-eq$folderId -or $foregroundId-eq$Recorder.Id) 'Recording stop must target an owned capture window.'
     [FileSpacerRegression.Native]::Keys($foreground,0x77,$false,$false)
 }
-function Record([IntPtr]$Window,[string]$Kind,[scriptblock]$Action=$null,[Drawing.Rectangle]$Area=[Drawing.Rectangle]::Empty) {
+function Record([IntPtr]$Window,[string]$Kind,[scriptblock]$Action=$null,[Drawing.Rectangle]$Area=[Drawing.Rectangle]::Empty,[int]$FrameRate=12) {
     Wait-Ui {[FileSpacerRegression.Native]::IsWindowEnabled($Window)} 'the folder is enabled before recording'
     if($null-eq$Action){Place $Window 340 280 720 440}
     Activate-Ui $Window
@@ -170,7 +170,7 @@ function Record([IntPtr]$Window,[string]$Kind,[scriptblock]$Action=$null,[Drawin
     [IO.File]::WriteAllText((Join-Path $recorderRoot 'Settings.xaml'),$settings,(New-Object Text.UTF8Encoding($false)))
     $region=@($Area.X,$Area.Y,$Area.Width,$Area.Height)-join','
     $limit='00:01:30'
-    $recorder=Start-Process -FilePath (Join-Path $recorderRoot 'ScreenToGif.exe') -ArgumentList ('-n -lang en -softmode -o screen-recorder -r '+$region+' -f 12fps -l '+$limit) -PassThru
+    $recorder=Start-Process -FilePath (Join-Path $recorderRoot 'ScreenToGif.exe') -ArgumentList ('-n -lang en -softmode -o screen-recorder -r '+$region+' -f '+$FrameRate+'fps -l '+$limit) -PassThru
     $recordingActive=$false
     $editor=[IntPtr]::Zero;$recordFailure=$null
     try {
@@ -231,7 +231,7 @@ function Record([IntPtr]$Window,[string]$Kind,[scriptblock]$Action=$null,[Drawin
         $frameCount=$image.GetFrameCount([Drawing.Imaging.FrameDimension]::Time)
         Assert-Ui ($frameCount-gt1 -and $image.Width-eq$Area.Width -and $image.Height-eq$Area.Height) 'The exported GIF must decode as an animation with the complete capture dimensions.'
       }finally{$image.Dispose()}
-      [void]$records.Add(@{File=[IO.Path]::GetFileName($gif);Language=$script:language;Before=$before;After=$after;CaptureArea=@{X=$Area.X;Y=$Area.Y;Width=$Area.Width;Height=$Area.Height};Frames=$frameCount;MotionSteps=$(if($null-eq$Action){48}else{$null});StepPauseMilliseconds=$(if($null-eq$Action){50}else{$null});FinalPauseMilliseconds=2000;Nilesoft=$false;Recorder='ScreenToGif 2.43.2'})
+      [void]$records.Add(@{File=[IO.Path]::GetFileName($gif);Language=$script:language;Before=$before;After=$after;CaptureArea=@{X=$Area.X;Y=$Area.Y;Width=$Area.Width;Height=$Area.Height};Frames=$frameCount;FrameRate=$FrameRate;MotionSteps=$(if($null-eq$Action){48}else{$null});StepPauseMilliseconds=$(if($null-eq$Action){50}else{$null});FinalPauseMilliseconds=2000;Nilesoft=$false;Recorder='ScreenToGif 2.43.2'})
       Write-Host ('RECORDED '+$gif)
     } catch {
       $recordFailure=$_
