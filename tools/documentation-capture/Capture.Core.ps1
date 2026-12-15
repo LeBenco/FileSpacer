@@ -112,7 +112,7 @@ function CloseRecorder([Diagnostics.Process]$Process) {
             return $null-ne$play -and $play.Current.IsEnabled
           }
         };return $false
-      } 'recorder completed before normal editor shutdown' 0 45
+      } 'recorder completed before normal editor shutdown' 0 120
       $Process.Refresh();if($Process.HasExited){return}
       [void]$Process.CloseMainWindow()
       if(!$Process.WaitForExit(15000)) {
@@ -146,7 +146,7 @@ function Record([IntPtr]$Window,[string]$Kind,[scriptblock]$Action=$null,[Drawin
     $recorderRoot=Join-Path $ProjectRoot 'build\documentation-capture\reusable-recorder'
     $cache=Join-Path $env:FS_REGRESSION_RUN ('recording\'+$script:language+'\'+$Kind)
     [void][IO.Directory]::CreateDirectory($cache)
-    $folder=[Security.SecurityElement]::Escape($script:captures)
+    $outputFolder=[Security.SecurityElement]::Escape($script:captures)
     $temporary=[Security.SecurityElement]::Escape($cache)
     $settings=@"
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -164,7 +164,7 @@ function Record([IntPtr]$Window,[string]$Kind,[scriptblock]$Action=$null,[Drawin
   <t:MouseEventsViewModel TaskType="MouseEvents" LeftButtonForegroundColor="#78FFFF00" RightButtonForegroundColor="#78FF0000" MiddleButtonForegroundColor="#7800FFFF" HighlightForegroundColor="#000000FF" Width="12" Height="12"/>
   <t:KeyStrokesViewModel TaskType="KeyStrokes" KeyStrokesIgnoreNonModifiers="False" KeyStrokesIgnoreInjected="False" KeyStrokesTranslate="False" KeyStrokesExtended="True" KeyStrokesDelay="3500" KeyStrokesSeparator="  " KeyStrokesFontFamily="Segoe UI" KeyStrokesFontSize="24" KeyStrokesFontColor="#FFFFFFFF" KeyStrokesFontWeight="Bold" KeyStrokesBackgroundColor="#BB000000" KeyStrokesHorizontalAlignment="Center" KeyStrokesVerticalAlignment="Bottom" KeyStrokesPadding="5" KeyStrokesMinHeight="36"/>
  </c:ArrayList>
- <c:ArrayList Capacity="1" x:Key="ExportPresets"><g:EmbeddedGifPreset Title="Documentation" IsSelected="True" IsSelectedForEncoder="True" HasAutoSave="True" OutputFolder="$folder" OutputFilename="$Kind" OverwriteMode="Allow" SamplingFactor="1" MaximumColorCount="256" DetectUnchanged="True"/></c:ArrayList>
+ <c:ArrayList Capacity="1" x:Key="ExportPresets"><g:EmbeddedGifPreset Title="Documentation" IsSelected="True" IsSelectedForEncoder="True" HasAutoSave="True" OutputFolder="$outputFolder" OutputFilename="$Kind" OverwriteMode="Allow" SamplingFactor="1" MaximumColorCount="256" DetectUnchanged="True"/></c:ArrayList>
 </ResourceDictionary>
 "@
     [IO.File]::WriteAllText((Join-Path $recorderRoot 'Settings.xaml'),$settings,(New-Object Text.UTF8Encoding($false)))
@@ -209,7 +209,7 @@ function Record([IntPtr]$Window,[string]$Kind,[scriptblock]$Action=$null,[Drawin
       $found=@{Value=[IntPtr]::Zero}
       Wait-Ui {foreach($handle in RecorderWindows $recorder.Id){if((RecorderText $handle)-eq'ScreenToGif - Editor'){$found.Value=$handle;return $true}};return $false} 'ScreenToGif editor' 0 45
       $editor=$found.Value
-      Wait-Ui {$play=UiaControl $editor 'PlayPauseButton';$null-ne$play -and $play.Current.IsEnabled} 'processed recording' 0 45
+      Wait-Ui {$play=UiaControl $editor 'PlayPauseButton';$null-ne$play -and $play.Current.IsEnabled} 'processed recording' 0 120
       Activate-Ui $editor
       [FileSpacerRegression.Native]::Keys($editor,0x53,$true,$false) # Official Command.SaveAs: Ctrl+S.
       Wait-Ui {$null-ne(UiaControl $editor 'FilenameTextBox')} 'export panel' 0 10
@@ -231,7 +231,7 @@ function Record([IntPtr]$Window,[string]$Kind,[scriptblock]$Action=$null,[Drawin
         $frameCount=$image.GetFrameCount([Drawing.Imaging.FrameDimension]::Time)
         Assert-Ui ($frameCount-gt1 -and $image.Width-eq$Area.Width -and $image.Height-eq$Area.Height) 'The exported GIF must decode as an animation with the complete capture dimensions.'
       }finally{$image.Dispose()}
-      [void]$records.Add(@{File=[IO.Path]::GetFileName($gif);Language=$script:language;Before=$before;After=$after;CaptureArea=@{X=$Area.X;Y=$Area.Y;Width=$Area.Width;Height=$Area.Height};Frames=$frameCount;MotionSteps=48;StepPauseMilliseconds=50;FinalPauseMilliseconds=2000;Nilesoft=$false;Recorder='ScreenToGif 2.43.2'})
+      [void]$records.Add(@{File=[IO.Path]::GetFileName($gif);Language=$script:language;Before=$before;After=$after;CaptureArea=@{X=$Area.X;Y=$Area.Y;Width=$Area.Width;Height=$Area.Height};Frames=$frameCount;MotionSteps=$(if($null-eq$Action){48}else{$null});StepPauseMilliseconds=$(if($null-eq$Action){50}else{$null});FinalPauseMilliseconds=2000;Nilesoft=$false;Recorder='ScreenToGif 2.43.2'})
       Write-Host ('RECORDED '+$gif)
     } catch {
       $recordFailure=$_
