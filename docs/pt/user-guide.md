@@ -4,11 +4,6 @@
 
 O FileSpacer memoriza a posição e o aspeto de cada janela entre aberturas. As pastas voltam ao seu lugar e tornam-se reconhecíveis, como objetos dispostos numa secretária. Oferece também atalhos configuráveis, ações rápidas e uma interface simples e personalizável.
 
-<div id="integração-com-o-windows"></div>
-<div id="windows-integration"></div>
-
-O FileSpacer pode ser definido como gestor de ficheiros predefinido durante a instalação ou em **Definições > Integração**, com **Definir como gestor de ficheiros predefinido**. O menu de contexto das pastas apresenta **Abrir no FileSpacer**, ou **Abrir no Explorador de Ficheiros do Windows** quando o FileSpacer é o gestor predefinido.
-
 <a id="window-navigation-and-layout"></a>
 
 ## Navegação e disposição das janelas
@@ -119,13 +114,23 @@ Prima **Ctrl+Shift+1** para ver ícones muito grandes. Na vista de ícones, tamb
 
 Um leitor de ecrã compatível pode anunciar o nome do ficheiro selecionado e ler o caminho da pasta na barra de endereços.
 
-<a id="customization"></a>
+<a id="integration"></a>
 
-## Personalização
+## Integração
+
+<div id="integração-com-o-windows"></div>
+
+<a id="windows-integration"></a>
+
+### Integração do FileSpacer com o Windows
+
+O FileSpacer pode ser definido como gestor de ficheiros predefinido durante a instalação ou em **Definições > Integração**, com **Definir como gestor de ficheiros predefinido**. O menu de contexto das pastas apresenta **Abrir no FileSpacer**, ou **Abrir no Explorador de Ficheiros do Windows** quando o FileSpacer é o gestor predefinido.
+
+<div id="customization"></div>
 
 <a id="changing-the-interface"></a>
 
-### Alterar a interface
+### Personalização da interface
 
 <div id="personalizar-o-menu-da-barra-de-título"></div>
 <div id="customize-the-title-bar-menu"></div>
@@ -154,13 +159,9 @@ As entradas geridas pelo Nilesoft Shell alteram-se na sua configuração, pois a
 
 Se houver ficheiros selecionados, a seleção é mantida. Esc cancela a ação. Os atalhos personalizam-se em **Definições > Atalhos**. O botão esquerdo exige Alt. Utilizado sozinho, o botão direito só atua ao arrastar a partir do fundo da pasta; um clique com o botão direito sem arrastar continua a abrir o menu. O botão central pode ser utilizado sozinho.
 
-<a id="integration"></a>
+<a id="automation"></a>
 
-### Integração
-
-<div id="automation"></div>
-
-**Automatização e ferramentas externas**
+### Automatização
 
 O FileSpacer permite-lhe interagir com o seu assistente de IA diretamente nas janelas das pastas. Pode indicar-lhe os ficheiros com que quer que trabalhe e o assistente pode mostrar-lhe os ficheiros que encontrou, criou ou alterou a seu pedido.
 
@@ -198,11 +199,28 @@ Transfira o skill em **Definições > Integração** (ou [diretamente do site](h
 
 Também pode automatizar o FileSpacer sem um assistente de IA, escrevendo os seus próprios scripts, por exemplo em PowerShell. Para isso, dispõe das interfaces padrão do Windows, incluindo a UI Automation e as interfaces COM da Shell do Windows. O [script de exemplo](../../examples/automation/SpacerDemo.ps1) mostra como utilizá-las em conjunto.
 
-[Guia técnico (em inglês)](../en/automation.md) · [Exemplo de PowerShell (em inglês)](../../examples/automation/README.md)
+[Guia técnico (em inglês)](../en/automation.md)
+
+<a id="powertoys"></a>
+
+### PowerToys
+
+O [PowerToys](https://learn.microsoft.com/pt-pt/windows/powertoys/) reúne utilitários da Microsoft para complementar e personalizar o Windows.
+
+<div id="powertoys-peek"></div>
+
+O **Peek** apresenta uma pré-visualização dos ficheiros. No FileSpacer, **Pré-visualização com Espaço**, em **Definições > Integração**, permite abri-la com Espaço. O Peek tem de estar ativo no PowerToys. Versão mínima: 0.96, ou 0.102 para seleção múltipla.
+
+<div id="powertoys-grab-and-move"></div>
+
+O **Grab And Move** permite mover e redimensionar janelas a partir do conteúdo. Com os mesmos atalhos, tem prioridade sobre os gestos equivalentes do FileSpacer. Para os manter, excluir `FileSpacer.exe` no Grab And Move ou desativar a ferramenta.
 
 <div id="pesquisa-e-histórico"></div>
 <div id="search-and-history"></div>
-<div id="everything"></div>
+
+<a id="everything"></a>
+
+### Everything
 
 O [Everything](https://www.voidtools.com/) é uma ferramenta de pesquisa que encontra rapidamente ficheiros e pastas pelo nome. O FileSpacer permite iniciá-lo a partir do campo de pesquisa de uma pasta. A integração ativa-se em **Definições > Integração**, com deteção automática ou escolha de uma versão portátil.
 
@@ -210,7 +228,9 @@ O [Everything](https://www.voidtools.com/) é uma ferramenta de pesquisa que enc
 
 ![Uma pesquisa no FileSpacer e os resultados correspondentes no Everything, ao lado.](images/everything-search.png)
 
-<div id="nilesoft-shell"></div>
+<a id="nilesoft-shell"></a>
+
+### Nilesoft Shell
 
 O [Nilesoft Shell](https://nilesoft.org/) é uma extensão do Windows que permite personalizar o aspeto e os comandos dos menus de contexto. Se for utilizado, também pode gerir os menus do FileSpacer.
 
@@ -231,16 +251,6 @@ São recomendados [cantos retos](nilesoft-shell.md#recommended-menu-appearance) 
 | Cantos predefinidos | Cantos retos recomendados |
 | --- | --- |
 | <img src="images/nilesoft-main-menu-default.png" alt="Menu principal com os cantos arredondados predefinidos do tema Modern." width="320"> | <img src="images/nilesoft-main-menu-adapted.png" alt="O mesmo menu principal com os cantos retos recomendados." width="320"> |
-
-O [PowerToys](https://learn.microsoft.com/pt-pt/windows/powertoys/) reúne utilitários da Microsoft para complementar e personalizar o Windows.
-
-<div id="powertoys-peek"></div>
-
-O **Peek** apresenta uma pré-visualização dos ficheiros. No FileSpacer, **Pré-visualização com Espaço**, em **Definições > Integração**, permite abri-la com Espaço. O Peek tem de estar ativo no PowerToys. Versão mínima: 0.96, ou 0.102 para seleção múltipla.
-
-<div id="powertoys-grab-and-move"></div>
-
-O **Grab And Move** permite mover e redimensionar janelas a partir do conteúdo. Com os mesmos atalhos, tem prioridade sobre os gestos equivalentes do FileSpacer. Para os manter, excluir `FileSpacer.exe` no Grab And Move ou desativar a ferramenta.
 
 <a id="updates-and-troubleshooting"></a>
 

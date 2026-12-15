@@ -4,11 +4,6 @@
 
 FileSpacer onthoudt de positie en het uiterlijk van elk venster bij het opnieuw openen. Mappen keren terug naar hun vertrouwde plek, zoals voorwerpen op een bureau. Daarnaast zijn er instelbare sneltoetsen, snelle acties en een rustige, aanpasbare interface.
 
-<div id="windows-integratie"></div>
-<div id="windows-integration"></div>
-
-FileSpacer kan tijdens de installatie of onder **Instellingen > Integratie** met **Instellen als standaardbestandsbeheerder** als standaardbestandsbeheerder worden ingesteld. Het contextmenu van mappen biedt **Openen in FileSpacer**, of **Openen in Windows Bestandenverkenner** als FileSpacer de standaard is.
-
 <a id="window-navigation-and-layout"></a>
 
 ## Navigatie en vensterindeling
@@ -119,9 +114,19 @@ Druk op **Ctrl+Shift+1** voor extra grote pictogrammen. In de pictogramweergave 
 
 Een compatibele schermlezer kan de naam van het geselecteerde bestand en het pad van de map in de adresbalk voorlezen.
 
-<a id="customization"></a>
+<a id="integration"></a>
 
-## Aanpassen
+## Integratie
+
+<div id="windows-integratie"></div>
+
+<a id="windows-integration"></a>
+
+### Integratie met Windows
+
+FileSpacer kan tijdens de installatie of onder **Instellingen > Integratie** met **Instellen als standaardbestandsbeheerder** als standaardbestandsbeheerder worden ingesteld. Het contextmenu van mappen biedt **Openen in FileSpacer**, of **Openen in Windows Bestandenverkenner** als FileSpacer de standaard is.
+
+<div id="customization"></div>
 
 <a id="changing-the-interface"></a>
 
@@ -154,13 +159,9 @@ Items die Nilesoft Shell beheert, worden in zijn configuratie aangepast omdat zi
 
 Als er bestanden zijn geselecteerd, blijft de selectie behouden. Escape annuleert de actie. Aanpassen kan onder **Instellingen > Sneltoetsen**. De linkermuisknop vereist Alt. Los gebruikt werkt de rechtermuisknop alleen bij slepen vanaf de mapachtergrond; rechtsklikken zonder slepen opent nog steeds het menu. De middelste knop werkt ook zonder Alt.
 
-<a id="integration"></a>
+<a id="automation"></a>
 
-### Integratie
-
-<div id="automation"></div>
-
-**Automatisering en externe hulpmiddelen**
+### Automatisering
 
 In de mapvensters van FileSpacer kunt u rechtstreeks met uw AI-assistent samenwerken. U wijst de bestanden aan waarmee de assistent aan de slag moet. De assistent kan u laten zien welke bestanden op uw verzoek zijn gevonden, gemaakt of gewijzigd.
 
@@ -198,11 +199,28 @@ Download de skill via **Instellingen > Integratie** (of [rechtstreeks van de web
 
 U kunt FileSpacer ook zonder AI-assistent automatiseren door zelf scripts te schrijven, bijvoorbeeld in PowerShell. Hiervoor kunt u standaardinterfaces van Windows gebruiken, zoals UI Automation en de COM-interfaces van de Windows-shell. Het [voorbeeldscript](../../examples/automation/SpacerDemo.ps1) laat zien hoe u beide combineert.
 
-[Technische handleiding (Engels)](../en/automation.md) · [PowerShell-voorbeeld (Engels)](../../examples/automation/README.md)
+[Technische handleiding (Engels)](../en/automation.md)
+
+<a id="powertoys"></a>
+
+### PowerToys
+
+[PowerToys](https://learn.microsoft.com/nl-nl/windows/powertoys/) is een verzameling Microsoft-hulpprogramma’s om Windows uit te breiden en aan te passen.
+
+<div id="powertoys-peek"></div>
+
+**Peek** toont een bestandsvoorbeeld. In FileSpacer opent **Voorbeeld met spatiebalk** onder **Instellingen > Integratie** dit met de spatiebalk. Peek moet in PowerToys zijn ingeschakeld. Minimumversie: 0.96, of 0.102 voor meervoudige selectie.
+
+<div id="powertoys-grab-and-move"></div>
+
+**Grab And Move** verplaatst vensters en wijzigt hun formaat vanuit de inhoud. Met dezelfde sneltoetsen heeft het voorrang op de overeenkomstige FileSpacer-gebaren. Om ze te behouden, `FileSpacer.exe` uitsluiten in Grab And Move of het hulpmiddel uitschakelen.
 
 <div id="zoeken-en-geschiedenis"></div>
 <div id="search-and-history"></div>
-<div id="everything"></div>
+
+<a id="everything"></a>
+
+### Everything
 
 [Everything](https://www.voidtools.com/) is een zoekprogramma dat bestanden en mappen snel op naam vindt. FileSpacer kan het starten vanuit het zoekveld van een map. De integratie wordt ingeschakeld onder **Instellingen > Integratie**, met automatische detectie of een handmatig gekozen draagbare versie.
 
@@ -210,7 +228,9 @@ U kunt FileSpacer ook zonder AI-assistent automatiseren door zelf scripts te sch
 
 ![Een zoekopdracht in FileSpacer met de bijbehorende Everything-resultaten ernaast.](images/everything-search.png)
 
-<div id="nilesoft-shell"></div>
+<a id="nilesoft-shell"></a>
+
+### Nilesoft Shell
 
 [Nilesoft Shell](https://nilesoft.org/) is een Windows-uitbreiding om het uiterlijk en de opdrachten van contextmenu’s aan te passen. Bij gebruik kan het ook de menu’s van FileSpacer beheren.
 
@@ -231,16 +251,6 @@ Als menu’s met vertraging openen, kan de Nilesoft Shell-instelling `showdelay`
 | Standaardhoeken | Aanbevolen rechte hoeken |
 | --- | --- |
 | <img src="images/nilesoft-main-menu-default.png" alt="Hoofdmenu met standaard afgeronde hoeken." width="320"> | <img src="images/nilesoft-main-menu-adapted.png" alt="Hetzelfde menu met rechte hoeken." width="320"> |
-
-[PowerToys](https://learn.microsoft.com/nl-nl/windows/powertoys/) is een verzameling Microsoft-hulpprogramma’s om Windows uit te breiden en aan te passen.
-
-<div id="powertoys-peek"></div>
-
-**Peek** toont een bestandsvoorbeeld. In FileSpacer opent **Voorbeeld met spatiebalk** onder **Instellingen > Integratie** dit met de spatiebalk. Peek moet in PowerToys zijn ingeschakeld. Minimumversie: 0.96, of 0.102 voor meervoudige selectie.
-
-<div id="powertoys-grab-and-move"></div>
-
-**Grab And Move** verplaatst vensters en wijzigt hun formaat vanuit de inhoud. Met dezelfde sneltoetsen heeft het voorrang op de overeenkomstige FileSpacer-gebaren. Om ze te behouden, `FileSpacer.exe` uitsluiten in Grab And Move of het hulpmiddel uitschakelen.
 
 <a id="updates-and-troubleshooting"></a>
 

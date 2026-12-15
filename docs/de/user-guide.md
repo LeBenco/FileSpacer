@@ -4,10 +4,6 @@
 
 FileSpacer merkt sich Position und Aussehen jedes Fensters beim erneuten Öffnen. Ordner kehren an ihren vertrauten Platz zurück, ähnlich wie Gegenstände auf einem Schreibtisch. Dazu kommen anpassbare Tastenkombinationen, Schnellaktionen und eine aufgeräumte, anpassbare Oberfläche.
 
-<div id="windows-integration"></div>
-
-FileSpacer lässt sich bei der Installation oder unter **Einstellungen > Integration** mit **Als Standard-Dateibrowser festlegen** als Standard-Dateimanager festlegen. Das Kontextmenü von Ordnern bietet **In FileSpacer öffnen** bzw. **Im Windows-Datei-Explorer öffnen**, wenn FileSpacer als Standard festgelegt ist.
-
 <a id="window-navigation-and-layout"></a>
 
 ## Navigation und Anordnung der Fenster
@@ -118,9 +114,17 @@ Mit **Strg+Umschalt+1** zeigen Sie besonders große Symbole an. In der Symbolans
 
 Ein kompatibler Screenreader kann den Namen der ausgewählten Datei ansagen und den Ordnerpfad in der Adressleiste vorlesen.
 
-<a id="customization"></a>
+<a id="integration"></a>
 
-## Anpassung
+## Integration
+
+<a id="windows-integration"></a>
+
+### Integration in Windows
+
+FileSpacer lässt sich bei der Installation oder unter **Einstellungen > Integration** mit **Als Standard-Dateibrowser festlegen** als Standard-Dateimanager festlegen. Das Kontextmenü von Ordnern bietet **In FileSpacer öffnen** bzw. **Im Windows-Datei-Explorer öffnen**, wenn FileSpacer als Standard festgelegt ist.
+
+<div id="customization"></div>
 
 <a id="changing-the-interface"></a>
 
@@ -153,13 +157,9 @@ Von Nilesoft Shell verwaltete Einträge werden in dessen Konfiguration geändert
 
 Sind Dateien ausgewählt, bleibt die Auswahl erhalten. Esc bricht die Aktion ab. Die Belegung lässt sich unter **Einstellungen > Tastenkombinationen** anpassen. Die linke Maustaste erfordert Alt. Allein verwendet wirkt die rechte Maustaste nur beim Ziehen vom Ordnerhintergrund aus; ein Rechtsklick ohne Ziehen öffnet weiterhin das Menü. Die mittlere kann allein verwendet werden.
 
-<a id="integration"></a>
+<a id="automation"></a>
 
-### Integration
-
-<div id="automation"></div>
-
-**Automatisierung und externe Werkzeuge**
+### Automatisierung
 
 In den Ordnerfenstern von FileSpacer können Sie direkt mit Ihrem KI-Assistenten zusammenarbeiten. Sie zeigen ihm, mit welchen Dateien er arbeiten soll. Er kann Ihnen die Dateien zeigen, die er in Ihrem Auftrag gefunden, erstellt oder geändert hat.
 
@@ -197,11 +197,28 @@ Laden Sie den Skill unter **Einstellungen > Integration** (oder [direkt von der 
 
 Sie können FileSpacer auch ohne KI-Assistenten mit eigenen Skripten automatisieren, etwa mit PowerShell. Dazu stehen Ihnen Standardschnittstellen von Windows wie UI Automation und die COM-Schnittstellen der Windows-Shell zur Verfügung. Das [Beispielskript](../../examples/automation/SpacerDemo.ps1) zeigt, wie Sie beide zusammen verwenden.
 
-[Technische Anleitung (Englisch)](../en/automation.md) · [PowerShell-Beispiel (Englisch)](../../examples/automation/README.md)
+[Technische Anleitung (Englisch)](../en/automation.md)
+
+<a id="powertoys"></a>
+
+### PowerToys
+
+[PowerToys](https://learn.microsoft.com/de-de/windows/powertoys/) ist eine Sammlung von Microsoft-Werkzeugen zum Erweitern und Anpassen von Windows.
+
+<div id="powertoys-peek"></div>
+
+**Peek** zeigt eine Dateivorschau. In FileSpacer öffnet **Vorschau mit der Leertaste** unter **Einstellungen > Integration** die Vorschau mit der Leertaste. Peek muss in PowerToys aktiviert sein. Mindestversion: 0.96 bzw. 0.102 für Mehrfachauswahl.
+
+<div id="powertoys-grab-and-move"></div>
+
+**Grab And Move** verschiebt Fenster und ändert ihre Größe direkt aus dem Fensterinhalt. Bei gleichen Tastenkombinationen hat es Vorrang vor den entsprechenden FileSpacer-Gesten. Für FileSpacer-Gesten `FileSpacer.exe` in Grab And Move ausschließen oder das Werkzeug abschalten.
 
 <div id="suche-und-verlauf"></div>
 <div id="search-and-history"></div>
-<div id="everything"></div>
+
+<a id="everything"></a>
+
+### Everything
 
 [Everything](https://www.voidtools.com/) findet Dateien und Ordner schnell anhand ihres Namens. FileSpacer kann es über das Suchfeld eines Ordners starten. Die Integration wird unter **Einstellungen > Integration** aktiviert, mit automatischer Erkennung oder manueller Auswahl einer portablen Version.
 
@@ -209,7 +226,9 @@ Sie können FileSpacer auch ohne KI-Assistenten mit eigenen Skripten automatisie
 
 ![Eine Suchanfrage in FileSpacer und daneben die passenden Ergebnisse in Everything.](images/everything-search.png)
 
-<div id="nilesoft-shell"></div>
+<a id="nilesoft-shell"></a>
+
+### Nilesoft Shell
 
 [Nilesoft Shell](https://nilesoft.org/) ist eine Windows-Erweiterung zum Anpassen von Aussehen und Befehlen der Kontextmenüs. Bei Verwendung kann sie auch die Menüs von FileSpacer verwalten.
 
@@ -230,16 +249,6 @@ Für das Dropdownmenü der Titelleiste sowie **…** und **Ansicht** werden [Eck
 | Standardecken | Empfohlene eckige Menüs |
 | --- | --- |
 | <img src="images/nilesoft-main-menu-default.png" alt="Hauptmenü mit den standardmäßig abgerundeten Ecken des Modern-Themes." width="320"> | <img src="images/nilesoft-main-menu-adapted.png" alt="Dasselbe Hauptmenü mit den empfohlenen eckigen Menürändern." width="320"> |
-
-[PowerToys](https://learn.microsoft.com/de-de/windows/powertoys/) ist eine Sammlung von Microsoft-Werkzeugen zum Erweitern und Anpassen von Windows.
-
-<div id="powertoys-peek"></div>
-
-**Peek** zeigt eine Dateivorschau. In FileSpacer öffnet **Vorschau mit der Leertaste** unter **Einstellungen > Integration** die Vorschau mit der Leertaste. Peek muss in PowerToys aktiviert sein. Mindestversion: 0.96 bzw. 0.102 für Mehrfachauswahl.
-
-<div id="powertoys-grab-and-move"></div>
-
-**Grab And Move** verschiebt Fenster und ändert ihre Größe direkt aus dem Fensterinhalt. Bei gleichen Tastenkombinationen hat es Vorrang vor den entsprechenden FileSpacer-Gesten. Für FileSpacer-Gesten `FileSpacer.exe` in Grab And Move ausschließen oder das Werkzeug abschalten.
 
 <a id="updates-and-troubleshooting"></a>
 

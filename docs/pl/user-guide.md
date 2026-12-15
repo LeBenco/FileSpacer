@@ -4,11 +4,6 @@
 
 FileSpacer zapamiętuje położenie i wygląd każdego okna między kolejnymi otwarciami. Foldery wracają na swoje miejsca i łatwo je rozpoznać, podobnie jak przedmioty ułożone na biurku. Program oferuje też konfigurowalne skróty, szybkie działania i przejrzysty interfejs, który można dostosować.
 
-<div id="integracja-z-windows"></div>
-<div id="windows-integration"></div>
-
-FileSpacer można ustawić jako domyślny menedżer plików podczas instalacji lub w **Ustawienia > Integracja**, wybierając **Ustaw jako domyślny menedżer**. Menu kontekstowe folderów zawiera **Otwórz w FileSpacer**, a gdy FileSpacer jest domyślny, **Otwórz w Eksploratorze plików Windows**.
-
 <a id="window-navigation-and-layout"></a>
 
 ## Nawigacja i rozmieszczenie okien
@@ -119,13 +114,23 @@ Naciśnij **Ctrl+Shift+1**, aby wyświetlić bardzo duże ikony. W widoku ikon m
 
 Zgodny czytnik ekranu może odczytać nazwę zaznaczonego pliku i ścieżkę folderu z paska adresu.
 
-<a id="customization"></a>
+<a id="integration"></a>
 
-## Dostosowywanie
+## Integracja
+
+<div id="integracja-z-windows"></div>
+
+<a id="windows-integration"></a>
+
+### Integracja z systemem Windows
+
+FileSpacer można ustawić jako domyślny menedżer plików podczas instalacji lub w **Ustawienia > Integracja**, wybierając **Ustaw jako domyślny menedżer**. Menu kontekstowe folderów zawiera **Otwórz w FileSpacer**, a gdy FileSpacer jest domyślny, **Otwórz w Eksploratorze plików Windows**.
+
+<div id="customization"></div>
 
 <a id="changing-the-interface"></a>
 
-### Zmiana interfejsu
+### Dostosowywanie interfejsu
 
 <div id="dostosowanie-menu-paska-tytułu"></div>
 <div id="customize-the-title-bar-menu"></div>
@@ -154,13 +159,9 @@ Można skonfigurować **gesty myszy do przenoszenia i zmiany rozmiaru okna** bez
 
 Jeśli zaznaczono pliki, zaznaczenie zostaje zachowane. Esc anuluje działanie. Skróty ustawia się w **Ustawienia > Skróty**. Lewy przycisk wymaga Alt. Używany samodzielnie prawy przycisk działa tylko przy przeciąganiu z tła folderu; kliknięcie prawym przyciskiem bez przeciągania nadal otwiera menu. Środkowego można używać samodzielnie.
 
-<a id="integration"></a>
+<a id="automation"></a>
 
-### Integracja
-
-<div id="automation"></div>
-
-**Automatyzacja i narzędzia zewnętrzne**
+### Automatyzacja
 
 W programie FileSpacer możesz współpracować z asystentem AI bezpośrednio w oknach folderów. Ty wskazujesz pliki, nad którymi ma pracować, a asystent może pokazać Ci pliki znalezione, utworzone lub zmodyfikowane na Twoją prośbę.
 
@@ -198,11 +199,28 @@ Pobierz skill w sekcji **Ustawienia > Integracja** (lub [bezpośrednio z witryny
 
 Program FileSpacer możesz też automatyzować bez asystenta AI, pisząc własne skrypty, na przykład w PowerShell. Służą do tego standardowe interfejsy systemu Windows, w tym UI Automation i interfejsy COM powłoki Windows. [Przykładowy skrypt](../../examples/automation/SpacerDemo.ps1) pokazuje, jak z nich korzystać łącznie.
 
-[Przewodnik techniczny (po angielsku)](../en/automation.md) · [Przykład w PowerShell (po angielsku)](../../examples/automation/README.md)
+[Przewodnik techniczny (po angielsku)](../en/automation.md)
+
+<a id="powertoys"></a>
+
+### PowerToys
+
+[PowerToys](https://learn.microsoft.com/pl-pl/windows/powertoys/) to zestaw narzędzi Microsoft do rozszerzania i dostosowywania systemu Windows.
+
+<div id="powertoys-peek"></div>
+
+**Peek** wyświetla podgląd plików. W FileSpacer opcja **Podgląd klawiszem Spacja** w **Ustawienia > Integracja** otwiera go klawiszem Spacja. Peek musi być włączony w PowerToys. Minimalna wersja: 0.96 lub 0.102 dla wielu zaznaczonych elementów.
+
+<div id="powertoys-grab-and-move"></div>
+
+**Grab And Move** przenosi okna i zmienia ich rozmiar z obszaru zawartości. Przy tych samych skrótach ma pierwszeństwo przed odpowiednimi gestami FileSpacer. Aby je zachować, wykluczyć `FileSpacer.exe` w Grab And Move lub wyłączyć narzędzie.
 
 <div id="wyszukiwanie-i-historia"></div>
 <div id="search-and-history"></div>
-<div id="everything"></div>
+
+<a id="everything"></a>
+
+### Everything
 
 [Everything](https://www.voidtools.com/) to narzędzie do szybkiego wyszukiwania plików i folderów po nazwie. FileSpacer pozwala uruchamiać je z pola wyszukiwania folderu. Integrację włącza się w **Ustawienia > Integracja**, z automatycznym wykrywaniem lub wyborem wersji przenośnej.
 
@@ -210,7 +228,9 @@ Program FileSpacer możesz też automatyzować bez asystenta AI, pisząc własne
 
 ![Zapytanie w FileSpacer i odpowiadające mu wyniki Everything obok.](images/everything-search.png)
 
-<div id="nilesoft-shell"></div>
+<a id="nilesoft-shell"></a>
+
+### Nilesoft Shell
 
 [Nilesoft Shell](https://nilesoft.org/) to rozszerzenie systemu Windows do zmiany wyglądu i poleceń menu kontekstowych. Jeśli jest używane, może też obsługiwać menu FileSpacer.
 
@@ -231,16 +251,6 @@ Dla menu paska tytułu oraz menu **…** i **Widok** zalecane są [prostokątne 
 | Domyślne narożniki | Zalecane prostokątne narożniki |
 | --- | --- |
 | <img src="images/nilesoft-main-menu-default.png" alt="Menu główne z domyślnymi zaokrąglonymi narożnikami." width="320"> | <img src="images/nilesoft-main-menu-adapted.png" alt="To samo menu z prostokątnymi narożnikami." width="320"> |
-
-[PowerToys](https://learn.microsoft.com/pl-pl/windows/powertoys/) to zestaw narzędzi Microsoft do rozszerzania i dostosowywania systemu Windows.
-
-<div id="powertoys-peek"></div>
-
-**Peek** wyświetla podgląd plików. W FileSpacer opcja **Podgląd klawiszem Spacja** w **Ustawienia > Integracja** otwiera go klawiszem Spacja. Peek musi być włączony w PowerToys. Minimalna wersja: 0.96 lub 0.102 dla wielu zaznaczonych elementów.
-
-<div id="powertoys-grab-and-move"></div>
-
-**Grab And Move** przenosi okna i zmienia ich rozmiar z obszaru zawartości. Przy tych samych skrótach ma pierwszeństwo przed odpowiednimi gestami FileSpacer. Aby je zachować, wykluczyć `FileSpacer.exe` w Grab And Move lub wyłączyć narzędzie.
 
 <a id="updates-and-troubleshooting"></a>
 

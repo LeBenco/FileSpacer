@@ -4,10 +4,6 @@
 
 FileSpacer remembers each window’s position and appearance between visits. Folders return to their familiar places, like objects arranged on a desk. It also offers configurable shortcuts, quick actions and an uncluttered, customizable interface.
 
-<div id="windows-integration"></div>
-
-FileSpacer can be set as the default file manager during installation, or under **Settings > Integration** with **Set as default browser**. Folder context menus offer **Open in FileSpacer**, or **Open in Windows File Explorer** when FileSpacer is the default.
-
 <a id="window-navigation-and-layout"></a>
 
 ## Window navigation and layout
@@ -107,13 +103,21 @@ Press **Ctrl+Shift+1** for extra large icons. In Icons view you can also [show t
 
 A compatible screen reader can announce the selected file’s name and read the folder path in the address bar.
 
-<a id="customization"></a>
+<a id="integration"></a>
 
-## Customization
+## Integration
+
+<a id="windows-integration"></a>
+
+### Windows integration
+
+FileSpacer can be set as the default file manager during installation, or under **Settings > Integration** with **Set as default browser**. Folder context menus offer **Open in FileSpacer**, or **Open in Windows File Explorer** when FileSpacer is the default.
+
+<div id="customization"></div>
 
 <a id="changing-the-interface"></a>
 
-### Changing the interface
+### Customizing the interface
 
 <div id="customize-the-title-bar-menu"></div>
 
@@ -140,13 +144,9 @@ Entries managed by Nilesoft Shell are changed in its configuration because its r
 
 If files are selected, the selection is preserved. Escape cancels the action. Customize shortcuts under **Settings > Shortcuts**. The left button requires Alt. Used alone, the right button acts only when dragged from the folder background; a right-click without dragging still opens the menu. The middle button can be used alone.
 
-<a id="integration"></a>
+<a id="automation"></a>
 
-### Integration
-
-<div id="automation"></div>
-
-**Automation and external tools**
+### Automation
 
 You can work with your AI assistant directly in FileSpacer folder windows. You can point out the files you want it to work on, and it can show you the files it has found, created or changed at your request.
 
@@ -184,10 +184,27 @@ Download the skill from **Settings > Integration** (or [directly from the websit
 
 You can also automate FileSpacer without an AI assistant by writing your own scripts, for example in PowerShell. Standard Windows interfaces include UI Automation and the Windows Shell COM interfaces. The [sample script](../../examples/automation/SpacerDemo.ps1) shows how to use both together.
 
-[Technical guide](automation.md) · [PowerShell example](../../examples/automation/README.md)
+[Technical guide](automation.md)
+
+<a id="powertoys"></a>
+
+### PowerToys
+
+[PowerToys](https://learn.microsoft.com/en-us/windows/powertoys/) is a collection of Microsoft utilities for extending and customizing Windows.
+
+<div id="powertoys-peek"></div>
+
+**Peek** previews files. In FileSpacer, **Preview with Space** under **Settings > Integration** opens it with Space. Peek must be enabled in PowerToys. Minimum version: 0.96, or 0.102 for multiple selection.
+
+<div id="powertoys-grab-and-move"></div>
+
+**Grab And Move** moves and resizes windows from their contents. With the same shortcuts, it takes priority over FileSpacer’s equivalent gestures. To keep them available, exclude `FileSpacer.exe` in Grab And Move or turn off that tool.
 
 <div id="search-and-history"></div>
-<div id="everything"></div>
+
+<a id="everything"></a>
+
+### Everything
 
 [Everything](https://www.voidtools.com/) is a search tool that quickly finds files and folders by name. FileSpacer can launch it from a folder’s search field. Enable this integration under **Settings > Integration**, with automatic detection or a portable version selected manually.
 
@@ -195,7 +212,9 @@ You can also automate FileSpacer without an AI assistant by writing your own scr
 
 ![A query in FileSpacer with the matching Everything results alongside it.](images/everything-search.png)
 
-<div id="nilesoft-shell"></div>
+<a id="nilesoft-shell"></a>
+
+### Nilesoft Shell
 
 [Nilesoft Shell](https://nilesoft.org/) is a Windows extension for customizing the appearance and commands of context menus. If used, it can also manage FileSpacer’s menus.
 
@@ -216,16 +235,6 @@ If menus open with a delay, Nilesoft Shell’s `showdelay` setting can remove it
 | Default corners | Recommended square corners |
 | --- | --- |
 | <img src="images/nilesoft-main-menu-default.png" alt="Main menu with default rounded corners." width="320"> | <img src="images/nilesoft-main-menu-adapted.png" alt="The same menu with square corners." width="320"> |
-
-[PowerToys](https://learn.microsoft.com/en-us/windows/powertoys/) is a collection of Microsoft utilities for extending and customizing Windows.
-
-<div id="powertoys-peek"></div>
-
-**Peek** previews files. In FileSpacer, **Preview with Space** under **Settings > Integration** opens it with Space. Peek must be enabled in PowerToys. Minimum version: 0.96, or 0.102 for multiple selection.
-
-<div id="powertoys-grab-and-move"></div>
-
-**Grab And Move** moves and resizes windows from their contents. With the same shortcuts, it takes priority over FileSpacer’s equivalent gestures. To keep them available, exclude `FileSpacer.exe` in Grab And Move or turn off that tool.
 
 <a id="updates-and-troubleshooting"></a>
 
