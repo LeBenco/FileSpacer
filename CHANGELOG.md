@@ -6,6 +6,7 @@
 
 ## 1.8.1
 
+- **Spring-loaded folders** open after two seconds of hovering during a drag. Drop on a folder icon or on the window background. Choose whether to keep the destination open in **Settings > Windows**.
 - Fixed a preview error that prevented editing the title bar menu with Nilesoft Shell 1.9.15.
 - Reopen Last Closed Window now restores the folder closed by navigation instead of an older window.
 
