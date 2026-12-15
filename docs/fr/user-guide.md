@@ -124,7 +124,7 @@ Un lecteur d’écran compatible peut annoncer le nom du fichier sélectionné e
 
 ### Intégration à Windows
 
-On peut définir FileSpacer comme gestionnaire de fichiers par défaut lors de l’installation, ou dans **Paramètres > Intégration**, avec **Définir comme explorateur par défaut**. Le menu contextuel des dossiers propose **Ouvrir dans FileSpacer**, ou **Ouvrir dans l’Explorateur de fichiers Windows** lorsque FileSpacer est défini par défaut.
+On peut définir FileSpacer comme gestionnaire de fichiers par défaut lors de l’installation, ou dans **Paramètres > Intégration**, avec **Définir comme explorateur par défaut**. Lorsque FileSpacer est le gestionnaire par défaut, son menu contextuel des dossiers propose **Ouvrir dans l’explorateur Windows**. Si l’Explorateur Windows reste le gestionnaire par défaut, son menu propose **Ouvrir dans FileSpacer**.
 
 <div id="customization"></div>
 
