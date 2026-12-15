@@ -56,7 +56,7 @@ Dans l’adresse, la recherche et le renommage d’un fichier, Retour arrière e
 
 Les fenêtres déjà ouvertes restent ouvertes. Parmi celles ouvertes pendant le geste, seule la destination reste par défaut. Si l’on entre dans un sous-dossier puis revient déposer dans son parent, le parent reste et le sous-dossier se ferme. **Paramètres > Fenêtres** permet de choisir le délai de survol (une seconde par défaut), ou de désactiver **Garder le dossier d’arrivée ouvert après le dépôt** pour refermer toutes les fenêtres ouvertes pendant le geste.
 
-![Parcours d’un sous-dossier pendant un glisser-déposer, puis retour dans son parent pour y déposer le fichier.](images/drag-and-browse.gif)
+![Déplacement d’un fichier dans un dossier deux niveaux plus bas grâce au glisser-parcourir.](images/drag-and-browse.gif)
 
 <a id="folder-contents-and-display"></a>
 

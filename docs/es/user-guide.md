@@ -56,7 +56,7 @@ En los campos de dirección, búsqueda y cambio de nombre, Retroceso y Ctrl+Retr
 
 Las ventanas que ya estaban abiertas permanecen abiertas. De las abiertas durante el gesto, solo queda la de destino de forma predeterminada. Si se entra en una subcarpeta y luego se vuelve para soltar en su carpeta superior, esta queda abierta y la subcarpeta se cierra. **Configuración > Ventanas** permite elegir la espera de apertura (un segundo de forma predeterminada), o desactivar **Mantener abierta la carpeta de destino al soltar** para cerrar todas las ventanas abiertas durante el gesto.
 
-![Recorrer una subcarpeta al arrastrar y volver a su carpeta superior para soltar el archivo.](images/drag-and-browse.gif)
+![Mover un archivo a una carpeta dos niveles más abajo mediante la navegación al arrastrar.](images/drag-and-browse.gif)
 
 <a id="folder-contents-and-display"></a>
 

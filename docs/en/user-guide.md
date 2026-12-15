@@ -50,7 +50,7 @@ In the address, search and file rename fields, Backspace and Ctrl+Backspace reta
 
 Windows that were already open stay open. Of those opened during the drag, only the destination stays by default. Entering a subfolder, then returning to drop in its parent, keeps the parent and closes the subfolder. Under **Settings > Windows**, choose the hover delay (one second by default), or turn off **Keep the destination folder open after dropping** to close all windows opened during the drag.
 
-![Browsing into a subfolder while dragging, then returning to drop in its parent.](images/drag-and-browse.gif)
+![Moving a file into a folder two levels down with drag-and-browse.](images/drag-and-browse.gif)
 
 <a id="folder-contents-and-display"></a>
 

@@ -56,7 +56,7 @@ In de velden voor adres, zoeken en bestandsnamen behouden Backspace en Ctrl+Back
 
 Vensters die al open waren, blijven open. Van de tijdens het slepen geopende vensters blijft standaard alleen de bestemming open. Na het openen van een submap teruggaan en in de bovenliggende map neerzetten houdt die map open en sluit de submap. Onder **Instellingen > Vensters** is de wachttijd in te stellen (standaard één seconde). **Doelmap openhouden na het neerzetten** uitschakelen sluit alle vensters die tijdens het slepen zijn geopend.
 
-![Tijdens het slepen een submap openen en teruggaan om het bestand in de bovenliggende map neer te zetten.](images/drag-and-browse.gif)
+![Een bestand verplaatsen naar een map twee niveaus lager door ernaartoe te slepen.](images/drag-and-browse.gif)
 
 <a id="folder-contents-and-display"></a>
 

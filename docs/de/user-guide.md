@@ -56,7 +56,7 @@ In Adress-, Such- und Dateiumbenennungsfeldern behalten Rücktaste und Strg+Rüc
 
 Bereits geöffnete Fenster bleiben offen. Von den während des Ziehens geöffneten Fenstern bleibt standardmäßig nur das Ziel offen. Wird erst ein Unterordner geöffnet und danach in dessen übergeordnetem Ordner abgelegt, bleibt dieser offen und der Unterordner schließt sich. Unter **Einstellungen > Fenster** lässt sich die Wartezeit einstellen (standardmäßig eine Sekunde). Wird **Zielordner nach dem Ablegen geöffnet lassen** ausgeschaltet, schließen sich alle während des Ziehens geöffneten Fenster.
 
-![Beim Ziehen einen Unterordner öffnen und anschließend in dessen übergeordnetem Ordner ablegen.](images/drag-and-browse.gif)
+![Eine Datei beim Ziehen in einen zwei Ebenen tiefer liegenden Ordner verschieben.](images/drag-and-browse.gif)
 
 <a id="folder-contents-and-display"></a>
 

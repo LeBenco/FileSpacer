@@ -56,7 +56,7 @@ W polach adresu, wyszukiwania i zmiany nazwy Backspace oraz Ctrl+Backspace zacho
 
 Okna otwarte przed rozpoczęciem przeciągania pozostają otwarte. Spośród okien otwartych podczas przeciągania domyślnie pozostaje tylko okno docelowe. Wejście do podfolderu i powrót w celu upuszczenia pliku w folderze nadrzędnym pozostawia go otwartym i zamyka podfolder. W **Ustawienia > Okna** można wybrać opóźnienie (domyślnie jedna sekunda) lub wyłączyć **Po upuszczeniu pozostaw otwarty folder docelowy**, aby zamykać wszystkie okna otwarte podczas przeciągania.
 
-![Otwarcie podfolderu podczas przeciągania i powrót do folderu nadrzędnego w celu upuszczenia pliku.](images/drag-and-browse.gif)
+![Przeniesienie pliku do folderu o dwa poziomy niżej podczas przeciągania.](images/drag-and-browse.gif)
 
 <a id="folder-contents-and-display"></a>
 
